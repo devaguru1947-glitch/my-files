@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul Academy — Indian Freedom Struggle (1857–1947) Statement-Based CBT (Part 1)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .telugu-text {
+            font-family: 'Noto Sans Telugu', sans-serif;
+            line-height: 1.65;
+        }
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        /* UPSC / TCS-iON CBT Palette Status Styles */
+        .status-not-visited { background-color: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+        .status-not-answered { background-color: #ef4444; color: #ffffff; border-radius: 4px 4px 12px 12px; }
+        .status-answered { background-color: #16a34a; color: #ffffff; border-radius: 12px 12px 4px 4px; }
+        .status-marked { background-color: #7c3aed; color: #ffffff; border-radius: 9999px; }
+        .status-answered-marked {
+            background-color: #7c3aed;
+            color: #ffffff;
+            border-radius: 9999px;
+            position: relative;
+        }
+        .status-answered-marked::after {
+            content: '✓';
+            position: absolute;
+            bottom: -3px;
+            right: -3px;
+            background-color: #16a34a;
+            color: white;
+            font-size: 9px;
+            font-weight: bold;
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid white;
+        }
+        .active-q-ring { box-shadow: 0 0 0 3px #f59e0b; transform: scale(1.06); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Sticky Dark Navy Header -->
+    <header style="background-color:#0b0e23;" class="text-white shadow-lg sticky top-0 z-40 border-b border-indigo-900/80">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow-inner shrink-0">
+                    RA
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Rahul Academy</h1>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">by Rahul Sir</span>
+                    </div>
+                    <p class="text-xs text-indigo-200 telugu-text">Indian Freedom Struggle (1857–1947) • Statement-Based (ప్రకటనల ఆధారిత) Bilingual CBT</p>
+                </div>
+            </div>
+
+            <!-- Right-side Language Switcher & Back Button -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <div class="flex items-center bg-slate-900/90 p-1 rounded-lg border border-slate-700 text-xs">
+                    <button type="button" onclick="setLanguageMode('both')" id="lang-btn-both" class="px-2.5 py-1.5 rounded-md font-semibold transition bg-amber-500 text-slate-950">
+                        Dual (EN + తెలుగు)
+                    </button>
+                    <button type="button" onclick="setLanguageMode('en')" id="lang-btn-en" class="px-2.5 py-1.5 rounded-md font-semibold transition text-slate-300 hover:text-white">
+                        English Only
+                    </button>
+                    <button type="button" onclick="setLanguageMode('te')" id="lang-btn-te" class="px-2.5 py-1.5 rounded-md font-semibold transition text-slate-300 hover:text-white telugu-text">
+                        తెలుగు మాత్రమే
+                    </button>
+                </div>
+
+                <button type="button" onclick="returnToDashboard()" id="home-btn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-600 transition">
+                    <span>⊞ Part 1 Topics (01–07)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+
+        <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+        <section id="dashboard-view" class="space-y-6">
+            <!-- Hero Section -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-900 text-xs font-bold border border-indigo-200">
+                            <span>☰ UPSC STATEMENT MODEL EDITION • PART 1 (CHAPTERS 01–07) • 105 QUESTIONS</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            Indian Freedom Struggle (1857–1947) — Statement-Based CBT
+                        </h2>
+                        <p class="text-sm text-slate-600 telugu-text">
+                            పార్ట్ 1: 7 UPSC అధ్యాయాలు (01–07) • ఒక్కో అధ్యాయానికి 15 విశ్లేషణాత్మక ప్రకటనల ఆధారిత (2-Statement, 3-Statement &amp; Only One / Only Two / All Three) ప్రశ్నలు • మొత్తం 105 ద్విభాషా MCQలు మరియు ప్రతి ప్రకటనకు సమగ్ర వివరణలు.
+                        </p>
+                    </div>
+
+                    <!-- Right Controls -->
+                    <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700">
+                            <span>Marking Scheme:</span>
+                            <select id="marking-scheme-select" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold text-indigo-950 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                                <option value="upsc" selected>UPSC (+2.00 / -0.66)</option>
+                                <option value="standard">Standard (+1.00 / 0.00)</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="startFullGrandTest()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-indigo-950 text-white font-bold text-sm shadow-md transition">
+                            <span>🏆 Part 1 Grand Statement Test (105 Qs • 120 Mins)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Heading -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <span class="text-indigo-900">📋</span>
+                    <span>Chapter-Wise Statement-Based Tests (Part 1: Chapters 01–07 × 15 MCQs)</span>
+                </h3>
+                <span class="text-xs font-semibold text-slate-500">25 Minutes per Chapter CBT</span>
+            </div>
+
+            <!-- 7 Chapter Cards Rendered Cleanly on Initial Load -->
+            <div id="chapters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Chapter 01 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-950 text-amber-400 font-extrabold text-xs tracking-wide">CHAPTER 01</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-100">15 Statement MCQs • 25 Mins</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug pt-1">Constitutional Acts of British India (1773–1935)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 telugu-text leading-relaxed">బ్రిటిష్ ఇండియా రాజ్యాంగ చట్టాలు (1773–1935)</p>
+                    </div>
+                    <button type="button" onclick="startChapterTest(1)" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-950 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <span>Start CBT Test →</span>
+                    </button>
+                </div>
+
+                <!-- Chapter 02 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-950 text-amber-400 font-extrabold text-xs tracking-wide">CHAPTER 02</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-100">15 Statement MCQs • 25 Mins</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug pt-1">Rise of Indian Nationalism &amp; the INC (1857–1905)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 telugu-text leading-relaxed">భారత జాతీయవాద ఆవిర్భావం &amp; INC (1857–1905)</p>
+                    </div>
+                    <button type="button" onclick="startChapterTest(2)" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-950 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <span>Start CBT Test →</span>
+                    </button>
+                </div>
+
+                <!-- Chapter 03 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-950 text-amber-400 font-extrabold text-xs tracking-wide">CHAPTER 03</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-100">15 Statement MCQs • 25 Mins</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug pt-1">Extremists &amp; Swadeshi Movement (1905–1919)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 telugu-text leading-relaxed">అతివాదులు &amp; స్వదేశీ ఉద్యమం (1905–1919)</p>
+                    </div>
+                    <button type="button" onclick="startChapterTest(3)" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-950 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <span>Start CBT Test →</span>
+                    </button>
+                </div>
+
+                <!-- Chapter 04 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-950 text-amber-400 font-extrabold text-xs tracking-wide">CHAPTER 04</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-100">15 Statement MCQs • 25 Mins</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug pt-1">Khilafat Movement, Home Rule &amp; Constitutional Reforms (1916–1920)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 telugu-text leading-relaxed">ఖిలాఫత్, హోమ్ రూల్ &amp; రాజ్యాంగ సంస్కరణలు (1916–1920)</p>
+                    </div>
+                    <button type="button" onclick="startChapterTest(4)" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-950 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <span>Start CBT Test →</span>
+                    </button>
+                </div>
+
+                <!-- Chapter 05 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-950 text-amber-400 font-extrabold text-xs tracking-wide">CHAPTER 05</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-100">15 Statement MCQs • 25 Mins</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug pt-1">Gandhi’s Early Movements (1915–1922)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 telugu-text leading-relaxed">గాంధీజీ తొలి ఉద్యమాలు (1915–1922)</p>
+                    </div>
+                    <button type="button" onclick="startChapterTest(5)" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-950 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <span>Start CBT Test →</span>
+                    </button>
+                </div>
+
+                <!-- Chapter 06 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-950 text-amber-400 font-extrabold text-xs tracking-wide">CHAPTER 06</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-100">15 Statement MCQs • 25 Mins</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug pt-1">Revolutionary Nationalists</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 telugu-text leading-relaxed">విప్లవ జాతీయవాదులు</p>
+                    </div>
+                    <button type="button" onclick="startChapterTest(6)" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-950 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <span>Start CBT Test →</span>
+                    </button>
+                </div>
+
+                <!-- Chapter 07 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-950 text-amber-400 font-extrabold text-xs tracking-wide">CHAPTER 07</span>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-100">15 Statement MCQs • 25 Mins</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug pt-1">Simon Commission, Nehru Report &amp; Poona Pact (1927–32)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 telugu-text leading-relaxed">సైమన్ కమిషన్, నెహ్రూ నివేదిక &amp; పూనా ఒడంబడిక (1927–32)</p>
+                    </div>
+                    <button type="button" onclick="startChapterTest(7)" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-950 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <span>Start CBT Test →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: CBT EXAM INTERFACE ==================== -->
+        <section id="cbt-view" class="hidden space-y-4">
+            <!-- Sub-header: Test Info & Countdown Timer -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span id="test-badge" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-900">Statement CBT</span>
+                    <h2 id="test-title" class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">Chapter Title</h2>
+                </div>
+
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <div class="hidden sm:flex flex-col text-right text-xs text-slate-500">
+                        <span>Marking Scheme</span>
+                        <span id="marking-label" class="font-bold text-slate-800">+2.00 / -0.66</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-950 text-amber-400 px-3.5 py-2 rounded-xl mono-font text-base sm:text-lg font-bold shadow-inner">
+                        <span>⏱</span>
+                        <span id="timer-display">25:00</span>
+                    </div>
+                    <button type="button" onclick="openSubmitModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow transition">
+                        ✓ Final Submit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main CBT Split Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <!-- Left: Question Display Area (8 cols) -->
+                <div class="lg:col-span-8 bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between min-h-[540px]">
+                    <div>
+                        <div class="px-5 py-3 border-b border-slate-200 bg-slate-50 rounded-t-xl flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-extrabold text-indigo-950 text-sm sm:text-base" id="q-number-label">Question 1 of 15</span>
+                                <span id="q-chapter-tag" class="text-xs px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 font-semibold">Ch 01</span>
+                                <span id="q-pattern-tag" class="text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Statement Model</span>
+                            </div>
+                            <span id="q-status-pill" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Not Answered</span>
+                        </div>
+
+                        <div class="p-4 sm:p-6 space-y-4">
+                            <!-- Opening Stem -->
+                            <div class="space-y-1">
+                                <p id="q-intro-en" class="text-sm sm:text-base font-bold text-slate-900"></p>
+                                <p id="q-intro-te" class="text-sm sm:text-base font-bold text-indigo-950 telugu-text"></p>
+                            </div>
+
+                            <!-- Structured Numbered Statements Box -->
+                            <div id="statements-box" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 space-y-2.5">
+                            </div>
+
+                            <!-- Closing Question Ask -->
+                            <div class="space-y-1 pt-0.5">
+                                <p id="q-ask-en" class="text-sm sm:text-base font-bold text-slate-900"></p>
+                                <p id="q-ask-te" class="text-sm sm:text-base font-bold text-indigo-950 telugu-text"></p>
+                            </div>
+
+                            <!-- 4 Options -->
+                            <div id="options-container" class="space-y-2.5 pt-1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Action Bar -->
+                    <div class="px-4 sm:px-5 py-3.5 border-t border-slate-200 bg-slate-50 rounded-b-xl flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="prevQuestion()" id="btn-prev" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm border border-slate-300 transition">
+                                ← Previous
+                            </button>
+                            <button type="button" onclick="clearResponse()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-rose-50 text-rose-700 font-semibold text-xs sm:text-sm border border-rose-200 transition">
+                                Clear Response
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="markForReviewAndNext()" class="px-3.5 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm transition">
+                                Mark for Review &amp; Next
+                            </button>
+                            <button type="button" onclick="saveAndNext()" class="px-4 py-2 rounded-lg bg-indigo-900 hover:bg-indigo-950 text-white font-bold text-xs sm:text-sm shadow transition">
+                                Save &amp; Next →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Question Palette (4 cols) -->
+                <div class="lg:col-span-4 bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-4">
+                    <div class="border-b border-slate-200 pb-3 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-slate-900 text-sm">Question Palette</h3>
+                            <span class="text-[11px] font-semibold text-slate-500">UPSC Prelims CBT</span>
+                        </div>
+
+                        <!-- Section Jump Selector (for Grand Test) -->
+                        <div id="section-selector-box" class="hidden">
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Jump to Chapter Section:</label>
+                            <select id="section-jump-select" onchange="jumpToChapterSection(this.value)" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-lg p-2 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                            </select>
+                        </div>
+
+                        <!-- Status Legend -->
+                        <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-5 h-5 inline-flex items-center justify-center text-[10px] font-bold status-answered" id="count-answered">0</span>
+                                <span>Answered</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-5 h-5 inline-flex items-center justify-center text-[10px] font-bold status-not-answered" id="count-not-answered">0</span>
+                                <span>Not Answered</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-5 h-5 inline-flex items-center justify-center text-[10px] font-bold status-not-visited" id="count-not-visited">0</span>
+                                <span>Not Visited</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-5 h-5 inline-flex items-center justify-center text-[10px] font-bold status-marked" id="count-marked">0</span>
+                                <span>Marked Review</span>
+                            </div>
+                            <div class="col-span-2 flex items-center gap-1.5">
+                                <span class="w-5 h-5 inline-flex items-center justify-center text-[10px] font-bold status-answered-marked" id="count-answered-marked">0</span>
+                                <span>Answered &amp; Marked for Review</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="palette-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[340px] overflow-y-auto p-1">
+                    </div>
+
+                    <button type="button" onclick="openSubmitModal()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+                        Final Submit Test
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: RESULTS & EXPLANATIONS ==================== -->
+        <section id="results-view" class="hidden space-y-6">
+            <!-- Scorecard Header -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">CBT Completed • Scorecard &amp; Statement Analysis</span>
+                        <h2 id="result-test-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Test Title</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="retakeCurrentTest()" class="px-4 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-950 text-white font-semibold text-xs sm:text-sm transition">
+                            ↻ Retake CBT
+                        </button>
+                        <button type="button" onclick="returnToDashboard()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm border border-slate-300 transition">
+                            Part 1 Topics (01–07)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Key Metrics Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                    <div class="bg-indigo-950 text-white p-4 rounded-xl">
+                        <div class="text-xs text-indigo-200 font-medium">Total Score</div>
+                        <div id="res-score" class="text-2xl font-extrabold mt-1">0 / 30</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                        <div class="text-xs text-slate-500 font-medium">Accuracy</div>
+                        <div id="res-accuracy" class="text-2xl font-extrabold text-indigo-900 mt-1">0%</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+                        <div class="text-xs text-emerald-700 font-medium">Correct</div>
+                        <div id="res-correct" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 p-4 rounded-xl">
+                        <div class="text-xs text-rose-700 font-medium">Incorrect</div>
+                        <div id="res-wrong" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+                    </div>
+                    <div class="bg-slate-100 border border-slate-200 p-4 rounded-xl">
+                        <div class="text-xs text-slate-600 font-medium">Unattempted</div>
+                        <div id="res-unattempted" class="text-2xl font-extrabold text-slate-700 mt-1">0</div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl">
+                        <div class="text-xs text-amber-800 font-medium">Time Taken</div>
+                        <div id="res-time" class="text-2xl font-extrabold text-amber-900 mt-1">00:00</div>
+                    </div>
+                </div>
+
+                <!-- Topic-wise Breakdown -->
+                <div id="chapter-breakdown-container" class="hidden space-y-3 pt-2">
+                    <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Chapter-Wise Performance Breakdown (Chapters 01–07)</h3>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead class="bg-slate-100 text-slate-700">
+                                <tr>
+                                    <th class="p-3 font-bold">Chapter</th>
+                                    <th class="p-3 font-bold text-center">Correct</th>
+                                    <th class="p-3 font-bold text-center">Incorrect</th>
+                                    <th class="p-3 font-bold text-center">Skipped</th>
+                                    <th class="p-3 font-bold text-right">Score</th>
+                                </tr>
+                            </thead>
+                            <tbody id="chapter-breakdown-body" class="divide-y divide-slate-200"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Review & Statement-by-Statement Verification -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Detailed Solutions &amp; Statement-by-Statement Verification</h3>
+                        <p class="text-xs text-slate-500 telugu-text">ప్రతి ప్రశ్నలోని ప్రకటనల (1, 2, 3) సత్య-అసత్య నిర్ధారణ మరియు తెలుగు &amp; ఇంగ్లీష్ సమగ్ర వివరణలు</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+                        <button type="button" onclick="filterSolutions('all')" id="filter-all" class="px-3 py-1.5 rounded-lg bg-indigo-900 text-white">All</button>
+                        <button type="button" onclick="filterSolutions('correct')" id="filter-correct" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-white">Correct</button>
+                        <button type="button" onclick="filterSolutions('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-white">Incorrect</button>
+                        <button type="button" onclick="filterSolutions('unattempted')" id="filter-unattempted" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-white">Unattempted</button>
+                    </div>
+                </div>
+
+                <div id="solutions-list" class="space-y-5">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Submit Confirmation Modal -->
+    <div id="submit-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center gap-3 text-amber-600">
+                <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center font-extrabold text-lg">!</div>
+                <h3 class="text-lg font-extrabold text-slate-900">Confirm Final Submission</h3>
+            </div>
+            <p class="text-sm text-slate-600">Are you sure you want to submit your Statement-Based CBT? Once submitted, responses cannot be modified.</p>
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 grid grid-cols-3 gap-2 text-center text-xs">
+                <div>
+                    <div class="text-slate-500">Answered</div>
+                    <div id="modal-answered" class="text-base font-extrabold text-emerald-600 mt-0.5">0</div>
+                </div>
+                <div>
+                    <div class="text-slate-500">Not Answered</div>
+                    <div id="modal-unanswered" class="text-base font-extrabold text-rose-600 mt-0.5">0</div>
+                </div>
+                <div>
+                    <div class="text-slate-500">Marked</div>
+                    <div id="modal-marked" class="text-base font-extrabold text-purple-600 mt-0.5">0</div>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="closeSubmitModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition">
+                    Resume CBT
+                </button>
+                <button type="button" onclick="finalizeTest()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+                    Yes, Final Submit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background-color:#0b0e23;" class="text-slate-400 text-xs py-4 px-4 mt-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>© 2026 <strong class="text-white">Rahul Academy (by Rahul Sir)</strong> • Indian Freedom Struggle (1857–1947) Statement-Based CBT (Part 1: Ch 01–07)</span>
+            <span>UPSC CSE Prelims • APPSC Group-1 &amp; 2 • TSPSC Group-1 &amp; 2 Bilingual Series</span>
+        </div>
+    </footer>
+
+    <script>
+        const CHAPTERS = [
+            { id: 1, num: "01", titleEn: "Constitutional Acts of British India (1773–1935)", titleTe: "బ్రిటిష్ ఇండియా రాజ్యాంగ చట్టాలు (1773–1935)" },
+            { id: 2, num: "02", titleEn: "Rise of Indian Nationalism & the INC (1857–1905)", titleTe: "భారత జాతీయవాద ఆవిర్భావం & INC (1857–1905)" },
+            { id: 3, num: "03", titleEn: "Extremists & Swadeshi Movement (1905–1919)", titleTe: "అతివాదులు & స్వదేశీ ఉద్యమం (1905–1919)" },
+            { id: 4, num: "04", titleEn: "Khilafat Movement, Home Rule & Constitutional Reforms (1916–1920)", titleTe: "ఖిలాఫత్, హోమ్ రూల్ & రాజ్యాంగ సంస్కరణలు (1916–1920)" },
+            { id: 5, num: "05", titleEn: "Gandhi’s Early Movements (1915–1922)", titleTe: "గాంధీజీ తొలి ఉద్యమాలు (1915–1922)" },
+            { id: 6, num: "06", titleEn: "Revolutionary Nationalists", titleTe: "విప్లవ జాతీయవాదులు" },
+            { id: 7, num: "07", titleEn: "Simon Commission, Nehru Report & Poona Pact (1927–32)", titleTe: "సైమన్ కమిషన్, నెహ్రూ నివేదిక & పూనా ఒడంబడిక (1927–32)" }
+        ];
+
+        // Standard Option Templates to keep dataset ultra-compact & fast-loading:
+        // '2STD': 1 only / 2 only / Both 1 and 2 / Neither 1 nor 2
+        // '3STD': 1 and 2 only / 2 and 3 only / 1 and 3 only / 1, 2 and 3
+        // '3ONLY': Only one / Only two / All three / None
+        // '2ONLY': Only one / Both / Neither / Cannot be determined -> we use '2STD', '3STD', '3ONLY', '3VAR'
+        const OPT_SETS = {
+            '2STD': {
+                en: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
+                te: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 గానీ 2 గానీ కాదు"],
+                askEn: "Which of the statements given above is/are correct?",
+                askTe: "పై ప్రకటనలలో ఏవి సరైనవి?"
+            },
+            '3STD': {
+                en: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+                te: ["1 మరియు 2 మాత్రమే", "2 మరియు 3 మాత్రమే", "1 మరియు 3 మాత్రమే", "1, 2 మరియు 3"],
+                askEn: "Which of the statements given above is/are correct?",
+                askTe: "పై ప్రకటనలలో ఏవి సరైనవి?"
+            },
+            '3ALT': {
+                en: ["1 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+                te: ["1 మాత్రమే", "2 మరియు 3 మాత్రమే", "1 మరియు 3 మాత్రమే", "1, 2 మరియు 3"],
+                askEn: "Which of the statements given above is/are correct?",
+                askTe: "పై ప్రకటనలలో ఏవి సరైనవి?"
+            },
+            '3ONLY': {
+                en: ["Only one", "Only two", "All three", "None"],
+                te: ["కేవలం ఒకటి మాత్రమే", "కేవలం రెండు మాత్రమే", "మూడూ సరైనవే", "ఏదీ కాదు"],
+                askEn: "How many of the above statements are correct?",
+                askTe: "పై ప్రకటనలలో ఎన్ని సరైనవి?"
+            }
+        };
+
+        // Compact Question Bank: [chId, optType, stmtsEn[], stmtsTe[], ansIdx, expEn, expTe]
+        const RAW_STATEMENTS = [
+            // ================= CHAPTER 01: Constitutional Acts of British India (1773–1935) =================
+            [1, '3STD',
+                ["It prohibited servants of the East India Company from engaging in any private trade or accepting bribes from natives.", "It subordinated the Governors of Bombay and Madras Presidencies to the Governor-General of Bengal in matters of war and peace.", "It created a separate Board of Control in Britain to supervise political affairs."],
+                ["ఈస్ట్ ఇండియా కంపెనీ ఉద్యోగులు ప్రైవేట్ వ్యాపారం చేయడాన్ని మరియు స్థానికుల నుండి లంచాలు తీసుకోవడాన్ని ఇది నిషేధించింది.", "యుద్ధం మరియు శాంతి విషయాలలో బొంబాయి, మద్రాసు గవర్నర్లను బెంగాల్ గవర్నర్ జనరల్‌కు అధీనంలో ఉంచింది.", "రాజకీయ వ్యవహారాలను పర్యవేక్షించడానికి బ్రిటన్‌లో ప్రత్యేకంగా 'బోర్డ్ ఆఫ్ కంట్రోల్'ను ఏర్పాటు చేసింది."],
+                0,
+                "Statement 1 is correct: Regulating Act 1773 banned private trade and bribes. Statement 2 is correct: Bombay and Madras were subordinated to Bengal. Statement 3 is incorrect: Board of Control was created later by Pitt's India Act of 1784.",
+                "ప్రకటన 1 సరైనది: 1773 రెగ్యులేటింగ్ చట్టం ప్రైవేట్ వ్యాపారం, లంచాలను నిషేధించింది. ప్రకటన 2 సరైనది: బొంబాయి, మద్రాసులను బెంగాల్‌కు అధీనంలో ఉంచింది. ప్రకటన 3 తప్పు: బోర్డ్ ఆఫ్ కంట్రోల్ 1784 పిట్స్ ఇండియా చట్టం ద్వారా ఏర్పడింది."],
+            [1, '2STD',
+                ["The Charter Act of 1813 asserted the sovereignty of the British Crown over the Company's territories in India.", "It completely abolished the East India Company's monopoly over trade with China."],
+                ["1813 చార్టర్ చట్టం భారతదేశంలోని కంపెనీ భూభాగాలపై బ్రిటిష్ రాణి సార్వభౌమాధికారాన్ని ప్రకటించింది.", "చైనాతో జరిగే వ్యాపారంపై ఈస్ట్ ఇండియా కంపెనీ గుత్తాధిపత్యాన్ని ఇది పూర్తిగా రద్దు చేసింది."],
+                0,
+                "Statement 1 is correct: Charter Act 1813 explicitly asserted British Crown sovereignty over Company territories. Statement 2 is incorrect: Trade with China and tea trade were retained as Company monopolies until the Charter Act of 1833.",
+                "ప్రకటన 1 సరైనది: 1813 చార్టర్ చట్టం బ్రిటిష్ రాణి సార్వభౌమాధికారాన్ని స్పష్టం చేసింది. ప్రకటన 2 తప్పు: చైనాతో వ్యాపారం మరియు తేయాకు వ్యాపారంపై గుత్తాధిపత్యం 1833 చట్టం వరకు కొనసాగింది."],
+            [1, '3ONLY',
+                ["The Charter Act of 1833 deprived the Governors of Bombay and Madras of their legislative powers.", "Laws made under the Charter Act of 1833 were called 'Regulations' rather than 'Acts'.", "It attempted to introduce an open competition system for civil services, which was negated after opposition from the Court of Directors."],
+                ["1833 చార్టర్ చట్టం బొంబాయి మరియు మద్రాసు గవర్నర్ల శాసనాధికారాలను తొలగించింది.", "1833 చార్టర్ చట్టం కింద రూపొందించిన చట్టాలను 'చట్టాలు' (Acts) కాకుండా 'నిబంధనలు' (Regulations) అని పిలిచారు.", "సివిల్ సర్వీసుల ఎంపికకు బహిరంగ పోటీ విధానాన్ని ప్రవేశపెట్టడానికి ప్రయత్నించగా, కోర్ట్ ఆఫ్ డైరెక్టర్స్ వ్యతిరేకత వల్ల అది నిలిచిపోయింది."],
+                1,
+                "Statement 1 is correct (centralized legislation). Statement 2 is incorrect: Laws made under previous acts were Regulations, whereas laws under the 1833 Act were called 'Acts'. Statement 3 is correct (open competition only succeeded in 1853). Thus, only two statements are correct.",
+                "ప్రకటన 1 సరైనది. ప్రకటన 2 తప్పు: 1833 చట్టం కింద చేసిన శాసనాలను మొదటిసారిగా 'చట్టాలు' (Acts) అని పిలిచారు. ప్రకటన 3 సరైనది. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [1, '2STD',
+                ["The Charter Act of 1853 introduced local representation in the Indian (Central) Legislative Council for the first time.", "Out of the six new legislative members of the Governor-General's council, four were appointed by the local provincial governments of Madras, Bombay, Bengal, and Agra."],
+                ["1853 చార్టర్ చట్టం మొదటిసారిగా భారత (కేంద్ర) శాసన మండలిలో స్థానిక ప్రాతినిధ్యాన్ని ప్రవేశపెట్టింది.", "గవర్నర్ జనరల్ మండలిలోని ఆరుగురు కొత్త శాసన సభ్యులలో నలుగురు మద్రాసు, బొంబాయి, బెంగాల్ మరియు ఆగ్రా ప్రాంతీయ ప్రభుత్వాలచే నియమించబడ్డారు."],
+                2,
+                "Both statements 1 and 2 are correct: The Charter Act of 1853 introduced local representation in the Central Legislative Council with four members nominated by the local governments of Madras, Bombay, Bengal, and Agra.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: 1853 చార్టర్ చట్టం కేంద్ర శాసన మండలిలో స్థానిక ప్రాతినిధ్యాన్ని కల్పించి మద్రాసు, బొంబాయి, బెంగాల్, ఆగ్రా ప్రభుత్వాల నుండి నలుగురు సభ్యులను నియమించింది."],
+            [1, '3ALT',
+                ["The Government of India Act 1858 created a 15-member Council of India to assist the Secretary of State for India.", "The Council of India was an executive body whose decisions were binding on the Secretary of State.", "The Secretary of State was a member of the British Cabinet and was responsible ultimately to the British Parliament."],
+                ["1858 భారత ప్రభుత్వ చట్టం భారత రాజ్య కార్యదర్శికి సహాయపడటానికి 15 మంది సభ్యుల 'కౌన్సిల్ ఆఫ్ ఇండియా'ను ఏర్పాటు చేసింది.", "కౌన్సిల్ ఆఫ్ ఇండియా అనేది కార్యనిర్వాహక సంస్థ, దీని నిర్ణయాలు రాజ్య కార్యదర్శికి తప్పనిసరిగా కట్టుబడి ఉంటాయి.", "రాజ్య కార్యదర్శి బ్రిటిష్ క్యాబినెట్ సభ్యుడిగా ఉండి అంతిమంగా బ్రిటిష్ పార్లమెంటుకు బాధ్యత వహించేవారు."],
+                2,
+                "Statement 1 is correct (15-member Council). Statement 2 is incorrect: The Council of India was strictly an advisory body, with the Secretary of State as its Chairman. Statement 3 is correct.",
+                "ప్రకటన 1 సరైనది. ప్రకటన 2 తప్పు: కౌన్సిల్ ఆఫ్ ఇండియా కేవలం ఒక సలహా మండలి మాత్రమే. ప్రకటన 3 సరైనది. కాబట్టి 1 మరియు 3 మాత్రమే సరైనవి."],
+            [1, '2STD',
+                ["The Indian Councils Act of 1861 empowered the Viceroy to issue ordinances during an emergency without the concurrence of the legislative council.", "The life of such an ordinance issued by the Viceroy under the 1861 Act was twelve months."],
+                ["1861 ఇండియన్ కౌన్సిల్స్ చట్టం అత్యవసర పరిస్థితుల్లో శాసన మండలి ఆమోదం లేకుండా ఆర్డినెన్స్‌లు జారీ చేసే అధికారాన్ని వైస్రాయ్‌కు ఇచ్చింది.", "1861 చట్టం కింద వైస్రాయ్ జారీ చేసిన అటువంటి ఆర్డినెన్స్ కాలపరిమితి పన్నెండు నెలలు."],
+                0,
+                "Statement 1 is correct: Indian Councils Act 1861 granted ordinance-making power to the Viceroy. Statement 2 is incorrect: The maximum life of such an ordinance was six months, not twelve months.",
+                "ప్రకటన 1 సరైనది: 1861 చట్టం వైస్రాయ్‌కు ఆర్డినెన్స్ జారీ చేసే అధికారం ఇచ్చింది. ప్రకటన 2 తప్పు: అటువంటి ఆర్డినెన్స్ కాలపరిమితి ఆరు నెలలు మాత్రమే."],
+            [1, '2STD',
+                ["The Indian Councils Act of 1892 introduced the word 'election' explicitly for filling non-official seats in legislative councils.", "It authorized members of legislative councils to ask supplementary questions and vote on individual items of the budget."],
+                ["1892 ఇండియన్ కౌన్సిల్స్ చట్టం శాసన మండళ్లలో అనధికార స్థానాలను భర్తీ చేయడానికి 'ఎన్నిక' (election) అనే పదాన్ని స్పష్టంగా ఉపయోగించింది.", "ఇది శాసన మండలి సభ్యులకు అనుబంధ ప్రశ్నలు (supplementary questions) అడగడానికి మరియు బడ్జెట్‌పై ఓటు వేయడానికి అధికారం ఇచ్చింది."],
+                3,
+                "Both statements are incorrect: The 1892 Act avoided the word 'election' (calling it nomination on recommendation of certain bodies) and barred supplementary questions or budget voting (which were granted only in 1909).",
+                "రెండు ప్రకటనలూ తప్పు: 1892 చట్టం 'ఎన్నిక' అనే పదాన్ని ఉపయోగించలేదు మరియు అనుబంధ ప్రశ్నలు అడిగే లేదా బడ్జెట్‌పై ఓటు వేసే అధికారం ఇవ్వలేదు (ఇవి 1909 చట్టంలో వచ్చాయి)."],
+            [1, '3ONLY',
+                ["The Indian Councils Act of 1909 (Morley-Minto Reforms) retained an official majority in the Central Legislative Council.", "It allowed the Provincial Legislative Councils to have a non-official majority.", "It provided for the separate representation of presidency corporations, chambers of commerce, universities, and zamindars."],
+                ["1909 ఇండియన్ కౌన్సిల్స్ చట్టం (మింటో-మార్లే సంస్కరణలు) కేంద్ర శాసన మండలిలో అధికార సభ్యుల మెజారిటీని కొనసాగించింది.", "ప్రాంతీయ శాసన మండళ్లలో అనధికార సభ్యుల (non-official) మెజారిటీకి ఇది అనుమతించింది.", "ప్రెసిడెన్సీ కార్పొరేషన్లు, ఛాంబర్స్ ఆఫ్ కామర్స్, విశ్వవిద్యాలయాలు మరియు జమీందార్లకు ప్రత్యేక ప్రాతినిధ్యం కల్పించింది."],
+                2,
+                "All three statements are correct features of the Morley-Minto Reforms of 1909.",
+                "1909 మింటో-మార్లే సంస్కరణలకు సంబంధించి పై మూడు ప్రకటనలూ పూర్తిగా సరైనవి."],
+            [1, '3STD',
+                ["Under the Government of India Act 1919, the Governor-General's assent was required for any bill passed by the provincial legislature to become law.", "In the Central Legislature, the Council of State had a tenure of 5 years while the Central Legislative Assembly had a tenure of 3 years.", "The 1919 Act granted universal adult franchise to all Indian citizens above 21 years of age."],
+                ["1919 భారత ప్రభుత్వ చట్టం ప్రకారం ప్రాంతీయ శాసనసభ ఆమోదించిన ఏ బిల్లు అయినా చట్టం కావడానికి గవర్నర్ జనరల్ ఆమోదం తప్పనిసరి.", "కేంద్ర శాసనసభలో కౌన్సిల్ ఆఫ్ స్టేట్ పదవీకాలం 5 సంవత్సరాలు కాగా, సెంట్రల్ లెజిస్లేటివ్ అసెంబ్లీ పదవీకాలం 3 సంవత్సరాలు.", "1919 చట్టం 21 ఏళ్లు నిండిన భారతీయ పౌరులందరికీ సార్వత్రిక వయోజన ఓటు హక్కును కల్పించింది."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: The 1919 Act granted a very limited franchise based on property, tax, or education (covering less than 3% of the population).",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: 1919 చట్టం ఆస్తి, పన్ను లేదా విద్య ఆధారంగా అత్యంత పరిమిత ఓటు హక్కును మాత్రమే ఇచ్చింది."],
+            [1, '2STD',
+                ["The Government of India Act 1919 separated provincial budgets from the Central budget for the first time.", "It authorized provincial legislatures to enact their own budgets."],
+                ["1919 భారత ప్రభుత్వ చట్టం మొదటిసారిగా ప్రాంతీయ బడ్జెట్లను కేంద్ర బడ్జెట్ నుండి వేరు చేసింది.", "ప్రాంతీయ శాసనసభలు తమ సొంత బడ్జెట్లను రూపొందించుకోవడానికి ఇది అధికారం ఇచ్చింది."],
+                2,
+                "Both statements 1 and 2 are correct: The Montagu-Chelmsford Reforms (1919) separated provincial budgets from the Central budget and empowered provinces to enact their own budgets.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: 1919 మాంటేగ్-చెమ్స్‌ఫర్డ్ సంస్కరణలు ప్రాంతీయ బడ్జెట్లను కేంద్ర బడ్జెట్ నుండి వేరు చేసి ప్రావిన్సులకు సొంత బడ్జెట్ అధికారం ఇచ్చాయి."],
+            [1, '3ONLY',
+                ["The All-India Federation proposed by the Government of India Act 1935 never came into being.", "Joining the All-India Federation was compulsory for all Indian Princely States.", "The 1935 Act abolished the Council of India established by the Government of India Act 1858."],
+                ["1935 భారత ప్రభుత్వ చట్టం ప్రతిపాదించిన అఖిల భారత సమాఖ్య (All-India Federation) ఎన్నడూ అమలులోకి రాలేదు.", "అఖిల భారత సమాఖ్యలో చేరడం భారతీయ సంస్థానాలన్నింటికీ తప్పనిసరి చేయబడింది.", "1858 భారత ప్రభుత్వ చట్టం ద్వారా ఏర్పడిన 'కౌన్సిల్ ఆఫ్ ఇండియా'ను 1935 చట్టం రద్దు చేసింది."],
+                1,
+                "Statement 1 is correct (the Federation never materialized). Statement 2 is incorrect: Accession to the Federation was voluntary for Princely States, and they refused to join. Statement 3 is correct (the Secretary of State was instead given a team of advisors). Only two statements are correct.",
+                "ప్రకటన 1 సరైనది. ప్రకటన 2 తప్పు: సమాఖ్యలో చేరడం సంస్థానాలకు ఐచ్ఛికం (voluntary), అవి చేరడానికి నిరాకరించాయి. ప్రకటన 3 సరైనది. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [1, '2STD',
+                ["Under the Government of India Act 1935, bicameralism was introduced in six out of eleven provinces.", "Bengal, Bombay, Madras, Bihar, Assam, and the United Provinces were the six provinces given bicameral legislatures."],
+                ["1935 భారత ప్రభుత్వ చట్టం ప్రకారం పదకొండు ప్రావిన్సులలో ఆరు ప్రావిన్సులలో ద్విసభా విధానం ప్రవేశపెట్టబడింది.", "బెంగాల్, బొంబాయి, మద్రాసు, బీహార్, అస్సాం మరియు యునైటెడ్ ప్రావిన్సెస్ అనే ఆరు ప్రావిన్సులకు ద్విసభా శాసనసభలు ఇవ్వబడ్డాయి."],
+                2,
+                "Both statements 1 and 2 are correct: The 1935 Act introduced bicameralism (Legislative Council and Legislative Assembly) in Bengal, Bombay, Madras, Bihar, Assam, and the United Provinces.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: 1935 చట్టం బెంగాల్, బొంబాయి, మద్రాసు, బీహార్, అస్సాం మరియు యునైటెడ్ ప్రావిన్సులలో ద్విసభా విధానాన్ని ప్రవేశపెట్టింది."],
+            [1, '3ALT',
+                ["The Government of India Act 1935 extended the franchise to about 10 percent of the total population.", "It provided for the establishment of not only a Federal Public Service Commission, but also Provincial Public Service Commissions and Joint Public Service Commissions.", "Under the 1935 Act, the Federal Court had final appellate jurisdiction with no appeals allowed to the Privy Council in London."],
+                ["1935 భారత ప్రభుత్వ చట్టం మొత్తం జనాభాలో సుమారు 10 శాతం మందికి ఓటు హక్కును విస్తరించింది.", "ఇది ఫెడరల్ పబ్లిక్ సర్వీస్ కమిషన్‌తో పాటు ప్రావిన్షియల్ మరియు జాయింట్ పబ్లిక్ సర్వీస్ కమిషన్ల ఏర్పాటుకు వీలు కల్పించింది.", "1935 చట్టం కింద ఫెడరల్ కోర్టుదే అంతిమ అప్పీల్ అధికారం, లండన్‌లోని ప్రివీ కౌన్సిల్‌కు అప్పీలు చేసే అవకాశం లేదు."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Appeals from the Federal Court still lay to the Privy Council in London.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: ఫెడరల్ కోర్టు తీర్పులపై లండన్‌లోని ప్రివీ కౌన్సిల్‌కు అప్పీలు చేసుకునే అవకాశం కొనసాగింది."],
+            [1, '2STD',
+                ["The Indian Councils Act of 1861 initiated the process of decentralization by restoring legislative powers to the Bombay and Madras Presidencies.", "This policy of legislative devolution reached its climax in the grant of almost complete internal autonomy to the provinces in 1937."],
+                ["1861 ఇండియన్ కౌన్సిల్స్ చట్టం బొంబాయి, మద్రాసు ప్రెసిడెన్సీలకు శాసనాధికారాలను పునరుద్ధరించడం ద్వారా అధికార వికేంద్రీకరణ ప్రక్రియను ప్రారంభించింది.", "ఈ శాసన అధికారాల బదిలీ విధానం 1937లో ప్రావిన్సులకు దాదాపు పూర్తి అంతర్గత స్వయంప్రతిపత్తి కల్పించడంతో పరాకాష్టకు చేరుకుంది."],
+                2,
+                "Both statements 1 and 2 are correct: Decentralization began with the Indian Councils Act 1861 and culminated in Provincial Autonomy under the GoI Act 1935 (enforced in 1937).",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: 1861 చట్టంతో ప్రారంభమైన వికేంద్రీకరణ 1937లో ప్రాంతీయ స్వయంప్రతిపత్తితో సంపూర్ణమైంది."],
+            [1, '3ONLY',
+                ["The Indian Independence Act of 1947 abolished the office of Viceroy and provided for a Governor-General for each dominion.", "It empowered the Constituent Assemblies of both dominions to repeal any act of the British Parliament, including the Independence Act itself.", "It continued the appointment to civil services and reservation of posts by the Secretary of State for India."],
+                ["1947 భారత స్వాతంత్ర్య చట్టం వైస్రాయ్ పదవిని రద్దు చేసి, ప్రతి డొమినియన్‌కు ఒక గవర్నర్ జనరల్ పదవిని కల్పించింది.", "స్వాతంత్ర్య చట్టంతో సహా బ్రిటిష్ పార్లమెంటు చేసిన ఏ చట్టాన్నైనా రద్దు చేసే అధికారాన్ని రెండు డొమినియన్ల రాజ్యాంగ పరిషత్తులకు ఇచ్చింది.", "భారత రాజ్య కార్యదర్శి ద్వారా సివిల్ సర్వీసుల నియామకాలు మరియు పదవుల రిజర్వేషన్లను కొనసాగించింది."],
+                1,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: The Indian Independence Act 1947 discontinued the appointment to civil services and reservation of posts by the Secretary of State for India. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: 1947 చట్టం భారత రాజ్య కార్యదర్శి ద్వారా సివిల్ సర్వీసుల నియామకాలను నిలిపివేసింది. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+
+            // ================= CHAPTER 02: Rise of Indian Nationalism & the INC (1857–1905) =================
+            [2, '3STD',
+                ["The Revolt of 1857 remained largely confined to Northern and Central India, with Bengal, Bombay, and Madras remaining mostly aloof.", "Modern educated Indians enthusiastically supported the rebels of 1857 across major cities.", "The rulers of several major princely states like Scindia of Gwalior, Holkar of Indore, and the Nizam of Hyderabad actively helped the British."],
+                ["1857 తిరుగుబాటు ప్రధానంగా ఉత్తర మరియు మధ్య భారతదేశానికే పరిమితమైంది; బెంగాల్, బొంబాయి, మద్రాసు ప్రాంతాలు చాలావరకు దూరంగా ఉన్నాయి.", "ఆధునిక విద్యావంతులైన భారతీయులు ప్రధాన నగరాలలో 1857 తిరుగుబాటుదారులకు ఉత్సాహంగా మద్దతు ఇచ్చారు.", "గ్వాలియర్ సింధియా, ఇండోర్ హోల్కర్ మరియు హైదరాబాద్ నిజాం వంటి ప్రముఖ సంస్థానాధీశులు బ్రిటిష్ వారికి చురుకుగా సహాయం చేశారు."],
+                2,
+                "Statements 1 and 3 are correct. Statement 2 is incorrect: Modern educated Indians did not support the 1857 revolt because they viewed the rebels as backward-looking feudal elements.",
+                "ప్రకటనలు 1 మరియు 3 సరైనవి. ప్రకటన 2 తప్పు: ఆధునిక విద్యావంతులు తిరుగుబాటుదారులను సంప్రదాయవాద భూస్వాములుగా భావించి తిరుగుబాటుకు మద్దతు ఇవ్వలేదు."],
+            [2, '2STD',
+                ["Following the Revolt of 1857, the Peel Commission recommended increasing the proportion of European soldiers to Indian soldiers in the British Indian Army.", "After 1858, the British recruited soldiers heavily from the so-called 'martial races' of Punjab, Nepal, and North-Western Frontier."],
+                ["1857 తిరుగుబాటు తర్వాత బ్రిటిష్ ఇండియన్ ఆర్మీలో భారతీయ సైనికులతో పోలిస్తే యూరోపియన్ సైనికుల నిష్పత్తిని పెంచాలని పీల్ కమిషన్ సిఫార్సు చేసింది.", "1858 తర్వాత బ్రిటిష్ వారు పంజాబ్, నేపాల్ మరియు వాయవ్య సరిహద్దు ప్రాంతాల 'మార్షల్ రేసెస్' నుండి సైనికులను ఎక్కువగా నియమించుకున్నారు."],
+                2,
+                "Both statements 1 and 2 are correct: The Peel Commission reorganized the army on 'divide and rule' lines, raising the European-to-Indian ratio (1:2 in Bengal, 2:5 in Madras/Bombay) and favoring 'martial races'.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: పీల్ కమిషన్ విభజించి పాలించు విధానంతో యూరోపియన్ సైనికుల నిష్పత్తిని పెంచి, 'మార్షల్ రేసెస్' నుండి నియామకాలు జరిపింది."],
+            [2, '3ONLY',
+                ["Queen Victoria's Proclamation of 1 November 1858 promised that the British Government would not annex any more Indian Princely States.", "It assured full religious toleration and non-interference in the religious beliefs and worship of Indians.", "It immediately granted dominion status and self-rule to British Indian provinces."],
+                ["1858 నవంబర్ 1 నాటి విక్టోరియా రాణి ప్రకటన భారతీయ సంస్థానాలను ఇకపై ఆక్రమించబోమని హామీ ఇచ్చింది.", "భారతీయుల మత విశ్వాసాలు మరియు ఆచారాలలో జోక్యం చేసుకోబోమని, పూర్తి మత సహనం పాటిస్తామని హామీ ఇచ్చింది.", "బ్రిటిష్ ఇండియా ప్రావిన్సులకు తక్షణమే డొమినియన్ హోదా మరియు స్వపరిపాలన కల్పించింది."],
+                1,
+                "Statements 1 and 2 are correct (read out by Lord Canning at Allahabad Durbar on 1 Nov 1858). Statement 3 is incorrect: No dominion status or self-rule was granted. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: డొమినియన్ హోదా లేదా స్వపరిపాలన ఇవ్వబడలేదు. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [2, '2STD',
+                ["The Indian Association of Calcutta (1876) campaigned against the reduction of the maximum age limit for the Indian Civil Service (ICS) examination from 21 to 19 years.", "It organized an All-India National Conference in Calcutta in 1883, two years before the founding of the Indian National Congress."],
+                ["కలకత్తా ఇండియన్ అసోసియేషన్ (1876) ఇండియన్ సివిల్ సర్వీస్ (ICS) పరీక్ష గరిష్ట వయోపరిమితిని 21 నుండి 19 ఏళ్లకు తగ్గించడాన్ని వ్యతిరేకిస్తూ ఉద్యమించింది.", "భారత జాతీయ కాంగ్రెస్ స్థాపనకు రెండేళ్ల ముందే 1883లో కలకత్తాలో అఖిల భారత జాతీయ సదస్సును నిర్వహించింది."],
+                2,
+                "Both statements 1 and 2 are correct: Surendranath Banerjee led the Indian Civil Service agitation (1877–78) and convened the Indian National Conference in 1883 and 1885.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: సురేంద్రనాథ్ బెనర్జీ ICS వయోపరిమితి తగ్గింపుపై ఉద్యమించి, 1883 మరియు 1885లలో అఖిల భారత జాతీయ సదస్సులను నిర్వహించారు."],
+            [2, '3STD',
+                ["Early Moderates believed that the British connection with India was beneficial at that stage and sought constitutional reforms through petitions and persuasion.", "Moderates demanded the separation of the judiciary from the executive and the repeal of the Arms Act.", "Moderates launched nationwide mass civil disobedience and non-payment of taxes in the 1890s."],
+                ["తొలితరం మితవాదులు ఆ దశలో బ్రిటిష్ సంబంధం భారత్‌కు ప్రయోజనకరమని భావించి, వినతిపత్రాలు మరియు ఒప్పించే మార్గాల ద్వారా రాజ్యాంగ సంస్కరణలు కోరారు.", "కార్యనిర్వాహక వర్గం నుండి న్యాయవ్యవస్థను వేరు చేయాలని మరియు ఆయుధాల చట్టాన్ని రద్దు చేయాలని మితవాదులు డిమాండ్ చేశారు.", "మితవాదులు 1890లలో దేశవ్యాప్త సామూహిక శాసనోల్లంఘన మరియు పన్నుల నిరాకరణ ఉద్యమాలను ప్రారంభించారు."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Moderates strictly adhered to constitutional methods (prayer, petition, protest) and avoided mass agitation.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: మితవాదులు రాజ్యాంగబద్ధమైన మార్గాలకు మాత్రమే కట్టుబడి ఉన్నారు తప్ప సామూహిక ఉద్యమాలు చేపట్టలేదు."],
+            [2, '2STD',
+                ["Dadabhai Naoroji, R.C. Dutt, and Dinshaw Wacha exposed how British rule turned India into a supplier of raw materials and a market for British manufactured goods.", "The Welby Commission (Royal Commission on Indian Expenditure, 1895) included Dadabhai Naoroji as its first Indian member."],
+                ["బ్రిటిష్ పాలన భారతదేశాన్ని ముడిసరుకుల సరఫరాదారుగా మరియు బ్రిటిష్ వస్తువుల మార్కెట్‌గా ఎలా మార్చిందో దాదాభాయ్ నౌరోజీ, ఆర్.సి. దత్, దిన్షా వాచా బహిర్గతం చేశారు.", "భారతీయ వ్యయంపై నియమించిన వెల్బీ కమిషన్ (1895) లో దాదాభాయ్ నౌరోజీ మొదటి భారతీయ సభ్యుడిగా ఉన్నారు."],
+                2,
+                "Both statements 1 and 2 are correct: Economic nationalists' pressure forced the British to appoint the Welby Commission in 1895 with Dadabhai Naoroji as a member.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: ఆర్థిక జాతీయవాదుల ఒత్తిడి వల్ల 1895లో వెల్బీ కమిషన్ ఏర్పడింది, ఇందులో దాదాభాయ్ నౌరోజీ సభ్యుడిగా ఉన్నారు."],
+            [2, '3ONLY',
+                ["The first session of the Indian National Congress in 1885 was originally scheduled to be held in Poona, but was shifted to Bombay due to a cholera outbreak.", "Surendranath Banerjee attended the inaugural 1885 session of the INC in Bombay.", "Kadambini Ganguly, the first woman graduate of Calcutta University, addressed the Congress session in 1890."],
+                ["1885లో భారత జాతీయ కాంగ్రెస్ మొదటి సమావేశం మొదట పూణేలో జరగాల్సి ఉండగా, కలరా వ్యాధి ప్రబలడం వల్ల బొంబాయికి మార్చబడింది.", "సురేంద్రనాథ్ బెనర్జీ 1885లో బొంబాయిలో జరిగిన మొదటి కాంగ్రెస్ సమావేశానికి హాజరయ్యారు.", "కలకత్తా విశ్వవిద్యాలయం మొదటి మహిళా గ్రాడ్యుయేట్ కాదంబినీ గంగూలీ 1890 కాంగ్రెస్ సమావేశంలో ప్రసంగించారు."],
+                1,
+                "Statement 1 is correct. Statement 2 is incorrect: Surendranath Banerjee could not attend the 1885 INC session because he was presiding over the second Indian National Conference in Calcutta at the exact same time. Statement 3 is correct. Only two statements are correct.",
+                "ప్రకటన 1 సరైనది. ప్రకటన 2 తప్పు: సురేంద్రనాథ్ బెనర్జీ అదే సమయంలో కలకత్తాలో జాతీయ సదస్సుకు అధ్యక్షత వహిస్తుండటంతో 1885 బొంబాయి సమావేశానికి హాజరు కాలేదు. ప్రకటన 3 సరైనది. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [2, '2STD',
+                ["Sir Syed Ahmed Khan founded the United Indian Patriotic Association in 1888 in collaboration with Raja Shiv Prasad of Benares.", "Its primary objective was to support the Indian National Congress and demand immediate parliamentary democracy."],
+                ["సర్ సయ్యద్ అహ్మద్ ఖాన్ 1888లో బెనారస్ రాజా శివప్రసాద్‌తో కలిసి యునైటెడ్ ఇండియన్ పేట్రియాటిక్ అసోసియేషన్‌ను స్థాపించారు.", "భారత జాతీయ కాంగ్రెస్‌కు మద్దతు ఇవ్వడం మరియు తక్షణ పార్లమెంటరీ ప్రజాస్వామ్యాన్ని డిమాండ్ చేయడం దీని ప్రధాన ఉద్దేశ్యం."],
+                0,
+                "Statement 1 is correct. Statement 2 is incorrect: The United Indian Patriotic Association was formed specifically to counter Congress propaganda and profess loyalty to the British Crown.",
+                "ప్రకటన 1 సరైనది. ప్రకటన 2 తప్పు: కాంగ్రెస్ ప్రచారాన్ని తిప్పికొట్టడానికి మరియు బ్రిటిష్ పాలనకు విధేయత ప్రకటించడానికి ఈ సంస్థ స్థాపించబడింది."],
+            [2, '2STD',
+                ["The Vernacular Press Act of 1878 empowered District Magistrates to require printers and publishers of Indian language newspapers to enter into a bond not to publish anything exciting disaffection against the government.", "English language newspapers in India were equally subjected to the provisions of the Vernacular Press Act of 1878."],
+                ["1878 వర్నాక్యులర్ ప్రెస్ చట్టం ప్రభుత్వానికి వ్యతిరేకంగా అసంతృప్తిని రేకెత్తించే వార్తలను ప్రచురించబోమని భారతీయ భాషా పత్రికల నుండి బాండ్లు తీసుకునే అధికారాన్ని జిల్లా మేజిస్ట్రేట్లకు ఇచ్చింది.", "భారతదేశంలోని ఆంగ్ల భాషా వార్తాపత్రికలు కూడా 1878 వర్నాక్యులర్ ప్రెస్ చట్టం నిబంధనలకు సమానంగా లోబడి ఉండేవి."],
+                0,
+                "Statement 1 is correct. Statement 2 is incorrect: The Vernacular Press Act 1878 discriminated explicitly against vernacular (Indian language) papers and exempted English newspapers.",
+                "ప్రకటన 1 సరైనది. ప్రకటన 2 తప్పు: 1878 వర్నాక్యులర్ ప్రెస్ చట్టం కేవలం భారతీయ భాషా పత్రికలకు మాత్రమే వర్తించింది, ఆంగ్ల పత్రికలకు మినహాయింపు ఇచ్చింది."],
+            [2, '3ALT',
+                ["The Indigo Revolt of 1859–60 in Bengal saw remarkable unity between Hindu and Muslim peasants.", "The Bengali intelligentsia and newspapers like Harish Chandra Mukherjee's 'Hindoo Patriot' strongly supported the indigo ryots.", "The Indigo Commission appointed in 1860 ruled that ryots must continue cultivating indigo for British planters for another 20 years."],
+                ["1859–60 నాటి బెంగాల్ నీలిమందు తిరుగుబాటులో హిందూ మరియు ముస్లిం రైతుల మధ్య అద్భుతమైన ఐక్యత కనిపించింది.", "బెంగాలీ మేధావులు మరియు హరీష్ చంద్ర ముఖర్జీ 'హిందూ పేట్రియాట్' వంటి పత్రికలు నీలిమందు రైతులకు బలంగా మద్దతు ఇచ్చాయి.", "1860లో నియమించబడిన ఇండిగో కమిషన్ రైతులు మరో 20 ఏళ్లపాటు బ్రిటిష్ ప్లాంటర్ల కోసం నీలిమందు సాగు చేయాలని తీర్పునిచ్చింది."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: The Indigo Commission (1860) condemned planter coercion and notified that ryots could not be compelled to grow indigo against their will.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: ఇండిగో కమిషన్ రైతులను బలవంతంగా నీలిమందు సాగు చేయించరాదని తీర్పునిచ్చింది."],
+            [2, '2STD',
+                ["During the 1857 Revolt, Bahadur Shah Zafar was proclaimed 'Shahenshah-e-Hindustan' by the Meerut sepoys who marched to Delhi.", "The real military command in Delhi during the 1857 siege was exercised by General Bakht Khan, who had led the Bareilly troops to Delhi."],
+                ["1857 తిరుగుబాటు సమయంలో మీరట్ నుండి ఢిల్లీకి వెళ్లిన సిపాయిలు బహదూర్ షా జాఫర్‌ను 'షహెన్‌షా-ఎ-హిందుస్థాన్'గా ప్రకటించారు.", "1857 ఢిల్లీ ముట్టడి సమయంలో బరేలీ సైన్యాన్ని ఢిల్లీకి నడిపించిన జనరల్ భక్త్ ఖాన్ వాస్తవ సైనిక నాయకత్వం వహించారు."],
+                2,
+                "Both statements 1 and 2 are correct: While aged Bahadur Shah Zafar was the symbolic head, General Bakht Khan headed the court of soldiers and commanded the rebel forces in Delhi.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: వృద్ధుడైన బహదూర్ షా జాఫర్ నామమాత్రపు అధిపతి కాగా, జనరల్ భక్త్ ఖాన్ ఢిల్లీలో సైనిక కమాండ్ నిర్వహించారు."],
+            [2, '3ONLY',
+                ["The Deccan Riots of 1875 were directed primarily against Gujarati and Marwari moneylenders (Sahukars).", "Ryots systematically seized and publicly burned the debt bonds and account books (khatas) of moneylenders.", "The British Government passed the Deccan Agriculturists' Relief Act in 1879 to protect peasants from arbitrary land attachment."],
+                ["1875 దక్కన్ అల్లర్లు ప్రధానంగా గుజరాతీ మరియు మార్వాడీ వడ్డీ వ్యాపారులకు (సాహుకార్లకు) వ్యతిరేకంగా జరిగాయి.", "రైతులు వడ్డీ వ్యాపారుల రుణ పత్రాలు మరియు ఖాతా పుస్తకాలను స్వాధీనం చేసుకుని బహిరంగంగా దహనం చేశారు.", "రైతుల భూములను ఏకపక్షంగా జప్తు చేయకుండా రక్షించడానికి బ్రిటిష్ ప్రభుత్వం 1879లో 'దక్కన్ అగ్రికల్చరిస్ట్స్ రిలీఫ్ యాక్ట్'ను ఆమోదించింది."],
+                2,
+                "All three statements are correct regarding the Deccan Riots of 1875 in Poona and Ahmednagar districts.",
+                "పూణే మరియు అహ్మద్‌నగర్ జిల్లాల్లో జరిగిన 1875 దక్కన్ అల్లర్లకు సంబంధించి పై మూడు ప్రకటనలూ సరైనవి."],
+            [2, '2STD',
+                ["The first Factory Act of 1881 during Lord Ripon's viceroyalty focused primarily on the problem of child labour.", "It prohibited the employment of children under 7 years of age and fixed working hours for children between 7 and 12 years."],
+                ["లార్డ్ రిప్పన్ కాలంలో వచ్చిన 1881 మొదటి ఫ్యాక్టరీ చట్టం ప్రధానంగా బాల కార్మిక సమస్యపై దృష్టి సారించింది.", "ఇది 7 సంవత్సరాల కంటే తక్కువ వయస్సు ఉన్న పిల్లలను పనిలో పెట్టుకోవడాన్ని నిషేధించింది మరియు 7–12 ఏళ్ల పిల్లలకు పని గంటలను నిర్ణయించింది."],
+                2,
+                "Both statements 1 and 2 are correct: The Indian Factories Act 1881 banned employment of children under 7, capped hours at 9/day for ages 7–12, and required fencing of dangerous machinery.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: 1881 ఫ్యాక్టరీ చట్టం 7 ఏళ్ల లోపు పిల్లల పనిని నిషేధించి, 7–12 ఏళ్ల పిల్లలకు రోజుకు 9 గంటల పనిని నిర్ణయించింది."],
+            [2, '2STD',
+                ["Swami Dayananda Saraswati gave the slogan 'Go back to the Vedas' and launched the Shuddhi movement.", "He authored 'Satyarth Prakash' in Sanskrit to reach orthodox scholars across India."],
+                ["స్వామి దయానంద సరస్వతి 'వేదాలకు మరలండి' అనే నినాదాన్ని ఇచ్చి శుద్ధి ఉద్యమాన్ని ప్రారంభించారు.", "భారతదేశం అంతటా ఉన్న పండితులను చేరుకోవడానికి ఆయన 'సత్యార్థ ప్రకాష్' గ్రంథాన్ని సంస్కృతంలో రచించారు."],
+                0,
+                "Statement 1 is correct. Statement 2 is incorrect: Swami Dayananda Saraswati wrote 'Satyarth Prakash' in Hindi (not Sanskrit) so that common people could understand Vedic teachings.",
+                "ప్రకటన 1 సరైనది. ప్రకటన 2 తప్పు: సామాన్య ప్రజలకు అర్థం కావడానికి స్వామి దయానంద సరస్వతి 'సత్యార్థ ప్రకాష్' గ్రంథాన్ని హిందీలో రచించారు."],
+            [2, '3STD',
+                ["The East India Association (1866) was founded by Dadabhai Naoroji in London to influence British public opinion on Indian issues.", "The Madras Mahajana Sabha (1884) was founded by M. Viraraghavachari, G. Subramania Iyer, and P. Ananda Charlu.", "The Bombay Presidency Association (1885) was founded by Bal Gangadhar Tilak and Gopal Ganesh Agarkar."],
+                ["భారతీయ సమస్యలపై బ్రిటిష్ ప్రజాభిప్రాయాన్ని ప్రభావితం చేయడానికి దాదాభాయ్ నౌరోజీ 1866లో లండన్‌లో ఈస్ట్ ఇండియా అసోసియేషన్ స్థాపించారు.", "మద్రాసు మహాజన సభ (1884) ను ఎం. వీరరాఘవాచారి, జి. సుబ్రమణ్య అయ్యర్ మరియు పి. ఆనందాచార్యులు స్థాపించారు.", "బొంబాయి ప్రెసిడెన్సీ అసోసియేషన్ (1885) ను బాల గంగాధర్ తిలక్ మరియు గోపాల్ గణేష్ అగార్కర్ స్థాపించారు."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: The Bombay Presidency Association (1885) was founded by Pherozeshah Mehta, K.T. Telang, and Badruddin Tyabji.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: బొంబాయి ప్రెసిడెన్సీ అసోసియేషన్ (1885) ను ఫిరోజ్‌షా మెహతా, కె.టి. తెలాంగ్ మరియు బద్రుద్దీన్ త్యాబ్జీ స్థాపించారు."],
+
+            // ================= CHAPTER 03: Extremists & Swadeshi Movement (1905–1919) =================
+            [3, '3STD',
+                ["The official British reason given for the Partition of Bengal in 1905 was administrative convenience due to its huge population of 78 million.", "The real political motive of Lord Curzon was to weaken Bengal, the nerve centre of Indian nationalism, by dividing Bengalis on linguistic and religious lines.", "Eastern Bengal and Assam was created as a Hindu-majority province with Dacca as its capital."],
+                ["7.8 కోట్ల భారీ జనాభా కారణంగా పరిపాలనా సౌలభ్యం కోసమే 1905లో బెంగాల్ విభజన చేస్తున్నట్లు బ్రిటిష్ వారు అధికారిక కారణం చెప్పారు.", "భాషా మరియు మత ప్రాతిపదికన బెంగాలీలను విభజించి జాతీయవాద కేంద్రమైన బెంగాల్‌ను బలహీనపరచడం లార్డ్ కర్జన్ అసలు రాజకీయ ఉద్దేశ్యం.", "ఢాకా రాజధానిగా తూర్పు బెంగాల్ మరియు అస్సాం ఒక హిందూ మెజారిటీ ప్రావిన్స్‌గా ఏర్పాటు చేయబడింది."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Eastern Bengal and Assam (capital Dacca) was created as a Muslim-majority province, while Western Bengal reduced Bengalis to a minority against Hindi and Oriya speakers.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: ఢాకా రాజధానిగా ఏర్పడిన తూర్పు బెంగాల్ మరియు అస్సాం ఒక ముస్లిం మెజారిటీ ప్రావిన్స్."],
+            [3, '2STD',
+                ["The Swadeshi Movement witnessed the active participation of women and students for the first time in modern Indian mass politics.", "However, the movement largely failed to mobilize the bulk of the Muslim peasantry in East Bengal."],
+                ["ఆధునిక భారత సామూహిక రాజకీయాలలో మొదటిసారిగా మహిళలు మరియు విద్యార్థులు స్వదేశీ ఉద్యమంలో చురుకుగా పాల్గొన్నారు.", "అయితే, తూర్పు బెంగాల్‌లోని మెజారిటీ ముస్లిం రైతులను సమీకరించడంలో ఈ ఉద్యమం చాలావరకు విఫలమైంది."],
+                2,
+                "Both statements 1 and 2 are correct: Women picketed shops and students led boycotts, but British communal propaganda and zamindar-tenant class divides limited Muslim peasant participation.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: మహిళలు, విద్యార్థులు పెద్ద ఎత్తున పాల్గొన్నప్పటికీ బ్రిటిష్ మత విభజన ప్రచారం వల్ల ముస్లిం రైతుల భాగస్వామ్యం పరిమితంగా ఉంది."],
+            [3, '3ONLY',
+                ["During the Swadeshi Movement, 'Samitis' (corps of volunteers) generated political consciousness through magic lantern lectures and Swadeshi songs.", "The Swadesh Bandhab Samiti of Ashwini Kumar Dutt settled over 500 disputes through arbitration committees in Barisal.", "The British Government encouraged these Samitis as harmless cultural clubs."],
+                ["స్వదేశీ ఉద్యమంలో 'సమితులు' (వాలంటీర్ దళాలు) మ్యాజిక్ లాంతర్ ఉపన్యాసాలు మరియు స్వదేశీ గీతాల ద్వారా రాజకీయ చైతన్యం కలిగించాయి.", "అశ్విని కుమార్ దత్ స్థాపించిన స్వదేశ్ బాంధవ్ సమితి బారిసాల్‌లో మధ్యవర్తిత్వ కమిటీల ద్వారా 500కు పైగా వివాదాలను పరిష్కరించింది.", "బ్రిటిష్ ప్రభుత్వం ఈ సమితులను హానిచేయని సాంస్కృతిక క్లబ్‌లుగా ప్రోత్సహించింది."],
+                1,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Alarmed by their mass reach, the British banned major Samitis in 1908–09 and deported leaders like Ashwini Kumar Dutt. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: సమితుల ప్రజాదరణకు భయపడి బ్రిటిష్ ప్రభుత్వం 1908–09లో వాటిని నిషేధించింది. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [3, '2STD',
+                ["At the 1906 Calcutta Session of the INC, the Extremists wanted Bal Gangadhar Tilak or Lala Lajpat Rai to be elected President.", "The Moderates successfully proposed Dadabhai Naoroji as a compromise candidate respected by both factions."],
+                ["1906 కలకత్తా కాంగ్రెస్ సమావేశంలో బాల గంగాధర్ తిలక్ లేదా లాలా లజపతి రాయ్ అధ్యక్షుడిగా ఎన్నికవ్వాలని అతివాదులు కోరుకున్నారు.", "రెండు వర్గాల గౌరవం పొందిన దాదాభాయ్ నౌరోజీని రాజీ అభ్యర్థిగా మితవాదులు విజయవంతంగా ప్రతిపాదించారు."],
+                2,
+                "Both statements 1 and 2 are correct: Electing Dadabhai Naoroji averted a split in 1906, though the split occurred the following year at Surat (1907).",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: దాదాభాయ్ నౌరోజీని అధ్యక్షుడిగా ఎన్నుకోవడంతో 1906లో చీలిక తప్పింది, కానీ 1907 సూరత్ సమావేశంలో చీలిక జరిగింది."],
+            [3, '3ALT',
+                ["Aurobindo Ghosh advocated 'Passive Resistance' which included boycott of British goods, schools, courts, and government service.", "He argued that if peaceful passive resistance failed to achieve Swaraj, the nation had the right to resort to armed struggle.", "Aurobindo Ghosh remained active in Bengal politics until India's independence in 1947."],
+                ["బ్రిటిష్ వస్తువులు, పాఠశాలలు, కోర్టులు మరియు ప్రభుత్వ ఉద్యోగాల బహిష్కరణతో కూడిన 'నిష్క్రియాత్మక నిరోధాన్ని' అరవింద ఘోష్ సమర్థించారు.", "శాంతియుత నిష్క్రియాత్మక నిరోధం విఫలమైతే సాయుధ పోరాటానికి దిగే హక్కు జాతికి ఉందని ఆయన వాదించారు.", "1947లో భారతదేశానికి స్వాతంత్ర్యం వచ్చే వరకు అరవింద ఘోష్ బెంగాల్ రాజకీయాలలో చురుకుగా కొనసాగారు."],
+                0,
+                "Statements 1 and 2 are correct (articulated in his 1907 Bande Mataram articles). Statement 3 is incorrect: After his acquittal in the Alipore Bomb Case, Aurobindo retired from active politics in 1910 and settled in Pondicherry.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: అలీపూర్ బాంబు కేసులో నిర్దోషిగా విడుదలైన తర్వాత 1910లో అరవింద ఘోష్ క్రియాశీల రాజకీయాల నుండి విరమించి పాండిచ్చేరి వెళ్లారు."],
+            [3, '2STD',
+                ["The 'Carlyle Circular' issued in October 1905 threatened to withdraw grants and scholarships from schools and colleges whose students participated in the Swadeshi agitation.", "In response, Satish Chandra Mukherjee and Bengali nationalists founded the Anti-Circular Society to support expelled students."],
+                ["అక్టోబర్ 1905లో జారీ చేయబడిన 'కార్లైల్ సర్క్యులర్' స్వదేశీ ఉద్యమంలో పాల్గొన్న విద్యార్థుల పాఠశాలలు, కళాశాలల గ్రాంట్లు మరియు స్కాలర్‌షిప్‌లను రద్దు చేస్తామని హెచ్చరించింది.", "దీనికి ప్రతిస్పందనగా సతీష్ చంద్ర ముఖర్జీ మరియు బెంగాలీ జాతీయవాదులు బహిష్కరించబడిన విద్యార్థులకు అండగా 'యాంటీ-సర్క్యులర్ సొసైటీ'ని స్థాపించారు."],
+                2,
+                "Both statements 1 and 2 are correct: Sachindra Prasad Basu and Satish Chandra Mukherjee organized the Anti-Circular Society in Nov 1905 to educate students expelled under the Carlyle Circular.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: కార్లైల్ సర్క్యులర్ ద్వారా బహిష్కరించబడిన విద్యార్థులకు విద్య అందించడానికి నవంబర్ 1905లో యాంటీ-సర్క్యులర్ సొసైటీ స్థాపించబడింది."],
+            [3, '3STD',
+                ["The Indian Councils Act of 1909 was enacted by the British partly to rally the Moderates and Muslims against the rising tide of Extremist nationalism.", "Lord Morley (Secretary of State) and Lord Minto (Viceroy) both agreed that the 1909 reforms would immediately establish parliamentary self-government in India.", "The 1909 Act lowered the income qualification for Muslim voters compared to Hindu voters."],
+                ["అతివాద జాతీయవాదాన్ని ఎదుర్కోవడానికి మితవాదులు మరియు ముస్లింలను ఆకట్టుకోవడానికి బ్రిటిష్ వారు 1909 ఇండియన్ కౌన్సిల్స్ చట్టాన్ని రూపొందించారు.", "1909 సంస్కరణలు భారతదేశంలో తక్షణమే పార్లమెంటరీ స్వపరిపాలనను స్థాపిస్తాయని లార్డ్ మార్లే మరియు లార్డ్ మింటో ఇద్దరూ అంగీకరించారు.", "1909 చట్టం హిందూ ఓటర్లతో పోలిస్తే ముస్లిం ఓటర్లకు ఆదాయ అర్హతను తగ్గించింది."],
+                2,
+                "Statements 1 and 3 are correct. Statement 2 is incorrect: Lord Morley openly declared in the British Parliament that the 1909 reforms were not intended to establish a parliamentary system in India.",
+                "ప్రకటనలు 1 మరియు 3 సరైనవి. ప్రకటన 2 తప్పు: 1909 సంస్కరణలు భారతదేశంలో పార్లమెంటరీ వ్యవస్థను స్థాపించడానికి ఉద్దేశించినవి కావని లార్డ్ మార్లే బ్రిటిష్ పార్లమెంటులో స్పష్టం చేశారు."],
+            [3, '2STD',
+                ["During the Swadeshi era, Abanindranath Tagore broke the domination of Victorian naturalism over Indian art and took inspiration from Mughal, Rajput, and Ajanta paintings.", "Nandalal Bose became the first recipient of a scholarship offered by the Indian Society of Oriental Art in 1908."],
+                ["స్వదేశీ యుగంలో అబనీంద్రనాథ్ ఠాగూర్ భారతీయ కళలపై విక్టోరియన్ ఆధిపత్యాన్ని తొలగించి మొఘల్, రాజ్‌పుత్ మరియు అజంతా చిత్రాల నుండి స్ఫూర్తి పొందారు.", "1908లో ఇండియన్ సొసైటీ ఆఫ్ ఓరియంటల్ ఆర్ట్ అందించిన స్కాలర్‌షిప్‌ను పొందిన మొదటి వ్యక్తి నందలాల్ బోస్."],
+                2,
+                "Both statements 1 and 2 are correct: This cultural renaissance revitalized Indian painting, music, and literature.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: స్వదేశీ సాంస్కృతిక పునరుజ్జీవనం భారతీయ చిత్రకళ, సంగీతం మరియు సాహిత్యానికి కొత్త ఊపిరి పోసింది."],
+            [3, '3ONLY',
+                ["At the 1907 Surat Session, the Extremists wanted the session to be held at Nagpur with Bal Gangadhar Tilak as President.", "The Moderates shifted the venue to Surat so that Tilak, being from the host province (Bombay Presidency), could not be elected President.", "The 1907 Surat Session ended harmoniously with both factions passing a joint resolution for Swaraj."],
+                ["1907 సూరత్ సమావేశాన్ని నాగ్‌పూర్‌లో నిర్వహించి బాల గంగాధర్ తిలక్‌ను అధ్యక్షుడిగా ఎన్నుకోవాలని అతివాదులు కోరుకున్నారు.", "ఆతిథ్య ప్రావిన్స్ (బొంబాయి ప్రెసిడెన్సీ) కి చెందిన తిలక్ అధ్యక్షుడు కాకుండా ఉండటానికి మితవాదులు వేదికను సూరత్‌కు మార్చారు.", "1907 సూరత్ సమావేశం రెండు వర్గాలు కలిసి స్వరాజ్ తీర్మానాన్ని ఆమోదించడంతో సామరస్యంగా ముగిసింది."],
+                1,
+                "Statements 1 and 2 are correct (by Congress convention, a person from the host province could not be elected President). Statement 3 is incorrect: The session broke up in chaos and police intervention, splitting the Congress until 1916. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: 1907 సూరత్ సమావేశం గందరగోళం మధ్య విచ్ఛిన్నమై కాంగ్రెస్ చీలికకు దారితీసింది. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [3, '2STD',
+                ["In 1908, Bal Gangadhar Tilak was tried for sedition for writing articles in 'Kesari' defending the Muzaffarpur bomb throwers' patriotism while condemning violence.", "Muhammad Ali Jinnah defended Bal Gangadhar Tilak in the Bombay High Court during this 1908 sedition trial."],
+                ["1908లో ముజఫర్‌పూర్ బాంబు దాడి యువకుల దేశభక్తిని సమర్థిస్తూ 'కేసరి' పత్రికలో వ్యాసాలు రాసినందుకు బాల గంగాధర్ తిలక్‌పై రాజద్రోహ కేసు నమోదైంది.", "1908 రాజద్రోహ విచారణ సమయంలో బొంబాయి హైకోర్టులో మహ్మద్ అలీ జిన్నా బాల గంగాధర్ తిలక్ తరపున వాదించారు."],
+                2,
+                "Both statements 1 and 2 are correct: Jinnah defended Tilak in 1908 (and again in 1916), though Justice Dinshaw Davar sentenced Tilak to 6 years in Mandalay.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: 1908 విచారణలో బొంబాయి హైకోర్టులో జిన్నా తిలక్ తరపున వాదించారు, అయినప్పటికీ తిలక్‌కు 6 ఏళ్ల మాండలే జైలు శిక్ష పడింది."],
+            [3, '2STD',
+                ["The Ghadar Movement (1913–15) was completely secular in character, uniting Sikh, Hindu, and Muslim immigrants in North America.", "Its leaders believed that the outbreak of World War I in 1914 was an opportune moment to liberate India through an armed uprising."],
+                ["గదర్ ఉద్యమం (1913–15) పూర్తిగా లౌకిక స్వభావం కలిగి ఉండి, ఉత్తర అమెరికాలోని సిక్కు, హిందూ మరియు ముస్లిం వలసదారులను ఏకం చేసింది.", "1914లో మొదటి ప్రపంచ యుద్ధం ప్రారంభం కావడం సాయుధ తిరుగుబాటు ద్వారా భారతదేశాన్ని విముక్తి చేయడానికి సరైన సమయమని గదర్ నాయకులు భావించారు."],
+                2,
+                "Both statements 1 and 2 are correct: Despite being predominantly Punjabi Sikh in membership, Ghadar ideology was strictly secular and egalitarian.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: సభ్యులలో ఎక్కువ మంది పంజాబీ సిక్కులు అయినప్పటికీ గదర్ ఉద్యమం పూర్తి లౌకిక భావజాలంతో 1914 యుద్ధ సమయంలో సాయుధ విప్లవానికి ప్రయత్నించింది."],
+            [3, '3STD',
+                ["The Defence of India Act 1915 was enacted by the British primarily to smash the Ghadar movement and revolutionary activities during World War I.", "Under this Act, special tribunals were set up whose judgments were final with no right of appeal.", "The Act was repealed immediately after the Partition of Bengal was annulled in 1911."],
+                ["మొదటి ప్రపంచ యుద్ధ సమయంలో గదర్ ఉద్యమం మరియు విప్లవ కార్యకలాపాలను అణచివేయడానికి బ్రిటిష్ వారు 1915 డిఫెన్స్ ఆఫ్ ఇండియా చట్టాన్ని తెచ్చారు.", "ఈ చట్టం కింద ప్రత్యేక ట్రిబ్యునళ్లు ఏర్పాటు చేయబడ్డాయి, వాటి తీర్పులపై అప్పీలు చేసుకునే హక్కు లేదు.", "1911లో బెంగాల్ విభజన రద్దు అయిన వెంటనే ఈ చట్టం రద్దు చేయబడింది."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: The Defence of India Act was enacted in March 1915 (during WWI), four years after the 1911 Delhi Durbar.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: డిఫెన్స్ ఆఫ్ ఇండియా చట్టం మొదటి ప్రపంచ యుద్ధ సమయంలో మార్చి 1915లో రూపొందించబడింది."],
+            [3, '2STD',
+                ["During the Swadeshi Movement, labour strikes broke out in British-owned railways, jute mills, and printing presses in Bengal.", "Bipin Chandra Pal and Chidambaram Pillai actively organized railway and mill workers in Bengal and Tuticorin respectively."],
+                ["స్వదేశీ ఉద్యమ సమయంలో బెంగాల్‌లోని బ్రిటిష్ యాజమాన్యంలోని రైల్వేలు, జనపనార మిల్లులు మరియు ప్రింటింగ్ ప్రెస్‌లలో కార్మిక సమ్మెలు జరిగాయి.", "బిపిన్ చంద్ర పాల్ బెంగాల్‌లోను, చిదంబరం పిళ్లై ట్యూటికోరిన్‌లోను రైల్వే మరియు మిల్లు కార్మికులను చురుకుగా సంఘటితం చేశారు."],
+                2,
+                "Both statements 1 and 2 are correct: Subramania Siva and V.O. Chidambaram Pillai led the historic Coral Mills strike in Tuticorin in 1908.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: 1908లో ట్యూటికోరిన్‌లో సుబ్రమణ్య శివ, చిదంబరం పిళ్లై కోరల్ మిల్స్ సమ్మెను విజయవంతంగా నడిపారు."],
+            [3, '3ONLY',
+                ["The 'Silk Letter Conspiracy' (Reshmi Rumal Tehreek, 1916) was organized by Deobandi leaders Ubaidullah Sindhi and Mahmud Hasan.", "It aimed at overthrowing British rule in India by forging an alliance with Ottoman Turkey, Germany, and Afghanistan.", "It was led by Bal Gangadhar Tilak and Annie Besant from Pune."],
+                ["'సిల్క్ లెటర్ కుట్ర' (రేష్మీ రుమాల్ తెహ్రీక్, 1916) దేవబంద్ నాయకులు ఉబైదుల్లా సింధీ మరియు మహ్మద్ హసన్ నేతృత్వంలో జరిగింది.", "ఒట్టోమన్ టర్కీ, జర్మనీ మరియు ఆఫ్ఘనిస్తాన్‌లతో కూటమి కట్టి బ్రిటిష్ పాలనను కూల్చివేయడం దీని లక్ష్యం.", "దీనికి పూణే నుండి బాల గంగాధర్ తిలక్ మరియు అనీ బిసెంట్ నాయకత్వం వహించారు."],
+                1,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: It was a pan-Islamic anti-British conspiracy led by Deoband scholars, not Tilak or Besant. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: ఇది దేవబంద్ పండితుల నేతృత్వంలో జరిగిన ఉద్యమం, తిలక్ లేదా బిసెంట్‌లకు సంబంధం లేదు. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [3, '2STD',
+                ["Lala Lajpat Rai was influenced by the Italian nationalist Giuseppe Mazzini and wrote his biography in Urdu.", "He was the first President of the All-India Trade Union Congress (AITUC) founded in Bombay in 1920."],
+                ["లాలా లజపతి రాయ్ ఇటాలియన్ జాతీయవాది గియుసెప్పీ మజ్జినిచే ప్రభావితమై ఆయన జీవిత చరిత్రను ఉర్దూలో రాశారు.", "1920లో బొంబాయిలో స్థాపించబడిన ఆల్-ఇండియా ట్రేడ్ యూనియన్ కాంగ్రెస్ (AITUC) కు ఆయన మొదటి అధ్యక్షుడు."],
+                2,
+                "Both statements 1 and 2 are correct: Lala Lajpat Rai wrote biographies of Mazzini, Garibaldi, Shivaji, and Dayananda, and presided over the inaugural session of AITUC in Oct 1920.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: లాలా లజపతి రాయ్ మజ్జిని జీవిత చరిత్రను ఉర్దూలో రాశారు మరియు 1920లో స్థాపించబడిన AITUC మొదటి అధ్యక్షుడయ్యారు."],
+
+            // ================= CHAPTER 04: Khilafat Movement, Home Rule & Constitutional Reforms (1916–1920) =================
+            [4, '3STD',
+                ["The Home Rule League Movement borrowed its inspiration from the Irish Home Rule Movement.", "Bal Gangadhar Tilak's Home Rule League demanded Swarajya, formation of linguistic states, and education in the vernacular.", "Annie Besant and Tilak merged their two Home Rule Leagues into a single organization in 1916."],
+                ["హోమ్ రూల్ లీగ్ ఉద్యమం ఐరిష్ హోమ్ రూల్ ఉద్యమం నుండి స్ఫూర్తి పొందింది.", "బాల గంగాధర్ తిలక్ హోమ్ రూల్ లీగ్ స్వరాజ్యం, భాషా ప్రయుక్త రాష్ట్రాల ఏర్పాటు మరియు మాతృభాషలో విద్యను డిమాండ్ చేసింది.", "అనీ బిసెంట్ మరియు తిలక్ 1916లో తమ రెండు హోమ్ రూల్ లీగ్‌లను ఒకే సంస్థగా విలీనం చేశారు."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Tilak and Besant never merged their two leagues because, as Besant noted, some of Tilak's followers disliked her and some of hers disliked Tilak, though they cooperated closely.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: అనుచరుల మధ్య విభేదాలు రాకుండా తిలక్ మరియు బిసెంట్ తమ రెండు లీగ్‌లను విలీనం చేయకుండా వేర్వేరు ప్రాంతాల్లో పనిచేశారు."],
+            [4, '2STD',
+                ["At the 1916 Lucknow Session of the INC, the Extremists were readmitted into the Congress largely due to the efforts of Annie Besant and Tilak.", "Mahatma Gandhi moved the historic Lucknow Pact resolution at the 1916 Congress session."],
+                ["1916 లక్నో కాంగ్రెస్ సమావేశంలో అనీ బిసెంట్ మరియు తిలక్ ప్రయత్నాల వల్ల అతివాదులు తిరిగి కాంగ్రెస్‌లో చేర్చుకోబడ్డారు.", "1916 కాంగ్రెస్ సమావేశంలో మహాత్మా గాంధీ చారిత్రాత్మక లక్నో ఒప్పంద తీర్మానాన్ని ప్రవేశపెట్టారు."],
+                0,
+                "Statement 1 is correct (the death of Moderate stalwarts Pherozeshah Mehta and G.K. Gokhale in 1915 also eased reunion). Statement 2 is incorrect: Tilak and Jinnah were the chief architects of the Lucknow Pact, not Gandhi.",
+                "ప్రకటన 1 సరైనది. ప్రకటన 2 తప్పు: లక్నో ఒప్పందానికి ప్రధాన రూపశిల్పులు తిలక్ మరియు జిన్నా, గాంధీజీ కాదు."],
+            [4, '3ONLY',
+                ["The Montagu Declaration of August 1917 made the demand for Home Rule or self-government no longer seditious.", "Under the Government of India Act 1919, 'Transferred' subjects were administered by the Governor with the aid of ministers responsible to the Legislative Council.", "Under the 1919 Act, 'Reserved' subjects were also fully controlled by elected Indian ministers."],
+                ["ఆగస్టు 1917 మాంటేగ్ ప్రకటన తర్వాత హోమ్ రూల్ లేదా స్వపరిపాలన డిమాండ్ చేయడం రాజద్రోహ నేరంగా పరిగణించబడలేదు.", "1919 భారత ప్రభుత్వ చట్టం ప్రకారం 'బదిలీ' (Transferred) అంశాలను శాసనమండలికి బాధ్యత వహించే మంత్రుల సహాయంతో గవర్నర్ నిర్వహించేవారు.", "1919 చట్టం కింద 'రిజర్వ్‌డ్' అంశాలు కూడా పూర్తిగా ఎన్నికైన భారతీయ మంత్రుల నియంత్రణలో ఉండేవి."],
+                1,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Reserved subjects (finance, police, justice, land revenue) were administered by the Governor and his Executive Council without responsibility to the legislature. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: రిజర్వ్‌డ్ అంశాలు గవర్నర్ మరియు ఆయన కార్యనిర్వాహక మండలి నియంత్రణలో ఉండేవి. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [4, '2STD',
+                ["The Home Rule League Movement shifted the emphasis from educated elites to the masses and created an organizational network across towns and villages.", "Many future leaders of the Gandhian era, including Jawaharlal Nehru, B. Chakravarti, and J. Banerjee, were active members of the Home Rule Leagues."],
+                ["హోమ్ రూల్ లీగ్ ఉద్యమం విద్యావంతులైన ఉన్నత వర్గాల నుండి సామాన్య ప్రజల వైపు దృష్టిని మళ్లించి పట్టణాలు, గ్రామాలలో సంస్థాగత నెట్‌వర్క్‌ను నిర్మించింది.", "జవహర్‌లాల్ నెహ్రూతో సహా గాంధేయ యుగపు భవిష్యత్ నాయకులు అనేక మంది హోమ్ రూల్ లీగ్‌లలో చురుకైన సభ్యులుగా ఉన్నారు."],
+                2,
+                "Both statements 1 and 2 are correct: The Home Rule Leagues prepared the organizational groundwork that Mahatma Gandhi later utilized during the Rowlatt and Non-Cooperation movements.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: హోమ్ రూల్ లీగ్‌లు నిర్మించిన సంస్థాగత పునాదిని మహాత్మా గాంధీ తదుపరి ఉద్యమాలలో ఉపయోగించుకున్నారు."],
+            [4, '3ALT',
+                ["The Khilafat Movement had three central demands: the Khalifa must retain control over Muslim sacred places, be left with sufficient territories, and Jazirat-ul-Arab must remain under Muslim sovereignty.", "The Congress supported the Khilafat Movement mainly because Gandhi saw it as an opportunity to cement Hindu-Muslim unity against British rule.", "All Muslim leaders in India unanimously supported Gandhi's non-violent Non-Cooperation approach during the Khilafat agitation."],
+                ["ఖిలాఫత్ ఉద్యమానికి మూడు ప్రధాన డిమాండ్లు ఉన్నాయి: ముస్లిం పవిత్ర స్థలాలపై ఖలీఫా నియంత్రణ ఉండాలి, తగిన భూభాగాలు ఉండాలి మరియు జజీరత్-ఉల్-అరబ్ ముస్లిం సార్వభౌమాధికారంలో ఉండాలి.", "బ్రిటిష్ పాలనకు వ్యతిరేకంగా హిందూ-ముస్లిం ఐక్యతను బలోపేతం చేసే అవకాశంగా గాంధీజీ భావించడం వల్లే కాంగ్రెస్ ఖిలాఫత్ ఉద్యమానికి మద్దతు ఇచ్చింది.", "ఖిలాఫత్ ఆందోళన సమయంలో భారతదేశంలోని ముస్లిం నాయకులందరూ ఏకగ్రీవంగా గాంధీజీ అహింసాయుత సహాయ నిరాకరణ విధానాన్ని సమర్థించారు."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Leaders like M.A. Jinnah opposed mixing religion with mass agitation, while some conservative clerics differed on methods.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: మహ్మద్ అలీ జిన్నా వంటి నాయకులు మతాన్ని సామూహిక ఆందోళనతో కలపడాన్ని వ్యతిరేకించారు."],
+            [4, '2STD',
+                ["During the Khilafat-Non-Cooperation agitation in July 1921, the All-India Khilafat Conference at Karachi passed a resolution declaring it religiously unlawful for Muslims to continue in the British Army.", "Following this resolution, the Ali Brothers (Mohammad Ali and Shaukat Ali) were arrested and tried for sedition in Karachi."],
+                ["జూలై 1921లో కరాచీలో జరిగిన ఆల్-ఇండియా ఖిలాఫత్ సదస్సు ముస్లింలు బ్రిటిష్ సైన్యంలో కొనసాగడం మతపరంగా విరుద్ధమని తీర్మానించింది.", "ఈ తీర్మానం తర్వాత అలీ సోదరులు (మహ్మద్ అలీ మరియు షౌకత్ అలీ) అరెస్టు చేయబడి కరాచీలో రాజద్రోహ విచారణ ఎదుర్కొన్నారు."],
+                2,
+                "Both statements 1 and 2 are correct: Gandhi subsequently repeated the Karachi resolution across India, challenging the government to arrest him too.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: కరాచీ తీర్మానం తర్వాత అలీ సోదరులు అరెస్టయ్యారు, గాంధీజీ ఆ తీర్మానాన్ని దేశవ్యాప్తంగా పునరుద్ఘాటించారు."],
+            [4, '2STD',
+                ["The Montagu-Chelmsford Reforms (1919) introduced women's suffrage for the first time in British India on a limited property/tax basis.", "Travancore and Madras became the first regions in India to grant voting rights to women in 1920–21."],
+                ["మాంటేగ్-చెమ్స్‌ఫర్డ్ సంస్కరణలు (1919) పరిమిత ఆస్తి/పన్ను ప్రాతిపదికన బ్రిటిష్ ఇండియాలో మొదటిసారిగా మహిళల ఓటు హక్కుకు వీలు కల్పించాయి.", "1920–21లో ట్రావెన్‌కోర్ మరియు మద్రాసు భారతదేశంలో మహిళలకు ఓటు హక్కు కల్పించిన మొదటి ప్రాంతాలుగా నిలిచాయి."],
+                2,
+                "Both statements 1 and 2 are correct: The 1919 Act left the question of women's franchise to provincial legislatures, and Madras (1921) along with Travancore/Cochin led the way.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: 1919 చట్టం మహిళా ఓటు హక్కు నిర్ణయాన్ని ప్రాంతీయ శాసనసభలకు వదిలివేయగా మద్రాసు, ట్రావెన్‌కోర్ మొదటిసారిగా మహిళలకు ఓటు హక్కు ఇచ్చాయి."],
+            [4, '3ONLY',
+                ["In 1917, Annie Besant was arrested by the Madras Government under Lord Pentland, sparking nationwide protests.", "B.G. Tilak advocated launching passive resistance if Besant was not released.", "Annie Besant refused to accept the Presidentship of the 1917 Calcutta Congress session after her release."],
+                ["1917లో లార్డ్ పెంట్‌ల్యాండ్ నేతృత్వంలోని మద్రాసు ప్రభుత్వం అనీ బిసెంట్‌ను అరెస్టు చేయడంతో దేశవ్యాప్త నిరసనలు చెలరేగాయి.", "అనీ బిసెంట్‌ను విడుదల చేయకపోతే నిష్క్రియాత్మక నిరోధం ప్రారంభించాలని బి.జి. తిలక్ ప్రతిపాదించారు.", "విడుదలైన తర్వాత అనీ బిసెంట్ 1917 కలకత్తా కాంగ్రెస్ సమావేశ అధ్యక్ష పదవిని స్వీకరించడానికి నిరాకరించారు."],
+                1,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Following her release in Sept 1917, Annie Besant was elected and presided over the December 1917 Calcutta Congress Session. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: సెప్టెంబర్ 1917లో విడుదలైన తర్వాత అనీ బిసెంట్ డిసెంబర్ 1917 కలకత్తా కాంగ్రెస్ సమావేశానికి అధ్యక్షత వహించారు. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [4, '2STD',
+                ["The 1916 Lucknow Pact created an immediate impression of Hindu-Muslim unity, but in the long run it legitimized communal politics by accepting separate electorates.", "The Pact overlooked the importance of mass mobilization and was largely an agreement among top elite leaders."],
+                ["1916 లక్నో ఒప్పందం తక్షణమే హిందూ-ముస్లిం ఐక్యతా భావాన్ని కలిగించినప్పటికీ, దీర్ఘకాలంలో ప్రత్యేక నియోజకవర్గాలను ఆమోదించడం ద్వారా మత రాజకీయాలకు చట్టబద్ధత కల్పించింది.", "ఈ ఒప్పందం సామాన్య ప్రజల సమీకరణ ప్రాముఖ్యతను విస్మరించి ప్రధానంగా అగ్రనాయకుల మధ్య కుదిరిన ఒప్పందంగా మిగిలిపోయింది."],
+                2,
+                "Both statements 1 and 2 are correct historical assessments of the 1916 Lucknow Pact.",
+                "1916 లక్నో ఒప్పందానికి సంబంధించి పై రెండు చారిత్రక విశ్లేషణలు సరైనవే."],
+            [4, '3STD',
+                ["At the 1920 Nagpur Congress Session, the goal of the Congress was changed from 'attainment of self-government by constitutional means' to 'attainment of Swaraj by peaceful and legitimate means'.", "A 15-member Congress Working Committee (CWC) was set up at Nagpur to lead the Congress on a day-to-day basis.", "Provincial Congress Committees (PCCs) were reorganized on a linguistic basis at the 1920 Nagpur Session."],
+                ["1920 నాగ్‌పూర్ కాంగ్రెస్ సమావేశంలో కాంగ్రెస్ లక్ష్యాన్ని 'రాజ్యాంగ మార్గాల ద్వారా స్వపరిపాలన' నుండి 'శాంతియుత మరియు న్యాయబద్ధమైన మార్గాల ద్వారా స్వరాజ్య సాధన'గా మార్చారు.", "కాంగ్రెస్ రోజువారీ కార్యకలాపాలను నడిపించడానికి నాగ్‌పూర్‌లో 15 మంది సభ్యుల కాంగ్రెస్ వర్కింగ్ కమిటీ (CWC) ఏర్పాటు చేయబడింది.", "1920 నాగ్‌పూర్ సమావేశంలో ప్రాంతీయ కాంగ్రెస్ కమిటీలు (PCCs) భాషా ప్రాతిపదికన పునర్వ్యవస్థీకరించబడ్డాయి."],
+                3,
+                "All three statements (1, 2, and 3) are correct landmark organizational changes adopted at the December 1920 Nagpur Session.",
+                "డిసెంబర్ 1920 నాగ్‌పూర్ కాంగ్రెస్ సమావేశంలో ఆమోదించబడిన ఈ మూడు సంస్థాగత మార్పులు (1, 2 మరియు 3) పూర్తిగా సరైనవి."],
+            [4, '2STD',
+                ["Following the 1920 Nagpur Session, Muhammad Ali Jinnah, Annie Besant, G.S. Khaparde, and Bipin Chandra Pal left the Congress because they believed in constitutional struggle rather than extra-constitutional mass agitation.", "Surendranath Banerjee had already left the Congress earlier and formed the Indian National Liberal Federation."],
+                ["1920 నాగ్‌పూర్ సమావేశం తర్వాత మహ్మద్ అలీ జిన్నా, అనీ బిసెంట్, జి.ఎస్. ఖాపర్డే మరియు బిపిన్ చంద్ర పాల్ రాజ్యాంగేతర సామూహిక ఆందోళనను వ్యతిరేకిస్తూ కాంగ్రెస్‌ను వీడారు.", "సురేంద్రనాథ్ బెనర్జీ అంతకుముందే కాంగ్రెస్‌ను వీడి ఇండియన్ నేషనల్ లిబరల్ ఫెడరేషన్‌ను స్థాపించారు."],
+                2,
+                "Both statements 1 and 2 are correct: These leaders disagreed with Gandhi's non-cooperation methods and departed from the Congress.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: ఈ నాయకులు గాంధీజీ సహాయ నిరాకరణ పద్ధతులతో విభేదించి కాంగ్రెస్ నుండి బయటకు వెళ్లారు."],
+            [4, '2STD',
+                ["Under the Government of India Act 1919, the Governor of a province could overrule his ministers on any grounds that he considered special, even in Transferred subjects.", "In case of failure of constitutional machinery in a province, the Governor could take over the administration of Transferred subjects as well."],
+                ["1919 భారత ప్రభుత్వ చట్టం ప్రకారం ప్రత్యేక కారణాల దృష్ట్యా బదిలీ (Transferred) అంశాలలో సైతం మంత్రుల నిర్ణయాలను తోసిపుచ్చే అధికారం ప్రావిన్స్ గవర్నర్‌కు ఉండేది.", "ప్రావిన్స్‌లో రాజ్యాంగ యంత్రాంగం విఫలమైతే బదిలీ అంశాల పరిపాలనను కూడా గవర్నర్ తన చేతుల్లోకి తీసుకోవచ్చు."],
+                2,
+                "Both statements 1 and 2 are correct: This shows why provincial ministers had power without purse and why Dyarchy proved unworkable in practice.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: దీనివల్ల ప్రావిన్సులలో ద్వంద్వ పాలన ఆచరణలో విఫలమైంది."],
+            [4, '3ALT',
+                ["The All-India Khilafat Committee was formed in early 1919 by the Ali Brothers, Maulana Azad, Ajmal Khan, and Hasrat Mohani.", "Initially, the Khilafat leaders restricted their actions to meetings, petitions, and deputations in favour of the Khalifa.", "From its very inception in February 1919, the Khilafat Committee called for immediate violent jihad against British rule."],
+                ["1919 ప్రారంభంలో అలీ సోదరులు, మౌలానా ఆజాద్, అజ్మల్ ఖాన్ మరియు హస్రత్ మోహానీ ఆల్-ఇండియా ఖిలాఫత్ కమిటీని ఏర్పాటు చేశారు.", "ప్రారంభంలో ఖిలాఫత్ నాయకులు ఖలీఫాకు మద్దతుగా సమావేశాలు, వినతిపత్రాలు మరియు రాయబారాలకు మాత్రమే పరిమితమయ్యారు.", "ఫిబ్రవరి 1919లో స్థాపించబడినప్పటి నుండే ఖిలాఫత్ కమిటీ బ్రిటిష్ పాలనపై తక్షణ హింసాత్మక జిహాద్‌కు పిలుపునిచ్చింది."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Only in early 1920, when petitions failed, did militant leaders adopt Gandhi's non-violent non-cooperation programme.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: వినతిపత్రాలు విఫలమైన తర్వాత 1920లో మాత్రమే వారు గాంధీజీ అహింసాయుత సహాయ నిరాకరణ కార్యక్రమాన్ని స్వీకరించారు."],
+            [4, '2STD',
+                ["During World War I, the Indian Home Rule movement demanded self-government within the British Empire rather than complete severance of ties with Britain.", "The movement was suspended by Annie Besant after the Montagu Declaration of August 1917 and her release from internment."],
+                ["మొదటి ప్రపంచ యుద్ధ సమయంలో భారత హోమ్ రూల్ ఉద్యమం బ్రిటన్‌తో సంబంధాలను పూర్తిగా తెంచుకోవడం కాకుండా బ్రిటిష్ సామ్రాజ్యం లోపలే స్వపరిపాలనను కోరింది.", "ఆగస్టు 1917 మాంటేగ్ ప్రకటన మరియు నిర్బంధం నుండి విడుదలైన తర్వాత అనీ బిసెంట్ ఉద్యమాన్ని నిలిపివేశారు."],
+                2,
+                "Both statements 1 and 2 are correct: Besant's oscillation after the August 1917 declaration left the Home Rule movement largely leaderless.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: 1917 మాంటేగ్ ప్రకటన తర్వాత అనీ బిసెంట్ ఉద్యమాన్ని నిలిపివేయడంతో అది నాయకత్వ రహితమైంది."],
+            [4, '3ONLY',
+                ["At the 1920 Nagpur Congress Session, the Congress membership fee was reduced to four annas (25 paise) per year to enable the poor to join.", "Gandhi promised at the Nagpur Session that if the Non-Cooperation programme was fully implemented, Swaraj would be ushered in within one year.", "The Nagpur Session rejected the boycott of foreign cloth and encouraged buying British textiles."],
+                ["పేదలు కూడా చేరడానికి వీలుగా 1920 నాగ్‌పూర్ కాంగ్రెస్ సమావేశంలో సభ్యత్వ రుసుమును ఏడాదికి నాలుగు అణాలకు (25 పైసలు) తగ్గించారు.", "సహాయ నిరాకరణ కార్యక్రమాన్ని పూర్తిగా అమలు చేస్తే ఒక్క సంవత్సరంలోనే స్వరాజ్యం సిద్ధిస్తుందని గాంధీజీ నాగ్‌పూర్ సమావేశంలో హామీ ఇచ్చారు.", "నాగ్‌పూర్ సమావేశం విదేశీ వస్త్ర బహిష్కరణను తిరస్కరించి బ్రిటిష్ వస్త్రాల కొనుగోలును ప్రోత్సహించింది."],
+                1,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Boycott of foreign cloth and promotion of hand-spun Khadi were central pillars of the Nagpur resolution. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: విదేశీ వస్త్ర బహిష్కరణ మరియు ఖాదీ ప్రోత్సాహం నాగ్‌పూర్ తీర్మానంలో ప్రధాన అంశాలు. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+
+            // ================= CHAPTER 05: Gandhi’s Early Movements (1915–1922) =================
+            [5, '3STD',
+                ["Under the Tinkathia system in Champaran, European planters forced peasants to grow indigo on 3/20th of their total landholding.", "Towards the end of the 19th century, German synthetic dyes forced indigo out of the market, prompting planters to demand illegal dues (sharahbeshi and tawan) to release peasants.", "The Champaran Agrarian Act of 1918 abolished the Tinkathia system and ordered planters to refund 25% of the illegal money taken from peasants."],
+                ["చంపారన్‌లోని తీన్-కథియా విధానం ప్రకారం యూరోపియన్ ప్లాంటర్లు రైతుల మొత్తం భూమిలో 3/20వ వంతులో నీలిమందు సాగు చేయాలని బలవంతం చేసేవారు.", "19వ శతాబ్దం చివరిలో జర్మన్ సింథటిక్ రంగుల రాకతో నీలిమందుకు గిరాకీ తగ్గడంతో, రైతులను విడుదల చేయడానికి ప్లాంటర్లు అక్రమ పన్నులు వసూలు చేశారు.", "1918 చంపారన్ వ్యవసాయ చట్టం తీన్-కథియా విధానాన్ని రద్దు చేసి, అక్రమంగా వసూలు చేసిన సొమ్ములో 25% రైతులకు తిరిగి ఇవ్వాలని ఆదేశించింది."],
+                3,
+                "All three statements (1, 2, and 3) accurately summarize the causes and outcome of the 1917 Champaran Satyagraha—Gandhi's first Civil Disobedience in India.",
+                "భారతదేశంలో గాంధీజీ మొదటి శాసనోల్లంఘన అయిన 1917 చంపారన్ సత్యాగ్రహ కారణాలు మరియు ఫలితాలకు సంబంధించి పై మూడు ప్రకటనలూ (1, 2 మరియు 3) పూర్తిగా సరైనవి."],
+            [5, '2STD',
+                ["During the Kheda Satyagraha of 1918, according to the Revenue Code, peasants were entitled to full remission if the crop yield was less than one-fourth (25%) of the normal produce.", "The authorities refused remission, leading Gandhi to advise peasants to withhold land revenue until the government yielded."],
+                ["1918 ఖేడా సత్యాగ్రహ సమయంలో రెవెన్యూ కోడ్ ప్రకారం పంట దిగుబడి సాధారణ ఉత్పత్తిలో నాలుగో వంతు (25%) కంటే తక్కువగా ఉంటే రైతులు పూర్తి శిస్తు మాఫీకి అర్హులు.", "అధికారులు మాఫీకి నిరాకరించడంతో ప్రభుత్వం దిగివచ్చే వరకు భూమి శిస్తు చెల్లించవద్దని గాంధీజీ రైతులకు సూచించారు."],
+                2,
+                "Both statements 1 and 2 are correct: Kheda (1918) was Gandhi's first Non-Cooperation movement in India, ending when the government secretly instructed officials to recover revenue only from those who could afford to pay.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: ఖేడా (1918) భారతదేశంలో గాంధీజీ మొదటి సహాయ నిరాకరణ ఉద్యమం. చివరకు చెల్లించగల వారి వద్ద మాత్రమే శిస్తు వసూలు చేయాలని ప్రభుత్వం ఆదేశించింది."],
+            [5, '3ONLY',
+                ["To protest the Rowlatt Act in 1919, Mahatma Gandhi organized a 'Satyagraha Sabha' and enlisted younger members of Home Rule Leagues and Pan-Islamists.", "The Rowlatt Satyagraha was Gandhi's first all-India mass strike (hartal).", "The Rowlatt Act was strictly enforced in India until 1947 and was never repealed."],
+                ["1919లో రౌలట్ చట్టాన్ని వ్యతిరేకిస్తూ మహాత్మా గాంధీ 'సత్యాగ్రహ సభ'ను ఏర్పాటు చేసి హోమ్ రూల్ లీగ్ యువత మరియు ఖిలాఫత్ నాయకులను కలుపుకున్నారు.", "రౌలట్ సత్యాగ్రహం గాంధీజీ నేతృత్వంలోని మొదటి అఖిల భారత సామూహిక సమ్మె (హర్తాళ్).", "రౌలట్ చట్టం 1947 వరకు భారతదేశంలో కఠినంగా అమలు చేయబడింది మరియు ఎన్నడూ రద్దు చేయబడలేదు."],
+                1,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: On the recommendation of the Repressive Laws Committee chaired by Tej Bahadur Sapru, the British Government repealed the Rowlatt Act in March 1922. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: తేజ్ బహదూర్ సప్రూ కమిటీ సిఫార్సుతో బ్రిటిష్ ప్రభుత్వం మార్చి 1922లో రౌలట్ చట్టాన్ని రద్దు చేసింది. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [5, '2STD',
+                ["Following the Jallianwala Bagh Massacre, the Indian National Congress appointed its own non-official inquiry committee consisting of Motilal Nehru, C.R. Das, Abbas Tyabji, M.R. Jayakar, and Mahatma Gandhi.", "The official Hunter Commission unanimously awarded severe punishment to General Reginald Dyer."],
+                ["జలియన్‌వాలా బాగ్ దురంతం తర్వాత భారత జాతీయ కాంగ్రెస్ మోతీలాల్ నెహ్రూ, సి.ఆర్. దాస్, అబ్బాస్ త్యాబ్జీ, ఎం.ఆర్. జయకర్ మరియు మహాత్మా గాంధీలతో సొంత విచారణ కమిటీని నియమించింది.", "అధికారిక హంటర్ కమిషన్ జనరల్ రెజినాల్డ్ డయ్యర్‌కు కఠిన శిక్ష విధించాలని ఏకగ్రీవంగా సిఫార్సు చేసింది."],
+                0,
+                "Statement 1 is correct (the Congress committee's report was drafted largely by Gandhi). Statement 2 is incorrect: Before the Hunter Commission finished, the government passed the Indemnity Act ('whitewashing bill') to protect Dyer, and the House of Lords praised him.",
+                "ప్రకటన 1 సరైనది. ప్రకటన 2 తప్పు: హంటర్ కమిషన్ నివేదికకు ముందే ప్రభుత్వం డయ్యర్‌ను రక్షించడానికి ఇండెమ్నిటీ చట్టాన్ని తెచ్చింది."],
+            [5, '3ALT',
+                ["During the Non-Cooperation Movement (1920–22), thousands of students left government-controlled schools and colleges to join national institutions.", "The boycott of British courts was remarkably successful, with almost 90% of Indian lawyers permanently abandoning their practice.", "The boycott of foreign cloth led to a dramatic fall in the value of foreign cloth imports between 1920–21 and 1921–22."],
+                ["సహాయ నిరాకరణ ఉద్యమ సమయంలో (1920–22) వేలాది మంది విద్యార్థులు ప్రభుత్వ పాఠశాలలు, కళాశాలలను విడిచిపెట్టి జాతీయ విద్యా సంస్థలలో చేరారు.", "బ్రిటిష్ కోర్టుల బహిష్కరణ అద్భుతంగా విజయవంతమైంది, దాదాపు 90% మంది భారతీయ న్యాయవాదులు శాశ్వతంగా తమ వృత్తిని విడిచిపెట్టారు.", "విదేశీ వస్త్ర బహిష్కరణ వల్ల 1920–21 మరియు 1921–22 మధ్య విదేశీ వస్త్ర దిగుమతుల విలువ గణనీయంగా పడిపోయింది."],
+                2,
+                "Statements 1 and 3 are correct (foreign cloth imports fell from Rs. 102 crore to Rs. 57 crore). Statement 2 is incorrect: While eminent lawyers like C.R. Das and Motilal Nehru quit, the boycott of courts was less successful in numbers than the boycott of foreign cloth.",
+                "ప్రకటనలు 1 మరియు 3 సరైనవి (విదేశీ వస్త్ర దిగుమతులు రూ. 102 కోట్ల నుండి రూ. 57 కోట్లకు పడిపోయాయి). ప్రకటన 2 తప్పు: ప్రముఖ న్యాయవాదులు వృత్తిని వదిలినప్పటికీ సంఖ్యాపరంగా కోర్టుల బహిష్కరణ పరిమితంగానే ఉంది."],
+            [5, '2STD',
+                ["During the Non-Cooperation Movement, the Assam tea plantation workers went on strike chanting 'Gandhi Maharaj ki Jai' and demanded wage increases.", "In Midnapore (Bengal), Birendranath Sasmal led a successful anti-Union Board no-tax agitation."],
+                ["సహాయ నిరాకరణ ఉద్యమ సమయంలో అస్సాం తేయాకు తోటల కార్మికులు 'గాంధీ మహారాజ్ కీ జై' అని నినాదాలు చేస్తూ వేతన పెంపు కోసం సమ్మె చేశారు.", "బెంగాల్‌లోని మిడ్నాపూర్‌లో బీరేంద్రనాథ్ సస్మల్ యూనియన్ బోర్డు పన్నులకు వ్యతిరేకంగా విజయవంతమైన ఉద్యమాన్ని నడిపారు."],
+                2,
+                "Both statements 1 and 2 are correct: Local peasant and worker struggles merged with the national Non-Cooperation wave across India.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: స్థానిక రైతు మరియు కార్మిక పోరాటాలు దేశవ్యాప్త సహాయ నిరాకరణ ఉద్యమంతో మమేకమయ్యాయి."],
+            [5, '2STD',
+                ["In December 1921, Viceroy Lord Reading initiated negotiations with Mahatma Gandhi through Madan Mohan Malaviya and Mohammad Ali Jinnah.", "The talks broke down because Gandhi insisted on the release of all political prisoners including the Ali Brothers and refused to call off the movement unconditionally."],
+                ["డిసెంబర్ 1921లో వైస్రాయ్ లార్డ్ రీడింగ్ మదన్ మోహన్ మాలవీయ మరియు మహ్మద్ అలీ జిన్నా ద్వారా మహాత్మా గాంధీతో చర్చలు ప్రారంభించారు.", "అలీ సోదరులతో సహా రాజకీయ ఖైదీలందరినీ విడుదల చేయాలని గాంధీజీ పట్టుబట్టడం మరియు షరతులు లేకుండా ఉద్యమాన్ని విరమించడానికి నిరాకరించడంతో చర్చలు విఫలమయ్యాయి."],
+                2,
+                "Both statements 1 and 2 are correct: Following the failure of these talks, Gandhi prepared to launch a mass Civil Disobedience campaign from Bardoli in February 1922.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: ఈ చర్చలు విఫలమైన తర్వాత ఫిబ్రవరి 1922లో బార్డోలీ నుండి సామూహిక శాసనోల్లంఘన ప్రారంభించడానికి గాంధీజీ సిద్ధమయ్యారు."],
+            [5, '3ONLY',
+                ["After the Chauri Chaura incident in February 1922, Subhas Chandra Bose, Jawaharlal Nehru, and Motilal Nehru were dismayed by Gandhi's sudden withdrawal of the Non-Cooperation Movement.", "Subhas Chandra Bose described the withdrawal as nothing short of a 'national calamity'.", "Mahatma Gandhi was arrested in March 1922 and sentenced to six years' imprisonment by Judge C.N. Broomfield."],
+                ["ఫిబ్రవరి 1922 చౌరీ చౌరా సంఘటన తర్వాత గాంధీజీ హఠాత్తుగా సహాయ నిరాకరణ ఉద్యమాన్ని విరమించుకోవడం పట్ల సుభాష్ చంద్రబోస్, జవహర్‌లాల్ నెహ్రూ, మోతీలాల్ నెహ్రూ నిరాశ చెందారు.", "సుభాష్ చంద్రబోస్ ఈ విరమణను 'జాతీయ విపత్తు' (national calamity) గా అభివర్ణించారు.", "మహాత్మా గాంధీ మార్చి 1922లో అరెస్టు చేయబడి జడ్జి సి.ఎన్. బ్రూమ్‌ఫీల్డ్ చేత ఆరేళ్ల జైలు శిక్షకు గురయ్యారు."],
+                2,
+                "All three statements (1, 2, and 3) are historically accurate.",
+                "1922 ఉద్యమ విరమణ మరియు గాంధీజీ అరెస్టుకు సంబంధించి పై మూడు ప్రకటనలూ (1, 2 మరియు 3) పూర్తిగా సరైనవి."],
+            [5, '2STD',
+                ["At the Belgaum Session of the Indian National Congress in December 1924, Mahatma Gandhi presided over the Congress for the only time in his life.", "The Belgaum Session ratified the 'Gandhi-Das Pact', recognizing the Swaraj Party as an integral part of the Congress to carry on legislative work."],
+                ["డిసెంబర్ 1924లో జరిగిన బెల్గాం భారత జాతీయ కాంగ్రెస్ సమావేశానికి మహాత్మా గాంధీ తన జీవితంలో ఏకైకసారి అధ్యక్షత వహించారు.", "బెల్గాం సమావేశం 'గాంధీ-దాస్ ఒప్పందాన్ని' ధృవీకరించి, శాసనసభ కార్యకలాపాలను నిర్వహించడానికి స్వరాజ్ పార్టీని కాంగ్రెస్ అంతర్భాగంగా గుర్తించింది."],
+                2,
+                "Both statements 1 and 2 are correct: The 1924 Belgaum Session was the sole INC session presided over by Mahatma Gandhi.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: 1924 బెల్గాం సమావేశానికి మాత్రమే మహాత్మా గాంధీ అధ్యక్షత వహించారు మరియు స్వరాజ్ పార్టీని కాంగ్రెస్ అంతర్భాగంగా గుర్తించారు."],
+            [5, '2STD',
+                ["The 'Responsivists' within the Swaraj Party, led by Lala Lajpat Rai, Madan Mohan Malaviya, and N.C. Kelkar, advocated cooperation with the government and holding office wherever possible to protect Hindu interests.", "Motilal Nehru and C.R. Das fully supported the Responsivists' policy of accepting government ministries."],
+                ["లాలా లజపతి రాయ్, మదన్ మోహన్ మాలవీయ మరియు ఎన్.సి. కేల్కర్ నేతృత్వంలోని స్వరాజ్ పార్టీ 'రెస్పాన్సివిస్టులు' ప్రభుత్వంతో సహకరించి పదవులు చేపట్టాలని వాదించారు.", "మోతీలాల్ నెహ్రూ మరియు సి.ఆర్. దాస్ ప్రభుత్వ మంత్రిపదవులు స్వీకరించే రెస్పాన్సివిస్టుల విధానాన్ని పూర్తిగా సమర్థించారు."],
+                0,
+                "Statement 1 is correct. Statement 2 is incorrect: Mainstream Swarajists led by Motilal Nehru opposed accepting office and withdrew from legislatures in March 1926.",
+                "ప్రకటన 1 సరైనది. ప్రకటన 2 తప్పు: మోతీలాల్ నెహ్రూ నేతృత్వంలోని ప్రధాన స్వరాజ్యవాదులు పదవుల స్వీకరణను వ్యతిరేకించి మార్చి 1926లో శాసనసభల నుండి బయటకు వచ్చారు."],
+            [5, '3STD',
+                ["During the 1920s, Mahatma Gandhi's constructive work in Bardoli taluka prepared the ground for the famous Bardoli Satyagraha of 1928.", "The Bardoli Satyagraha of 1928 was triggered by the Bombay Government's arbitrary decision to increase land revenue by 22% (initially 30%).", "It was during the 1928 Bardoli Satyagraha that the women of Bardoli gave Vallabhbhai Patel the title 'Sardar'."],
+                ["1920లలో బార్డోలీ తాలూకాలో మహాత్మా గాంధీ చేపట్టిన నిర్మాణాత్మక కార్యక్రమాలు 1928 నాటి ప్రసిద్ధ బార్డోలీ సత్యాగ్రహానికి పునాది వేశాయి.", "బొంబాయి ప్రభుత్వం భూమి శిస్తును ఏకపక్షంగా 22% పెంచాలని నిర్ణయించడంతో 1928 బార్డోలీ సత్యాగ్రహం ప్రారంభమైంది.", "1928 బార్డోలీ సత్యాగ్రహ సమయంలోనే బార్డోలీ మహిళలు వల్లభాయ్ పటేల్‌కు 'సర్దార్' అనే బిరుదును ఇచ్చారు."],
+                3,
+                "All three statements (1, 2, and 3) are correct: Following the satyagraha, the Broomfield-Maxwell inquiry committee reduced the revenue hike to 6.03%.",
+                "1928 బార్డోలీ సత్యాగ్రహానికి సంబంధించి పై మూడు ప్రకటనలూ (1, 2 మరియు 3) సరైనవి."],
+            [5, '2STD',
+                ["In 1921, Mahatma Gandhi adopted the loincloth (dhoti) in Madurai as a symbol of identification with India's impoverished masses.", "Earlier, in 1915, Gandhi had traveled across British India for a full year on the advice of his political guru Gopal Krishna Gokhale to understand ground realities."],
+                ["1921లో మధురైలో మహాత్మా గాంధీ భారతదేశంలోని పేద ప్రజలతో మమేకమయ్యే చిహ్నంగా సాధారణ ధోవతిని (గోచీ) ధరించడం ప్రారంభించారు.", "అంతకుముందు 1915లో తన రాజకీయ గురువు గోపాల కృష్ణ గోఖలే సలహా మేరకు వాస్తవ పరిస్థితులను తెలుసుకోవడానికి గాంధీజీ ఒక పూర్తి సంవత్సరం భారతదేశం అంతటా పర్యటించారు."],
+                2,
+                "Both statements 1 and 2 are correct: Gokhale advised Gandhi to keep his 'ears open and mouth shut' for one year upon returning from South Africa.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: గోఖలే సలహా మేరకు గాంధీజీ 1915లో దేశవ్యాప్త పర్యటన చేశారు మరియు 1921లో మధురైలో సాధారణ వస్త్రధారణ స్వీకరించారు."],
+            [5, '3ONLY',
+                ["The Non-Cooperation Movement saw the participation of the Indian business class due to the nationalist emphasis on Swadeshi.", "Big industrialists like Purshottamdas Thakurdas and Jamnadas Dwarkadas strongly supported the Non-Cooperation Movement.", "Small traders and merchants enthusiastically participated in boycotting imported British textiles."],
+                ["స్వదేశీపై జాతీయవాదుల ప్రాధాన్యత కారణంగా సహాయ నిరాకరణ ఉద్యమంలో భారతీయ వ్యాపార వర్గం పాల్గొంది.", "పురుషోత్తమదాస్ ఠాకూర్‌దాస్ మరియు జమ్నాదాస్ ద్వారకాదాస్ వంటి పెద్ద పారిశ్రామికవేత్తలు సహాయ నిరాకరణ ఉద్యమానికి బలంగా మద్దతు ఇచ్చారు.", "చిన్న వ్యాపారులు మరియు వర్తకులు దిగుమతి చేసుకున్న బ్రిటిష్ వస్త్రాలను బహిష్కరించడంలో ఉత్సాహంగా పాల్గొన్నారు."],
+                1,
+                "Statements 1 and 3 are correct. Statement 2 is incorrect: A section of big industrialists (including Purshottamdas Thakurdas and Jamnadas Dwarkadas) feared labour unrest and formed an Anti-Non-Cooperation Association in 1920. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 3 సరైనవి. ప్రకటన 2 తప్పు: కొందరు పెద్ద పారిశ్రామికవేత్తలు కార్మిక సమ్మెలకు భయపడి 1920లో యాంటీ-నాన్-కోఆపరేషన్ అసోసియేషన్ ఏర్పాటు చేశారు. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [5, '2STD',
+                ["During the 1919 Rowlatt Satyagraha, Gandhi faced fierce opposition from Annie Besant and Surendranath Banerjee, who feared it would endanger the upcoming constitutional reforms.", "However, young leaders like Jawaharlal Nehru, Rajendra Prasad, and Vallabhbhai Patel rallied behind Gandhi."],
+                ["1919 రౌలట్ సత్యాగ్రహ సమయంలో రాబోయే రాజ్యాంగ సంస్కరణలకు ప్రమాదం వాటిల్లుతుందని భావించి అనీ బిసెంట్ మరియు సురేంద్రనాథ్ బెనర్జీ గాంధీజీని వ్యతిరేకించారు.", "అయితే జవహర్‌లాల్ నెహ్రూ, రాజేంద్ర ప్రసాద్ మరియు వల్లభాయ్ పటేల్ వంటి యువ నాయకులు గాంధీజీ వెనుక నిలిచారు."],
+                2,
+                "Both statements 1 and 2 are correct: The Rowlatt Satyagraha marked a generational shift in Indian nationalist leadership.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: రౌలట్ సత్యాగ్రహం భారత జాతీయ నాయకత్వంలో ఒక కొత్త తరం ఆవిర్భావానికి నాంది పలికింది."],
+            [5, '2STD',
+                ["The Congress Khilafat Swarajya Party (Swaraj Party) did not contest the 1923 elections as a separate party outside the Congress, but as a group within the Congress.", "It won an absolute majority in the Central Provinces Legislative Council and emerged as the single largest party in Bengal."],
+                ["కాంగ్రెస్ ఖిలాఫత్ స్వరాజ్య పార్టీ (స్వరాజ్ పార్టీ) కాంగ్రెస్ వెలుపల ప్రత్యేక పార్టీగా కాకుండా, కాంగ్రెస్ లోపల ఒక బృందంగా 1923 ఎన్నికలలో పోటీ చేసింది.", "ఇది సెంట్రల్ ప్రావిన్సెస్ శాసన మండలిలో సంపూర్ణ మెజారిటీని గెలుచుకుంది మరియు బెంగాల్‌లో అతిపెద్ద ఏకైక పార్టీగా అవతరించింది."],
+                2,
+                "Both statements 1 and 2 are correct: Swarajists swept Central Provinces and became the largest party in Bengal with Muslim support under C.R. Das's Bengal Pact.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: స్వరాజ్యవాదులు సెంట్రల్ ప్రావిన్సులలో సంపూర్ణ మెజారిటీ సాధించి, బెంగాల్‌లో అతిపెద్ద పార్టీగా నిలిచారు."],
+
+            // ================= CHAPTER 06: Revolutionary Nationalists =================
+            [6, '3STD',
+                ["The first phase of revolutionary terrorism in India (1907–1917) developed as a byproduct of the growth of militant nationalism and the suppression of the Swadeshi Movement.", "Early revolutionaries drew ideological inspiration from the Irish nationalists, Russian nihilists, and Bankim Chandra's 'Anandamath'.", "They aimed at organizing an immediate nationwide mass peasant revolution rather than individual heroic actions."],
+                ["భారతదేశంలో విప్లవ ఉద్యమ మొదటి దశ (1907–1917) అతివాద జాతీయవాద పెరుగుదల మరియు స్వదేశీ ఉద్యమ అణచివేత ఫలితంగా అభివృద్ధి చెందింది.", "తొలి విప్లవకారులు ఐరిష్ జాతీయవాదులు, రష్యన్ నిహిలిస్టులు మరియు బంకించంద్ర 'ఆనందమఠం' నుండి భావజాల స్ఫూర్తి పొందారు.", "వ్యక్తిగత వీరోచిత చర్యల కంటే తక్షణ దేశవ్యాప్త సామూహిక రైతు విప్లవాన్ని నిర్వహించడమే వారి లక్ష్యం."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Early revolutionaries relied on individual heroic actions (assassinating unpopular officials and conducting swadeshi dacoities) to strike terror in the rulers and inspire youth.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: తొలి విప్లవకారులు సామూహిక రైతు విప్లవం కంటే వ్యక్తిగత వీరోచిత చర్యల ద్వారా పాలకులలో భయం కలిగించాలని భావించారు."],
+            [6, '2STD',
+                ["In 1928, the Hindustan Republican Association (HRA) was reorganized as the Hindustan Socialist Republican Association (HSRA) with socialism as its official goal.", "The HSRA shifted focus from individual assassinations towards mass political work among youth, peasants, and workers."],
+                ["1928లో హిందుస్థాన్ రిపబ్లికన్ అసోసియేషన్ (HRA) సోషలిజాన్ని తన అధికారిక లక్ష్యంగా చేసుకుని హిందుస్థాన్ సోషలిస్ట్ రిపబ్లికన్ అసోసియేషన్ (HSRA) గా పునర్వ్యవస్థీకరించబడింది.", "HSRA వ్యక్తిగత హత్యల నుండి యువత, రైతులు మరియు కార్మికులలో సామూహిక రాజకీయ కార్యక్రమాల వైపు దృష్టి సారించింది."],
+                2,
+                "Both statements 1 and 2 are correct: Influenced by the Russian Revolution (1917) and Marxist ideas, Bhagat Singh and comrades adopted collective leadership and socialism in 1928.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: రష్యన్ విప్లవం మరియు సోషలిస్ట్ భావాల ప్రభావంతో భగత్ సింగ్, ఆజాద్ 1928లో HSRA ను స్థాపించి సామూహిక నాయకత్వాన్ని స్వీకరించారు."],
+            [6, '3ONLY',
+                ["Bhagat Singh and Batukeshwar Dutt threw bombs in the Central Legislative Assembly on 8 April 1929 with the specific intention of killing British cabinet members.", "They deliberately used low-intensity bombs and threw leaflets stating their aim was 'to make the deaf hear'.", "Following the blast, they voluntarily courted arrest so they could use the court as a forum to propagate their revolutionary ideology."],
+                ["బ్రిటిష్ క్యాబినెట్ సభ్యులను చంపాలనే నిర్దిష్ట ఉద్దేశ్యంతో భగత్ సింగ్ మరియు బటుకేశ్వర్ దత్ 1929 ఏప్రిల్ 8న కేంద్ర శాసనసభలో బాంబులు విసిరారు.", "వారు కావాలనే తక్కువ తీవ్రత గల బాంబులను ఉపయోగించి, 'చెవిటి వారికి వినిపించడానికి' అని రాసి ఉన్న కరపత్రాలను విసిరారు.", "పేలుడు తర్వాత తమ విప్లవ భావజాలాన్ని ప్రచారం చేయడానికి కోర్టును వేదికగా ఉపయోగించుకోవడానికి వారు స్వచ్ఛందంగా అరెస్టయ్యారు."],
+                1,
+                "Statement 1 is incorrect: They threw bombs in vacant benches to avoid killing anyone. Statements 2 and 3 are correct. Only two statements are correct.",
+                "ప్రకటన 1 తప్పు: ఎవరికీ ప్రాణహాని కలగకూడదని వారు ఖాళీ బెంచీలపై బాంబులు విసిరారు. ప్రకటనలు 2 మరియు 3 సరైనవి. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [6, '2STD',
+                ["The Chittagong Armoury Raid (April 1930) was planned as a large-scale group action rather than an individual act, aiming to seize two main armouries and cut off Chittagong from Calcutta.", "Following the raid, Surya Sen hoisted the national flag, took a military salute, and proclaimed a Provisional Revolutionary Government."],
+                ["చిట్టగాంగ్ ఆయుధాగార దాడి (ఏప్రిల్ 1930) వ్యక్తిగత చర్యగా కాకుండా రెండు ప్రధాన ఆయుధాగారాలను స్వాధీనం చేసుకుని కలకత్తాతో సంబంధాలను తెంచే భారీ బృంద చర్యగా ప్రణాళిక చేయబడింది.", "దాడి తర్వాత సూర్య సేన్ జాతీయ పతాకాన్ని ఎగురవేసి, సైనిక వందనం స్వీకరించి, తాత్కాలిక విప్లవ ప్రభుత్వాన్ని ప్రకటించారు."],
+                2,
+                "Both statements 1 and 2 are correct: The Chittagong revolutionaries then fought a heroic pitched battle against British troops on Jalalabad Hill on 22 April 1930.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: దాడి తర్వాత విప్లవకారులు 1930 ఏప్రిల్ 22న జలాలాబాద్ కొండలపై బ్రిటిష్ సైన్యంతో వీరోచితంగా పోరాడారు."],
+            [6, '3ALT',
+                ["Unlike the first phase of revolutionaries in Bengal, the second phase (1920s–30s) witnessed large-scale participation of young women revolutionaries.", "Pritilata Waddedar, Kalpana Datta, Santi Ghose, and Suniti Choudhury played active combat and organizational roles.", "All women revolutionaries of Bengal were spared imprisonment by the British authorities."],
+                ["బెంగాల్‌లోని మొదటి దశ విప్లవకారులకు భిన్నంగా, రెండవ దశ (1920–30లు) లో యువ మహిళా విప్లవకారులు పెద్ద ఎత్తున పాల్గొన్నారు.", "ప్రీతిలత వడ్డెదార్, కల్పనా దత్తా, శాంతి ఘోష్ మరియు సునీతి చౌదరి చురుకైన పోరాట మరియు సంస్థాగత పాత్రలు పోషించారు.", "బెంగాల్ మహిళా విప్లవకారులందరికీ బ్రిటిష్ అధికారులు జైలు శిక్షల నుండి మినహాయింపు ఇచ్చారు."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Kalpana Datta, Santi Ghose, Suniti Choudhury, and Bina Das were sentenced to transportation for life or long rigorous imprisonment.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: కల్పనా దత్తా, శాంతి ఘోష్, సునీతి చౌదరి మరియు బీనా దాస్‌లకు యావజ్జీవ ద్వీపాంతర వాస శిక్షలు విధించబడ్డాయి."],
+            [6, '2STD',
+                ["Alluri Sitarama Raju led the Rampa Rebellion (1922–24) in the Eastern Ghats of Andhra against the oppressive Madras Forest Act of 1882 and forced labour (vetti).", "Although inspired by Mahatma Gandhi's Non-Cooperation Movement and wearing Khadi, Alluri Sitarama Raju believed India could be liberated only through armed struggle."],
+                ["1882 మద్రాసు అటవీ చట్టం మరియు వెట్టి చాకిరీకి వ్యతిరేకంగా అల్లూరి సీతారామరాజు ఆంధ్రలోని తూర్పు కనుమలలో రంప తిరుగుబాటు (1922–24) కు నాయకత్వం వహించారు.", "మహాత్మా గాంధీ సహాయ నిరాకరణ ఉద్యమం నుండి స్ఫూర్తి పొంది ఖాదీ ధరించినప్పటికీ, సాయుధ పోరాటం ద్వారానే భారత్‌కు విముక్తి లభిస్తుందని అల్లూరి సీతారామరాజు విశ్వసించారు."],
+                2,
+                "Both statements 1 and 2 are correct: Alluri Sitarama Raju raided police stations (Chintapalli, Krishnadevipeta, Rajavommangi) and was martyred on 7 May 1924.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: అల్లూరి సీతారామరాజు చింతపల్లి, కృష్ణదేవిపేట, రాజవొమ్మంగి పోలీస్ స్టేషన్లపై దాడి చేసి 1924 మే 7న వీరమరణం పొందారు."],
+            [6, '2STD',
+                ["During World War I, the 'Zimmerman Plan' (Indo-German Plot) was organized by Virendranath Chattopadhyaya, Bhupendranath Dutta, and Lala Hardayal with the help of the German Foreign Office.", "It aimed to smuggle arms and ammunition into India (such as via the ship Maverick) to trigger an all-India insurrection."],
+                ["మొదటి ప్రపంచ యుద్ధ సమయంలో వీరేంద్రనాథ్ ఛటోపాధ్యాయ, భూపేంద్రనాథ్ దత్తా మరియు లాలా హర్‌దయాళ్ జర్మన్ విదేశాంగ కార్యాలయ సహాయంతో 'జిమ్మర్‌మాన్ ప్లాన్' (ఇండో-జర్మన్ కుట్ర) రూపొందించారు.", "అఖిల భారత తిరుగుబాటును ప్రేరేపించడానికి 'మావెరిక్' వంటి నౌకల ద్వారా భారతదేశంలోకి ఆయుధాలను అక్రమంగా తరలించడం దీని లక్ష్యం."],
+                2,
+                "Both statements 1 and 2 are correct: Bagha Jatin waited near Balasore (Odisha) to receive these German arms before falling in a heroic gunfight in September 1915.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: జర్మన్ ఆయుధాలను అందుకోవడానికి ఒడిశాలోని బాలాసోర్ వద్ద వేచి ఉన్న బాఘా జతిన్ సెప్టెంబర్ 1915లో బ్రిటిష్ పోలీసులతో పోరాడి అమరుడయ్యారు."],
+            [6, '3ONLY',
+                ["In his prison writings, Bhagat Singh defined revolution not merely as the cult of the bomb and pistol, but as a total social transformation ending exploitation of man by man.", "Bhagat Singh strongly opposed communalism and stated that communal leaders were as dangerous as colonial rulers.", "Bhagat Singh opposed the formation of trade unions and peasant organizations."],
+                ["తన జైలు రచనలలో భగత్ సింగ్ విప్లవాన్ని కేవలం బాంబు, పిస్టల్ సంస్కృతిగా కాకుండా మనిషిని మనిషి దోచుకోవడాన్ని అంతం చేసే సంపూర్ణ సామాజిక మార్పుగా నిర్వచించారు.", "భగత్ సింగ్ మతతత్వాన్ని తీవ్రంగా వ్యతిరేకించారు మరియు మతతత్వ నాయకులు వలస పాలకులంత ప్రమాదకరమని పేర్కొన్నారు.", "భగత్ సింగ్ కార్మిక సంఘాలు మరియు రైతు సంఘాల ఏర్పాటును వ్యతిరేకించారు."],
+                1,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Bhagat Singh actively championed organizing workers and peasants as the real backbone of revolution. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: విప్లవానికి వెన్నెముకగా కార్మికులు, రైతులను సంఘటితం చేయాలని భగత్ సింగ్ బలంగా కోరుకున్నారు. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [6, '2STD',
+                ["Sachindra Nath Sanyal's book 'Bandi Jiwan' served as a textbook for young revolutionaries in North India during the 1920s.", "Sanyal was sentenced to transportation for life twice—first in the 1915 Banaras Conspiracy Case and later in the 1925 Kakori Conspiracy Case."],
+                ["సచీంద్రనాథ్ సన్యాల్ రచించిన 'బందీ జీవన్' గ్రంథం 1920లలో ఉత్తర భారతదేశ యువ విప్లవకారులకు పాఠ్యపుస్తకంగా పనిచేసింది.", "సన్యాల్ రెండుసార్లు యావజ్జీవ ద్వీపాంతర వాస శిక్షకు గురయ్యారు—మొదట 1915 బెనారస్ కుట్ర కేసులో, తర్వాత 1925 కాకోరి కుట్ర కేసులో."],
+                2,
+                "Both statements 1 and 2 are correct: Sachindra Nath Sanyal was one of the few revolutionaries deported to Cellular Jail twice.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: అండమాన్ సెల్యులార్ జైలుకు రెండుసార్లు పంపబడిన అరుదైన విప్లవకారులలో సచీంద్రనాథ్ సన్యాల్ ఒకరు."],
+            [6, '2STD',
+                ["The Hindustan Republican Association (HRA) Manifesto 'The Revolutionary' (1925) declared its aim as establishing a 'Federal Republic of the United States of India' by an organized and armed revolution.", "It advocated universal adult suffrage and the nationalization of railways, shipping, and heavy industries."],
+                ["1925 నాటి HRA మేనిఫెస్టో 'ది రివల్యూషనరీ' సంఘటిత సాయుధ విప్లవం ద్వారా 'ఫెడరల్ రిపబ్లిక్ ఆఫ్ ది యునైటెడ్ స్టేట్స్ ఆఫ్ ఇండియా'ను స్థాపించడమే తమ లక్ష్యమని ప్రకటించింది.", "ఇది సార్వత్రిక వయోజన ఓటు హక్కును మరియు రైల్వేలు, నౌకాయానం, భారీ పరిశ్రమల జాతీయీకరణను సమర్థించింది."],
+                2,
+                "Both statements 1 and 2 are correct: 'The Revolutionary' (written by Sachindra Nath Sanyal) was distributed across North India in January 1925.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: సచీంద్రనాథ్ సన్యాల్ రాసిన 'ది రివల్యూషనరీ' కరపత్రం జనవరి 1925లో ఉత్తర భారతదేశం అంతటా పంపిణీ చేయబడింది."],
+            [6, '3STD',
+                ["Bhagat Singh, Rajguru, and Chandrashekhar Azad assassinated J.P. Saunders in Lahore in December 1928 to avenge the fatal lathi charge on Lala Lajpat Rai.", "In the posters pasted across Lahore after the shooting, HSRA expressed regret for having had to kill a human being, stating their fight was against the unjust British system.", "J.P. Saunders was the exact British police officer who had ordered the lathi charge on Lala Lajpat Rai."],
+                ["లాలా లజపతి రాయ్‌పై జరిగిన లాఠీఛార్జ్‌కు ప్రతీకారంగా భగత్ సింగ్, రాజ్‌గురు, చంద్రశేఖర్ ఆజాద్ డిసెంబర్ 1928లో లాహోర్‌లో జె.పి. సాండర్స్‌ను హతమార్చారు.", "కాల్పుల తర్వాత లాహోర్ అంతటా అంటించిన పోస్టర్లలో ఒక మనిషిని చంపాల్సి వచ్చినందుకు HSRA విచారం వ్యక్తం చేస్తూ, తమ పోరాటం అన్యాయపు బ్రిటిష్ వ్యవస్థపైనేనని ప్రకటించింది.", "లాలా లజపతి రాయ్‌పై లాఠీఛార్జ్‌కు ఆదేశించిన ఖచ్చితమైన బ్రిటిష్ పోలీసు అధికారి జె.పి. సాండర్స్."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: The actual target was Superintendent of Police James Scott (who ordered the lathi charge), while Assistant SP J.P. Saunders was shot due to mistaken identity.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: లాఠీఛార్జ్‌కు ఆదేశించిన అధికారి సూపరింటెండెంట్ జేమ్స్ స్కాట్, కానీ పొరపాటున అసిస్టెంట్ SP జె.పి. సాండర్స్‌పై కాల్పులు జరిపారు."],
+            [6, '2STD',
+                ["During the historic 1929 Lahore Conspiracy Case hunger strike, prisoners demanded that political prisoners be treated differently from ordinary criminals, with access to books, newspapers, and decent food.", "Mahatma Gandhi and Jawaharlal Nehru visited Lahore Jail and expressed admiration for Jatin Das's supreme sacrifice."],
+                ["1929 లాహోర్ కుట్ర కేసు నిరాహార దీక్ష సమయంలో రాజకీయ ఖైదీలను సాధారణ నేరస్థుల నుండి వేరుగా చూసి పుస్తకాలు, వార్తాపత్రికలు, మంచి ఆహారం ఇవ్వాలని ఖైదీలు డిమాండ్ చేశారు.", "జవహర్‌లాల్ నెహ్రూ లాహోర్ జైలును సందర్శించి జతిన్ దాస్ అత్యున్నత త్యాగాన్ని ప్రశంసించారు."],
+                2,
+                "Both statements 1 and 2 are correct: Jatin Das's martyrdom on 13 September 1929 drew huge crowds from Lahore to Calcutta.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: 1929 సెప్టెంబర్ 13న జతిన్ దాస్ అమరత్వం లాహోర్ నుండి కలకత్తా వరకు లక్షలాది మందిని కదిలించింది."],
+            [6, '3ONLY',
+                ["Madan Lal Dhingra assassinated Sir William Hutt Curzon Wyllie in London in July 1909.", "V.D. Savarkar was arrested in London in 1910 in connection with the Nashik Conspiracy Case and famously attempted to escape at Marseilles port in France.", "Savarkar was sentenced to 50 years of imprisonment (two life terms) in the Cellular Jail, Andaman."],
+                ["మదన్ లాల్ ధింగ్రా జూలై 1909లో లండన్‌లో సర్ విలియం హట్ కర్జన్ వైలీని హతమార్చారు.", "నాసిక్ కుట్ర కేసుకు సంబంధించి 1910లో లండన్‌లో అరెస్టయిన వి.డి. సావర్కర్ ఫ్రాన్స్‌లోని మార్సెయిల్స్ ఓడరేవు వద్ద సముద్రంలోకి దూకి తప్పించుకోవడానికి ప్రయత్నించారు.", "సావర్కర్‌కు అండమాన్ సెల్యులార్ జైలులో 50 సంవత్సరాల (రెండు యావజ్జీవ శిక్షలు) కఠిన కారాగార శిక్ష విధించబడింది."],
+                2,
+                "All three statements (1, 2, and 3) are historically accurate.",
+                "మదన్ లాల్ ధింగ్రా మరియు వి.డి. సావర్కర్‌లకు సంబంధించి పై మూడు ప్రకటనలూ (1, 2 మరియు 3) పూర్తిగా సరైనవి."],
+            [6, '2STD',
+                ["In 1931, Chandra Shekhar Azad met Jawaharlal Nehru at Anand Bhawan in Allahabad to seek Congress intervention in commuting the death sentences of Bhagat Singh, Sukhdev, and Rajguru.", "Shortly thereafter, on 27 February 1931, Azad was surrounded by police at Alfred Park in Allahabad and shot himself with his last bullet."],
+                ["1931లో భగత్ సింగ్, సుఖ్‌దేవ్ మరియు రాజ్‌గురుల మరణశిక్షలను తగ్గించే విషయంలో కాంగ్రెస్ జోక్యం కోరుతూ చంద్రశేఖర్ ఆజాద్ అలహాబాద్‌లోని ఆనంద్ భవన్‌లో జవహర్‌లాల్ నెహ్రూను కలిశారు.", "ఆ తర్వాత కొద్దికాలానికే 1931 ఫిబ్రవరి 27న అలహాబాద్ ఆల్ఫ్రెడ్ పార్క్‌లో పోలీసులచే చుట్టుముట్టబడిన ఆజాద్ తన చివరి తూటాతో ఆత్మార్పణ చేసుకున్నారు."],
+                2,
+                "Both statements 1 and 2 are correct: Alfred Park in Prayagraj (Allahabad) is now named Chandrashekhar Azad Park.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: ప్రయాగ్‌రాజ్ (అలహాబాద్) లోని ఆల్ఫ్రెడ్ పార్క్ ఇప్పుడు చంద్రశేఖర్ ఆజాద్ పార్క్‌గా పిలువబడుతోంది."],
+            [6, '2STD',
+                ["The Hindustan Socialist Republican Association (HSRA) carried out a bomb blast under Viceroy Lord Irwin's special train near Delhi in December 1929.", "Mahatma Gandhi praised the HSRA revolutionaries for this train bombing in his article 'The Cult of the Bomb'."],
+                ["డిసెంబర్ 1929లో ఢిల్లీ సమీపంలో వైస్రాయ్ లార్డ్ ఇర్విన్ ప్రత్యేక రైలు కింద HSRA విప్లవకారులు బాంబు పేలుడు జరిపారు.", "మహాత్మా గాంధీ 'ది కల్ట్ ఆఫ్ ది బాంబ్' అనే వ్యాసంలో ఈ రైలు బాంబు దాడి చేసిన HSRA విప్లవకారులను ప్రశంసించారు."],
+                0,
+                "Statement 1 is correct (Lord Irwin escaped unhurt). Statement 2 is incorrect: In 'The Cult of the Bomb', Gandhi criticized revolutionary violence, to which Bhagwati Charan Vohra replied with 'The Philosophy of the Bomb'.",
+                "ప్రకటన 1 సరైనది (లార్డ్ ఇర్విన్ సురక్షితంగా బయటపడ్డారు). ప్రకటన 2 తప్పు: గాంధీజీ 'ది కల్ట్ ఆఫ్ ది బాంబ్' వ్యాసంలో విప్లవ హింసను విమర్శించగా, భగవతీ చరణ్ వోహ్రా 'ది ఫిలాసఫీ ఆఫ్ ది బాంబ్'తో సమాధానమిచ్చారు."],
+
+            // ================= CHAPTER 07: Simon Commission, Nehru Report & Poona Pact (1927–32) =================
+            [7, '3STD',
+                ["Under the Government of India Act 1919, a statutory commission was due to be appointed after ten years (1929) to review constitutional progress.", "The Conservative Government in Britain appointed the Simon Commission two years ahead of schedule in November 1927 fearing defeat by the Labour Party in upcoming British elections.", "The exclusion of Indians from the Simon Commission was defended by Lord Birkenhead on the ground that Indians were too divided to agree on a constitutional scheme."],
+                ["1919 భారత ప్రభుత్వ చట్టం ప్రకారం రాజ్యాంగ ప్రగతిని సమీక్షించడానికి పదేళ్ల తర్వాత (1929) ఒక చట్టబద్ధమైన కమిషన్ నియమించబడాల్సి ఉంది.", "రాబోయే బ్రిటిష్ ఎన్నికలలో లేబర్ పార్టీ చేతిలో ఓడిపోతామనే భయంతో బ్రిటన్‌లోని కన్జర్వేటివ్ ప్రభుత్వం రెండేళ్ల ముందే నవంబర్ 1927లో సైమన్ కమిషన్‌ను నియమించింది.", "భారతీయుల మధ్య ఐక్యత లేనందున వారు ఏకాభిప్రాయ రాజ్యాంగాన్ని రూపొందించలేరని లార్డ్ బిర్కెన్‌హెడ్ సైమన్ కమిషన్‌లో భారతీయుల మినహాయింపును సమర్థించారు."],
+                3,
+                "All three statements (1, 2, and 3) accurately explain why the Simon Commission was appointed in November 1927 and boycotted across India.",
+                "నవంబర్ 1927లో సైమన్ కమిషన్ నియామకం మరియు దేశవ్యాప్త బహిష్కరణకు గల కారణాలను పై మూడు ప్రకటనలూ (1, 2 మరియు 3) ఖచ్చితంగా వివరిస్తున్నాయి."],
+            [7, '2STD',
+                ["The Nehru Report (1928) was the first major Indian effort to draft a comprehensive constitutional framework for India.", "It recommended a federal structure with residuary powers vested in the Provinces rather than the Centre."],
+                ["నెహ్రూ నివేదిక (1928) భారతదేశం కోసం సమగ్ర రాజ్యాంగ చట్రాన్ని రూపొందించడానికి భారతీయులు చేసిన మొదటి ప్రధాన ప్రయత్నం.", "ఇది అవశిష్ట అధికారాలను (residuary powers) కేంద్రానికి కాకుండా ప్రావిన్సులకు అప్పగించే సమాఖ్య నిర్మాణాన్ని సిఫార్సు చేసింది."],
+                0,
+                "Statement 1 is correct. Statement 2 is incorrect: The Nehru Report recommended a unitary/strong-centre structure with residuary powers vested in the Centre (which was one of the points Jinnah objected to in his 14 Points).",
+                "ప్రకటన 1 సరైనది. ప్రకటన 2 తప్పు: నెహ్రూ నివేదిక అవశిష్ట అధికారాలను కేంద్రం వద్దే ఉంచాలని సిఫార్సు చేసింది (దీనినే జిన్నా తన 14 సూత్రాలలో వ్యతిరేకించారు)."],
+            [7, '3ONLY',
+                ["The Nehru Report rejected separate communal electorates and proposed joint electorates with reservation of seats for Muslims only at the Centre and in provinces where they were in a minority.", "It demanded no reservation of seats for Muslims in Muslim-majority provinces like Punjab and Bengal.", "It recommended making Hindi the sole official language of India immediately."],
+                ["నెహ్రూ నివేదిక ప్రత్యేక మత నియోజకవర్గాలను తిరస్కరించి, కేంద్రంలో మరియు ముస్లింలు మైనారిటీగా ఉన్న ప్రావిన్సులలో మాత్రమే వారికి సీట్ల రిజర్వేషన్లతో ఉమ్మడి నియోజకవర్గాలను ప్రతిపాదించింది.", "పంజాబ్ మరియు బెంగాల్ వంటి ముస్లిం మెజారిటీ ప్రావిన్సులలో ముస్లింలకు సీట్ల రిజర్వేషన్ ఉండరాదని ఇది కోరింది.", "హిందీని తక్షణమే భారతదేశ ఏకైక అధికార భాషగా చేయాలని సిఫార్సు చేసింది."],
+                1,
+                "Statements 1 and 2 are correct (adult suffrage was expected to ensure Muslim majorities in Punjab & Bengal). Statement 3 is incorrect: It recommended Hindustani (written in Devanagari or Urdu script) while retaining English for a period. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: దేవనాగరి లేదా ఉర్దూ లిపిలో రాసే హిందుస్థానీని ప్రతిపాదించింది. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [7, '2STD',
+                ["In his Fourteen Points (March 1929), Muhammad Ali Jinnah demanded a federal constitution with residuary powers vested in the provinces.", "He also demanded that Muslim representation in the Central Legislature should not be less than one-third (1/3rd) and Sind should be separated from the Bombay Presidency."],
+                ["మార్చి 1929 నాటి తన పద్నాలుగు సూత్రాలలో మహ్మద్ అలీ జిన్నా అవశిష్ట అధికారాలు ప్రావిన్సుల వద్ద ఉండే సమాఖ్య రాజ్యాంగాన్ని డిమాండ్ చేశారు.", "కేంద్ర శాసనసభలో ముస్లిం ప్రాతినిధ్యం మూడింట ఒక వంతు (1/3) కంటే తక్కువ ఉండరాదని మరియు బొంబాయి ప్రెసిడెన్సీ నుండి సింధ్‌ను వేరు చేయాలని కూడా ఆయన కోరారు."],
+                2,
+                "Both statements 1 and 2 are correct: Jinnah's 14 Points became the ideological charter of the Muslim League until 1940.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: జిన్నా 14 సూత్రాలు 1940 వరకు ముస్లిం లీగ్ రాజకీయ డిమాండ్లకు ఆధారంగా నిలిచాయి."],
+            [7, '3ALT',
+                ["At the 1929 Lahore Session of the INC, Jawaharlal Nehru declared in his presidential address that 'we have now an open conspiracy to free this country from foreign rule'.", "The Lahore Congress decided to boycott the First Round Table Conference in London.", "At the Lahore Session, the Congress expelled all members who supported socialism."],
+                ["1929 లాహోర్ కాంగ్రెస్ సమావేశంలో జవహర్‌లాల్ నెహ్రూ తన అధ్యక్షోపన్యాసంలో 'విదేశీ పాలన నుండి ఈ దేశాన్ని విముక్తి చేయడానికి మనకు ఇప్పుడు బహిరంగ కుట్ర ఉంది' అని ప్రకటించారు.", "లండన్‌లో జరిగే మొదటి రౌండ్ టేబుల్ సమావేశాన్ని బహిష్కరించాలని లాహోర్ కాంగ్రెస్ నిర్ణయించింది.", "లాహోర్ సమావేశంలో సోషలిజాన్ని సమర్థించిన సభ్యులందరినీ కాంగ్రెస్ నుండి బహిష్కరించారు."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: Jawaharlal Nehru himself openly declared in his 1929 Lahore address, 'I must frankly confess that I am a socialist and a republican'.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: జవహర్‌లాల్ నెహ్రూ స్వయంగా తన లాహోర్ ప్రసంగంలో 'నేను సోషలిస్టును మరియు రిపబ్లికన్‌ను' అని ప్రకటించారు."],
+            [7, '2STD',
+                ["The Simon Commission Report published in May 1930 made no mention of Dominion Status for India.", "It recommended that the British Army should be retained in India for an indefinite period and that the Governor-General should have full powers to appoint cabinet members."],
+                ["మే 1930లో ప్రచురించబడిన సైమన్ కమిషన్ నివేదికలో భారతదేశానికి డొమినియన్ హోదా గురించి ఎటువంటి ప్రస్తావన లేదు.", "బ్రిటిష్ సైన్యాన్ని భారతదేశంలో నిరవధిక కాలం ఉంచాలని మరియు క్యాబినెట్ సభ్యులను నియమించే పూర్తి అధికారాలు గవర్నర్ జనరల్‌కు ఉండాలని ఇది సిఫార్సు చేసింది."],
+                2,
+                "Both statements 1 and 2 are correct: Even Indian Liberals and Moderates rejected the reactionary Simon Commission Report.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: సైమన్ కమిషన్ నివేదికలో డొమినియన్ హోదా ప్రస్తావన లేకపోవడంతో భారతీయ ఉదారవాదులు సైతం దీనిని తిరస్కరించారు."],
+            [7, '2STD',
+                ["In the Communal Award (August 1932), British PM Ramsay MacDonald declared the Depressed Classes to be a 'minority' entitled to separate electorates like Muslims and Sikhs.", "Mahatma Gandhi opposed separate electorates for Depressed Classes because he feared it would permanently divide Hindu society and perpetuate untouchability."],
+                ["ఆగస్టు 1932 కమ్యూనల్ అవార్డులో బ్రిటిష్ ప్రధాని రామ్సే మెక్‌డొనాల్డ్ అణగారిన వర్గాలను ముస్లింలు, సిక్కుల మాదిరిగానే ప్రత్యేక నియోజకవర్గాలకు అర్హులైన 'మైనారిటీ'గా ప్రకటించారు.", "అణగారిన వర్గాలకు ప్రత్యేక నియోజకవర్గాలు ఇస్తే హిందూ సమాజం శాశ్వతంగా విడిపోయి అస్పృశ్యత స్థిరపడుతుందనే ఆందోళనతో మహాత్మా గాంధీ దానిని వ్యతిరేకించారు."],
+                2,
+                "Both statements 1 and 2 are correct: Gandhi insisted that untouchability must be eradicated root and branch within a united Hindu fold.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: ప్రత్యేక నియోజకవర్గాల వల్ల అస్పృశ్యత శాశ్వతమవుతుందని భావించి గాంధీజీ ఆమరణ నిరాహార దీక్ష చేపట్టారు."],
+            [7, '3ONLY',
+                ["Under the Poona Pact (1932), the system of separate electorates for the Depressed Classes was replaced by joint electorates with reserved seats.", "In the primary election for each reserved seat, only Depressed Class voters elected a panel of four candidates, from whom the general electorate later chose the final representative.", "The Poona Pact reduced the number of seats for Depressed Classes in provincial legislatures compared to the Communal Award."],
+                ["1932 పూనా ఒప్పందం ప్రకారం అణగారిన వర్గాలకు ప్రత్యేక నియోజకవర్గాల స్థానంలో రిజర్వ్‌డ్ స్థానాలతో కూడిన ఉమ్మడి నియోజకవర్గాలు ఏర్పడ్డాయి.", "ప్రతి రిజర్వ్‌డ్ స్థానానికి జరిగే ప్రాథమిక ఎన్నికలో అణగారిన వర్గాల ఓటర్లు మాత్రమే నలుగురు అభ్యర్థుల ప్యానెల్‌ను ఎన్నుకుంటారు, ఆ తర్వాత సాధారణ ఓటర్లు తుది ప్రతినిధిని ఎన్నుకుంటారు.", "కమ్యూనల్ అవార్డుతో పోలిస్తే పూనా ఒప్పందం ప్రాంతీయ శాసనసభలలో అణగారిన వర్గాల స్థానాల సంఖ్యను తగ్గించింది."],
+                1,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: The Poona Pact more than doubled their provincial seats from 71 (Communal Award) to 147. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: పూనా ఒప్పందం ప్రాంతీయ శాసనసభలలో అణగారిన వర్గాల స్థానాలను 71 నుండి 147కు పెంచింది. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [7, '2STD',
+                ["The Poona Pact also stipulated that an adequate sum of money from educational grants in every province would be earmarked for providing educational facilities to the Depressed Classes.", "It prohibited disqualifying any person from election to local bodies or appointment to public services on the ground of birth in the Depressed Classes."],
+                ["ప్రతి ప్రావిన్స్‌లో విద్యా గ్రాంట్ల నుండి అణగారిన వర్గాలకు విద్యా సౌకర్యాలు కల్పించడానికి తగిన మొత్తాన్ని కేటాయించాలని పూనా ఒప్పందం పేర్కొంది.", "అణగారిన వర్గాలలో జన్మించారనే కారణంతో స్థానిక సంస్థల ఎన్నికలకు లేదా ప్రభుత్వ ఉద్యోగాలకు ఎవరినీ అనర్హులుగా ప్రకటించరాదని ఇది నిషేధించింది."],
+                2,
+                "Both statements 1 and 2 are correct clauses of the historic Poona Pact signed on 24 September 1932.",
+                "1932 సెప్టెంబర్ 24న సంతకం చేయబడిన చారిత్రాత్మక పూనా ఒప్పందంలోని ఈ రెండు నిబంధనలూ (1 మరియు 2) సరైనవే."],
+            [7, '2STD',
+                ["The Anti-Simon Commission agitation in 1928 played a major role in radicalizing Indian youth and paving the way for the Civil Disobedience Movement.", "Youth leagues and student organizations mushroomed across India during 1928–29 under the influence of Jawaharlal Nehru and Subhas Chandra Bose."],
+                ["1928 నాటి సైమన్ కమిషన్ వ్యతిరేక ఆందోళన భారతీయ యువతలో విప్లవ భావాలను పెంపొందించి శాసనోల్లంఘన ఉద్యమానికి మార్గం సుగమం చేసింది.", "జవహర్‌లాల్ నెహ్రూ మరియు సుభాష్ చంద్రబోస్ ప్రభావంతో 1928–29 కాలంలో భారతదేశం అంతటా యువజన సంఘాలు మరియు విద్యార్థి సంస్థలు వెలిశాయి."],
+                2,
+                "Both statements 1 and 2 are correct: The Simon boycott revived mass political momentum after the post-1922 lull.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: 1922 తర్వాత నిస్తేజంగా ఉన్న రాజకీయ వాతావరణానికి సైమన్ కమిషన్ బహిష్కరణ కొత్త ఊపునిచ్చింది."],
+            [7, '3STD',
+                ["In November 1929, Indian national leaders issued the 'Delhi Manifesto' putting forward conditions for attending the Round Table Conference.", "The Delhi Manifesto demanded that the purpose of the Round Table Conference should not be to determine when Dominion Status would be reached, but to formulate a constitution for its implementation.", "Viceroy Lord Irwin accepted all the demands of the Delhi Manifesto in December 1929."],
+                ["నవంబర్ 1929లో భారతీయ జాతీయ నాయకులు రౌండ్ టేబుల్ సమావేశానికి హాజరు కావడానికి షరతులతో కూడిన 'ఢిల్లీ మేనిఫెస్టో'ను విడుదల చేశారు.", "డొమినియన్ హోదా ఎప్పుడు ఇవ్వాలో నిర్ణయించడానికి కాకుండా, దానిని అమలు చేయడానికి రాజ్యాంగాన్ని రూపొందించడమే రౌండ్ టేబుల్ సమావేశ లక్ష్యం కావాలని ఢిల్లీ మేనిఫెస్టో డిమాండ్ చేసింది.", "డిసెంబర్ 1929లో వైస్రాయ్ లార్డ్ ఇర్విన్ ఢిల్లీ మేనిఫెస్టో డిమాండ్లన్నింటినీ అంగీకరించారు."],
+                0,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: On 23 December 1929, Lord Irwin told Gandhi and Motilal Nehru that he could not promise Dominion Status, prompting Congress to pass the Purna Swaraj resolution at Lahore.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: 1929 డిసెంబర్ 23న లార్డ్ ఇర్విన్ డొమినియన్ హోదా హామీ ఇవ్వలేనని చెప్పడంతో కాంగ్రెస్ లాహోర్‌లో పూర్ణ స్వరాజ్ తీర్మానం చేసింది."],
+            [7, '2STD',
+                ["At the 1927 Madras Session of the INC, Jawaharlal Nehru successfully moved a snap resolution declaring Complete Independence (Purna Swaraj) as the goal of the Congress.", "However, Mahatma Gandhi criticized the 1927 Madras independence resolution as having been 'hastily conceived and thoughtlessly passed'."],
+                ["1927 మద్రాసు కాంగ్రెస్ సమావేశంలో జవహర్‌లాల్ నెహ్రూ సంపూర్ణ స్వాతంత్ర్యం (పూర్ణ స్వరాజ్) కాంగ్రెస్ లక్ష్యమని ప్రకటిస్తూ ఆకస్మిక తీర్మానాన్ని ప్రవేశపెట్టి ఆమోదింపజేశారు.", "అయితే మహాత్మా గాంధీ 1927 మద్రాసు స్వాతంత్ర్య తీర్మానాన్ని 'తొందరపాటుతో ఆలోచన లేకుండా ఆమోదించబడింది' అని విమర్శించారు."],
+                2,
+                "Both statements 1 and 2 are correct: Gandhi felt the country was not yet prepared for an immediate clash without building consensus around the Nehru Report first.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: ముందుగా నెహ్రూ నివేదికపై ఏకాభిప్రాయం సాధించకుండా తొందరపాటు తీర్మానం చేశారని గాంధీజీ భావించారు."],
+            [7, '3ONLY',
+                ["The Nehru Report (1928) proposed universal adult suffrage for all men and women aged 21 and above.", "It recommended complete dissociation of the State from religion (secularism).", "It recommended retention of the separate communal electorates introduced by the 1909 Act."],
+                ["నెహ్రూ నివేదిక (1928) 21 ఏళ్లు మరియు ఆ పైబడిన స్త్రీ, పురుషులందరికీ సార్వత్రిక వయోజన ఓటు హక్కును ప్రతిపాదించింది.", "రాజ్యాన్ని మతం నుండి పూర్తిగా వేరు చేయాలని (లౌకికవాదం) సిఫార్సు చేసింది.", "1909 చట్టం ద్వారా ప్రవేశపెట్టబడిన ప్రత్యేక మత నియోజకవర్గాలను కొనసాగించాలని సిఫార్సు చేసింది."],
+                1,
+                "Statements 1 and 2 are correct. Statement 3 is incorrect: The Nehru Report abolished separate electorates in favor of joint electorates. Only two statements are correct.",
+                "ప్రకటనలు 1 మరియు 2 సరైనవి. ప్రకటన 3 తప్పు: నెహ్రూ నివేదిక ప్రత్యేక మత నియోజకవర్గాలను రద్దు చేసి ఉమ్మడి నియోజకవర్గాలను ప్రతిపాదించింది. కాబట్టి కేవలం రెండు ప్రకటనలు మాత్రమే సరైనవి."],
+            [7, '2STD',
+                ["During 1933–34, Mahatma Gandhi undertook an intensive countrywide 'Harijan Tour' covering over 20,000 km to campaign against untouchability.", "He urged caste Hindus to open temples, wells, and public roads to Harijans and collected funds for the Harijan Sevak Sangh."],
+                ["1933–34 మధ్య మహాత్మా గాంధీ అస్పృశ్యతకు వ్యతిరేకంగా ప్రచారం చేయడానికి 20,000 కి.మీ.లకు పైగా దేశవ్యాప్తంగా విస్తృత 'హరిజన యాత్ర' చేపట్టారు.", "దేవాలయాలు, బావులు మరియు ప్రజా రహదారులను హరిజనులకు తెరవాలని సవర్ణ హిందువులను కోరుతూ హరిజన సేవక్ సంఘ్ కోసం నిధులు సేకరించారు."],
+                2,
+                "Both statements 1 and 2 are correct: Gandhi faced black-flag demonstrations from orthodox Sanatanists during this tour but persisted in his anti-untouchability crusade.",
+                "ప్రకటనలు 1 మరియు 2 రెండూ సరైనవి: ఈ యాత్రలో సనాతనవాదుల నుండి నల్లజెండాల నిరసనలు ఎదురైనా గాంధీజీ అస్పృశ్యతా నిర్మూలన పోరాటాన్ని కొనసాగించారు."],
+            [7, '2STD',
+                ["The Simon Commission Report eventually served as the basis for the White Paper (1933) and the Government of India Act 1935.", "All three Round Table Conferences in London were boycotted by the Indian National Congress."],
+                ["సైమన్ కమిషన్ నివేదిక చివరకు 1933 శ్వేతపత్రం (White Paper) మరియు 1935 భారత ప్రభుత్వ చట్టానికి ఆధారమైంది.", "లండన్‌లో జరిగిన మూడు రౌండ్ టేబుల్ సమావేశాలను భారత జాతీయ కాంగ్రెస్ బహిష్కరించింది."],
+                0,
+                "Statement 1 is correct. Statement 2 is incorrect: Congress boycotted the 1st and 3rd Round Table Conferences, but participated in the 2nd Round Table Conference (1931) following the Gandhi-Irwin Pact.",
+                "ప్రకటన 1 సరైనది. ప్రకటన 2 తప్పు: కాంగ్రెస్ 1వ మరియు 3వ రౌండ్ టేబుల్ సమావేశాలను మాత్రమే బహిష్కరించింది, 1931 రెండవ రౌండ్ టేబుల్ సమావేశంలో గాంధీజీ పాల్గొన్నారు."]
+        ];
+
+        // Transform compact array into structured question objects
+        const ALL_QUESTIONS = RAW_STATEMENTS.map((item, idx) => {
+            const optPack = OPT_SETS[item[1]];
+            const count = item[2].length;
+            const patternLabel = item[1] === '3ONLY'
+                ? '3-Statement (Only One/Two/All)'
+                : (count === 3 ? '3-Statement Analytical' : '2-Statement Analytical');
+            return {
+                id: idx + 1,
+                chapterId: item[0],
+                patternLabel: patternLabel,
+                stmtsEn: item[2],
+                stmtsTe: item[3],
+                askEn: optPack.askEn,
+                askTe: optPack.askTe,
+                optsEn: optPack.en,
+                optsTe: optPack.te,
+                ans: item[4],
+                expEn: item[5],
+                expTe: item[6]
+            };
+        });
+
+        // ==================== APP STATE ====================
+        let langMode = 'both'; // 'both' | 'en' | 'te'
+        let currentTestConfig = null;
+        let testQuestions = [];
+        let userAnswers = [];
+        let questionStates = [];
+        let currentQIndex = 0;
+        let timerInterval = null;
+        let secondsRemaining = 0;
+        let totalTimeAllocated = 0;
+        let isUpscMarking = true;
+
+        // ==================== LANGUAGE SWITCHER ====================
+        function setLanguageMode(mode) {
+            langMode = mode;
+            ['both', 'en', 'te'].forEach(m => {
+                const btn = document.getElementById(`lang-btn-${m}`);
+                if (m === mode) {
+                    btn.className = "px-2.5 py-1.5 rounded-md font-semibold transition bg-amber-500 text-slate-950" + (m === 'te' ? " telugu-text" : "");
+                } else {
+                    btn.className = "px-2.5 py-1.5 rounded-md font-semibold transition text-slate-300 hover:text-white" + (m === 'te' ? " telugu-text" : "");
+                }
+            });
+
+            if (!document.getElementById('cbt-view').classList.contains('hidden')) {
+                renderCurrentQuestion();
+            } else if (!document.getElementById('results-view').classList.contains('hidden')) {
+                const activeFilter = document.querySelector('[id^="filter-"].bg-indigo-900')?.id.replace('filter-', '') || 'all';
+                filterSolutions(activeFilter);
+            }
+        }
+
+        // ==================== TEST START & NAVIGATION ====================
+        function startChapterTest(chapterId) {
+            const ch = CHAPTERS.find(c => c.id === chapterId);
+            const qs = ALL_QUESTIONS.filter(q => q.chapterId === chapterId);
+            initTest({
+                mode: 'chapter',
+                chapterId: chapterId,
+                title: `Chapter ${ch.num}: ${ch.titleEn}`,
+                durationSec: 25 * 60
+            }, qs);
+        }
+
+        function startFullGrandTest() {
+            initTest({
+                mode: 'grand',
+                chapterId: null,
+                title: 'Part 1 Grand Statement-Based Test — Chapters 01 to 07 (105 MCQs)',
+                durationSec: 120 * 60
+            }, [...ALL_QUESTIONS]);
+        }
+
+        function retakeCurrentTest() {
+            if (!currentTestConfig) return;
+            if (currentTestConfig.mode === 'chapter') {
+                startChapterTest(currentTestConfig.chapterId);
+            } else {
+                startFullGrandTest();
+            }
+        }
+
+        function initTest(config, questions) {
+            isUpscMarking = document.getElementById('marking-scheme-select').value === 'upsc';
+            currentTestConfig = config;
+            testQuestions = questions;
+            userAnswers = new Array(questions.length).fill(null);
+            questionStates = new Array(questions.length).fill('not-visited');
+            currentQIndex = 0;
+            questionStates[0] = 'not-answered';
+
+            document.getElementById('test-badge').textContent = config.mode === 'grand' ? 'Part 1 Grand CBT (105 MCQs)' : 'Statement CBT (15 MCQs)';
+            document.getElementById('test-title').textContent = config.title;
+            document.getElementById('marking-label').textContent = isUpscMarking ? '+2.00 / -0.66' : '+1.00 / 0.00';
+
+            const secBox = document.getElementById('section-selector-box');
+            const secSelect = document.getElementById('section-jump-select');
+            if (config.mode === 'grand') {
+                secBox.classList.remove('hidden');
+                secSelect.innerHTML = CHAPTERS.map((ch, idx) =>
+                    `<option value="${idx * 15}">Ch ${ch.num}: ${ch.titleEn} (Q.${idx * 15 + 1}–${(idx + 1) * 15})</option>`
+                ).join('');
+            } else {
+                secBox.classList.add('hidden');
+            }
+
+            document.getElementById('dashboard-view').classList.add('hidden');
+            document.getElementById('results-view').classList.add('hidden');
+            document.getElementById('cbt-view').classList.remove('hidden');
+            document.getElementById('home-btn').classList.remove('hidden');
+            document.getElementById('home-btn').classList.add('inline-flex');
+
+            clearInterval(timerInterval);
+            totalTimeAllocated = config.durationSec;
+            secondsRemaining = config.durationSec;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                secondsRemaining--;
+                updateTimerDisplay();
+                if (secondsRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    finalizeTest();
+                }
+            }, 1000);
+
+            renderPalette();
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function jumpToChapterSection(startIdx) {
+            jumpToQuestion(parseInt(startIdx, 10));
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(secondsRemaining / 60);
+            const secs = secondsRemaining % 60;
+            const display = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const el = document.getElementById('timer-display');
+            el.textContent = display;
+            if (secondsRemaining <= 60) {
+                el.classList.add('text-rose-400');
+                el.classList.remove('text-amber-400');
+            } else {
+                el.classList.add('text-amber-400');
+                el.classList.remove('text-rose-400');
+            }
+        }
+
+        function renderCurrentQuestion() {
+            const q = testQuestions[currentQIndex];
+            const ch = CHAPTERS.find(c => c.id === q.chapterId);
+
+            document.getElementById('q-number-label').textContent = `Question ${currentQIndex + 1} of ${testQuestions.length}`;
+            document.getElementById('q-chapter-tag').textContent = `Ch ${ch.num}`;
+            document.getElementById('q-pattern-tag').textContent = q.patternLabel;
+
+            if (currentTestConfig.mode === 'grand') {
+                const secIdx = Math.floor(currentQIndex / 15) * 15;
+                document.getElementById('section-jump-select').value = String(secIdx);
+            }
+
+            // Status Pill
+            const st = questionStates[currentQIndex];
+            const pill = document.getElementById('q-status-pill');
+            const statusLabels = {
+                'not-visited': ['Not Visited', 'bg-slate-200 text-slate-700'],
+                'not-answered': ['Not Answered', 'bg-rose-100 text-rose-800'],
+                'answered': ['Answered', 'bg-emerald-100 text-emerald-800'],
+                'marked': ['Marked for Review', 'bg-purple-100 text-purple-800'],
+                'answered-marked': ['Answered & Marked', 'bg-purple-100 text-purple-900']
+            };
+            pill.textContent = statusLabels[st][0];
+            pill.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${statusLabels[st][1]}`;
+
+            // Opening Stem
+            const introEn = document.getElementById('q-intro-en');
+            const introTe = document.getElementById('q-intro-te');
+            introEn.textContent = "Consider the following statements:";
+            introTe.textContent = "కింది ప్రకటనలను పరిశీలించండి:";
+            introEn.classList.toggle('hidden', langMode === 'te');
+            introTe.classList.toggle('hidden', langMode === 'en');
+
+            // Numbered Statements Box
+            const stmtBox = document.getElementById('statements-box');
+            stmtBox.innerHTML = q.stmtsEn.map((stEn, idx) => {
+                const stTe = q.stmtsTe[idx];
+                const enHtml = langMode !== 'te' ? `<div class="text-sm sm:text-[15px] font-medium text-slate-900 leading-relaxed">${stEn}</div>` : '';
+                const teHtml = langMode !== 'en' ? `<div class="text-sm sm:text-[15px] font-medium text-indigo-950 telugu-text leading-relaxed">${stTe}</div>` : '';
+                return `
+                    <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-start gap-3 shadow-2xs">
+                        <span class="w-6 h-6 rounded-md bg-indigo-950 text-amber-400 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                            ${idx + 1}
+                        </span>
+                        <div class="space-y-1 flex-1">
+                            ${enHtml}
+                            ${teHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Closing Question Ask
+            const askEn = document.getElementById('q-ask-en');
+            const askTe = document.getElementById('q-ask-te');
+            askEn.textContent = q.askEn;
+            askTe.textContent = q.askTe;
+            askEn.classList.toggle('hidden', langMode === 'te');
+            askTe.classList.toggle('hidden', langMode === 'en');
+
+            // 4 Options
+            const optLetters = ['A', 'B', 'C', 'D'];
+            const selected = userAnswers[currentQIndex];
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = [0, 1, 2, 3].map(optIdx => {
+                const isSelected = selected === optIdx;
+                const borderClass = isSelected
+                    ? 'border-indigo-900 bg-indigo-50 ring-1 ring-indigo-900'
+                    : 'border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300';
+                const badgeClass = isSelected
+                    ? 'bg-indigo-900 text-white border-indigo-900'
+                    : 'bg-slate-100 text-slate-700 border-slate-300';
+
+                const enOpt = langMode !== 'te' ? `<span class="font-semibold text-slate-900">${q.optsEn[optIdx]}</span>` : '';
+                const teOpt = langMode !== 'en' ? `<span class="font-medium text-slate-700 telugu-text">${langMode === 'both' ? '  |  ' : ''}${q.optsTe[optIdx]}</span>` : '';
+
+                return `
+                    <button type="button" onclick="selectOption(${optIdx})" class="w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3.5 ${borderClass}">
+                        <span class="w-7 h-7 rounded-lg border font-bold text-xs flex items-center justify-center shrink-0 ${badgeClass}">
+                            ${optLetters[optIdx]}
+                        </span>
+                        <div class="text-xs sm:text-sm flex-1">
+                            ${enOpt}${teOpt}
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('btn-prev').disabled = currentQIndex === 0;
+            document.getElementById('btn-prev').classList.toggle('opacity-50', currentQIndex === 0);
+
+            updatePaletteCounts();
+            highlightActivePaletteButton();
+        }
+
+        function selectOption(optIdx) {
+            userAnswers[currentQIndex] = optIdx;
+            if (questionStates[currentQIndex] === 'marked' || questionStates[currentQIndex] === 'answered-marked') {
+                questionStates[currentQIndex] = 'answered-marked';
+            } else {
+                questionStates[currentQIndex] = 'answered';
+            }
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function clearResponse() {
+            userAnswers[currentQIndex] = null;
+            if (questionStates[currentQIndex] === 'answered-marked') {
+                questionStates[currentQIndex] = 'marked';
+            } else {
+                questionStates[currentQIndex] = 'not-answered';
+            }
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function saveAndNext() {
+            if (userAnswers[currentQIndex] !== null) {
+                questionStates[currentQIndex] = 'answered';
+            } else {
+                questionStates[currentQIndex] = 'not-answered';
+            }
+            goToNextOrStay();
+        }
+
+        function markForReviewAndNext() {
+            if (userAnswers[currentQIndex] !== null) {
+                questionStates[currentQIndex] = 'answered-marked';
+            } else {
+                questionStates[currentQIndex] = 'marked';
+            }
+            goToNextOrStay();
+        }
+
+        function goToNextOrStay() {
+            if (currentQIndex < testQuestions.length - 1) {
+                jumpToQuestion(currentQIndex + 1);
+            } else {
+                renderPalette();
+                renderCurrentQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQIndex > 0) {
+                jumpToQuestion(currentQIndex - 1);
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            currentQIndex = idx;
+            if (questionStates[idx] === 'not-visited') {
+                questionStates[idx] = 'not-answered';
+            }
+            renderPalette();
+            renderCurrentQuestion();
+        }
+
+        function renderPalette() {
+            const grid = document.getElementById('palette-grid');
+            grid.innerHTML = testQuestions.map((_, idx) => {
+                const st = questionStates[idx];
+                const activeClass = idx === currentQIndex ? 'active-q-ring' : '';
+                return `
+                    <button type="button" onclick="jumpToQuestion(${idx})" class="h-9 w-full font-bold text-xs flex items-center justify-center transition status-${st} ${activeClass}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+            updatePaletteCounts();
+        }
+
+        function highlightActivePaletteButton() {
+            const buttons = document.getElementById('palette-grid').children;
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.toggle('active-q-ring', i === currentQIndex);
+            }
+        }
+
+        function updatePaletteCounts() {
+            let answered = 0, notAnswered = 0, notVisited = 0, marked = 0, answeredMarked = 0;
+            questionStates.forEach(st => {
+                if (st === 'answered') answered++;
+                else if (st === 'not-answered') notAnswered++;
+                else if (st === 'not-visited') notVisited++;
+                else if (st === 'marked') marked++;
+                else if (st === 'answered-marked') answeredMarked++;
+            });
+            document.getElementById('count-answered').textContent = answered;
+            document.getElementById('count-not-answered').textContent = notAnswered;
+            document.getElementById('count-not-visited').textContent = notVisited;
+            document.getElementById('count-marked').textContent = marked;
+            document.getElementById('count-answered-marked').textContent = answeredMarked;
+        }
+
+        // ==================== SUBMIT & RESULTS ====================
+        function openSubmitModal() {
+            const totalAnswered = userAnswers.filter(a => a !== null).length;
+            const totalUnanswered = testQuestions.length - totalAnswered;
+            const totalMarked = questionStates.filter(s => s === 'marked' || s === 'answered-marked').length;
+
+            document.getElementById('modal-answered').textContent = totalAnswered;
+            document.getElementById('modal-unanswered').textContent = totalUnanswered;
+            document.getElementById('modal-marked').textContent = totalMarked;
+
+            const modal = document.getElementById('submit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSubmitModal() {
+            const modal = document.getElementById('submit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function finalizeTest() {
+            closeSubmitModal();
+            clearInterval(timerInterval);
+
+            const timeSpentSec = Math.max(1, totalTimeAllocated - secondsRemaining);
+            const mins = Math.floor(timeSpentSec / 60);
+            const secs = timeSpentSec % 60;
+
+            let correct = 0, wrong = 0, unattempted = 0;
+            const chapterStats = {};
+
+            testQuestions.forEach((q, idx) => {
+                if (!chapterStats[q.chapterId]) {
+                    chapterStats[q.chapterId] = { correct: 0, wrong: 0, unattempted: 0, total: 0 };
+                }
+                chapterStats[q.chapterId].total++;
+
+                const ans = userAnswers[idx];
+                if (ans === null) {
+                    unattempted++;
+                    chapterStats[q.chapterId].unattempted++;
+                } else if (ans === q.ans) {
+                    correct++;
+                    chapterStats[q.chapterId].correct++;
+                } else {
+                    wrong++;
+                    chapterStats[q.chapterId].wrong++;
+                }
+            });
+
+            const posMark = isUpscMarking ? 2 : 1;
+            const negMark = isUpscMarking ? (2 / 3) : 0;
+            const rawScore = (correct * posMark) - (wrong * negMark);
+            const maxScore = testQuestions.length * posMark;
+            const attempted = correct + wrong;
+            const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+            document.getElementById('result-test-title').textContent = currentTestConfig.title;
+            document.getElementById('res-score').textContent = `${rawScore.toFixed(2)} / ${maxScore}`;
+            document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-unattempted').textContent = unattempted;
+            document.getElementById('res-time').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            const breakdownBox = document.getElementById('chapter-breakdown-container');
+            if (currentTestConfig.mode === 'grand') {
+                breakdownBox.classList.remove('hidden');
+                const tbody = document.getElementById('chapter-breakdown-body');
+                tbody.innerHTML = CHAPTERS.map(ch => {
+                    const st = chapterStats[ch.id] || { correct: 0, wrong: 0, unattempted: 0, total: 0 };
+                    const chScore = (st.correct * posMark) - (st.wrong * negMark);
+                    return `
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-3 font-medium text-slate-900">
+                                <span class="font-bold text-indigo-900 mr-1">${ch.num}.</span> ${ch.titleEn}
+                                <div class="text-xs text-slate-500 telugu-text">${ch.titleTe}</div>
+                            </td>
+                            <td class="p-3 text-center font-bold text-emerald-700">${st.correct}</td>
+                            <td class="p-3 text-center font-bold text-rose-700">${st.wrong}</td>
+                            <td class="p-3 text-center text-slate-600">${st.unattempted}</td>
+                            <td class="p-3 text-right font-extrabold text-indigo-950">${chScore.toFixed(2)} / ${st.total * posMark}</td>
+                        </tr>
+                    `;
+                }).join('');
+            } else {
+                breakdownBox.classList.add('hidden');
+            }
+
+            document.getElementById('cbt-view').classList.add('hidden');
+            document.getElementById('results-view').classList.remove('hidden');
+            filterSolutions('all');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterSolutions(filterType) {
+            ['all', 'correct', 'wrong', 'unattempted'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (f === filterType) {
+                    btn.className = "px-3 py-1.5 rounded-lg bg-indigo-900 text-white";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg text-slate-700 hover:bg-white";
+                }
+            });
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('solutions-list');
+
+            const filteredItems = testQuestions.map((q, idx) => {
+                const userAns = userAnswers[idx];
+                let status = 'unattempted';
+                if (userAns !== null) {
+                    status = userAns === q.ans ? 'correct' : 'wrong';
+                }
+                return { q, idx, userAns, status };
+            }).filter(item => filterType === 'all' || item.status === filterType);
+
+            if (filteredItems.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm">No questions found under "${filterType}" filter.</div>`;
+                return;
+            }
+
+            container.innerHTML = filteredItems.map(({ q, idx, userAns, status }) => {
+                const ch = CHAPTERS.find(c => c.id === q.chapterId);
+                const posLabel = isUpscMarking ? '+2' : '+1';
+                const negLabel = isUpscMarking ? '-0.66' : '0';
+                const statusBadge = {
+                    'correct': `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">✓ Correct (${posLabel})</span>`,
+                    'wrong': `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">✗ Incorrect (${negLabel})</span>`,
+                    'unattempted': '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">• Unattempted (0)</span>'
+                }[status];
+
+                // Statements list in review
+                const stmtsHtml = q.stmtsEn.map((stEn, sIdx) => {
+                    const stTe = q.stmtsTe[sIdx];
+                    const eHtml = langMode !== 'te' ? `<div class="text-slate-900 font-medium">${stEn}</div>` : '';
+                    const tHtml = langMode !== 'en' ? `<div class="text-indigo-950 telugu-text">${stTe}</div>` : '';
+                    return `
+                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex items-start gap-2.5 text-xs sm:text-sm">
+                            <span class="w-5 h-5 rounded bg-indigo-900 text-amber-300 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">${sIdx + 1}</span>
+                            <div class="space-y-0.5 flex-1">${eHtml}${tHtml}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                // 4 Options
+                const optsHtml = [0, 1, 2, 3].map(optIdx => {
+                    const isCorrectOpt = optIdx === q.ans;
+                    const isUserWrongOpt = userAns === optIdx && userAns !== q.ans;
+
+                    let cardStyle = 'border-slate-200 bg-slate-50 text-slate-700';
+                    let tag = '';
+                    if (isCorrectOpt) {
+                        cardStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold';
+                        tag = '<span class="text-[11px] font-bold text-emerald-700 ml-auto">✓ Correct</span>';
+                    } else if (isUserWrongOpt) {
+                        cardStyle = 'border-rose-400 bg-rose-50 text-rose-950 font-bold';
+                        tag = '<span class="text-[11px] font-bold text-rose-700 ml-auto">✗ Your Choice</span>';
+                    }
+
+                    const oEn = langMode !== 'te' ? `<span>${q.optsEn[optIdx]}</span>` : '';
+                    const oTe = langMode !== 'en' ? `<span class="telugu-text text-slate-600">${langMode === 'both' ? ' | ' : ''}${q.optsTe[optIdx]}</span>` : '';
+
+                    return `
+                        <div class="p-2.5 rounded-lg border text-xs flex flex-wrap items-center gap-2 ${cardStyle}">
+                            <span class="w-5 h-5 rounded bg-white border border-slate-300 font-bold text-[11px] flex items-center justify-center shrink-0">${letters[optIdx]}</span>
+                            <div class="flex-1">${oEn}${oTe}</div>
+                            ${tag}
+                        </div>
+                    `;
+                }).join('');
+
+                const expEnHtml = langMode !== 'te' ? `<p class="text-xs sm:text-sm text-slate-800 leading-relaxed"><strong>Statement-by-Statement Analysis (EN):</strong> ${q.expEn}</p>` : '';
+                const expTeHtml = langMode !== 'en' ? `<p class="text-xs sm:text-sm text-indigo-950 telugu-text leading-relaxed"><strong>ప్రతి ప్రకటన విశ్లేషణ (తెలుగు):</strong> ${q.expTe}</p>` : '';
+
+                return `
+                    <div class="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3.5 bg-white shadow-2xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                            <div class="flex items-center gap-2">
+                                <span class="font-extrabold text-indigo-950 text-sm">Q.${idx + 1}</span>
+                                <span class="text-xs text-slate-500 font-medium">Chapter ${ch.num}: ${ch.titleEn}</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">${q.patternLabel}</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <div class="space-y-2">
+                            ${stmtsHtml}
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${optsHtml}
+                        </div>
+
+                        <div class="bg-amber-50/90 border border-amber-200 rounded-xl p-3.5 space-y-1.5">
+                            ${expEnHtml}
+                            ${expTeHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function returnToDashboard() {
+            clearInterval(timerInterval);
+            document.getElementById('cbt-view').classList.add('hidden');
+            document.getElementById('results-view').classList.add('hidden');
+            document.getElementById('dashboard-view').classList.remove('hidden');
+            document.getElementById('home-btn').classList.add('hidden');
+            document.getElementById('home-btn').classList.remove('inline-flex');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

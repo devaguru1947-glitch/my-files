@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahul Quant Workshop — Time, Speed & Distance CBT</title>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      startup: {
+        pageReady: () => {
+          return MathJax.startup.defaultPageReady().catch(err => console.warn(err));
+        }
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --green: #16a34a;
+      --red: #dc2626;
+      --purple: #7c3aed;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    header h1 { font-size: 1.15rem; font-weight: 700; }
+    header .sub { font-size: 0.85rem; opacity: 0.85; }
+    .timer-box {
+      background: rgba(255,255,255,0.15);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lang-toggle {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+    }
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+    .q-text-te {
+      font-size: 1.05rem;
+      color: #1e293b;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .q-text-en {
+      font-size: 1.05rem;
+      color: #0f172a;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--primary-light); }
+    .option-btn.selected { border-color: var(--accent); background: #dbeafe; font-weight: 600; }
+    .option-btn.correct { border-color: var(--green); background: #dcfce7; color: #14532d; font-weight: 600; }
+    .option-btn.wrong { border-color: var(--red); background: #fee2e2; color: #7f1d1d; }
+    .opt-letter {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .selected .opt-letter { background: var(--accent); color: #fff; }
+    .correct .opt-letter { background: var(--green); color: #fff; }
+    .wrong .opt-letter { background: var(--red); color: #fff; }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .btn {
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-review { background: #f3e8ff; color: var(--purple); border-color: #d8b4fe; }
+    .btn-submit { background: var(--green); color: #fff; border-color: var(--green); width: 100%; margin-top: 16px; padding: 11px; }
+    .btn-submit:hover:not(:disabled) { background: #15803d; }
+    .btn-submit:disabled { opacity: 0.7; cursor: default; }
+    .btn-retake { background: var(--primary); color: #fff; border-color: var(--primary); width: 100%; margin-top: 8px; padding: 10px; display: none; }
+
+    .palette-title { font-weight: 700; margin-bottom: 10px; font-size: 0.95rem; }
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+      color: var(--muted);
+    }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .p-btn {
+      padding: 7px 0;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .p-btn.active { outline: 2px solid var(--text); }
+    .p-btn.answered { background: var(--green); color: #fff; border-color: var(--green); }
+    .p-btn.marked { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .p-btn.visited { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .p-btn.rev-wrong { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .result-box {
+      display: none;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .result-stats {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-weight: 700;
+    }
+    .review-list {
+      margin-top: 14px;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .review-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .review-item:hover { background: #f8fafc; }
+    .tag-ok { color: var(--green); font-weight: 700; }
+    .tag-bad { color: var(--red); font-weight: 700; }
+    .tag-skip { color: var(--muted); font-weight: 700; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Rahul Quant Workshop — Time, Speed &amp; Distance CBT</h1>
+    <div class="sub">12 Concepts • 60 Bilingual MCQs (Telugu &amp; English)</div>
+  </div>
+  <div class="timer-box">
+    <span id="timer">60:00</span>
+    <button type="button" class="lang-toggle" onclick="cycleLang()" id="langBtn">Lang: Bilingual</button>
+  </div>
+</header>
+
+<div class="container">
+  <div>
+    <div id="resultBox" class="result-box">
+      <h2 style="font-size:1.1rem; color:var(--primary);">Test Submitted — Performance Summary</h2>
+      <div class="result-stats" id="resultStats"></div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+
+    <div class="card">
+      <div class="q-meta">
+        <span id="qNumber">Question 1 of 60</span>
+        <span class="badge" id="qConcept">Concept 1: Speed Time Relation</span>
+      </div>
+
+      <div id="qTe" class="q-text-te"></div>
+      <div id="qEn" class="q-text-en"></div>
+
+      <div class="options" id="optionsBox"></div>
+
+      <div class="controls">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="prevQ()">← Previous</button>
+          <button type="button" class="btn" onclick="clearResp()">Clear</button>
+          <button type="button" class="btn btn-review" onclick="toggleReview()">Mark for Review</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="nextQ()">Save &amp; Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="palette-title">Question Palette (1–60)</div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--green)"></i> Answered</span>
+      <span><i class="dot" style="background:#fee2e2; border:1px solid #fca5a5"></i> Not Answered</span>
+      <span><i class="dot" style="background:var(--purple)"></i> Marked</span>
+      <span><i class="dot" style="background:#f8fafc; border:1px solid var(--border)"></i> Not Visited</span>
+    </div>
+    <div class="palette-grid" id="paletteGrid"></div>
+    <button type="button" class="btn btn-submit" id="submitBtn" onclick="submitTest()">Submit CBT Test</button>
+    <button type="button" class="btn btn-retake" id="retakeBtn" onclick="retakeTest()">Retake Test</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  { c: "Concept 1: Speed Time Relation", te: "ఒక కారు 6 గంటలలో 432 కి.మీ ప్రయాణిస్తుంది. అదే వేగంతో 25 సెకన్లలో అది ఎంత దూరం (మీటర్లలో) ప్రయాణిస్తుంది?", en: "A car travels 432 km in 6 hours. How much distance (in meters) will it cover in 25 seconds at the same speed?", opts: ["450 m", "550 m", "500 m", "600 m"], ans: 2 },
+  { c: "Concept 1: Speed Time Relation", te: "A మరియు B లు ఒకే దూరాన్ని వరుసగా 12 కి.మీ/గం మరియు 15 కి.మీ/గం వేగంతో నడుస్తారు. A కి B కంటే 24 నిమిషాలు ఎక్కువ సమయం పడితే, ఆ దూరం ఎంత?", en: "Two persons A and B walk the same distance at speeds of $12\\text{ km/hr}$ and $15\\text{ km/hr}$ respectively. If A takes 24 minutes more than B, find the distance.", opts: ["24 km", "18 km", "30 km", "36 km"], ans: 0 },
+  { c: "Concept 1: Speed Time Relation", te: "మూడు కార్ల వేగాల నిష్పత్తి 2 : 3 : 4. అవి ఒకే దూరాన్ని ప్రయాణించడానికి పట్టే సమయాల నిష్పత్తి ఎంత?", en: "The ratio of speeds of three cars is 2 : 3 : 4. What is the ratio of the times taken by them to travel the same distance?", opts: ["4 : 3 : 2", "3 : 4 : 6", "2 : 3 : 4", "6 : 4 : 3"], ans: 3 },
+  { c: "Concept 1: Speed Time Relation", te: "ఒక వ్యక్తి తన సాధారణ వేగంలో 5/7 వంతు వేగంతో నడవడం వల్ల ఆఫీసుకు 16 నిమిషాలు ఆలస్యంగా చేరుకుంటాడు. అతని సాధారణ సమయం ఎంత?", en: "Walking at $5/7$ of his usual speed, a man reaches his office 16 minutes late. What is his usual time to cover the distance?", opts: ["35 minutes", "40 minutes", "45 minutes", "50 minutes"], ans: 1 },
+  { c: "Concept 1: Speed Time Relation", te: "ఒక సైక్లిస్ట్ 24 కి.మీ/గం వేగంతో ఒక దూరాన్ని 45 నిమిషాల్లో పూర్తి చేస్తాడు. అదే దూరాన్ని 36 నిమిషాల్లో పూర్తి చేయడానికి అతని వేగం ఎంత ఉండాలి?", en: "A cyclist covers a distance in 45 minutes at $24\\text{ km/hr}$. At what speed must he ride to cover the same distance in 36 minutes?", opts: ["$28\\text{ km/hr}$", "$32\\text{ km/hr}$", "$30\\text{ km/hr}$", "$36\\text{ km/hr}$"], ans: 2 },
+
+  { c: "Concept 2: Accident Based Concept", te: "ఒక రైలు 100 కి.మీ ప్రయాణించిన తర్వాత ప్రమాదానికి గురై తన అసలు వేగంలో 3/4 వేగంతో వెళ్లడం వల్ల 45 నిమిషాలు ఆలస్యమైంది. ప్రమాదం మరో 60 కి.మీ తర్వాత జరిగి ఉంటే 30 నిమిషాలు మాత్రమే ఆలస్యమయ్యేది. రైలు అసలు వేగం ఎంత?", en: "A train meets with an accident after travelling 100 km and then moves at $3/4$ of its original speed, arriving 45 minutes late. Had the accident occurred 60 km further on, it would have been only 30 minutes late. Find the original speed of the train.", opts: ["$60\\text{ km/hr}$", "$75\\text{ km/hr}$", "$100\\text{ km/hr}$", "$80\\text{ km/hr}$"], ans: 3 },
+  { c: "Concept 2: Accident Based Concept", te: "పై మొదటి ప్రమాద ప్రశ్నలో రైలు ప్రయాణించాల్సిన మొత్తం దూరం ఎంత?", en: "In the first accident question above (where 15 min delay $= 60\\text{ km}$ and 45 min delay occurs after $100\\text{ km}$), find the total distance of the journey.", opts: ["280 km", "240 km", "300 km", "320 km"], ans: 0 },
+  { c: "Concept 2: Accident Based Concept", te: "50 కి.మీ ప్రయాణించిన తర్వాత ఒక రైలు ప్రమాదానికి గురై 4/5 వేగంతో వెళ్లడం వల్ల 35 నిమిషాలు ఆలస్యమైంది. ప్రమాదం 24 కి.మీ తర్వాత జరిగి ఉంటే 25 నిమిషాలు ఆలస్యమయ్యేది. అసలు వేగం ఎంత?", en: "After travelling 50 km, a train meets with an accident and proceeds at $4/5$ of its former speed, arriving 35 minutes late. Had the accident occurred 24 km further, it would have reached 25 minutes late. Find the original speed.", opts: ["$32\\text{ km/hr}$", "$40\\text{ km/hr}$", "$36\\text{ km/hr}$", "$45\\text{ km/hr}$"], ans: 2 },
+  { c: "Concept 2: Accident Based Concept", te: "ఒక బస్సు A నుండి బయలుదేరి 80 కి.మీ తర్వాత మరమ్మతుకు గురై 2/3 వేగంతో వెళ్లడం వల్ల B కి 1 గంట ఆలస్యంగా చేరింది. మరో 40 కి.మీ తర్వాత మరమ్మతు జరిగి ఉంటే 40 నిమిషాలు ఆలస్యమయ్యేది. AB మధ్య దూరం ఎంత?", en: "A bus leaves station A, and after 80 km suffers a breakdown, reducing its speed to $2/3$ of normal speed and reaching B 1 hour late. Had the breakdown happened 40 km further, it would have been 40 minutes late. Find the distance AB.", opts: ["180 km", "200 km", "220 km", "240 km"], ans: 1 },
+  { c: "Concept 2: Accident Based Concept", te: "ఒక రైలు P నుండి బయలుదేరి 1 గంట తర్వాత ప్రమాదానికి గురై 30 నిమిషాలు ఆగి, ఆపై 3/5 వేగంతో వెళ్లి 2 గంటలు ఆలస్యమైంది. ప్రమాదం 90 కి.మీ తర్వాత జరిగి ఉంటే 1 గం. 30 ని. ఆలస్యమయ్యేది. అసలు వేగం ఎంత?", en: "A train starts from P towards Q. After 1 hour, it meets with an accident, waits for 30 minutes, and then proceeds at $3/5$ of its original speed, arriving 2 hours late. Had the accident happened 90 km further, it would have arrived 1 hour 30 minutes late. Find the original speed.", opts: ["$100\\text{ km/hr}$", "$140\\text{ km/hr}$", "$150\\text{ km/hr}$", "$120\\text{ km/hr}$"], ans: 3 },
+
+  { c: "Concept 3: Algebra Concept (Speed & Time)", te: "ఒక వ్యక్తి తన వేగాన్ని 10 కి.మీ/గం పెంచితే ఒక దూరాన్ని 1 గంట ముందుగా చేరుకుంటాడు. వేగాన్ని 10 కి.మీ/గం తగ్గిస్తే 1 గం. 30 ని. ఎక్కువ సమయం పడుతుంది. ఆ దూరం ఎంత?", en: "If a man increases his speed by $10\\text{ km/hr}$, he covers a certain distance 1 hour earlier. If he reduces his speed by $10\\text{ km/hr}$, he takes 1 hour 30 minutes more. Find the distance.", opts: ["300 km", "250 km", "350 km", "400 km"], ans: 0 },
+  { c: "Concept 3: Algebra Concept (Speed & Time)", te: "ఒక కారు 3 కి.మీ/గం వేగంగా వెళితే 40 నిమిషాలు తక్కువ, 2 కి.మీ/గం నెమ్మదిగా వెళితే 40 నిమిషాలు ఎక్కువ సమయం పడుతుంది. కారు అసలు వేగం ఎంత?", en: "A car would have taken 40 minutes less if it had moved $3\\text{ km/hr}$ faster, and 40 minutes more if it had moved $2\\text{ km/hr}$ slower. Find the original speed of the car.", opts: ["$10\\text{ km/hr}$", "$15\\text{ km/hr}$", "$12\\text{ km/hr}$", "$18\\text{ km/hr}$"], ans: 2 },
+  { c: "Concept 3: Algebra Concept (Speed & Time)", te: "ఒక రైలు 360 కి.మీ దూరాన్ని స్థిర వేగంతో ప్రయాణిస్తుంది. వేగం 12 కి.మీ/గం ఎక్కువగా ఉంటే 1 గంట తక్కువ సమయం పట్టేది. రైలు అసలు వేగం ఎంత?", en: "A train covers a distance of 360 km at a uniform speed. Had the speed been $12\\text{ km/hr}$ more, it would have taken 1 hour less. Find the original speed of the train.", opts: ["$48\\text{ km/hr}$", "$60\\text{ km/hr}$", "$72\\text{ km/hr}$", "$80\\text{ km/hr}$"], ans: 1 },
+  { c: "Concept 3: Algebra Concept (Speed & Time)", te: "A మరియు B లు ఒకే సమయంలో X నుండి Y కి (240 కి.మీ) బయలుదేరాయి. A, B కంటే 10 కి.మీ/గం వేగంగా వెళ్లి Y కి చేరి వెనక్కి తిరిగి Y నుండి 40 కి.మీ దూరంలో B ని కలిసింది. B వేగం ఎంత?", en: "Two cars A and B start at the same time from X to Y (distance 240 km). A travels $10\\text{ km/hr}$ faster than B, reaches Y, turns back and meets B at 40 km from Y. Find the speed of B.", opts: ["$20\\text{ km/hr}$", "$30\\text{ km/hr}$", "$35\\text{ km/hr}$", "$25\\text{ km/hr}$"], ans: 3 },
+  { c: "Concept 3: Algebra Concept (Speed & Time)", te: "ఒక వ్యక్తి 2 కి.మీ/గం వేగంగా నడిస్తే 1 గంట ఆదా అవుతుంది; 1 కి.మీ/గం నెమ్మదిగా నడిస్తే 1 గంట అదనంగా పడుతుంది. అతను నడిచిన దూరం ఎంత?", en: "If a person walks $2\\text{ km/hr}$ faster, he saves 1 hour; if he walks $1\\text{ km/hr}$ slower, he takes 1 hour extra. Find the distance covered by him.", opts: ["12 km", "10 km", "15 km", "16 km"], ans: 0 },
+
+  { c: "Concept 4: Aeroplane Concept", te: "ఒక విమానం నిర్ణీత సమయం కంటే 30 నిమిషాలు ఆలస్యంగా బయలుదేరి, 1500 కి.మీ దూరంలో ఉన్న గమ్యస్థానానికి సమయానికి చేరుకోవడానికి తన సాధారణ వేగాన్ని 250 కి.మీ/గం పెంచింది. దాని సాధారణ వేగం ఎంత?", en: "An aeroplane left 30 minutes later than its scheduled time and in order to reach its destination 1500 km away in time, it had to increase its speed by $250\\text{ km/hr}$ from its usual speed. Find its usual speed.", opts: ["$700\\text{ km/hr}$", "$800\\text{ km/hr}$", "$750\\text{ km/hr}$", "$850\\text{ km/hr}$"], ans: 2 },
+  { c: "Concept 4: Aeroplane Concept", te: "ప్రతికూల వాతావరణం వల్ల 600 కి.మీ ప్రయాణంలో ఒక విమానం వేగాన్ని 200 కి.మీ/గం తగ్గించడంతో ప్రయాణ సమయం 30 నిమిషాలు పెరిగింది. విమానం యొక్క నిర్ణీత ప్రయాణ సమయం ఎంత?", en: "Due to bad weather, an aircraft reduced its speed by $200\\text{ km/hr}$ on a 600 km flight, increasing the flight duration by 30 minutes. Find the scheduled duration of the flight.", opts: ["0.5 hour", "1.5 hours", "2 hours", "1 hour"], ans: 3 },
+  { c: "Concept 4: Aeroplane Concept", te: "2800 కి.మీ ప్రయాణించాల్సిన విమానం 1 గంట ఆలస్యంగా బయలుదేరింది. సమయానికి చేరుకోవడానికి పైలట్ వేగాన్ని 140 కి.మీ/గం పెంచాడు. విమానం యొక్క పెంచిన వేగం ఎంత?", en: "A flight of 2800 km was delayed by 1 hour at takeoff. To arrive on schedule, the pilot increased speed by $140\\text{ km/hr}$. Find the increased speed of the aeroplane.", opts: ["$560\\text{ km/hr}$", "$700\\text{ km/hr}$", "$840\\text{ km/hr}$", "$900\\text{ km/hr}$"], ans: 1 },
+  { c: "Concept 4: Aeroplane Concept", te: "ఒక విమానం చతురస్రాకార మైదానం యొక్క నాలుగు భుజాల వెంబడి వరుసగా 200, 400, 600 మరియు 800 కి.మీ/గం వేగాలతో ఎగురుతుంది. విమానం సగటు వేగం ఎంత?", en: "An aeroplane flies along the four sides of a square field at speeds of 200, 400, 600, and $800\\text{ km/hr}$ respectively. Find the average speed of the plane around the field.", opts: ["$384\\text{ km/hr}$", "$350\\text{ km/hr}$", "$400\\text{ km/hr}$", "$420\\text{ km/hr}$"], ans: 0 },
+  { c: "Concept 4: Aeroplane Concept", te: "40 నిమిషాలు ఆలస్యమైన ఒక జెట్ విమానం తన వేగాన్ని 400 కి.మీ/గం పెంచి 1600 కి.మీ దూరాన్ని సమయానికి చేరుకుంది. దాని అసలు వేగం ఎంత?", en: "A jet delayed by 40 minutes covers a 1600 km route on time by raising its speed by $400\\text{ km/hr}$. Find its original speed.", opts: ["$750\\text{ km/hr}$", "$850\\text{ km/hr}$", "$800\\text{ km/hr}$", "$900\\text{ km/hr}$"], ans: 2 },
+
+  { c: "Concept 5: Fuel Consumption Concept", te: "ఒక ఇంజిన్ యొక్క ఇంధన వినియోగం (లీటర్లు/గం) దాని వేగ వర్గానికి అనులోమానుపాతంలో ఉంటుంది. 40 కి.మీ/గం వద్ద 48 లీటర్లు/గం ఖర్చవుతుంది. ఇతర ఖర్చులు రూ.300/గం మరియు ఇంధనం లీటరు రూ.25 అయితే, 500 కి.మీ ప్రయాణానికి అత్యంత లాభదాయకమైన వేగం ఎంత?", en: "The fuel consumption ($\\text{litres/hr}$) of an engine is directly proportional to the square of its speed, and is $48\\text{ litres/hr}$ when speed is $40\\text{ km/hr}$. Other fixed expenses are Rs. $300/\\text{hr}$. If fuel costs Rs. 25/litre, find the most economical speed for a 500 km trip.", opts: ["$15\\text{ km/hr}$", "$25\\text{ km/hr}$", "$30\\text{ km/hr}$", "$20\\text{ km/hr}$"], ans: 3 },
+  { c: "Concept 5: Fuel Consumption Concept", te: "ఒక ఓడ బొగ్గు వినియోగం దాని వేగ ఘనానికి (cube) అనులోమానుపాతంలో ఉంటుంది. 10 కి.మీ/గం వద్ద గంటకు 2 టన్నులు కాలిస్తే, 15 కి.మీ/గం వేగంతో 300 కి.మీ ప్రయాణానికి ఎన్ని టన్నుల బొగ్గు ఖర్చవుతుంది?", en: "A ship consumes coal at a rate proportional to the cube of its speed. At $10\\text{ km/hr}$ it burns 2 tons/hr. How much coal will it burn for a 300 km voyage at $15\\text{ km/hr}$?", opts: ["120 tons", "135 tons", "150 tons", "165 tons"], ans: 1 },
+  { c: "Concept 5: Fuel Consumption Concept", te: "ఒక కారు 60 కి.మీ/గం వేగంతో ప్రతి 18 కి.మీ కి 1 లీటరు పెట్రోల్ వాడుతుంది, కానీ 90 కి.మీ/గం వేగంతో కి.మీ కి ఇంధన వినియోగం 20% పెరుగుతుంది. 90 కి.మీ/గం వేగంతో 540 కి.మీ ప్రయాణించడానికి ఎంత పెట్రోల్ అవసరం?", en: "A car consumes 1 litre of petrol every 18 km when driven at $60\\text{ km/hr}$, but consumption per km increases by 20% when driven at $90\\text{ km/hr}$. How much petrol is needed to travel 540 km at $90\\text{ km/hr}$?", opts: ["36 litres", "30 litres", "40 litres", "45 litres"], ans: 0 },
+  { c: "Concept 5: Fuel Consumption Concept", te: "ఒక ఇంజిన్ 50 కి.మీ/గం వేగంతో గంటకు 20 లీటర్ల డీజిల్ వాడుతుంది. గంటకు వినియోగం వేగ వర్గానికి అనులోమానుపాతంలో ఉంటే, 25 కి.మీ/గం వద్ద 400 కి.మీ ప్రయాణానికి పట్టే డీజిల్ ఎంత?", en: "An engine uses 20 litres of diesel per hour at $50\\text{ km/hr}$. If consumption per hour varies as the square of speed, find the total diesel required for a 400 km journey at $25\\text{ km/hr}$.", opts: ["60 litres", "100 litres", "80 litres", "120 litres"], ans: 2 },
+  { c: "Concept 5: Fuel Consumption Concept", te: "ఒక ట్రక్కు నిర్వహణ ఖర్చు గంటకు రూ. $(16 + S^2/100)$. ఇక్కడ S అనేది కి.మీ/గం లో వేగం. 600 కి.మీ ప్రయాణానికి మొత్తం ఖర్చు తక్కువగా ఉండే వేగం ఎంత?", en: "Running cost of a truck is Rs. $(16 + S^2/100)$ per hour, where S is speed in $\\text{km/hr}$. Find the speed that minimizes total cost for a 600 km trip.", opts: ["$30\\text{ km/hr}$", "$50\\text{ km/hr}$", "$60\\text{ km/hr}$", "$40\\text{ km/hr}$"], ans: 3 },
+
+  { c: "Concept 6: Meeting Point (Without Speed)", te: "A మరియు B అనే రెండు రైళ్లు X మరియు Y ల నుండి ఒకేసారి ఎదురెదురుగా బయలుదేరాయి. అవి కలుసుకున్న తర్వాత గమ్యస్థానాలకు చేరడానికి వరుసగా 4 గంటలు మరియు 9 గంటలు తీసుకున్నాయి. A వేగం 54 కి.మీ/గం అయితే, B వేగం ఎంత?", en: "Two trains A and B start simultaneously from X and Y towards each other. After passing each other, they take 4 hours and 9 hours respectively to reach Y and X. If A's speed is $54\\text{ km/hr}$, find B's speed.", opts: ["$32\\text{ km/hr}$", "$36\\text{ km/hr}$", "$40\\text{ km/hr}$", "$45\\text{ km/hr}$"], ans: 1 },
+  { c: "Concept 6: Meeting Point (Without Speed)", te: "A మరియు B లు ఒకే సమయంలో P నుండి Q కి, Q నుండి P కి నడవడం ప్రారంభించారు. మార్గమధ్యంలో కలుసుకున్న తర్వాత A కి 3 గం. 20 ని., B కి 4 గం. 48 ని. సమయం పట్టింది. వారి వేగాల నిష్పత్తి ఎంత?", en: "A and B start walking at the same time from P to Q and Q to P respectively. After meeting on the way, A takes 3 hours 20 minutes and B takes 4 hours 48 minutes to complete their journeys. Find the ratio of speeds of A and B.", opts: ["6 : 5", "5 : 6", "4 : 5", "5 : 4"], ans: 0 },
+  { c: "Concept 6: Meeting Point (Without Speed)", te: "ఇద్దరు సైక్లిస్టులు M మరియు N పట్టణాల నుండి ఒకేసారి ఎదురెదురుగా బయలుదేరారు. కలుసుకున్న తర్వాత గమ్యస్థానాలకు చేరడానికి వరుసగా 16 నిమిషాలు మరియు 25 నిమిషాలు తీసుకున్నారు. బయలుదేరిన ఎంత సమయానికి వారు కలుసుకున్నారు?", en: "Two cyclists start simultaneously from town M and town N towards each other. After crossing each other, they take 16 minutes and 25 minutes respectively to reach their destinations. After how many minutes from the start did they meet?", opts: ["18 minutes", "22 minutes", "20 minutes", "24 minutes"], ans: 2 },
+  { c: "Concept 6: Meeting Point (Without Speed)", te: "X మరియు Y లు ఉదయం 8:00 గంటలకు A మరియు B ల నుండి ఎదురెదురుగా బయలుదేరారు. కలుసుకున్న తర్వాత X కి 5 గం. 24 ని., Y కి 2 గం. 24 ని. పట్టింది. వారు ఏ సమయానికి కలుసుకున్నారు?", en: "X and Y start from A and B towards B and A at 8:00 AM. After meeting each other, X takes 5 hours 24 minutes and Y takes 2 hours 24 minutes to reach their respective ends. At what time did they meet?", opts: ["11:24 AM", "11:48 AM", "12:00 PM", "11:36 AM"], ans: 3 },
+  { c: "Concept 6: Meeting Point (Without Speed)", te: "405 కి.మీ దూరంలో ఉన్న రెండు స్టేషన్ల నుండి P మరియు Q రైళ్లు ఒకేసారి బయలుదేరాయి. కలుసుకున్న తర్వాత P కి 6 గం. 15 ని., Q కి 4 గంటలు పట్టింది. రైలు P వేగం ఎంత?", en: "Train P and Train Q start simultaneously from two stations 405 km apart. After meeting, P takes 6 hours 15 minutes to reach Q's station while Q takes 4 hours to reach P's station. Find the speed of Train P.", opts: ["$32\\text{ km/hr}$", "$36\\text{ km/hr}$", "$40\\text{ km/hr}$", "$45\\text{ km/hr}$"], ans: 1 },
+
+  { c: "Concept 7: Average Speed", te: "ఒక వ్యక్తి P నుండి Q కి 40 కి.మీ/గం వేగంతో వెళ్లి, Q నుండి P కి 60 కి.మీ/గం వేగంతో తిరిగి వచ్చాడు. మొత్తం ప్రయాణంలో అతని సగటు వేగం ఎంత?", en: "A man drives from P to Q at $40\\text{ km/hr}$ and returns from Q to P at $60\\text{ km/hr}$. What is his average speed for the entire round trip?", opts: ["$48\\text{ km/hr}$", "$45\\text{ km/hr}$", "$50\\text{ km/hr}$", "$52\\text{ km/hr}$"], ans: 0 },
+  { c: "Concept 7: Average Speed", te: "ఒక వాహనదారుడు మూడు సమాన దూరాలను వరుసగా 15 కి.మీ/గం, 20 కి.మీ/గం మరియు 30 కి.మీ/గం వేగాలతో ప్రయాణించాడు. మొత్తం ప్రయాణంలో సగటు వేగం ఎంత?", en: "A motorist covers three equal distances at speeds of $15\\text{ km/hr}$, $20\\text{ km/hr}$, and $30\\text{ km/hr}$ respectively. Find his average speed for the whole journey.", opts: ["$18\\text{ km/hr}$", "$22\\text{ km/hr}$", "$20\\text{ km/hr}$", "$24\\text{ km/hr}$"], ans: 2 },
+  { c: "Concept 7: Average Speed", te: "ఒక రైలు మొదటి 120 కి.మీ 40 కి.మీ/గం వేగంతో, తర్వాత 150 కి.మీ 50 కి.మీ/గం వేగంతో, చివరి 180 కి.మీ 60 కి.మీ/గం వేగంతో ప్రయాణిస్తుంది. సగటు వేగం ఎంత?", en: "A train travels 120 km at $40\\text{ km/hr}$, the next 150 km at $50\\text{ km/hr}$, and the final 180 km at $60\\text{ km/hr}$. Find the average speed of the train.", opts: ["$48\\text{ km/hr}$", "$52\\text{ km/hr}$", "$54\\text{ km/hr}$", "$50\\text{ km/hr}$"], ans: 3 },
+  { c: "Concept 7: Average Speed", te: "ఒక వ్యక్తి మొత్తం ప్రయాణంలో 1/3 వంతు 25 కి.మీ/గం వేగంతో, 1/4 వంతు 30 కి.మీ/గం వేగంతో, మిగిలిన భాగాన్ని 50 కి.మీ/గం వేగంతో పూర్తి చేస్తాడు. సగటు వేగం ఎంత?", en: "A person covers $1/3$ of a journey at $25\\text{ km/hr}$, $1/4$ at $30\\text{ km/hr}$, and the rest at $50\\text{ km/hr}$. Find his average speed for the whole journey.", opts: ["$30\\text{ km/hr}$", "$33\\frac{1}{3}\\text{ km/hr}$", "$35\\text{ km/hr}$", "$37\\frac{1}{2}\\text{ km/hr}$"], ans: 1 },
+  { c: "Concept 7: Average Speed", te: "ఆగకుండా వెళితే ఒక బస్సు వేగం 54 కి.మీ/గం, మధ్యలో ఆగుతూ వెళితే 45 కి.మీ/గం. ఆ బస్సు గంటకు ఎన్ని నిమిషాలు ఆగుతుంది?", en: "Excluding stoppages, the speed of a bus is $54\\text{ km/hr}$ and including stoppages, it is $45\\text{ km/hr}$. For how many minutes does the bus stop per hour?", opts: ["10 minutes/hr", "8 minutes/hr", "12 minutes/hr", "15 minutes/hr"], ans: 0 },
+
+  { c: "Concept 8: Change in Time According to Speed", te: "ఒక విద్యార్థి 4 కి.మీ/గం వేగంతో నడిస్తే పాఠశాలకు 10 నిమిషాలు ఆలస్యంగా చేరుకుంటాడు. మరుసటి రోజు 5 కి.మీ/గం వేగంతో నడిచి 5 నిమిషాలు ముందుగా చేరుకున్నాడు. పాఠశాల దూరం ఎంత?", en: "Walking at $4\\text{ km/hr}$ a student reaches his school 10 minutes late. Next day he walks at $5\\text{ km/hr}$ and reaches 5 minutes early. Find the distance to his school.", opts: ["4 km", "6 km", "5 km", "8 km"], ans: 2 },
+  { c: "Concept 8: Change in Time According to Speed", te: "ఒక వ్యక్తి 12 కి.మీ/గం వేగంతో సైకిల్ తొక్కితే ఆఫీసుకు 15 నిమిషాలు ఆలస్యమవుతాడు. 16 కి.మీ/గం వేగంతో వెళ్లినా 3 నిమిషాలు ఆలస్యమవుతాడు. ఆఫీసు దూరం ఎంత?", en: "A man cycling at $12\\text{ km/hr}$ reaches his office 15 minutes late. Had he cycled at $16\\text{ km/hr}$, he would still be 3 minutes late. Find the distance to his office.", opts: ["8.4 km", "10.8 km", "12.0 km", "9.6 km"], ans: 3 },
+  { c: "Concept 8: Change in Time According to Speed", te: "ఒక రైలు 45 కి.మీ/గం వేగంతో వెళితే 12 నిమిషాలు ఆలస్యంగా, 60 కి.మీ/గం వేగంతో వెళితే 8 నిమిషాలు ముందుగా చేరుకుంటుంది. ప్రయాణానికి పట్టే ఖచ్చితమైన నిర్ణీత సమయం ఎంత?", en: "If a train runs at $45\\text{ km/hr}$, it reaches its destination late by 12 minutes; if it runs at $60\\text{ km/hr}$ it reaches early by 8 minutes. What is the exact scheduled time for the journey?", opts: ["64 minutes", "68 minutes", "72 minutes", "76 minutes"], ans: 1 },
+  { c: "Concept 8: Change in Time According to Speed", te: "రవి 30 కి.మీ/గం వేగంతో డ్రైవ్ చేస్తే 20 నిమిషాలు ముందుగా, 24 కి.మీ/గం వేగంతో డ్రైవ్ చేస్తే 10 నిమిషాలు ముందుగా చేరుకుంటాడు. రవి ప్రయాణించిన దూరం ఎంత?", en: "Driving at $30\\text{ km/hr}$ Ravi reaches 20 minutes early; driving at $24\\text{ km/hr}$, he reaches 10 minutes early. Find the distance travelled by Ravi.", opts: ["20 km", "18 km", "24 km", "25 km"], ans: 0 },
+  { c: "Concept 8: Change in Time According to Speed", te: "ఒక బాలుడు 6 కి.మీ/గం వేగంతో పాఠశాలకు వెళ్లి 4 కి.మీ/గం వేగంతో తిరిగి వస్తాడు. మొత్తం ప్రయాణానికి 2 గం. 30 ని. పడితే, ఇల్లు మరియు పాఠశాల మధ్య దూరం ఎంత?", en: "A boy goes to school at $6\\text{ km/hr}$ and returns at $4\\text{ km/hr}$. If he takes 2 hours 30 minutes in all, find the distance between his home and school.", opts: ["5 km", "7.5 km", "6 km", "8 km"], ans: 2 },
+
+  { c: "Concept 9: Relative Speed (Same Direction)", te: "ఒక దొంగ మధ్యాహ్నం 2:30 గంటలకు కారు దొంగిలించి 60 కి.మీ/గం వేగంతో వెళ్లాడు. 3:00 గంటలకు విషయం తెలిసి యజమాని మరో కారులో 75 కి.మీ/గం వేగంతో వెంబడించాడు. యజమాని దొంగను ఏ సమయానికి పట్టుకుంటాడు?", en: "A thief steals a car at 2:30 PM and drives it at $60\\text{ km/hr}$. The theft is discovered at 3:00 PM and the owner sets off in another car at $75\\text{ km/hr}$. At what time will the owner overtake the thief?", opts: ["4:30 PM", "5:30 PM", "6:00 PM", "5:00 PM"], ans: 3 },
+  { c: "Concept 9: Relative Speed (Same Direction)", te: "ఒక పోలీసు 200 మీటర్ల దూరంలో ఉన్న దొంగను చూశాడు. ఇద్దరూ ఒకేసారి పరుగెత్తడం ప్రారంభించారు; దొంగ 10 కి.మీ/గం, పోలీసు 12 కి.మీ/గం వేగంతో పరుగెత్తుతున్నారు. దొంగ పట్టుబడే లోపు ఎంత దూరం పరుగెత్తుతాడు?", en: "A policeman spots a thief at a distance of 200 m. Both start running simultaneously; the thief runs at $10\\text{ km/hr}$ and the policeman at $12\\text{ km/hr}$. How far will the thief have run before being caught?", opts: ["800 m", "1,000 m (1 km)", "1,200 m", "1,500 m"], ans: 1 },
+  { c: "Concept 9: Relative Speed (Same Direction)", te: "140 మీ. మరియు 160 మీ. పొడవు గల రెండు రైళ్లు సమాంతర పట్టాలపై ఒకే దిశలో వరుసగా 60 కి.మీ/గం మరియు 42 కి.మీ/గం వేగంతో వెళ్తున్నాయి. వేగవంతమైన రైలు నెమ్మదైన రైలును దాటడానికి ఎంత సమయం పడుతుంది?", en: "Two trains 140 m and 160 m long run in the same direction on parallel tracks at $60\\text{ km/hr}$ and $42\\text{ km/hr}$ respectively. How long will the faster train take to completely pass the slower train?", opts: ["60 seconds", "50 seconds", "75 seconds", "90 seconds"], ans: 0 },
+  { c: "Concept 9: Relative Speed (Same Direction)", te: "రైలు A ఉదయం 6:00 గంటలకు హైదరాబాద్ నుండి 48 కి.మీ/గం వేగంతో, రైలు B ఉదయం 8:00 గంటలకు అదే దిశలో 64 కి.మీ/గం వేగంతో బయలుదేరాయి. హైదరాబాద్ నుండి ఎంత దూరంలో రైలు B, రైలు A ని కలుస్తుంది?", en: "Train A leaves Hyderabad at 6:00 AM at $48\\text{ km/hr}$ and Train B leaves Hyderabad in the same direction at 8:00 AM at $64\\text{ km/hr}$. At what distance from Hyderabad will Train B meet Train A?", opts: ["320 km", "400 km", "384 km", "432 km"], ans: 2 },
+  { c: "Concept 9: Relative Speed (Same Direction)", te: "54 కి.మీ/గం వేగంతో వెళ్తున్న ఒక రైలు అదే దిశలో 6 కి.మీ/గం వేగంతో నడుస్తున్న వ్యక్తిని 15 సెకన్లలో దాటుతుంది. రైలు పొడవు ఎంత?", en: "A train running at $54\\text{ km/hr}$ overtakes a man walking in the same direction at $6\\text{ km/hr}$ in 15 seconds. Find the length of the train.", opts: ["180 m", "220 m", "240 m", "200 m"], ans: 3 },
+
+  { c: "Concept 10: Relative Speed (Opposite Direction)", te: "A మరియు B స్టేషన్ల మధ్య దూరం 440 కి.మీ. ఒక రైలు ఉదయం 7:00 గంటలకు A నుండి 50 కి.మీ/గం వేగంతో మరొకటి ఉదయం 8:00 గంటలకు B నుండి 60 కి.మీ/గం వేగంతో ఎదురెదురుగా బయలుదేరాయి. అవి ఏ సమయానికి కలుసుకుంటాయి?", en: "Two stations A and B are 440 km apart. A train starts from A at 7:00 AM at $50\\text{ km/hr}$ and another starts from B at 8:00 AM at $60\\text{ km/hr}$ towards A. At what time will they meet?", opts: ["11:15 AM", "11:33 AM", "11:45 AM", "12:00 PM"], ans: 1 },
+  { c: "Concept 10: Relative Speed (Opposite Direction)", te: "150 మీ. మరియు 120 మీ. పొడవు గల రెండు రైళ్లు వ్యతిరేక దిశలలో వరుసగా 52 కి.మీ/గం మరియు 56 కి.మీ/గం వేగాలతో ప్రయాణిస్తున్నాయి. అవి ఒకదానినొకటి పూర్తిగా దాటడానికి ఎన్ని సెకన్లు పడుతుంది?", en: "Two trains 150 m and 120 m long are running in opposite directions at $52\\text{ km/hr}$ and $56\\text{ km/hr}$ respectively. In how many seconds will they cross each other completely?", opts: ["9 seconds", "8 seconds", "10 seconds", "12 seconds"], ans: 0 },
+  { c: "Concept 10: Relative Speed (Opposite Direction)", te: "P మరియు Q పట్టణాల మధ్య దూరం 360 కి.మీ. రెండు కార్లు P మరియు Q ల నుండి ఒకేసారి ఎదురెదురుగా బయలుదేరి 4 గంటల తర్వాత కలుసుకున్నాయి. ఒక కారు మరొక దానికంటే 10 కి.మీ/గం వేగంగా ఉంటే, వేగవంతమైన కారు వేగం ఎంత?", en: "Two towns P and Q are 360 km apart. Two cars start from P and Q simultaneously towards each other and meet after 4 hours. If one car is $10\\text{ km/hr}$ faster than the other, find the speed of the faster car.", opts: ["$40\\text{ km/hr}$", "$55\\text{ km/hr}$", "$50\\text{ km/hr}$", "$60\\text{ km/hr}$"], ans: 2 },
+  { c: "Concept 10: Relative Speed (Opposite Direction)", te: "72 కి.మీ/గం వేగంతో వెళ్తున్న 180 మీ. పొడవైన రైలు తనకు ఎదురుగా 9 కి.మీ/గం వేగంతో పరుగెత్తుతున్న వ్యక్తిని దాటడానికి పట్టే సమయం ఎంత?", en: "A train 180 m long running at $72\\text{ km/hr}$ crosses a man running towards it at $9\\text{ km/hr}$. Find the time taken by the train to cross the man.", opts: ["6 seconds", "9 seconds", "10 seconds", "8 seconds"], ans: 3 },
+  { c: "Concept 10: Relative Speed (Opposite Direction)", te: "42 కి.మీ దూరంలో ఉన్న రెండు ప్రదేశాల నుండి A మరియు B లు వరుసగా 4 కి.మీ/గం మరియు 3 కి.మీ/గం వేగాలతో ఎదురెదురుగా నడుస్తున్నారు. వారు కలుసుకునే వరకు ఒక కుక్క వారి మధ్య 10 కి.మీ/గం వేగంతో అటూ ఇటూ పరుగెత్తింది. కుక్క పరుగెత్తిన మొత్తం దూరం ఎంత?", en: "A and B walk towards each other from two places 42 km apart at $4\\text{ km/hr}$ and $3\\text{ km/hr}$ respectively. A dog runs back and forth between them at $10\\text{ km/hr}$ until they meet. Find the total distance run by the dog.", opts: ["50 km", "60 km", "70 km", "80 km"], ans: 1 },
+
+  { c: "Concept 11: Relative Speed (Forward & Backward)", te: "A మరియు B లు P నుండి Q వైపు ఒకేసారి నడవడం ప్రారంభించారు. A ముందుగా Q కి చేరి, వెనక్కి తిరిగి B ని కలుసుకున్నాడు. A వేగం B వేగానికి x రెట్లు అయితే, వారు కలిసే సమయానికి B నడిచిన PQ దూర భాగం ఎంత?", en: "A and B start walking simultaneously from P towards Q. A reaches Q, turns back and meets B. If A walks at $x$ times the speed of B, what fraction of the distance PQ has B travelled when they meet?", opts: ["$2/(x+1)$", "$1/(x+1)$", "$x/(x+1)$", "$(x-1)/(x+1)$"], ans: 0 },
+  { c: "Concept 11: Relative Speed (Forward & Backward)", te: "A మరియు B లు 60 కి.మీ దూరంలో ఉన్న P మరియు Q ల నుండి ఒకేసారి ఎదురెదురుగా వరుసగా 12 కి.మీ/గం మరియు 8 కి.మీ/గం వేగాలతో బయలుదేరారు. చివరలకు చేరి వెంటనే వెనక్కి తిరిగితే, P నుండి ఎంత దూరంలో వారు రెండవసారి కలుస్తారు?", en: "Two runners A and B start simultaneously from P and Q (60 km apart) towards each other at $12\\text{ km/hr}$ and $8\\text{ km/hr}$ respectively. After reaching the opposite ends, they immediately turn back. At what distance from P do they meet for the second time?", opts: ["10 km from P", "15 km from P", "12 km from P", "18 km from P"], ans: 2 },
+  { c: "Concept 11: Relative Speed (Forward & Backward)", te: "A మరియు B లు కలిసి X నుండి Y కి (90 కి.మీ) వరుసగా 20 కి.మీ/గం మరియు 10 కి.మీ/గం వేగాలతో బయలుదేరారు. A, Y కి చేరి వెనక్కి తిరిగి B ని Z వద్ద కలిస్తే, YZ దూరం ఎంత?", en: "A and B start together from X towards Y (90 km apart) at $20\\text{ km/hr}$ and $10\\text{ km/hr}$. A reaches Y, turns back and meets B at Z. Find the distance YZ.", opts: ["20 km", "40 km", "45 km", "30 km"], ans: 3 },
+  { c: "Concept 11: Relative Speed (Forward & Backward)", te: "P మరియు Q అనే రెండు పడవలు నది యొక్క రెండు ఒడ్డుల మధ్య అటూ ఇటూ తిరుగుతున్నాయి. వ్యతిరేక ఒడ్డుల నుండి బయలుదేరి మొదటిసారి ఒక ఒడ్డు నుండి 700 మీ. దూరంలో, తిరుగు ప్రయాణంలో రెండవసారి మరో ఒడ్డు నుండి 400 మీ. దూరంలో కలిశాయి. నది వెడల్పు ఎంత?", en: "Two boats P and Q shuttle back and forth between two banks of a river. They start from opposite banks at the same time and first meet 700 m from one bank. On their return trips, they meet again 400 m from the other bank. Find the width of the river.", opts: ["1,500 m", "1,700 m", "1,800 m", "2,100 m"], ans: 1 },
+  { c: "Concept 11: Relative Speed (Forward & Backward)", te: "ఒక వ్యక్తి 5 అడుగులు ముందుకు (ఒక్కోటి 1 మీ.) మరియు 3 అడుగులు వెనక్కి (ఒక్కోటి 1 మీ.) వేస్తాడు, ఒక్కో అడుగుకు 1 సెకను పడుతుంది. బయలుదేరిన చోటు నుండి 13 మీ. దూరంలో ఉన్న గుంతలో పడటానికి ఎంత సమయం పడుతుంది?", en: "A person takes 5 steps forward (each 1 m) and 3 steps backward (each 1 m), taking 1 second per step. How long will he take to reach a point 13 m away from the start?", opts: ["37 seconds", "35 seconds", "39 seconds", "41 seconds"], ans: 0 },
+
+  { c: "Concept 12: Circular Motion", te: "A మరియు B లు 600 మీ. చుట్టుకొలత గల వృత్తాకార ట్రాక్‌పై ఒకే బిందువు నుండి ఒకే సమయంలో ఒకే దిశలో వరుసగా 18 కి.మీ/గం మరియు 12 కి.మీ/గం వేగాలతో పరుగెత్తుతున్నారు. ట్రాక్‌పై ఎక్కడైనా మొదటిసారి కలవడానికి ఎన్ని సెకన్లు పడుతుంది?", en: "A and B run around a circular track of length 600 m starting from the same point at the same time in the same direction with speeds of $18\\text{ km/hr}$ and $12\\text{ km/hr}$. After how many seconds will they meet for the first time anywhere on the track?", opts: ["300 seconds", "400 seconds", "360 seconds", "420 seconds"], ans: 2 },
+  { c: "Concept 12: Circular Motion", te: "పై మొదటి ప్రశ్నలో వారు తిరిగి ప్రారంభ బిందువు వద్ద ఎన్ని నిమిషాల తర్వాత కలుసుకుంటారు?", en: "In the first circular track question (600 m track, speeds $18\\text{ km/hr}$ and $12\\text{ km/hr}$ in the same direction), after how many minutes will they meet again at the starting point?", opts: ["4 minutes", "8 minutes", "10 minutes", "6 minutes"], ans: 3 },
+  { c: "Concept 12: Circular Motion", te: "ముగ్గురు అథ్లెట్లు ఒక వృత్తాకార స్టేడియం చుట్టూ ఒక రౌండ్ పూర్తి చేయడానికి వరుసగా 120 సె., 150 సె. మరియు 200 సె. తీసుకుంటారు. ఒకే రేఖ నుండి కలిసి బయలుదేరితే, తిరిగి ప్రారంభ రేఖ వద్ద ఎన్ని నిమిషాల తర్వాత కలుస్తారు?", en: "Three athletes take 120 seconds, 150 seconds, and 200 seconds respectively to complete one round of a circular stadium. If they start together from the same line, after how many minutes will they all meet again at the starting line?", opts: ["8 minutes", "10 minutes", "12 minutes", "15 minutes"], ans: 1 },
+  { c: "Concept 12: Circular Motion", te: "ఇద్దరు సైక్లిస్టులు వృత్తాకార ట్రాక్‌పై ఒకే బిందువు నుండి వ్యతిరేక దిశలలో 5 : 3 వేగాల నిష్పత్తిలో ప్రయాణిస్తున్నారు. ట్రాక్‌పై ఎన్ని వేర్వేరు బిందువుల వద్ద వారు కలుసుకుంటారు?", en: "Two cyclists start from the same point on a circular track and ride in opposite directions with speeds in the ratio 5 : 3. At how many distinct points on the track will they meet?", opts: ["8 distinct points", "2 distinct points", "15 distinct points", "5 distinct points"], ans: 0 },
+  { c: "Concept 12: Circular Motion", te: "P మరియు Q లు 800 మీ. వృత్తాకార ట్రాక్‌పై ఒకే దిశలో వరుసగా 8 మీ/సె మరియు 5 మీ/సె వేగాలతో పరుగెత్తుతున్నారు. ట్రాక్‌పై ఎన్ని వేర్వేరు బిందువుల వద్ద కలుస్తారు, మరియు 3వ కలయికకు ముందు P ఎన్ని రౌండ్లు పూర్తి చేస్తాడు?", en: "P and Q run in the same direction on a circular track of 800 m at speeds of $8\\text{ m/s}$ and $5\\text{ m/s}$ respectively. At how many distinct points on the track do they meet, and how many rounds does P complete before their 3rd meeting?", opts: ["3 points & 6 rounds", "13 points & 8 rounds", "3 points & 8 rounds", "5 points & 3 rounds"], ans: 2 }
+];
+
+let curr = 0;
+let userAns = new Array(questions.length).fill(null);
+let visited = new Array(questions.length).fill(false);
+let marked = new Array(questions.length).fill(false);
+let submitted = false;
+let langMode = 0; // 0 = Both, 1 = English, 2 = Telugu
+let secondsLeft = 60 * 60;
+
+const timerEl = document.getElementById("timer");
+let timerInt = setInterval(tickTimer, 1000);
+
+function tickTimer() {
+  if (submitted) return;
+  secondsLeft--;
+  if (secondsLeft <= 0) {
+    secondsLeft = 0;
+    updateTimerDisplay();
+    submitTest();
+    return;
+  }
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay() {
+  const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+  const s = String(secondsLeft % 60).padStart(2, "0");
+  timerEl.textContent = `${m}:${s}`;
+}
+
+function cycleLang() {
+  langMode = (langMode + 1) % 3;
+  const labels = ["Lang: Bilingual", "Lang: English", "Lang: Telugu"];
+  document.getElementById("langBtn").textContent = labels[langMode];
+  render();
+}
+
+function renderPalette() {
+  const grid = document.getElementById("paletteGrid");
+  grid.innerHTML = "";
+  questions.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "p-btn";
+    btn.textContent = idx + 1;
+    if (idx === curr) btn.classList.add("active");
+
+    if (submitted) {
+      if (userAns[idx] === q.ans) btn.classList.add("answered");
+      else if (userAns[idx] !== null) btn.classList.add("rev-wrong");
+    } else {
+      if (marked[idx]) btn.classList.add("marked");
+      else if (userAns[idx] !== null) btn.classList.add("answered");
+      else if (visited[idx]) btn.classList.add("visited");
+    }
+    btn.onclick = () => { curr = idx; render(); };
+    grid.appendChild(btn);
+  });
+}
+
+function typesetMath() {
+  if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+    window.MathJax.typesetPromise().catch(() => {});
+  }
+}
+
+function render() {
+  visited[curr] = true;
+  const q = questions[curr];
+  document.getElementById("qNumber").textContent = `Question ${curr + 1} of ${questions.length}`;
+  document.getElementById("qConcept").textContent = q.c;
+
+  const teEl = document.getElementById("qTe");
+  const enEl = document.getElementById("qEn");
+  teEl.innerHTML = q.te;
+  enEl.innerHTML = q.en;
+
+  teEl.classList.toggle("hidden", langMode === 1);
+  enEl.classList.toggle("hidden", langMode === 2);
+
+  const optsBox = document.getElementById("optionsBox");
+  optsBox.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-btn";
+    if (submitted) {
+      btn.disabled = true;
+      if (i === q.ans) btn.classList.add("correct");
+      else if (userAns[curr] === i) btn.classList.add("wrong");
+    } else if (userAns[curr] === i) {
+      btn.classList.add("selected");
+    }
+
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => {
+      if (!submitted) {
+        userAns[curr] = i;
+        render();
+      }
+    };
+    optsBox.appendChild(btn);
+  });
+
+  renderPalette();
+  typesetMath();
+}
+
+function prevQ() { if (curr > 0) { curr--; render(); } }
+function nextQ() { if (curr < questions.length - 1) { curr++; render(); } }
+function clearResp() { if (!submitted) { userAns[curr] = null; render(); } }
+function toggleReview() { if (!submitted) { marked[curr] = !marked[curr]; render(); } }
+
+function submitTest() {
+  if (submitted) return;
+  submitted = true;
+  clearInterval(timerInt);
+
+  const submitBtn = document.getElementById("submitBtn");
+  const retakeBtn = document.getElementById("retakeBtn");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Test Submitted";
+  retakeBtn.style.display = "block";
+
+  let correct = 0, wrong = 0, unattempted = 0;
+  const letters = ["A", "B", "C", "D"];
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+
+  questions.forEach((q, i) => {
+    const item = document.createElement("div");
+    item.className = "review-item";
+    let statusHtml = "";
+
+    if (userAns[i] === null) {
+      unattempted++;
+      statusHtml = `<span class="tag-skip">Skipped • Ans: ${letters[q.ans]}</span>`;
+    } else if (userAns[i] === q.ans) {
+      correct++;
+      statusHtml = `<span class="tag-ok">Correct (${letters[q.ans]})</span>`;
+    } else {
+      wrong++;
+      statusHtml = `<span class="tag-bad">Your: ${letters[userAns[i]]} • Ans: ${letters[q.ans]}</span>`;
+    }
+
+    item.innerHTML = `<span><strong>Q${i + 1}.</strong> ${q.c}</span>${statusHtml}`;
+    item.onclick = () => { curr = i; render(); };
+    reviewList.appendChild(item);
+  });
+
+  const box = document.getElementById("resultBox");
+  box.style.display = "block";
+  document.getElementById("resultStats").innerHTML = `
+    <span style="color:var(--green)">Correct: ${correct} / ${questions.length}</span>
+    <span style="color:var(--red)">Incorrect: ${wrong}</span>
+    <span style="color:var(--muted)">Unattempted: ${unattempted}</span>
+    <span style="color:var(--primary)">Accuracy: ${correct + wrong > 0 ? Math.round((correct / (correct + wrong)) * 100) : 0}%</span>
+  `;
+
+  render();
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function retakeTest() {
+  curr = 0;
+  userAns = new Array(questions.length).fill(null);
+  visited = new Array(questions.length).fill(false);
+  marked = new Array(questions.length).fill(false);
+  submitted = false;
+  secondsLeft = 60 * 60;
+  updateTimerDisplay();
+
+  document.getElementById("submitBtn").disabled = false;
+  document.getElementById("submitBtn").textContent = "Submit CBT Test";
+  document.getElementById("retakeBtn").style.display = "none";
+  document.getElementById("resultBox").style.display = "none";
+
+  clearInterval(timerInt);
+  timerInt = setInterval(tickTimer, 1000);
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

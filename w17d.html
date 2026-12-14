@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul Academy — by Rahul Sir | Weekly Current Affairs Quiz (01–07 December 2026 • 100 MCQs)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-slate: #0b1220;
+            --card-navy: #111c33;
+            --accent-gold: #f59e0b;
+            --accent-cyan: #38bdf8;
+            --accent-emerald: #10b981;
+            --accent-rose: #f43f5e;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Telugu', sans-serif;
+            background-color: var(--bg-slate);
+            color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .en-font { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+        .telugu-font { font-family: 'Noto Sans Telugu', sans-serif; }
+
+        body::before {
+            content: "RAHUL ACADEMY • WEEKLY CA QUIZ • 01–07 DEC 2026";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-26deg);
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: clamp(1.6rem, 4.8vw, 4rem);
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: rgba(56, 189, 248, 0.032);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #070d19; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- ==================== TOP STICKY HEADER ==================== -->
+    <header class="bg-[#0b1220]/95 backdrop-blur-md border-b border-amber-500/30 sticky top-0 z-50 px-3 sm:px-6 py-3 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black flex items-center justify-center text-lg shadow-lg shrink-0 en-font">
+                    RA
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-sm sm:text-lg md:text-xl font-black tracking-tight text-white en-font">
+                            RAHUL ACADEMY — BY RAHUL SIR
+                        </h1>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50 text-[11px] font-black en-font">
+                            WEEKLY CA QUIZ • 01–07 DECEMBER 2026
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-sky-300 font-semibold en-font mt-0.5">
+                        Weekly Current Affairs Quiz (100 MCQs) • Banking, SSC, UPSC, RBI, NABARD &amp; State PSCs
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="downloadQuizHtml()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black shadow-lg transition flex items-center gap-1.5">
+                    <span>⬇️</span>
+                    <span>Download HTML</span>
+                </button>
+                <button type="button" onclick="toggleFullScreen()" class="px-3 py-2 rounded-xl bg-[#111c33] hover:bg-slate-800 text-amber-300 border border-slate-700 text-xs font-extrabold transition flex items-center gap-1.5">
+                    <span>🔲</span>
+                    <span class="hidden sm:inline">Full Screen</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- View Mode Tabs (Without "Interactive" word as requested) -->
+        <nav class="max-w-7xl mx-auto mt-3 pt-2.5 border-t border-slate-800/90 flex flex-wrap items-center gap-2">
+            <button type="button" onclick="switchMode('cbt')" id="tab-cbt" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-400 text-slate-950 shadow-md transition flex items-center justify-center gap-2">
+                <span>📝</span>
+                <span>CBT Quiz (100 MCQs)</span>
+            </button>
+            <button type="button" onclick="switchMode('all')" id="tab-all" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-[#111c33] hover:bg-slate-800 text-slate-200 border border-slate-700 transition flex items-center justify-center gap-2">
+                <span>📚</span>
+                <span>All 100 Questions &amp; Answer Key Sheet</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 relative z-10">
+
+        <!-- ==================== MODE 1: CBT QUIZ ==================== -->
+        <section id="view-cbt" class="space-y-4">
+            <div id="cbt-test-panel" class="space-y-4">
+                <div class="bg-[#111c33] border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded bg-rose-600 text-white text-xs font-extrabold">01–07 DEC 2026 • 100 MCQs</span>
+                            <div class="flex items-center bg-[#0b1220] p-0.5 rounded-lg border border-slate-700 text-[11px]">
+                                <button type="button" onclick="setMarkingScheme('rbi')" id="mark-rbi" class="px-2.5 py-1 rounded font-extrabold bg-amber-400 text-slate-950">Banking / SSC / RBI: +1.00 / -0.25</button>
+                                <button type="button" onclick="setMarkingScheme('upsc')" id="mark-upsc" class="px-2.5 py-1 rounded font-bold text-slate-300 hover:text-white">UPSC Prelims: +2.00 / -0.66</button>
+                            </div>
+                            <label class="flex items-center gap-1.5 text-xs font-bold text-sky-300 cursor-pointer ml-1">
+                                <input type="checkbox" id="cbt-instant-toggle" checked onchange="renderCbtQuestion()" class="accent-sky-400 w-3.5 h-3.5">
+                                <span>Instant Explanation</span>
+                            </label>
+                        </div>
+                        <h2 class="text-sm sm:text-base font-black text-white mt-1 en-font">
+                            Weekly Current Affairs Quiz (01 December – 07 December 2026) • 60 Minutes Practice Test
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="bg-[#0b1220] border border-amber-400/60 px-3.5 py-1.5 rounded-xl text-center">
+                            <div class="text-[10px] text-slate-400 font-bold uppercase">Time Left</div>
+                            <div id="cbt-timer-display" class="text-base sm:text-lg font-black text-amber-300 en-font">60:00</div>
+                        </div>
+                        <button type="button" onclick="submitCbtExam()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition">
+                            ✅ Submit Quiz
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                    <div class="lg:col-span-8 bg-[#111c33] border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <div class="flex items-center gap-2">
+                                <span id="cbt-q-badge" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 text-xs font-extrabold">Question 1 of 100 • 01–07 Dec 2026</span>
+                                <span id="cbt-q-topic" class="text-xs font-bold text-slate-400">Category</span>
+                            </div>
+                            <button type="button" onclick="toggleMarkReview()" id="cbt-mark-btn" class="px-3 py-1 rounded-lg bg-[#0b1220] hover:bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-extrabold transition">
+                                🚩 Mark for Review
+                            </button>
+                        </div>
+
+                        <div id="cbt-q-en" class="text-base sm:text-lg font-bold text-white en-font leading-relaxed"></div>
+
+                        <div id="cbt-opts-container" class="space-y-2.5 pt-2"></div>
+
+                        <div id="cbt-instant-box" class="hidden bg-cyan-950/80 border-l-4 border-amber-400 p-3.5 rounded-r-xl text-xs sm:text-sm text-sky-100 space-y-1">
+                            <div class="font-extrabold text-amber-300">💡 Explanation:</div>
+                            <div id="cbt-inst-en" class="en-font text-sky-100"></div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-800">
+                            <button type="button" onclick="clearCbtResponse()" class="px-3.5 py-2 rounded-xl bg-[#0b1220] hover:bg-slate-800 text-slate-300 text-xs font-bold border border-slate-700">
+                                ✖ Clear Response
+                            </button>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="navCbt(-1)" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold">
+                                    ⏮ Previous
+                                </button>
+                                <button type="button" onclick="navCbt(1)" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black">
+                                    Save &amp; Next ⏭
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 bg-[#111c33] border border-slate-800 rounded-2xl p-4 space-y-3 shadow-xl">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Question Palette (1 – 100)</span>
+                            <span id="cbt-attempted-pill" class="text-xs font-black text-emerald-400 en-font">0 / 100</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-300">
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Answered</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> Marked</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#0b1220] border border-slate-600 inline-block"></span> Unvisited</span>
+                        </div>
+                        <div id="cbt-palette-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 pt-1 max-h-[380px] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CBT Scorecard -->
+            <div id="cbt-results-panel" class="hidden space-y-5">
+                <div class="bg-gradient-to-r from-[#111c33] via-sky-950/60 to-[#111c33] border-2 border-amber-400/60 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-xs en-font">RAHUL ACADEMY • WEEKLY CA QUIZ (01–07 DEC 2026) SCORECARD</span>
+                            <h2 class="text-xl sm:text-2xl font-black text-white mt-1.5 en-font">Weekly Current Affairs Quiz (01–07 December 2026) — Results</h2>
+                        </div>
+                        <button type="button" onclick="retakeCbtExam()" class="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs sm:text-sm transition">
+                            ↻ Retake 100-MCQ Quiz
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                        <div class="bg-[#0b1220] border border-slate-800 rounded-xl p-3.5 text-center">
+                            <div id="res-correct" class="text-2xl font-black text-emerald-400 en-font">0 / 100</div>
+                            <div class="text-xs text-slate-400 font-bold mt-1">Correct</div>
+                        </div>
+                        <div class="bg-[#0b1220] border border-slate-800 rounded-xl p-3.5 text-center">
+                            <div id="res-wrong" class="text-2xl font-black text-rose-400 en-font">0</div>
+                            <div class="text-xs text-slate-400 font-bold mt-1">Wrong</div>
+                        </div>
+                        <div class="bg-[#0b1220] border border-slate-800 rounded-xl p-3.5 text-center">
+                            <div id="res-skip" class="text-2xl font-black text-slate-300 en-font">0</div>
+                            <div class="text-xs text-slate-400 font-bold mt-1">Unattempted</div>
+                        </div>
+                        <div class="bg-[#0b1220] border border-slate-800 rounded-xl p-3.5 text-center">
+                            <div id="res-net" class="text-2xl font-black text-amber-300 en-font">0.00 / 100</div>
+                            <div id="res-net-label" class="text-xs text-slate-400 font-bold mt-1">Banking / SSC (+1.00 / -0.25)</div>
+                        </div>
+                        <div class="bg-[#0b1220] border border-slate-800 rounded-xl p-3.5 text-center">
+                            <div id="res-acc" class="text-2xl font-black text-sky-400 en-font">0%</div>
+                            <div class="text-xs text-slate-400 font-bold mt-1">Accuracy</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-lg font-black text-amber-300 en-font">📋 Complete Answers &amp; Explanations (Questions 1 to 100):</h3>
+                <div id="cbt-review-list" class="space-y-3.5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 2: ALL 100 QUESTIONS & ANSWER KEY ==================== -->
+        <section id="view-all" class="hidden space-y-4">
+            <div class="bg-[#111c33] border border-amber-400/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-xs en-font">COMPLETE ANSWER KEY • 01–07 DEC 2026</span>
+                    <h2 class="text-base sm:text-lg font-black text-white mt-1 en-font">
+                        Weekly Current Affairs Quiz — 01–07 December 2026 (All 100 Questions &amp; Explanations)
+                    </h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="text" id="sheet-search" oninput="renderAllQuestionsSheet()" placeholder="🔍 Search question or keyword..."
+                        class="px-3.5 py-2 rounded-xl bg-[#0b1220] border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-sky-400">
+                    <button type="button" onclick="downloadQuizHtml()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black">
+                        ⬇️ Download HTML
+                    </button>
+                </div>
+            </div>
+            <div id="all-questions-sheet" class="space-y-3.5"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#0b1220] border-t border-slate-800/90 text-slate-400 text-xs py-4 px-4 mt-8 relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>© 2026 <strong class="text-amber-400">RAHUL ACADEMY — by Rahul Sir</strong> • Weekly Current Affairs Quiz (01–07 December 2026 • 100 MCQs)</span>
+            <span>Banking • SSC • UPSC • RBI Grade B • NABARD Grade A • State PSCs</span>
+        </div>
+    </footer>
+
+    <script>
+        const QUIZ_100 = [
+  {
+    "id": 1,
+    "cat": "Banking & MSME",
+    "qEn": "What final per-borrower limit did SBI announce for MSME Dream by March 2027?",
+    "opts": [
+      "Rs. 10 crore",
+      "Rs. 25 crore",
+      "Rs. 50 crore",
+      "Rs. 5 crore"
+    ],
+    "ans": 0,
+    "expEn": "SBI raised the per-borrower limit under MSME Dream to Rs. 10 crore by March 2027 to expand credit access for micro, small and medium enterprises."
+  },
+  {
+    "id": 2,
+    "cat": "Polity & Judiciary",
+    "qEn": "Which institution hosts India’s first museum dedicated to the Chief Justices of India?",
+    "opts": [
+      "National Law School of India University, Bengaluru",
+      "Gujarat National Law University, Gandhinagar",
+      "National Law University, Delhi",
+      "O. P. Jindal Global University, Sonipat"
+    ],
+    "ans": 3,
+    "expEn": "O. P. Jindal Global University in Sonipat, Haryana hosts India’s first museum dedicated to the Chief Justices of India ('Guardians of the Republic')."
+  },
+  {
+    "id": 3,
+    "cat": "Sports & Athletics",
+    "qEn": "How many medals did India win at the inaugural BIMSTEC Under-23 Athletics Meet?",
+    "opts": [
+      "38, including 10 gold",
+      "47, including 22 gold",
+      "47, including 10 gold",
+      "38, including 22 gold"
+    ],
+    "ans": 1,
+    "expEn": "India topped the medal tally at the inaugural BIMSTEC Under-23 Athletics Meet in Bhubaneswar with 47 medals, including 22 gold."
+  },
+  {
+    "id": 4,
+    "cat": "SEBI & Markets",
+    "qEn": "Which regulator registered BSE Index Services as an index provider on 25 November 2026?",
+    "opts": [
+      "SEBI",
+      "PFRDA",
+      "IRDAI",
+      "RBI"
+    ],
+    "ans": 0,
+    "expEn": "SEBI granted registration to BSE Index Services Private Limited as an Index Provider on 25 November 2026."
+  },
+  {
+    "id": 5,
+    "cat": "Art & Culture",
+    "qEn": "Which bronze idol handed over to Tamil Nadu Police in November 2026 was returned from the Netherlands?",
+    "opts": [
+      "Saint Sundarar with Paravai Nachiyar",
+      "All three bronzes",
+      "Somaskanda from Thanjavur",
+      "Saint Kannappa Nayanar"
+    ],
+    "ans": 0,
+    "expEn": "The Chola-period bronze idol of Saint Sundarar with Paravai Nachiyar was repatriated from the Netherlands and handed over to Tamil Nadu Police Idol Wing."
+  },
+  {
+    "id": 6,
+    "cat": "Awards & Education",
+    "qEn": "Which institute received the 2026 DIDAC India Pioneering Institution award in Higher Education and Skills?",
+    "opts": [
+      "CSIR-NCL Pune",
+      "CSIR-CCMB Hyderabad",
+      "CSIR-IIIM Jammu",
+      "CSIR-CRRI New Delhi"
+    ],
+    "ans": 2,
+    "expEn": "CSIR-Indian Institute of Integrative Medicine (CSIR-IIIM), Jammu received the 2026 DIDAC India Pioneering Institution Award in Higher Education and Skills."
+  },
+  {
+    "id": 7,
+    "cat": "Banking & Markets",
+    "qEn": "Which instruments underlie the futures contracts approved for NSE in November 2026?",
+    "opts": [
+      "Corporate bond indices",
+      "Overnight foreign exchange rates",
+      "Gold spot prices",
+      "Consumer price indices"
+    ],
+    "ans": 0,
+    "expEn": "SEBI/RBI approved NSE to launch interest rate and corporate bond index futures contracts based on corporate bond indices."
+  },
+  {
+    "id": 8,
+    "cat": "Books & Awards",
+    "qEn": "Which book won the 2026 Kamaladevi Chattopadhyay NIF Book Prize?",
+    "opts": [
+      "A Sixth of Humanity",
+      "Shattered Lands",
+      "The Secret Master",
+      "Assembling India’s Constitution"
+    ],
+    "ans": 0,
+    "expEn": "A Sixth of Humanity (by Devesh Kapur and Arvind Subramanian) won the 2026 Kamaladevi Chattopadhyay NIF Book Prize."
+  },
+  {
+    "id": 9,
+    "cat": "IT & Digital India",
+    "qEn": "In which city did STPI open its 75th centre on 27 November 2026?",
+    "opts": [
+      "Badaun",
+      "Bareilly",
+      "Shahjahanpur",
+      "Pilibhit"
+    ],
+    "ans": 1,
+    "expEn": "Software Technology Parks of India (STPI) inaugurated its 75th centre in Bareilly, Uttar Pradesh on 27 November 2026."
+  },
+  {
+    "id": 10,
+    "cat": "RBI & Banking",
+    "qEn": "From which RBI facility may white-label ATM operators directly buy cash under the reported circular?",
+    "opts": [
+      "RBI Ombudsman offices",
+      "RBI monetary policy secretariat",
+      "RBI training colleges",
+      "RBI issue offices"
+    ],
+    "ans": 3,
+    "expEn": "Under the RBI’s revised White Label ATM Operators Directions, WLAOs are permitted to buy wholesale cash directly from RBI issue offices."
+  },
+  {
+    "id": 11,
+    "cat": "International & Telecom",
+    "qEn": "At which meeting was India’s proposal to host the ITU’s 2030 Plenipotentiary Conference accepted?",
+    "opts": [
+      "PP-22 in Bucharest",
+      "World Radiocommunication Conference in Dubai",
+      "PP-26 in Doha",
+      "WTSA-24 in New Delhi"
+    ],
+    "ans": 2,
+    "expEn": "India’s bid to host the 2030 ITU Plenipotentiary Conference (PP-30) was accepted during PP-26 in Doha, Qatar."
+  },
+  {
+    "id": 12,
+    "cat": "Telecom & Consumer",
+    "qEn": "Which type of call is prohibited on the expanded 1601 number series in the supplied report?",
+    "opts": [
+      "Promotional voice calls",
+      "Transaction confirmation calls",
+      "Transactional calls",
+      "Service calls from eligible companies"
+    ],
+    "ans": 0,
+    "expEn": "TRAI/DoT earmarked the 1600/1601 numbering series strictly for service and transactional calls, prohibiting promotional voice calls."
+  },
+  {
+    "id": 13,
+    "cat": "Banking & MSME",
+    "qEn": "What minimum share of total financing is earmarked for women under the ADB–Veritas MSME project?",
+    "opts": [
+      "20%",
+      "40%",
+      "25%",
+      "30%"
+    ],
+    "ans": 3,
+    "expEn": "Under the ADB–Veritas Finance MSME project, at least 30% of total financing is earmarked for women-owned or women-led micro and small enterprises."
+  },
+  {
+    "id": 14,
+    "cat": "Sports & Olympics",
+    "qEn": "Which city is at the centre of India’s proposed hosting model for the 2036 Olympic and Paralympic Games?",
+    "opts": [
+      "Ahmedabad",
+      "Mumbai",
+      "Bhubaneswar",
+      "New Delhi"
+    ],
+    "ans": 0,
+    "expEn": "Ahmedabad (alongside Gandhinagar) is the anchor host city in India’s proposed bid for the 2036 Olympic and Paralympic Games."
+  },
+  {
+    "id": 15,
+    "cat": "Health & MedTech",
+    "qEn": "What class of medical device is LordsMed’s licensed breast screening kit in the supplied report?",
+    "opts": [
+      "Class C",
+      "Class D",
+      "Class B",
+      "Class A"
+    ],
+    "ans": 0,
+    "expEn": "CDSCO granted a manufacturing licence for LordsMed’s early breast cancer screening kit classified as a Class C medical device."
+  },
+  {
+    "id": 16,
+    "cat": "Schemes & Welfare",
+    "qEn": "Under Delhi’s reported Lakhpati Bitiya notification, what can an applicant awaiting Aadhaar submit?",
+    "opts": [
+      "A verbal declaration without documents",
+      "Aadhaar enrolment ID slip with one accepted identity document",
+      "A school fee receipt alone",
+      "A bank passbook without an enrolment slip"
+    ],
+    "ans": 1,
+    "expEn": "Applicants awaiting Aadhaar generation can submit their Aadhaar enrolment ID slip along with one accepted identity document."
+  },
+  {
+    "id": 17,
+    "cat": "Environment & Infra",
+    "qEn": "Which institution won the CII 4R recognition for Steel Slag Road and ECOFIX in November 2026?",
+    "opts": [
+      "CSIR-Central Road Research Institute",
+      "Central Pollution Control Board",
+      "Indian Roads Congress",
+      "CSIR-National Chemical Laboratory"
+    ],
+    "ans": 0,
+    "expEn": "CSIR-Central Road Research Institute (CSIR-CRRI) won the CII 4R Award for its Steel Slag Road technology and ECOFIX pothole repair mix."
+  },
+  {
+    "id": 18,
+    "cat": "International & Fintech",
+    "qEn": "Which Bhutanese city is the proposed site of Binance’s Asia hub following in-principle approval in November 2026?",
+    "opts": [
+      "Paro",
+      "Punakha",
+      "Gelephu Mindfulness City",
+      "Thimphu"
+    ],
+    "ans": 2,
+    "expEn": "Gelephu Mindfulness City (GMC) in Bhutan is the proposed site for Binance’s regional Asia hub following in-principle regulatory approval."
+  },
+  {
+    "id": 19,
+    "cat": "Culture & Cinema",
+    "qEn": "Which film opened the 31st European Union Film Festival in New Delhi?",
+    "opts": [
+      "The Promised Land",
+      "The Hunt",
+      "Another Round",
+      "The Last Viking"
+    ],
+    "ans": 3,
+    "expEn": "The Danish film 'The Last Viking' opened the 31st European Union Film Festival (EUFF) in New Delhi."
+  },
+  {
+    "id": 20,
+    "cat": "Renewable Energy",
+    "qEn": "What is the main purpose of the November 2026 IWTMA–BWE agreement?",
+    "opts": [
+      "Replace rooftop solar with diesel generators",
+      "Replace ageing wind turbines with more efficient machines",
+      "Build new hydropower dams",
+      "Convert wind farms into coal plants"
+    ],
+    "ans": 1,
+    "expEn": "Indian Wind Turbine Manufacturers Association (IWTMA) and German Wind Energy Association (BWE) partnered to advance wind repowering—replacing ageing turbines with higher-efficiency machines."
+  },
+  {
+    "id": 21,
+    "cat": "Important Days",
+    "qEn": "Which institution first marked World Computer Literacy Day in 2001, an observance whose 26th edition was held on 2 December 2026?",
+    "opts": [
+      "National Informatics Centre",
+      "National Institute of Electronics and Information Technology",
+      "Centre for Development of Advanced Computing",
+      "National Institute of Information Technology"
+    ],
+    "ans": 3,
+    "expEn": "National Institute of Information Technology (NIIT) launched World Computer Literacy Day in 2001; its 26th edition was observed on 2 December 2026."
+  },
+  {
+    "id": 22,
+    "cat": "Labour & Social Security",
+    "qEn": "What change does Regulation 29A of the Employees’ State Insurance (General) Regulations, 2026 introduce for eligible workers?",
+    "opts": [
+      "Automatic increase in both wage ceilings each year",
+      "Transfer of maternity claim administration to state governments",
+      "Replacement of the medical certificate with an employer declaration",
+      "Direct transfer of sickness and maternity benefits without separate physical claims"
+    ],
+    "ans": 3,
+    "expEn": "Regulation 29A enables direct bank transfer of sickness and maternity cash benefits to eligible insured persons without requiring separate physical claim forms."
+  },
+  {
+    "id": 23,
+    "cat": "Infrastructure & Highways",
+    "qEn": "Under MoRTH’s revised highway EPC tender rules announced on 28 November 2026, how many years of performance ratings and delays are considered for contractor eligibility?",
+    "opts": [
+      "10 years",
+      "5 years",
+      "7 years",
+      "3 years"
+    ],
+    "ans": 1,
+    "expEn": "MoRTH’s revised EPC bidding norms evaluate contractors’ performance ratings and project delays over the preceding 5 years."
+  },
+  {
+    "id": 24,
+    "cat": "Statistics & Academia",
+    "qEn": "Which university signed an MoU with MoSPI on 27 November 2026 to strengthen academic collaboration and the national statistical system?",
+    "opts": [
+      "Ashoka University",
+      "O. P. Jindal Global University",
+      "Shiv Nadar University",
+      "University of Delhi"
+    ],
+    "ans": 1,
+    "expEn": "O. P. Jindal Global University signed an MoU with the Ministry of Statistics and Programme Implementation (MoSPI) on 27 November 2026."
+  },
+  {
+    "id": 25,
+    "cat": "Sports & Cricket",
+    "qEn": "Who went past Ben Stokes to set a record of 89 ICC World Test Championship sixes against New Zealand in Christchurch on 28 November 2026?",
+    "opts": [
+      "Rohit Sharma",
+      "Yashasvi Jaiswal",
+      "Shubman Gill",
+      "Rishabh Pant"
+    ],
+    "ans": 3,
+    "expEn": "Rishabh Pant surpassed Ben Stokes’s tally to reach 89 sixes in the ICC World Test Championship during the Christchurch Test against New Zealand."
+  },
+  {
+    "id": 26,
+    "cat": "Banking & M&A",
+    "qEn": "Which Indian bank signed a preliminary agreement with Deutsche Bank on 25 November 2026 to finance corporate acquisitions in India?",
+    "opts": [
+      "Bank of Baroda",
+      "Canara Bank",
+      "Punjab National Bank",
+      "State Bank of India"
+    ],
+    "ans": 3,
+    "expEn": "State Bank of India (SBI) signed a preliminary cooperation agreement with Deutsche Bank on 25 November 2026 for corporate acquisition financing in India."
+  },
+  {
+    "id": 27,
+    "cat": "Appointments & States",
+    "qEn": "Who was appointed Meghalaya Chief Secretary with effect from 1 December 2026, with additional charge as State Vigilance Commissioner?",
+    "opts": [
+      "Sampath Kumar",
+      "Vijay Kumar D.",
+      "D. P. Wahlang",
+      "Shakil P. Ahammed"
+    ],
+    "ans": 3,
+    "expEn": "Shakil P. Ahammed took charge as Chief Secretary of Meghalaya on 1 December 2026, holding additional charge as State Vigilance Commissioner."
+  },
+  {
+    "id": 28,
+    "cat": "Awards & Trade Fair",
+    "qEn": "Which body won bronze for the GST and Customs pavilion at the 45th India International Trade Fair in 2026?",
+    "opts": [
+      "Reserve Bank of India",
+      "Central Board of Indirect Taxes and Customs",
+      "Directorate General of Foreign Trade",
+      "Central Board of Direct Taxes"
+    ],
+    "ans": 1,
+    "expEn": "Central Board of Indirect Taxes and Customs (CBIC) won the bronze medal for its GST and Customs pavilion at IITF 2026."
+  },
+  {
+    "id": 29,
+    "cat": "Important Days & Health",
+    "qEn": "When is National Newborn Week observed annually in India to promote newborn health?",
+    "opts": [
+      "22 to 28 November",
+      "15 to 21 November",
+      "8 to 14 November",
+      "1 to 7 November"
+    ],
+    "ans": 1,
+    "expEn": "National Newborn Week is observed every year from 15 to 21 November to raise awareness on neonatal care and survival."
+  },
+  {
+    "id": 30,
+    "cat": "Space & Startups",
+    "qEn": "Under the GalaxEye–Bellatrix Aerospace deal signed on 24 November 2026, how many satellites will receive propulsion systems?",
+    "opts": [
+      "20 satellites",
+      "50 satellites",
+      "40 satellites",
+      "30 satellites"
+    ],
+    "ans": 3,
+    "expEn": "Bellatrix Aerospace signed an agreement with GalaxEye to supply green propulsion systems for 30 multi-sensor Earth observation satellites."
+  },
+  {
+    "id": 31,
+    "cat": "International Appointments",
+    "qEn": "Who did the European Council nominate on 26 November 2026 to succeed Christine Lagarde as ECB president?",
+    "opts": [
+      "Philip Lane",
+      "Joachim Nagel",
+      "Pablo Hernández de Cos",
+      "Markus Brunnermeier"
+    ],
+    "ans": 2,
+    "expEn": "The European Council nominated former Bank of Spain Governor Pablo Hernández de Cos to succeed Christine Lagarde as President of the European Central Bank."
+  },
+  {
+    "id": 32,
+    "cat": "Education & MoUs",
+    "qEn": "Which overseas institution joined the Delhi School of Economics and IEG in the 24 November 2026 MoU on joint research and doctoral training?",
+    "opts": [
+      "London School of Economics",
+      "University College London",
+      "University of Cambridge",
+      "University of Oxford"
+    ],
+    "ans": 0,
+    "expEn": "The London School of Economics and Political Science (LSE) partnered with the Delhi School of Economics (DSE) and Institute of Economic Growth (IEG)."
+  },
+  {
+    "id": 33,
+    "cat": "Regional Security",
+    "qEn": "What period does the Roadmap of Cooperation adopted at the eighth NSA-level Colombo Security Conclave meeting cover?",
+    "opts": [
+      "2024–25",
+      "2027–28",
+      "2025–26",
+      "2026–27"
+    ],
+    "ans": 1,
+    "expEn": "The eighth NSA-level Colombo Security Conclave meeting adopted the Roadmap of Cooperation covering 2027–28."
+  },
+  {
+    "id": 34,
+    "cat": "Books & Space",
+    "qEn": "Who wrote Innovating for the Nation, the biography of Satish Dhawan published on 23 November 2026?",
+    "opts": [
+      "S. Chandrashekar and Y. S. Rajan",
+      "A. S. Kiran Kumar and V. Narayanan",
+      "G. Madhavan Nair and K. Sivan",
+      "K. Radhakrishnan and S. Somanath"
+    ],
+    "ans": 0,
+    "expEn": "S. Chandrashekar and Y. S. Rajan co-authored 'Innovating for the Nation', chronicling the life and institutional leadership of Prof. Satish Dhawan."
+  },
+  {
+    "id": 35,
+    "cat": "Awards & Trade Fair",
+    "qEn": "Which organisation’s pavilion won bronze in Public Communication and Outreach at the 45th India International Trade Fair in 2026?",
+    "opts": [
+      "Pension Fund Regulatory and Development Authority",
+      "Life Insurance Corporation of India",
+      "Employees’ Provident Fund Organisation",
+      "Employees’ State Insurance Corporation"
+    ],
+    "ans": 3,
+    "expEn": "Employees’ State Insurance Corporation (ESIC) won bronze in the Public Communication and Outreach category at the 45th IITF."
+  },
+  {
+    "id": 36,
+    "cat": "Schemes & Social Justice",
+    "qEn": "What is the revised annual family income ceiling for eligible SC and ST patients under the Dr. Ambedkar Medical Aid Scheme notified on 2 June 2026?",
+    "opts": [
+      "Rs. 6 lakh",
+      "Rs. 5 lakh",
+      "Rs. 4 lakh",
+      "Rs. 3 lakh"
+    ],
+    "ans": 1,
+    "expEn": "The revised annual family income ceiling under the Dr. Ambedkar Medical Aid Scheme was raised to Rs. 5 lakh for eligible SC and ST patients."
+  },
+  {
+    "id": 37,
+    "cat": "International Relations",
+    "qEn": "Which country adopted a joint action plan with India for 2027–31 covering defence, trade and emerging technologies on 28 November 2026?",
+    "opts": [
+      "Denmark",
+      "Finland",
+      "Norway",
+      "Sweden"
+    ],
+    "ans": 3,
+    "expEn": "India and Sweden adopted a comprehensive Joint Action Plan for 2027–31 spanning defence, trade, green transition and emerging technologies."
+  },
+  {
+    "id": 38,
+    "cat": "Mining & Startups",
+    "qEn": "Which institution was chosen as the national startup outreach and ecosystem partner for India Mining Week 2027?",
+    "opts": [
+      "IIT Bombay Society for Innovation and Entrepreneurship",
+      "IIT Kanpur Startup Incubation and Innovation Centre",
+      "AIC IIT Delhi",
+      "IIT Madras Incubation Cell"
+    ],
+    "ans": 1,
+    "expEn": "IIT Kanpur’s Startup Incubation and Innovation Centre (SIIC) was selected as the national startup outreach and ecosystem partner for India Mining Week 2027."
+  },
+  {
+    "id": 39,
+    "cat": "SEBI & Commodities",
+    "qEn": "Under SEBI’s revised commodity derivatives rules effective 1 December 2026, what are the minimum initial margin and margin period of risk for high-volatility contracts?",
+    "opts": [
+      "8% and 2 days",
+      "10% and 2 days",
+      "6% and 2 days",
+      "10% and 3 days"
+    ],
+    "ans": 3,
+    "expEn": "SEBI prescribed a minimum initial margin of 10% and a Margin Period of Risk (MPOR) of 3 days for high-volatility commodity derivative contracts."
+  },
+  {
+    "id": 40,
+    "cat": "Defence & Navy",
+    "qEn": "Which ship did GRSE deliver to the Indian Navy on 27 November 2026 as the seventh and final Project 17A frigate?",
+    "opts": [
+      "Himgiri",
+      "Vindhyagiri",
+      "Udaygiri",
+      "Nilgiri"
+    ],
+    "ans": 1,
+    "expEn": "Garden Reach Shipbuilders and Engineers (GRSE) delivered Vindhyagiri as the seventh and final stealth frigate under Project 17A."
+  },
+  {
+    "id": 41,
+    "cat": "Rankings & Aviation",
+    "qEn": "What rank did Delhi’s Indira Gandhi International Airport earn in the major-airport category of TIME and Statista’s World’s Best Airports 2027 list?",
+    "opts": [
+      "34th",
+      "47th",
+      "42nd",
+      "38th"
+    ],
+    "ans": 2,
+    "expEn": "Indira Gandhi International Airport (New Delhi) ranked 42nd in the major-airport category of TIME and Statista’s World’s Best Airports 2027."
+  },
+  {
+    "id": 42,
+    "cat": "Health & Diplomacy",
+    "qEn": "Which country was the destination of India’s 29-tonne shipment of anti-rabies vaccines and immunoglobulin dispatched on 2 December 2026?",
+    "opts": [
+      "Peru",
+      "Venezuela",
+      "Ecuador",
+      "Colombia"
+    ],
+    "ans": 1,
+    "expEn": "India dispatched a 29-tonne humanitarian consignment of anti-rabies vaccines and rabies immunoglobulin to Venezuela on 2 December 2026."
+  },
+  {
+    "id": 43,
+    "cat": "Sports & Hockey",
+    "qEn": "Who captained India to its fourth Women’s Asian Champions Trophy hockey title as the team beat China 3-1 in the Bhopal final on 28 November 2026?",
+    "opts": [
+      "Salima Tete",
+      "Savita Punia",
+      "Navneet Kaur",
+      "Deepika"
+    ],
+    "ans": 0,
+    "expEn": "Salima Tete captained the Indian women’s hockey team to a 3–1 victory over China in Bhopal to win India’s fourth Women’s Asian Champions Trophy title."
+  },
+  {
+    "id": 44,
+    "cat": "Business History",
+    "qEn": "Which textile company did Warren Buffett take control of in 1965 and later build into a diversified conglomerate?",
+    "opts": [
+      "General Electric",
+      "Alleghany Corporation",
+      "Loews Corporation",
+      "Berkshire Hathaway"
+    ],
+    "ans": 3,
+    "expEn": "Warren Buffett took control of textile manufacturer Berkshire Hathaway in 1965 and transformed it into a global holding conglomerate."
+  },
+  {
+    "id": 45,
+    "cat": "Critical Minerals",
+    "qEn": "Which organisation signed the 28 November 2026 agreement with the Centre for Earth Sciences and Himalayan Studies for critical mineral exploration in Arunachal Pradesh?",
+    "opts": [
+      "Coal India Limited",
+      "GAIL India Limited",
+      "Oil India Limited",
+      "Oil and Natural Gas Corporation"
+    ],
+    "ans": 2,
+    "expEn": "Oil India Limited (OIL) signed an MoU with the Centre for Earth Sciences and Himalayan Studies (CESHS) for critical mineral exploration in Arunachal Pradesh."
+  },
+  {
+    "id": 46,
+    "cat": "Campaigns & Quizzes",
+    "qEn": "What is the format of the nationwide Nasha Mukt Bharat Quiz launched on 1 December 2026?",
+    "opts": [
+      "20 questions in 10 minutes",
+      "15 questions in 10 minutes",
+      "25 questions in 10 minutes",
+      "20 questions in 15 minutes"
+    ],
+    "ans": 0,
+    "expEn": "The nationwide Nasha Mukt Bharat Quiz on MyGov features 20 questions to be answered in 10 minutes."
+  },
+  {
+    "id": 47,
+    "cat": "Defence & Banking",
+    "qEn": "Which bank signed an MoU with the Indian Navy on 30 November 2026 to launch the LUXURA Metal card for officers and a separate card for sailors and Agniveers?",
+    "opts": [
+      "Canara Bank",
+      "Punjab National Bank",
+      "Bank of Baroda",
+      "State Bank of India"
+    ],
+    "ans": 3,
+    "expEn": "State Bank of India (SBI) signed an MoU with the Indian Navy to launch the LUXURA Metal Credit Card for officers and a dedicated card for sailors and Agniveers."
+  },
+  {
+    "id": 48,
+    "cat": "Culture & Education",
+    "qEn": "Under the 1 December 2026 agreement between CICT and Kashi Tamil Sangam, what will be the medium of instruction for the Tamil courses in Varanasi?",
+    "opts": [
+      "Telugu",
+      "Hindi",
+      "Sanskrit",
+      "English"
+    ],
+    "ans": 1,
+    "expEn": "The Central Institute of Classical Tamil (CICT) and Kashi Tamil Sangam signed an MoU to teach Tamil courses in Varanasi with Hindi as the medium of instruction."
+  },
+  {
+    "id": 49,
+    "cat": "Sports & Badminton",
+    "qEn": "Who defeated Tanvi Sharma in the women’s singles final of the Syed Modi International in Lucknow on 29 November 2026?",
+    "opts": [
+      "Ratchanok Intanon",
+      "Busanan Ongbamrungphan",
+      "Pornpawee Chochuwong",
+      "Supanida Katethong"
+    ],
+    "ans": 1,
+    "expEn": "Thailand’s Busanan Ongbamrungphan defeated India’s Tanvi Sharma in the women’s singles final of the Syed Modi International in Lucknow."
+  },
+  {
+    "id": 50,
+    "cat": "Appointments & Defence",
+    "qEn": "Whose appointment as DRDO Chairman was approved by the Appointments Committee of the Cabinet on 2 December 2026?",
+    "opts": [
+      "Samir V. Kamat",
+      "G. Satheesh Reddy",
+      "Jagannath Nayak",
+      "Rajesh Kumar Singh"
+    ],
+    "ans": 2,
+    "expEn": "The Appointments Committee of the Cabinet approved the appointment of Dr. Jagannath Nayak as Chairman of DRDO and Secretary, Department of Defence R&D."
+  },
+  {
+    "id": 51,
+    "cat": "RBI & Co-op Banks",
+    "qEn": "Under the RBI’s November 2026 on-tap guidelines for urban co-operative banks, what minimum existence and financial review periods apply to an applicant credit co-operative society?",
+    "opts": [
+      "10 years of existence and 5 years of financial performance",
+      "15 years of existence and 5 years of financial performance",
+      "10 years of existence and 3 years of financial performance",
+      "5 years of existence and 3 years of financial performance"
+    ],
+    "ans": 0,
+    "expEn": "RBI’s on-tap UCB licensing guidelines require an applicant credit co-operative society to have at least 10 years of existence and 5 years of satisfactory financial performance."
+  },
+  {
+    "id": 52,
+    "cat": "Appointments & States",
+    "qEn": "Who succeeded Rajesh Agarwal on 1 December 2026 to become Maharashtra’s second woman Chief Secretary?",
+    "opts": [
+      "Sujata Saunik",
+      "Vini Mahajan",
+      "Rashmi Shukla",
+      "Manisha Mhaiskar"
+    ],
+    "ans": 3,
+    "expEn": "Senior IAS officer Manisha Mhaiskar succeeded Rajesh Agarwal on 1 December 2026 to become Maharashtra’s second woman Chief Secretary (after Sujata Saunik)."
+  },
+  {
+    "id": 53,
+    "cat": "Space & ISRO-JAXA",
+    "qEn": "What is the India–Japan division of responsibility for the Chandrayaan-5 LUPEX mission whose rover prototype was shown in Tokyo on 25 November 2026?",
+    "opts": [
+      "ISRO develops the lander; JAXA supplies the rover and H3 rocket",
+      "ISRO supplies the rocket; JAXA develops both the lander and rover",
+      "ISRO develops the lander and rover; JAXA supplies only the H3 rocket",
+      "ISRO develops the rover; JAXA supplies the lander and H3 rocket"
+    ],
+    "ans": 0,
+    "expEn": "Under the Chandrayaan-5 / LUPEX collaboration, ISRO develops the lunar lander while JAXA provides the lunar rover and H3 launch vehicle."
+  },
+  {
+    "id": 54,
+    "cat": "Biodiversity & Discoveries",
+    "qEn": "Which pair of bent-toed gecko species was reported as newly identified in Meghalaya’s Khasi and Jaintia Hills on 25 November 2026?",
+    "opts": [
+      "Cyrtodactylus kremicola and Cyrtodactylus khasiensis",
+      "Cyrtodactylus khasiensis and Cyrtodactylus urbanus",
+      "Cyrtodactylus bossmit and Cyrtodactylus khasiensis",
+      "Cyrtodactylus bossmit and Cyrtodactylus kremicola"
+    ],
+    "ans": 3,
+    "expEn": "Herpetologists identified two new bent-toed gecko species—Cyrtodactylus bossmit and Cyrtodactylus kremicola—from Meghalaya’s Khasi and Jaintia Hills."
+  },
+  {
+    "id": 55,
+    "cat": "Defence & CAPF",
+    "qEn": "Which Central Armed Police Force observed its 62nd Raising Day on 1 December 2026 and is responsible for guarding India’s international borders with Pakistan and Bangladesh?",
+    "opts": [
+      "Central Reserve Police Force",
+      "Border Security Force",
+      "Sashastra Seema Bal",
+      "Indo-Tibetan Border Police"
+    ],
+    "ans": 1,
+    "expEn": "Raised on 1 December 1965, the Border Security Force (BSF) observed its 62nd Raising Day on 1 December 2026."
+  },
+  {
+    "id": 56,
+    "cat": "Agriculture & Millets",
+    "qEn": "Which institute hosted the inauguration of the MAHARISHI Research Fellowship 2026 for African millet researchers on 1 December?",
+    "opts": [
+      "ICAR-Indian Institute of Millets Research, Hyderabad",
+      "ICAR-Indian Institute of Pulses Research, Kanpur",
+      "ICAR-Indian Agricultural Research Institute, New Delhi",
+      "ICAR-National Rice Research Institute, Cuttack"
+    ],
+    "ans": 0,
+    "expEn": "ICAR-Indian Institute of Millets Research (IIMR), Hyderabad hosted the inauguration of the MAHARISHI Research Fellowship 2026."
+  },
+  {
+    "id": 57,
+    "cat": "Defence & IAF",
+    "qEn": "Which Indian Air Force command held a Commanders’ Conference in New Delhi on 30 November and 1 December 2026 to review readiness and infrastructure?",
+    "opts": [
+      "South Western Air Command",
+      "Eastern Air Command",
+      "Central Air Command",
+      "Western Air Command"
+    ],
+    "ans": 3,
+    "expEn": "The Western Air Command (WAC), headquartered in New Delhi, held its Commanders’ Conference on 30 November and 1 December 2026."
+  },
+  {
+    "id": 58,
+    "cat": "Astronomy & Space",
+    "qEn": "What estimated age did astronomers report for the forming exoplanet Elias 2-24 b, described in the 2 December 2026 report as the youngest known?",
+    "opts": [
+      "5 to 10 million years",
+      "100 million years",
+      "Less than 1 million years",
+      "50 million years"
+    ],
+    "ans": 2,
+    "expEn": "Astronomers estimated the forming exoplanet Elias 2-24 b to be less than 1 million years old, making it the youngest known exoplanet."
+  },
+  {
+    "id": 59,
+    "cat": "Clean Energy & World Bank",
+    "qEn": "Which World Bank Group agency provided the USD 1 billion guarantee approved alongside UPLIFT on 2 December 2026 to mobilise capital for India’s clean energy infrastructure?",
+    "opts": [
+      "International Bank for Reconstruction and Development",
+      "Multilateral Investment Guarantee Agency",
+      "International Development Association",
+      "International Finance Corporation"
+    ],
+    "ans": 1,
+    "expEn": "The Multilateral Investment Guarantee Agency (MIGA) provided the USD 1 billion guarantee alongside UPLIFT for India’s clean energy infrastructure."
+  },
+  {
+    "id": 60,
+    "cat": "RBI & Digital Payments",
+    "qEn": "What was the March 2026 value of the RBI Digital Payments Index after the reported 3.89% rise over six months?",
+    "opts": [
+      "526.85",
+      "546.76",
+      "516.76",
+      "536.85"
+    ],
+    "ans": 1,
+    "expEn": "The RBI Digital Payments Index (RBI-DPI) rose 3.89% over six months to reach 546.76 for March 2026."
+  },
+  {
+    "id": 61,
+    "cat": "Culture & Inclusion",
+    "qEn": "What minimum participation of children with special needs applied to on-stage and off-stage roles at the first National Inclusive Theatre Festival?",
+    "opts": [
+      "50%",
+      "40%",
+      "25%",
+      "33%"
+    ],
+    "ans": 0,
+    "expEn": "The first National Inclusive Theatre Festival mandated at least 50% participation of children with special needs in both on-stage and off-stage roles."
+  },
+  {
+    "id": 62,
+    "cat": "GIFT City & Energy",
+    "qEn": "What is the name of the wholly owned finance subsidiary Oil India incorporated in GIFT City on 30 November 2026?",
+    "opts": [
+      "OIL Treasury Services Limited",
+      "OIL Overseas IFSC Limited",
+      "OIL Global Capital Limited",
+      "OIL Finance International Limited"
+    ],
+    "ans": 3,
+    "expEn": "Oil India Limited incorporated its wholly owned finance subsidiary 'OIL Finance International Limited' in GIFT City IFSC on 30 November 2026."
+  },
+  {
+    "id": 63,
+    "cat": "Northeast & ADB",
+    "qEn": "What loan amount did ADB approve on 2 December 2026 to improve urban services across eight district headquarters in Nagaland?",
+    "opts": [
+      "USD 92.1 million",
+      "USD 62.1 million",
+      "USD 120 million",
+      "USD 2 million"
+    ],
+    "ans": 1,
+    "expEn": "The Asian Development Bank (ADB) approved a USD 62.1 million loan on 2 December 2026 to upgrade urban infrastructure across eight district headquarters in Nagaland."
+  },
+  {
+    "id": 64,
+    "cat": "Fintech & GIFT City",
+    "qEn": "With which organisation did GIFT City sign its 1 December 2026 agreement covering fintech research, regulated testing and talent development?",
+    "opts": [
+      "Fintech Association for Consumer Empowerment",
+      "Indian Banks’ Association",
+      "Unified Fintech Forum",
+      "Payments Council of India"
+    ],
+    "ans": 2,
+    "expEn": "GIFT City signed an MoU with the Unified Fintech Forum on 1 December 2026 for fintech research, sandbox testing and talent development."
+  },
+  {
+    "id": 65,
+    "cat": "AI & Healthcare",
+    "qEn": "What pilot grant is available per selected team under CATCH 2.0 launched by IndiaAI and the National Cancer Grid on 1 December 2026?",
+    "opts": [
+      "Rs. 25 lakh",
+      "Rs. 50 lakh",
+      "Rs. 75 lakh",
+      "Rs. 1 crore"
+    ],
+    "ans": 1,
+    "expEn": "Under CATCH 2.0 (Cancer AI & Technology Challenge), each selected team is eligible for a pilot grant of Rs. 50 lakh."
+  },
+  {
+    "id": 66,
+    "cat": "States & Tech",
+    "qEn": "In which city did Google and the Andhra Pradesh government announce an AI hardware assembly unit and the Kananam Logistics Hub on 1 December 2026?",
+    "opts": [
+      "Vijayawada",
+      "Kurnool",
+      "Tirupati",
+      "Visakhapatnam"
+    ],
+    "ans": 3,
+    "expEn": "Google and the Andhra Pradesh government announced an AI hardware assembly unit and the Kananam Logistics Hub in Visakhapatnam."
+  },
+  {
+    "id": 67,
+    "cat": "Awards & Trade Fair",
+    "qEn": "Which ministry won gold in the Ministries and Government Organisations category at the 45th India International Trade Fair?",
+    "opts": [
+      "Ministry of Commerce and Industry",
+      "Ministry of Rural Development",
+      "Ministry of Textiles",
+      "Ministry of Micro, Small and Medium Enterprises"
+    ],
+    "ans": 3,
+    "expEn": "The Ministry of Micro, Small and Medium Enterprises (MSME) won the Gold Medal in the Ministries and Government Organisations category at the 45th IITF."
+  },
+  {
+    "id": 68,
+    "cat": "RBI & Forex",
+    "qEn": "What share of US dollar requirements were state-run oil refiners directed to buy from the open market under the RBI arrangement reported on 1 December 2026?",
+    "opts": [
+      "50%",
+      "25%",
+      "60%",
+      "75%"
+    ],
+    "ans": 0,
+    "expEn": "State-run oil marketing companies were directed to source 50% of their US dollar requirements directly from the open forex market."
+  },
+  {
+    "id": 69,
+    "cat": "Logistics & Sustainability",
+    "qEn": "Which company’s Mumbai Container Freight Station earned India’s first IGBC Green Logistics Park Gold certification for such a facility?",
+    "opts": [
+      "Container Corporation of India",
+      "Central Warehousing Corporation",
+      "Balmer Lawrie",
+      "Shipping Corporation of India"
+    ],
+    "ans": 2,
+    "expEn": "Balmer Lawrie’s Container Freight Station (CFS) in Mumbai earned India’s first IGBC Green Logistics Park Gold certification."
+  },
+  {
+    "id": 70,
+    "cat": "Defence & Submarines",
+    "qEn": "Which Indian shipbuilder is responsible for construction and delivery under the six-submarine India–Germany project whose commercial terms were reported finalised on 30 November 2026?",
+    "opts": [
+      "Cochin Shipyard Limited",
+      "Mazagon Dock Shipbuilders Limited",
+      "Garden Reach Shipbuilders and Engineers",
+      "Goa Shipyard Limited"
+    ],
+    "ans": 1,
+    "expEn": "Mazagon Dock Shipbuilders Limited (MDL) is the Indian shipyard partner for building the six submarines under the Project 75(I) India–Germany collaboration."
+  },
+  {
+    "id": 71,
+    "cat": "Taxation & Trade",
+    "qEn": "What were the revised diesel and aviation turbine fuel export duties per litre effective 1 December 2026, as reported in the source?",
+    "opts": [
+      "Rs. 8 and Rs. 7.50 respectively",
+      "Rs. 14 and Rs. 12.50 respectively",
+      "Rs. 7.50 and Rs. 8 respectively",
+      "Rs. 12.50 and Rs. 14 respectively"
+    ],
+    "ans": 1,
+    "expEn": "Effective 1 December 2026, the export duties on diesel and aviation turbine fuel (ATF) were revised to Rs. 14 and Rs. 12.50 per litre respectively."
+  },
+  {
+    "id": 72,
+    "cat": "Digital Governance",
+    "qEn": "What is the name of the multilingual welfare chatbot launched under SAMAVESH on 25 November 2026?",
+    "opts": [
+      "Nagrik Mitra",
+      "Samajik Sahayak",
+      "Jan Seva Saarthi",
+      "Yojana Doot"
+    ],
+    "ans": 0,
+    "expEn": "The multilingual welfare chatbot 'Nagrik Mitra' was launched under the SAMAVESH initiative on 25 November 2026."
+  },
+  {
+    "id": 73,
+    "cat": "Fintech & Payments",
+    "qEn": "Which Indian payment platform did Mastercard select in November 2026 to bring Click to Pay to online merchants in the UAE?",
+    "opts": [
+      "PayU India",
+      "Razorpay",
+      "CCAvenue",
+      "Cashfree Payments"
+    ],
+    "ans": 3,
+    "expEn": "Mastercard partnered with Cashfree Payments to roll out Click to Pay for online merchants in the UAE."
+  },
+  {
+    "id": 74,
+    "cat": "Polity & Constitution",
+    "qEn": "What Lok Sabha seat ceiling was proposed in the Constitution (132nd Amendment) Bill, 2026 as described in the source?",
+    "opts": [
+      "750",
+      "650",
+      "815",
+      "850"
+    ],
+    "ans": 3,
+    "expEn": "The Constitution (132nd Amendment) Bill, 2026 proposed raising the maximum Lok Sabha strength ceiling to 850 seats."
+  },
+  {
+    "id": 75,
+    "cat": "Defence Appointments",
+    "qEn": "Who took charge as Controller of Warship Production and Acquisition on 30 November 2026 after serving as Director General Naval Projects, Mumbai?",
+    "opts": [
+      "Vice Admiral Krishna Swaminathan",
+      "Vice Admiral Deepak Kumar Goswami",
+      "Vice Admiral Sanjay Vatsayan",
+      "Vice Admiral Rajesh Pendharkar"
+    ],
+    "ans": 1,
+    "expEn": "Vice Admiral Deepak Kumar Goswami assumed charge as Controller of Warship Production and Acquisition on 30 November 2026."
+  },
+  {
+    "id": 76,
+    "cat": "Global Indices",
+    "qEn": "Which HDI score in the 2026 report cited by the source put India at the threshold of the high human development category?",
+    "opts": [
+      "0.699",
+      "0.750",
+      "0.700",
+      "0.800"
+    ],
+    "ans": 0,
+    "expEn": "India recorded a Human Development Index (HDI) value of 0.699 in the 2026 report, standing just shy of the 0.700 high human development threshold."
+  },
+  {
+    "id": 77,
+    "cat": "GI & Tribal Heritage",
+    "qEn": "Which brand was introduced for products from the first Toda embroidery cluster inaugurated in the Nilgiris on 2 December 2026?",
+    "opts": [
+      "Puhoor-Threads of Toda",
+      "Nilgiri Loom Collective",
+      "Toda Heritage Weaves",
+      "Hill Threads India"
+    ],
+    "ans": 0,
+    "expEn": "The brand 'Puhoor-Threads of Toda' was launched for products crafted by the first Toda embroidery cluster in the Nilgiris."
+  },
+  {
+    "id": 78,
+    "cat": "Environment & Water",
+    "qEn": "Which technology was installed to treat wastewater directly in Delhi’s Defence Colony drain under the project launched on 1 December 2026?",
+    "opts": [
+      "Reverse osmosis treatment",
+      "Electrodialysis",
+      "Ultraviolet disinfection",
+      "Oxygen nanobubble treatment"
+    ],
+    "ans": 3,
+    "expEn": "Oxygen nanobubble treatment technology was installed to remediate wastewater in-situ in Delhi’s Defence Colony drain."
+  },
+  {
+    "id": 79,
+    "cat": "Sports & Cricket",
+    "qEn": "Which venue will host both the opening match and the final of the inaugural ICC Women’s Champions Trophy scheduled in India in February 2027?",
+    "opts": [
+      "Brabourne Stadium, Mumbai",
+      "BCA Stadium, Vadodara",
+      "Wankhede Stadium, Mumbai",
+      "Narendra Modi Stadium, Ahmedabad"
+    ],
+    "ans": 1,
+    "expEn": "BCA Stadium in Vadodara will host both the opening match and the final of the inaugural ICC Women’s Champions Trophy in February 2027."
+  },
+  {
+    "id": 80,
+    "cat": "Culture & Digital",
+    "qEn": "Which streaming company signed the 3 December 2026 agreement with the Ministry of Culture to support digital careers for Indian classical and folk artists?",
+    "opts": [
+      "JioSaavn",
+      "YouTube Music",
+      "Amazon Music",
+      "Spotify India"
+    ],
+    "ans": 3,
+    "expEn": "Spotify India signed an MoU with the Ministry of Culture on 3 December 2026 to nurture digital audiences and careers for Indian classical and folk musicians."
+  },
+  {
+    "id": 81,
+    "cat": "State Schemes & Health",
+    "qEn": "What minimum age applies to Tamil Nadu residents under the Chief Minister’s Elderly Health Insurance Scheme scheduled for launch in Tiruchirappalli on 1 December 2026?",
+    "opts": [
+      "75 years",
+      "70 years",
+      "65 years",
+      "60 years"
+    ],
+    "ans": 1,
+    "expEn": "Tamil Nadu residents aged 70 years and above are eligible under the Chief Minister’s Elderly Health Insurance Scheme launched in Tiruchirappalli."
+  },
+  {
+    "id": 82,
+    "cat": "SEBI & Commodities",
+    "qEn": "From what date will the SEBI framework announced on 27 November 2026 allow FPIs to trade eligible physically settled non-agricultural commodity derivatives?",
+    "opts": [
+      "1 January 2027",
+      "1 April 2027",
+      "1 July 2027",
+      "1 June 2027"
+    ],
+    "ans": 1,
+    "expEn": "SEBI’s framework permitting Foreign Portfolio Investors (FPIs) to trade eligible physically settled non-agricultural commodity derivatives takes effect from 1 April 2027."
+  },
+  {
+    "id": 83,
+    "cat": "Urban Infrastructure",
+    "qEn": "What approximate share of the project cost approved at the Urban Challenge Fund committee’s 2 December 2026 meeting was to be mobilised through market-based financing?",
+    "opts": [
+      "75%",
+      "60%",
+      "68%",
+      "50%"
+    ],
+    "ans": 2,
+    "expEn": "Approximately 68% of the project cost approved by the Urban Challenge Fund committee is to be mobilised through market-based financing."
+  },
+  {
+    "id": 84,
+    "cat": "Science Appointments",
+    "qEn": "Who was appointed Foreign Secretary and Vice-President of the Royal Society on 2 December 2026 and will work from Bengaluru?",
+    "opts": [
+      "K. Sivan",
+      "K VijayRaghavan",
+      "Ajay Kumar Sood",
+      "Venkatraman Ramakrishnan"
+    ],
+    "ans": 1,
+    "expEn": "Former Principal Scientific Adviser Prof. K VijayRaghavan was appointed Foreign Secretary and Vice-President of the Royal Society on 2 December 2026."
+  },
+  {
+    "id": 85,
+    "cat": "AI & Languages",
+    "qEn": "How many Indian languages did BHASHINI report supporting for text and voice, respectively, at the 10th Global Technology Summit in December 2026?",
+    "opts": [
+      "36 for text and 35 for voice",
+      "36 for text and 23 for voice",
+      "35 for text and 23 for voice",
+      "23 for text and 36 for voice"
+    ],
+    "ans": 1,
+    "expEn": "At the 10th Global Technology Summit, BHASHINI reported supporting 36 Indian languages for text and 23 for voice."
+  },
+  {
+    "id": 86,
+    "cat": "Defence Diplomacy",
+    "qEn": "Which country joined India for the fifth Joint Defence Cooperation Committee meeting that concluded in Jaipur on 3 December 2026?",
+    "opts": [
+      "Mauritius",
+      "Tanzania",
+      "Mozambique",
+      "Kenya"
+    ],
+    "ans": 2,
+    "expEn": "India and Mozambique held the fifth Joint Defence Cooperation Committee (JDCC) meeting in Jaipur on 2–3 December 2026."
+  },
+  {
+    "id": 87,
+    "cat": "India Post & Banking",
+    "qEn": "Which two forms will replace the common Post Office Savings Bank Account Opening Form from 1 April 2027 under the Department of Posts announcement?",
+    "opts": [
+      "SB-KYC and SB-NEFT",
+      "SB-AOF and SB-RTGS",
+      "SB-CIF and SB-ATM",
+      "SB-CIF and SB-AOF"
+    ],
+    "ans": 3,
+    "expEn": "From 1 April 2027, the Department of Posts will replace the common account opening form with two separate forms: SB-CIF and SB-AOF."
+  },
+  {
+    "id": 88,
+    "cat": "Biotech & RDI",
+    "qEn": "Which company received the highest funding commitment in BIRAC’s first five RDI agreements signed on 1 December 2026?",
+    "opts": [
+      "4basecare Precision Health",
+      "String Bio",
+      "Sea6 Energy",
+      "Revelations Biotech"
+    ],
+    "ans": 2,
+    "expEn": "Sea6 Energy received the largest funding commitment among BIRAC’s first five Research, Development and Innovation (RDI) agreements."
+  },
+  {
+    "id": 89,
+    "cat": "ASEAN & Tourism",
+    "qEn": "Where was the first ASEAN–India Conference on Maritime Adventure Tourism and Cultural Relations held on 3–4 December 2026?",
+    "opts": [
+      "Swaraj Dweep",
+      "Little Andaman",
+      "Car Nicobar",
+      "Neil Island"
+    ],
+    "ans": 0,
+    "expEn": "Swaraj Dweep (Havelock Island) in the Andaman and Nicobar Islands hosted the first ASEAN–India Conference on Maritime Adventure Tourism and Cultural Relations."
+  },
+  {
+    "id": 90,
+    "cat": "Global AI Summits",
+    "qEn": "Which city will host the 2027 AI summit for which the 1 December 2026 Bengaluru roundtable served as an official pre-summit event?",
+    "opts": [
+      "Zurich",
+      "Lausanne",
+      "Bern",
+      "Geneva"
+    ],
+    "ans": 3,
+    "expEn": "Geneva, Switzerland will host the 2027 AI Summit, preceded by the official pre-summit roundtable in Bengaluru on 1 December 2026."
+  },
+  {
+    "id": 91,
+    "cat": "Reports & Nutrition",
+    "qEn": "Which UN agency partnered with NITI Aayog to release Fighting Hunger and Malnutrition: The India Story on 2 December 2026?",
+    "opts": [
+      "World Food Programme",
+      "UN Development Programme",
+      "UNICEF",
+      "Food and Agriculture Organization"
+    ],
+    "ans": 0,
+    "expEn": "The UN World Food Programme (WFP) partnered with NITI Aayog to release 'Fighting Hunger and Malnutrition: The India Story'."
+  },
+  {
+    "id": 92,
+    "cat": "Corporate Appointments",
+    "qEn": "Who did Walmart name on 3 December 2026 to succeed Kalyan Krishnamurthy as Flipkart Group CEO?",
+    "opts": [
+      "Binny Bansal",
+      "Sachin Bansal",
+      "Rohit Bhagat",
+      "Sameer Nigam"
+    ],
+    "ans": 2,
+    "expEn": "Walmart named Rohit Bhagat to succeed Kalyan Krishnamurthy as Flipkart Group CEO."
+  },
+  {
+    "id": 93,
+    "cat": "Ayush & Biodiversity",
+    "qEn": "Which body developed the two medicinal plant gardens inaugurated by Prataprao Jadhav in New Delhi on 3 December 2026?",
+    "opts": [
+      "National Botanical Research Institute",
+      "National Medicinal Plants Board",
+      "National Biodiversity Authority",
+      "Botanical Survey of India"
+    ],
+    "ans": 1,
+    "expEn": "The National Medicinal Plants Board (NMPB) developed the two medicinal plant gardens inaugurated by Union Ayush Minister Prataprao Jadhav in New Delhi."
+  },
+  {
+    "id": 94,
+    "cat": "Social Justice & Campaigns",
+    "qEn": "On which date each month will Nasha Mukti Sankalp Diwas be observed under the ministry’s announcement, beginning in December 2026?",
+    "opts": [
+      "10th",
+      "25th",
+      "15th",
+      "1st"
+    ],
+    "ans": 3,
+    "expEn": "The Ministry of Social Justice and Empowerment announced that Nasha Mukti Sankalp Diwas will be observed on the 1st of every month starting December 2026."
+  },
+  {
+    "id": 95,
+    "cat": "Neighbourhood & Urban",
+    "qEn": "What governance framework did Nepal adopt for Kathmandu Valley Vision 2040 launched on 2 December 2026?",
+    "opts": [
+      "One City, One River",
+      "One Valley, One Transport Authority",
+      "One Valley, One Programme",
+      "One Province, One Municipality"
+    ],
+    "ans": 2,
+    "expEn": "Nepal adopted the integrated 'One Valley, One Programme' governance framework under Kathmandu Valley Vision 2040."
+  },
+  {
+    "id": 96,
+    "cat": "Defence Procurement",
+    "qEn": "Which public-sector enterprise signed the approximately Rs. 767 crore procurement contract with the Ministry of Defence for the Indian Army on 3 December 2026?",
+    "opts": [
+      "Bharat Electronics Limited",
+      "Hindustan Aeronautics Limited",
+      "Bharat Dynamics Limited",
+      "BEML Limited"
+    ],
+    "ans": 0,
+    "expEn": "Bharat Electronics Limited (BEL) signed the ~Rs. 767 crore defence procurement contract with the Ministry of Defence for the Indian Army."
+  },
+  {
+    "id": 97,
+    "cat": "International Awards",
+    "qEn": "Who was selected by the Taiwan Foundation for Democracy for the 2026 Asia Democracy and Human Rights Award for research on Tibetan residential schooling?",
+    "opts": [
+      "Tenzin Tsundue",
+      "Dr Gyal Lo",
+      "Penpa Tsering",
+      "Lobsang Sangay"
+    ],
+    "ans": 1,
+    "expEn": "Tibetan sociologist Dr Gyal Lo was awarded the 2026 Asia Democracy and Human Rights Award by the Taiwan Foundation for Democracy."
+  },
+  {
+    "id": 98,
+    "cat": "Banking & SFBs",
+    "qEn": "On 20 November 2026, the board of Ujjivan Small Finance Bank approved a proposal to seek an extension for which interim Chief Executive Officer?",
+    "opts": [
+      "Sanjeev Nautiyal",
+      "Nitin Chugh",
+      "Carol Furtado",
+      "Ittira Davis"
+    ],
+    "ans": 0,
+    "expEn": "Ujjivan Small Finance Bank’s board approved seeking RBI’s extension for interim MD & CEO Sanjeev Nautiyal."
+  },
+  {
+    "id": 99,
+    "cat": "UPSC & AI Translation",
+    "qEn": "Which platform powers translation into 22 Indian languages on the revamped UPSC website launched on 30 November 2026?",
+    "opts": [
+      "DigiLocker",
+      "MyGov",
+      "UMANG",
+      "BHASHINI"
+    ],
+    "ans": 3,
+    "expEn": "Digital India BHASHINI powers real-time translation across all 22 Eighth Schedule languages on the revamped UPSC website."
+  },
+  {
+    "id": 100,
+    "cat": "Important Days & Health",
+    "qEn": "What theme was used for World AIDS Day observed on 1 December 2026 to support the goal of ending AIDS as a public health threat?",
+    "opts": [
+      "One world against drug resistance",
+      "Ending AIDS starts with access",
+      "Invest in universal immunisation",
+      "Health equity for every child"
+    ],
+    "ans": 1,
+    "expEn": "World AIDS Day on 1 December 2026 was observed with the theme 'Ending AIDS starts with access'."
+  }
+];
+
+        let activeMode = 'cbt';
+        let cbtIndex = 0;
+        let cbtAnswers = new Array(QUIZ_100.length).fill(null);
+        let cbtMarked = new Array(QUIZ_100.length).fill(false);
+        let cbtSeconds = 60 * 60;
+        let cbtTimerId = null;
+        let cbtSubmitted = false;
+        let markingScheme = 'rbi';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCbtQuestion();
+            renderAllQuestionsSheet();
+            startCbtTimer();
+        });
+
+        function downloadQuizHtml() {
+            const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'weekly_ca_quiz_01_07_dec_2026_100_mcqs_rahul_academy.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function toggleFullScreen() {
+            const doc = window.document, docEl = doc.documentElement;
+            const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+            const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+            if (!doc.fullscreenElement && !doc.webkitFullscreenElement && !doc.msFullscreenElement) {
+                if (req) req.call(docEl).catch(() => {});
+            } else {
+                if (exit) exit.call(doc).catch(() => {});
+            }
+        }
+
+        function switchMode(mode) {
+            activeMode = mode;
+            document.getElementById('view-cbt').classList.toggle('hidden', mode !== 'cbt');
+            document.getElementById('view-all').classList.toggle('hidden', mode !== 'all');
+            document.getElementById('tab-cbt').className = mode === 'cbt'
+                ? "flex-1 sm:flex-none px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-400 text-slate-950 shadow-md transition flex items-center justify-center gap-2"
+                : "flex-1 sm:flex-none px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-[#111c33] hover:bg-slate-800 text-slate-200 border border-slate-700 transition flex items-center justify-center gap-2";
+            document.getElementById('tab-all').className = mode === 'all'
+                ? "flex-1 sm:flex-none px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-400 text-slate-950 shadow-md transition flex items-center justify-center gap-2"
+                : "flex-1 sm:flex-none px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-[#111c33] hover:bg-slate-800 text-slate-200 border border-slate-700 transition flex items-center justify-center gap-2";
+        }
+
+        function setMarkingScheme(scheme) {
+            markingScheme = scheme;
+            document.getElementById('mark-rbi').className = scheme === 'rbi'
+                ? "px-2.5 py-1 rounded font-extrabold bg-amber-400 text-slate-950"
+                : "px-2.5 py-1 rounded font-bold text-slate-300 hover:text-white";
+            document.getElementById('mark-upsc').className = scheme === 'upsc'
+                ? "px-2.5 py-1 rounded font-extrabold bg-amber-400 text-slate-950"
+                : "px-2.5 py-1 rounded font-bold text-slate-300 hover:text-white";
+        }
+
+        function startCbtTimer() {
+            clearInterval(cbtTimerId);
+            cbtTimerId = setInterval(() => {
+                cbtSeconds--;
+                const m = Math.floor(Math.max(0, cbtSeconds) / 60);
+                const s = Math.max(0, cbtSeconds) % 60;
+                document.getElementById('cbt-timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                if (cbtSeconds <= 0) {
+                    clearInterval(cbtTimerId);
+                    submitCbtExam();
+                }
+            }, 1000);
+        }
+
+        function renderCbtQuestion() {
+            const q = QUIZ_100[cbtIndex];
+            document.getElementById('cbt-q-badge').textContent = `Question ${q.id} of ${QUIZ_100.length} • 01–07 Dec 2026`;
+            document.getElementById('cbt-q-topic').textContent = q.cat;
+            document.getElementById('cbt-q-en').textContent = q.qEn;
+            document.getElementById('cbt-mark-btn').textContent = cbtMarked[cbtIndex] ? '🚩 Marked for Review' : '🚩 Mark for Review';
+
+            const saved = cbtAnswers[cbtIndex];
+            const instant = document.getElementById('cbt-instant-toggle')?.checked;
+
+            document.getElementById('cbt-opts-container').innerHTML = q.opts.map((opt, idx) => {
+                const isSel = saved === idx;
+                let cls = isSel
+                    ? "bg-sky-500/20 border-sky-400 text-sky-200 font-extrabold"
+                    : "bg-[#0b1220] hover:bg-slate-800 border-slate-700 text-slate-200 font-bold";
+
+                if (instant && saved !== null) {
+                    if (idx === q.ans) cls = "bg-emerald-950 border-emerald-400 text-emerald-200 font-extrabold";
+                    else if (isSel) cls = "bg-rose-950 border-rose-500 text-rose-200 font-extrabold";
+                }
+                const label = String.fromCharCode(65 + idx);
+                return `
+                    <button type="button" onclick="selectCbtOption(${idx})"
+                        class="w-full text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm transition en-font ${cls}">
+                        <span class="mr-2 font-black text-amber-400">(${label})</span>${opt}
+                    </button>
+                `;
+            }).join('');
+
+            const instBox = document.getElementById('cbt-instant-box');
+            if (instant && saved !== null) {
+                instBox.classList.remove('hidden');
+                document.getElementById('cbt-inst-en').textContent = q.expEn;
+            } else {
+                instBox.classList.add('hidden');
+            }
+
+            const answeredCount = cbtAnswers.filter(a => a !== null).length;
+            document.getElementById('cbt-attempted-pill').textContent = `${answeredCount} / ${QUIZ_100.length}`;
+            renderCbtPalette();
+        }
+
+        function renderCbtPalette() {
+            document.getElementById('cbt-palette-grid').innerHTML = QUIZ_100.map((_, idx) => {
+                let cls = "bg-[#0b1220] text-slate-300 border-slate-700";
+                if (cbtMarked[idx]) cls = "bg-amber-500 text-slate-950 border-amber-300";
+                else if (cbtAnswers[idx] !== null) cls = "bg-emerald-500 text-slate-950 border-emerald-300";
+                if (idx === cbtIndex) cls += " ring-2 ring-amber-300";
+                return `<button type="button" onclick="jumpCbtQ(${idx})" class="py-1.5 rounded-lg text-xs font-black border en-font ${cls}">${idx + 1}</button>`;
+            }).join('');
+        }
+
+        function selectCbtOption(idx) {
+            cbtAnswers[cbtIndex] = idx;
+            renderCbtQuestion();
+        }
+
+        function clearCbtResponse() {
+            cbtAnswers[cbtIndex] = null;
+            renderCbtQuestion();
+        }
+
+        function toggleMarkReview() {
+            cbtMarked[cbtIndex] = !cbtMarked[cbtIndex];
+            renderCbtQuestion();
+        }
+
+        function navCbt(delta) {
+            cbtIndex = (cbtIndex + delta + QUIZ_100.length) % QUIZ_100.length;
+            renderCbtQuestion();
+        }
+
+        function jumpCbtQ(idx) {
+            cbtIndex = idx;
+            renderCbtQuestion();
+        }
+
+        function submitCbtExam() {
+            clearInterval(cbtTimerId);
+            cbtTimerId = null;
+            cbtSubmitted = true;
+
+            let correct = 0, wrong = 0, skip = 0;
+            QUIZ_100.forEach((q, idx) => {
+                const u = cbtAnswers[idx];
+                if (u === null) skip++;
+                else if (u === q.ans) correct++;
+                else wrong++;
+            });
+
+            const netScore = markingScheme === 'upsc'
+                ? (correct * 2) - (wrong * (2 / 3))
+                : (correct * 1) - (wrong * 0.25);
+            const maxMarks = markingScheme === 'upsc' ? 200 : 100;
+            const attempted = correct + wrong;
+            const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+            document.getElementById('res-correct').textContent = `${correct} / ${QUIZ_100.length}`;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skip').textContent = skip;
+            document.getElementById('res-net').textContent = `${netScore.toFixed(2)} / ${maxMarks}`;
+            document.getElementById('res-net-label').textContent = markingScheme === 'upsc'
+                ? 'UPSC Prelims (+2.00 / -0.66)'
+                : 'Banking / SSC (+1.00 / -0.25)';
+            document.getElementById('res-acc').textContent = `${acc}%`;
+
+            document.getElementById('cbt-test-panel').classList.add('hidden');
+            document.getElementById('cbt-results-panel').classList.remove('hidden');
+            renderCbtReviewList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderCbtReviewList() {
+            const posMark = markingScheme === 'upsc' ? '+2.00' : '+1.00';
+            const negMark = markingScheme === 'upsc' ? '-0.66' : '-0.25';
+
+            document.getElementById('cbt-review-list').innerHTML = QUIZ_100.map((q, idx) => {
+                const u = cbtAnswers[idx];
+                let badge = `<span class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 text-xs font-bold">Unattempted</span>`;
+                if (u !== null) {
+                    badge = u === q.ans
+                        ? `<span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">✓ Correct (${posMark})</span>`
+                        : `<span class="px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-xs font-extrabold">✗ Wrong (${negMark}) • Your Choice: ${q.opts[u]}</span>`;
+                }
+
+                return `
+                    <div class="bg-[#111c33] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-black text-sky-400 en-font">Question ${q.id} • 01–07 Dec 2026 • ${q.cat}</span>
+                            ${badge}
+                        </div>
+                        <p class="text-sm sm:text-base font-bold text-white en-font">${q.qEn}</p>
+                        <div class="text-xs sm:text-sm font-extrabold text-emerald-400 en-font">✓ Correct Answer: (${String.fromCharCode(65 + q.ans)}) ${q.opts[q.ans]}</div>
+                        <div class="bg-cyan-950/70 border-l-4 border-amber-400 p-3 rounded-r-xl text-xs sm:text-sm text-sky-100">
+                            <div class="en-font">${q.expEn}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAllQuestionsSheet() {
+            const query = (document.getElementById('sheet-search')?.value || '').toLowerCase().trim();
+            const filtered = QUIZ_100.filter(q => {
+                if (!query) return true;
+                return (q.qEn + ' ' + q.cat + ' ' + q.opts.join(' ') + ' ' + q.expEn).toLowerCase().includes(query);
+            });
+
+            document.getElementById('all-questions-sheet').innerHTML = filtered.map(q => `
+                <div class="bg-[#111c33] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-xs font-extrabold en-font">Question ${q.id} • ${q.cat}</span>
+                        <span class="text-[11px] font-bold text-amber-300 en-font">01–07 DEC 2026</span>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-white en-font">${q.qEn}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        ${q.opts.map((o, i) => `
+                            <div class="px-3 py-2 rounded-lg text-xs en-font border ${i === q.ans ? 'bg-emerald-950/70 border-emerald-400 text-emerald-200 font-extrabold' : 'bg-[#0b1220] border-slate-800 text-slate-300'}">
+                                (${String.fromCharCode(65 + i)}) ${o} ${i === q.ans ? '✓' : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="bg-[#0b1220] border-l-4 border-amber-400 p-3 rounded-r-xl text-xs text-slate-200">
+                        <div class="en-font"><strong>Explanation:</strong> ${q.expEn}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function retakeCbtExam() {
+            cbtIndex = 0;
+            cbtAnswers = new Array(QUIZ_100.length).fill(null);
+            cbtMarked = new Array(QUIZ_100.length).fill(false);
+            cbtSeconds = 60 * 60;
+            cbtSubmitted = false;
+            document.getElementById('cbt-results-panel').classList.add('hidden');
+            document.getElementById('cbt-test-panel').classList.remove('hidden');
+            renderCbtQuestion();
+            startCbtTimer();
+        }
+    </script>
+</body>
+</html>

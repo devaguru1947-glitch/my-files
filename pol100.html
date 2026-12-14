@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>కురుక్షేత్ర – భారత రాజ్యాంగం & రాజకీయ వ్యవస్థ (100 ప్రశ్నలు CBT) | RAHUL ACADEMY</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Telugu & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Telugu', 'Montserrat', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        .font-en {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Subtle Diagonal Watermark */
+        .watermark-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .watermark-text {
+            transform: rotate(-32deg);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            color: rgba(15, 23, 42, 0.045);
+            white-space: nowrap;
+            letter-spacing: 0.12em;
+            user-select: none;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        /* Palette status styles */
+        .palette-btn {
+            position: relative;
+            transition: all 0.15s ease;
+        }
+        .palette-btn.current-q {
+            outline: 2.5px solid #0284c7;
+            outline-offset: 2px;
+            font-weight: 800;
+            transform: scale(1.05);
+        }
+        .status-not-visited {
+            background-color: #e2e8f0;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+        .status-not-answered {
+            background-color: #ef4444;
+            color: #ffffff;
+            border: 1px solid #dc2626;
+        }
+        .status-answered {
+            background-color: #16a34a;
+            color: #ffffff;
+            border: 1px solid #15803d;
+        }
+        .status-review {
+            background-color: #9333ea;
+            color: #ffffff;
+            border: 1px solid #7e22ce;
+        }
+        .status-answered-review {
+            background-color: #4f46e5;
+            color: #ffffff;
+            border: 1px solid #4338ca;
+        }
+        .status-answered-review::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 7px;
+            height: 7px;
+            background-color: #4ade80;
+            border-radius: 9999px;
+            border: 1px solid #ffffff;
+        }
+        /* Timer warning pulse */
+        @keyframes pulseRed {
+            0%, 100% { background-color: #dc2626; }
+            50% { background-color: #991b1b; }
+        }
+        .timer-danger {
+            animation: pulseRed 1s infinite;
+            color: #ffffff !important;
+            border-color: #fca5a5 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Diagonal Watermark -->
+    <div class="watermark-overlay" aria-hidden="true">
+        <div class="watermark-text">RAHUL ACADEMY - 8978741904</div>
+    </div>
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="start-screen" class="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-3xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+            <!-- Top Banner -->
+            <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-6 sm:p-8 text-center border-b-4 border-amber-400">
+                <div class="inline-block px-4 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs sm:text-sm font-bold font-en tracking-wider mb-3">
+                    RAHUL ACADEMY (రాహుల్ అకాడమీ) • 8978741904
+                </div>
+                <h1 class="text-xl sm:text-3xl font-extrabold leading-snug mb-2">
+                    కురుక్షేత్ర – భారత రాజ్యాంగం & రాజకీయ వ్యవస్థ
+                </h1>
+                <p class="text-sky-300 text-xs sm:text-sm font-semibold font-en tracking-wide">
+                    KURUKSHETRA - INDIAN POLITY 100 MCQs | TELUGU CBT MOCK TEST
+                </p>
+            </div>
+
+            <!-- Exam Info Cards -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 text-center">
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 sm:p-4">
+                        <div class="text-xs sm:text-sm text-slate-600 font-semibold">మొత్తం ప్రశ్నలు</div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-blue-700 font-en mt-1">100</div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 sm:p-4">
+                        <div class="text-xs sm:text-sm text-slate-600 font-semibold">సమయం</div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-amber-700 mt-1">90 నిమిషాలు</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 sm:p-4">
+                        <div class="text-xs sm:text-sm text-slate-600 font-semibold">గరిష్ట మార్కులు</div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-emerald-700 font-en mt-1">100</div>
+                    </div>
+                </div>
+
+                <!-- Instructions -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-blue-600 rounded-full inline-block"></span>
+                        పరీక్ష సూచనలు (Instructions)
+                    </h2>
+                    <ul class="space-y-2 text-sm sm:text-base text-slate-700 list-disc pl-5">
+                        <li>ప్రతి సరైన సమాధానానికి <strong>+1 మార్కు</strong> ఇవ్వబడుతుంది. నెగటివ్ మార్కింగ్ <strong>లేదు (0)</strong>.</li>
+                        <li>మొత్తం సమయం <strong>90 నిమిషాలు</strong>. సమయం ముగియగానే పరీక్ష ఆటోమేటిక్‌గా సబ్మిట్ అవుతుంది.</li>
+                        <li>కుడి వైపున ఉన్న <strong>ప్రశ్నల ప్యాలెట్ (Question Palette)</strong> ద్వారా ఏ ప్రశ్నకైనా నేరుగా వెళ్ళవచ్చు.</li>
+                        <li>సమాధానం మార్చుకోవడానికి <strong>క్లియర్ (Clear)</strong> లేదా తర్వాత చూసుకోవడానికి <strong>రివ్యూ కోసం మార్క్</strong> ఉపయోగించండి.</li>
+                        <li>పరీక్ష పూర్తయ్యాక పూర్తి ఫలితాలు మరియు ప్రతి ప్రశ్నకు సరైన సమాధానం రివ్యూ చేసుకోవచ్చు.</li>
+                    </ul>
+                </div>
+
+                <!-- Optional Student Name Input -->
+                <div>
+                    <label for="student-name-input" class="block text-sm font-bold text-slate-700 mb-1.5">
+                        విద్యార్థి పేరు (Student Name - ఐచ్ఛికం / Optional)
+                    </label>
+                    <input type="text" id="student-name-input" placeholder="మీ పేరు ఇక్కడ నమోదు చేయండి..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-base transition">
+                </div>
+
+                <!-- Start Button -->
+                <button id="start-exam-btn" type="button"
+                    class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-extrabold text-lg sm:text-xl shadow-lg hover:shadow-xl transition transform active:scale-[0.99] cursor-pointer">
+                    పరీక్ష ప్రారంభించండి (Start Exam) →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. CBT EXAM INTERFACE ==================== -->
+    <section id="exam-screen" class="hidden relative z-10 flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- Top Header (Double-click for Fullscreen) -->
+        <header id="exam-header" title="Double-click for Fullscreen"
+            class="bg-slate-900 text-white px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 border-b-2 border-amber-400 shadow-md flex-shrink-0 select-none">
+            <div class="min-w-0 flex items-center gap-2 sm:gap-3">
+                <div class="bg-amber-400 text-slate-900 font-en font-black text-xs sm:text-sm px-2.5 py-1 rounded-lg flex-shrink-0">
+                    RAHUL ACADEMY
+                </div>
+                <div class="truncate">
+                    <div class="text-xs sm:text-sm font-bold truncate text-white">కురుక్షేత్ర – భారత రాజ్యాంగం & రాజకీయ వ్యవస్థ</div>
+                    <div class="text-[10px] sm:text-xs text-sky-300 font-en hidden sm:block">INDIAN POLITY 100 MCQs • Ph: 8978741904</div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                <!-- Live Countdown Timer -->
+                <div id="timer-box" class="bg-slate-800 border border-slate-600 text-amber-300 font-en font-extrabold text-sm sm:text-lg px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                    <span>⏱</span>
+                    <span id="timer-display">90:00</span>
+                </div>
+
+                <!-- Fullscreen Toggle -->
+                <button id="fullscreen-btn" type="button" title="Toggle Fullscreen"
+                    class="hidden sm:inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 cursor-pointer">
+                    ⛶ Fullscreen
+                </button>
+
+                <!-- Mobile Palette Drawer Button -->
+                <button id="mobile-palette-btn" type="button"
+                    class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-bold text-white cursor-pointer">
+                    ☰ ప్రశ్నలు
+                </button>
+
+                <!-- Submit Exam Button -->
+                <button id="open-submit-modal-btn" type="button"
+                    class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow cursor-pointer">
+                    సబ్మిట్ (Submit)
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Body: Left Question Area + Right Palette Sidebar -->
+        <div class="flex-1 flex overflow-hidden relative">
+            <!-- Question Panel -->
+            <main class="flex-1 flex flex-col overflow-hidden bg-white/95">
+                <!-- Question Sub-header -->
+                <div class="px-4 sm:px-6 py-3 bg-slate-100 border-b border-slate-200 flex items-center justify-between flex-shrink-0">
+                    <div class="flex items-center gap-2">
+                        <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-blue-700 text-white font-bold text-sm sm:text-base">
+                            ప్రశ్న 1 / 100
+                        </span>
+                        <span id="q-review-tag" class="hidden px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 border border-purple-300 text-xs font-bold">
+                            ★ రివ్యూ కోసం మార్క్ చేయబడింది
+                        </span>
+                    </div>
+                    <div class="text-xs sm:text-sm font-semibold text-slate-600 font-en">
+                        Marks: <span class="text-emerald-700 font-bold">+1</span> | Neg: <span class="text-slate-500">0</span>
+                    </div>
+                </div>
+
+                <!-- Scrollable Question & Options -->
+                <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+                    <div class="max-w-4xl mx-auto">
+                        <!-- Question Text -->
+                        <div id="question-text" class="text-base sm:text-lg lg:text-xl font-bold text-slate-900 leading-relaxed whitespace-pre-line mb-6 bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200">
+                            <!-- Injected via JS -->
+                        </div>
+
+                        <!-- 4 Option Cards -->
+                        <div id="options-container" class="space-y-3">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Navigation Controls -->
+                <div class="px-3 sm:px-6 py-3 bg-slate-100 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
+                    <div class="flex items-center gap-2">
+                        <button id="prev-btn" type="button"
+                            class="px-3 sm:px-4 py-2.5 rounded-xl bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs sm:text-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                            ← మునుపటి
+                        </button>
+                        <button id="clear-btn" type="button"
+                            class="px-3 sm:px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-bold text-xs sm:text-sm cursor-pointer">
+                            క్లియర్ (Clear)
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="review-next-btn" type="button"
+                            class="px-3 sm:px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs sm:text-sm shadow-sm cursor-pointer">
+                            రివ్యూ కోసం మార్క్
+                        </button>
+                        <button id="save-next-btn" type="button"
+                            class="px-4 sm:px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow cursor-pointer">
+                            సేవ్ & తదుపరి →
+                        </button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Mobile Backdrop for Palette Drawer -->
+            <div id="palette-backdrop" class="hidden fixed inset-0 bg-slate-900/50 z-30 lg:hidden"></div>
+
+            <!-- Right Sidebar: Question Palette -->
+            <aside id="palette-sidebar"
+                class="fixed lg:static inset-y-0 right-0 z-40 w-80 max-w-[85vw] bg-slate-50 border-l border-slate-300 flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shadow-2xl lg:shadow-none">
+                <!-- Sidebar Header -->
+                <div class="p-3.5 bg-slate-800 text-white flex items-center justify-between flex-shrink-0">
+                    <div>
+                        <div class="font-bold text-sm">ప్రశ్నల ప్యాలెట్ (1 - 100)</div>
+                        <div id="sidebar-student-name" class="text-xs text-amber-300 truncate max-w-[200px]"></div>
+                    </div>
+                    <button id="close-palette-btn" type="button" class="lg:hidden px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-bold cursor-pointer">
+                        ✕ మూసివేయి
+                    </button>
+                </div>
+
+                <!-- Live Status Legend -->
+                <div class="p-3 bg-white border-b border-slate-200 grid grid-cols-2 gap-2 text-xs flex-shrink-0">
+                    <div class="flex items-center gap-1.5">
+                        <span id="count-answered" class="w-6 h-6 rounded flex items-center justify-center font-bold status-answered font-en">0</span>
+                        <span class="text-slate-700 font-semibold">సమాధానం ఇచ్చినవి</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span id="count-not-answered" class="w-6 h-6 rounded flex items-center justify-center font-bold status-not-answered font-en">0</span>
+                        <span class="text-slate-700 font-semibold">ఇవ్వనివి</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span id="count-review" class="w-6 h-6 rounded flex items-center justify-center font-bold status-review font-en">0</span>
+                        <span class="text-slate-700 font-semibold">రివ్యూ</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span id="count-ans-review" class="w-6 h-6 rounded flex items-center justify-center font-bold status-answered-review font-en relative">0</span>
+                        <span class="text-slate-700 font-semibold">సమాధానం + రివ్యూ</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 col-span-2">
+                        <span id="count-not-visited" class="w-6 h-6 rounded flex items-center justify-center font-bold status-not-visited font-en">100</span>
+                        <span class="text-slate-700 font-semibold">చూడనివి (Not Visited)</span>
+                    </div>
+                </div>
+
+                <!-- 1-100 Grid -->
+                <div class="flex-1 overflow-y-auto p-3">
+                    <div id="palette-grid" class="grid grid-cols-5 gap-2">
+                        <!-- 100 buttons injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Sidebar Submit Button -->
+                <div class="p-3 bg-white border-t border-slate-200 flex-shrink-0">
+                    <button id="sidebar-submit-btn" type="button"
+                        class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow cursor-pointer">
+                        పరీక్ష సబ్మిట్ చేయండి (Submit Exam)
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ==================== CUSTOM SUBMISSION MODAL (NO window.confirm) ==================== -->
+    <div id="submit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-900 text-white px-5 py-4 border-b-2 border-amber-400">
+                <h3 class="text-lg font-extrabold">పరీక్ష సబ్మిట్ చేయాలా? (Confirm Submit)</h3>
+                <p class="text-xs text-slate-300 mt-0.5">సబ్మిట్ చేసిన తర్వాత సమాధానాలను మార్చలేరు.</p>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="grid grid-cols-2 gap-3 text-sm">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex justify-between items-center">
+                        <span class="font-semibold text-emerald-900">సమాధానం ఇచ్చినవి</span>
+                        <span id="modal-answered" class="font-en font-extrabold text-emerald-700 text-lg">0</span>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 flex justify-between items-center">
+                        <span class="font-semibold text-rose-900">ఇవ్వనివి</span>
+                        <span id="modal-not-answered" class="font-en font-extrabold text-rose-700 text-lg">0</span>
+                    </div>
+                    <div class="bg-purple-50 border border-purple-200 rounded-xl p-3 flex justify-between items-center">
+                        <span class="font-semibold text-purple-900">రివ్యూ మార్క్</span>
+                        <span id="modal-review" class="font-en font-extrabold text-purple-700 text-lg">0</span>
+                    </div>
+                    <div class="bg-slate-100 border border-slate-300 rounded-xl p-3 flex justify-between items-center">
+                        <span class="font-semibold text-slate-800">చూడనివి</span>
+                        <span id="modal-not-visited" class="font-en font-extrabold text-slate-700 text-lg">0</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button id="cancel-submit-btn" type="button"
+                        class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm cursor-pointer">
+                        కొనసాగించు (Cancel)
+                    </button>
+                    <button id="confirm-submit-btn" type="button"
+                        class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow cursor-pointer">
+                        సబ్మిట్ చేయండి (Confirm Submit)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 3. RESULT & REVIEW DASHBOARD ==================== -->
+    <section id="result-screen" class="hidden relative z-10 flex-1 overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-5xl mx-auto space-y-6">
+            <!-- Summary Card -->
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b-4 border-amber-400">
+                    <div>
+                        <div class="text-xs font-en font-bold text-amber-300 tracking-wider uppercase">RAHUL ACADEMY • 8978741904</div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold mt-1">పరీక్ష ఫలితాలు (Exam Result)</h2>
+                        <div id="result-student-name" class="text-sm text-sky-300 font-semibold mt-1"></div>
+                    </div>
+                    <button id="retake-btn" type="button"
+                        class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm sm:text-base shadow cursor-pointer self-start sm:self-center">
+                        ↻ మళ్ళీ రాయండి (Retake Test)
+                    </button>
+                </div>
+
+                <!-- Score Metrics -->
+                <div class="p-5 sm:p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 text-center">
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+                        <div class="text-xs font-bold text-slate-600">మొత్తం స్కోర్</div>
+                        <div id="res-score" class="text-2xl font-extrabold text-blue-700 font-en mt-1">0 / 100</div>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+                        <div class="text-xs font-bold text-slate-600">శాతం (Accuracy)</div>
+                        <div id="res-accuracy" class="text-2xl font-extrabold text-indigo-700 font-en mt-1">0%</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                        <div class="text-xs font-bold text-slate-600">సరైనవి</div>
+                        <div id="res-correct" class="text-2xl font-extrabold text-emerald-700 font-en mt-1">0</div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+                        <div class="text-xs font-bold text-slate-600">తప్పులు</div>
+                        <div id="res-wrong" class="text-2xl font-extrabold text-rose-700 font-en mt-1">0</div>
+                    </div>
+                    <div class="bg-slate-100 border border-slate-300 rounded-xl p-3">
+                        <div class="text-xs font-bold text-slate-600">వదిలేసినవి</div>
+                        <div id="res-unattempted" class="text-2xl font-extrabold text-slate-700 font-en mt-1">0</div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                        <div class="text-xs font-bold text-slate-600">తీసుకున్న సమయం</div>
+                        <div id="res-time" class="text-xl font-extrabold text-amber-700 font-en mt-1">00:00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="bg-white rounded-2xl shadow border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-800">ప్రశ్నల వారీగా సమీక్ష (Question Review)</h3>
+                <div class="flex flex-wrap gap-2" id="review-filters">
+                    <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white cursor-pointer">అన్నీ (All)</button>
+                    <button type="button" data-filter="correct" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-emerald-100 cursor-pointer">సరైనవి (Correct)</button>
+                    <button type="button" data-filter="wrong" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-rose-100 cursor-pointer">తప్పులు (Wrong)</button>
+                    <button type="button" data-filter="unattempted" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">వదిలేసినవి (Unattempted)</button>
+                </div>
+            </div>
+
+            <!-- Review List -->
+            <div id="review-list" class="space-y-4 pb-10">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ==================== ALL 100 QUESTIONS DATA ====================
+        const QUESTIONS = [
+            { q: "డిసెంబర్ 2023 నాటికి భారత ప్రభుత్వం ఎన్ని డీలిమిటేషన్ కమిషన్లను ఏర్పాటు చేసింది?", opts: ["ఒకటి", "రెండు", "మూడు", "నాలుగు"], ans: 3 },
+            { q: "71వ రాజ్యాంగ సవరణ చట్టం, 1992 ద్వారా ఎనిమిదవ షెడ్యూల్లో కింది ఏ భాషలను చేర్చారు?\n1. కొంకణి\n2. మణిపురి\n3. నేపాలీ\n4. మైథిలి", opts: ["1, 2 మరియు 3", "1, 2 మరియు 4", "1, 3 మరియు 4", "2, 3 మరియు 4"], ans: 0 },
+            { q: "భారత రాజ్యాంగానికి సంబంధించి కింది ప్రకటనలలో ఏవి సరైనవి?\n1. మున్సిపాలిటీల అధికారాలు IX-A భాగంలో ఇవ్వబడ్డాయి.\n2. అత్యవసర పరిస్థితి నిబంధనలు XVIII భాగంలో ఇవ్వబడ్డాయి.\n3. రాజ్యాంగ సవరణ నిబంధనలు XX భాగంలో ఇవ్వబడ్డాయి.", opts: ["1 మరియు 2 మాత్రమే", "2 మరియు 3 మాత్రమే", "1 మరియు 3 మాత్రమే", "1, 2 మరియు 3"], ans: 3 },
+            { q: "భారత రాజ్యాంగం ప్రకారం కింది ప్రకటనలలో ఏది సరైనది?", opts: ["అంతర్రాష్ట్ర వాణిజ్యం మరియు వ్యాపారం రాష్ట్ర జాబితా అంశం.", "అంతర్రాష్ట్ర వలస రాష్ట్ర జాబితాలోని రాష్ట్ర అంశం.", "అంతర్రాష్ట్ర క్వారంటైన్ కేంద్ర జాబితాలోని కేంద్ర అంశం.", "కార్పొరేషన్ పన్ను రాష్ట్ర జాబితాలోని రాష్ట్ర అంశం."], ans: 2 },
+            { q: "భారత రాజ్యాంగంలోని ఏ ఆర్టికల్ కింద సుప్రీంకోర్టు గోప్యతా హక్కును (Right to Privacy) పొందుపరిచింది?", opts: ["ఆర్టికల్ 15", "ఆర్టికల్ 16", "ఆర్టికల్ 19", "ఆర్టికల్ 21"], ans: 3 },
+            { q: "డాక్టర్ రాజేంద్ర ప్రసాద్ బాధ్యతలు స్వీకరించడానికి ముందు రాజ్యాంగ పరిషత్ తాత్కాలిక అధ్యక్షుడు ఎవరు?", opts: ["సి. రాజగోపాలాచారి", "డాక్టర్ బి.ఆర్. అంబేద్కర్", "టి.టి. కృష్ణమాచారి", "డాక్టర్ సచ్చిదానంద సిన్హా"], ans: 3 },
+            { q: "ఆర్టికల్ 368 ప్రకారం, పార్లమెంట్ రాజ్యాంగంలోని ఏ నిబంధననైనా కింది ఏ విధంగా సవరించవచ్చు?\n1. చేరిక (Addition)\n2. మార్పు (Variation)\n3. రద్దు (Repeal)", opts: ["1 మరియు 2 మాత్రమే", "2 మరియు 3 మాత్రమే", "1 మరియు 3 మాత్రమే", "1, 2 మరియు 3"], ans: 3 },
+            { q: "పార్లమెంట్లో ద్రవ్య బిల్లుకు సంబంధించి కింది ప్రకటనలలో ఏవి సరైనవి?\n1. ఆర్టికల్ 109 ద్రవ్య బిల్లుల ప్రత్యేక ప్రక్రియను పేర్కొంటుంది.\n2. ద్రవ్య బిల్లును రాజ్యసభలో ప్రవేశపెట్టరాదు.\n3. రాజ్యసభ ఆమోదించవచ్చు లేదా మార్పులు సూచించవచ్చు కానీ తిరస్కరించలేదు.\n4. రాజ్యసభ సవరణలను లోక్సభ తప్పనిసరిగా అంగీకరించాలి.", opts: ["1 మరియు 2 మాత్రమే", "2 మరియు 3 మాత్రమే", "1, 2 మరియు 3", "1, 3 మరియు 4"], ans: 2 },
+            { q: "నార్త్ ఈస్టర్న్ కౌన్సిల్ (NEC) చట్టం 2002 సవరణ తర్వాత, కౌన్సిల్లో కింది ఏ సభ్యులు ఉంటారు?\n1. సభ్య రాష్ట్ర గవర్నర్\n2. సభ్య రాష్ట్ర ముఖ్యమంత్రి\n3. రాష్ట్రపతి నామినేట్ చేసే ముగ్గురు సభ్యులు\n4. భారత హోం మంత్రి", opts: ["1, 2 మరియు 3 మాత్రమే", "1, 3 మరియు 4 మాత్రమే", "2 మరియు 4 మాత్రమే", "1, 2, 3 మరియు 4"], ans: 0 },
+            { q: "నిషేధ రిట్ (Writ of Prohibition) అనేది సుప్రీంకోర్టు లేదా హైకోర్టులు ఎవరికి జారీ చేసే ఉత్తర్వు?", opts: ["ఒక నిర్దిష్ట చర్య తీసుకోకుండా ప్రభుత్వ అధికారిని నిషేధిస్తూ", "నిషేధంపై చట్టం చేయాలని పార్లమెంట్ / శాసనసభకు", "ఒక కేసులో విచారణను కొనసాగించకుండా దిగువ న్యాయస్థానానికి", "రాజ్యాంగ విరుద్ధ విధానాన్ని అనుసరించకుండా ప్రభుత్వానికి"], ans: 2 },
+            { q: "కింది ప్రకటనలను పరిశీలించండి:\n1. ఆ రాష్ట్రంలోని ఏదైనా సముదాయాన్ని షెడ్యూల్డ్ తెగగా గుర్తించి ప్రకటించేది రాష్ట్ర గవర్నర్.\n2. ఒక రాష్ట్రంలో షెడ్యూల్డ్ తెగగా ప్రకటించబడిన సముదాయం మరొక రాష్ట్రంలో కూడా అలాగే ఉండవలసిన అవసరం లేదు.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 1 },
+            { q: "కేంద్ర బడ్జెట్కు సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. ప్రధానమంత్రి తరపున కేంద్ర ఆర్థిక మంత్రి వార్షిక ఆర్థిక నివేదికను పార్లమెంట్ ఉభయ సభల ముందు ఉంచుతారు.\n2. కేంద్ర స్థాయిలో భారత రాష్ట్రపతి సిఫార్సు లేకుండా ఎటువంటి గ్రాంట్ డిమాండ్ చేయరాదు.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 1 },
+            { q: "లోక్సభ స్పీకర్ను తొలగించే తీర్మానం పరిశీలనలో ఉన్నప్పుడు కింది ప్రకటనలను పరిశీలించండి:\n1. ఆయన/ఆమె సభకు అధ్యక్షత వహించరాదు.\n2. ఆయన/ఆమెకు సభలో మాట్లాడే హక్కు ఉండదు.\n3. తీర్మానంపై మొదటి దశలో ఓటు వేసే హక్కు ఉండదు.", opts: ["1 మాత్రమే", "1 మరియు 2 మాత్రమే", "2 మరియు 3 మాత్రమే", "1, 2 మరియు 3"], ans: 0 },
+            { q: "భారత పార్లమెంట్కు సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. లోక్సభ రద్దు అయినప్పుడు లోక్సభలో పెండింగ్లో ఉన్న బిల్లు రద్దవుతుంది.\n2. లోక్సభ ఆమోదించి రాజ్యసభలో పెండింగ్లో ఉన్న బిల్లు లోక్సభ రద్దు అయినప్పుడు రద్దవుతుంది.\n3. సంయుక్త సమావేశాన్ని ఏర్పాటు చేయాలని రాష్ట్రపతి నోటిఫికేషన్ ఇచ్చిన బిల్లు లోక్సభ రద్దు అయినప్పుడు రద్దవుతుంది.", opts: ["1 మాత్రమే", "1 మరియు 2", "2 మరియు 3", "3 మాత్రమే"], ans: 1 },
+            { q: "భారత పార్లమెంట్కు సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. రాష్ట్రపతి సభను ప్రోరోగ్ చేయడానికి మంత్రిమండలి సలహా అవసరం లేదు.\n2. సాధారణంగా సభ నిరవధిక వాయిదా పడిన తర్వాత ప్రోరోగ్ చేస్తారు, కానీ సమావేశంలో ఉన్న సభను కూడా ప్రోరోగ్ చేయడానికి అడ్డంకి లేదు.\n3. అసాధారణ పరిస్థితులలో తప్ప మంత్రిమండలి సలహా మేరకే రాష్ట్రపతి లోక్సభను రద్దు చేస్తారు.", opts: ["1 మాత్రమే", "1 మరియు 2", "2 మరియు 3", "3 మాత్రమే"], ans: 2 },
+            { q: "సారాంశంలో 'డ్యూ ప్రాసెస్ ఆఫ్ లా' (Due Process of Law) అంటే ఏమిటి?", opts: ["సహజ న్యాయ సూత్రం", "చట్టం ద్వారా నిర్ధారితమైన ప్రక్రియ", "చట్టం యొక్క న్యాయబద్ధమైన అనువర్తనం", "చట్టం ముందు సమానత్వం"], ans: 0 },
+            { q: "కింది ప్రకటనలను పరిశీలించండి:\nప్రకటన-I: భారతదేశంలో జైళ్లు రాష్ట్ర ప్రభుత్వాలచే నిర్వహించబడతాయి.\nప్రకటన-II: జైళ్ల చట్టం, 1894 జైళ్ల అంశాన్ని ప్రాంతీయ ప్రభుత్వాల నియంత్రణలో ఉంచింది.", opts: ["రెండూ సరైనవి మరియు ప్రకటన-II సరైన వివరణ", "రెండూ సరైనవి కానీ సరైన వివరణ కాదు", "ప్రకటన-I సరైనది, II తప్పు", "ప్రకటన-I తప్పు, II సరైనది"], ans: 0 },
+            { q: "ఒక దేశ 'రాజ్యాంగం' యొక్క ప్రధాన ఉద్దేశ్యాన్ని కింది ప్రకటనలలో ఏది ఉత్తమంగా ప్రతిబింబిస్తుంది?", opts: ["అవసరమైన చట్టాల తయారీకి లక్ష్యాన్ని నిర్ణయిస్తుంది.", "రాజకీయ పదవులు మరియు ప్రభుత్వ ఏర్పాటుకు వీలు కల్పిస్తుంది.", "ప్రభుత్వ అధికారాలను నిర్వచిస్తుంది మరియు పరిమితం చేస్తుంది.", "సామాజిక న్యాయం, సమానత్వం, భద్రతలను కల్పిస్తుంది."], ans: 2 },
+            { q: "భారతదేశంలో ప్రాథమిక హక్కుల న్యాయపరమైన వ్యాఖ్యానాలను అధిగమించడానికి ఏ రాజ్యాంగ సవరణ చేయబడిందని విస్తృతంగా భావిస్తారు?", opts: ["1వ సవరణ", "42వ సవరణ", "44వ సవరణ", "86వ సవరణ"], ans: 0 },
+            { q: "భారతదేశంలోని కింది సంస్థలు/మండలులలో ఎన్ని రాజ్యాంగబద్ధ సంస్థలు?\n1. జాతీయ వెనుకబడిన తరగతుల కమిషన్\n2. జాతీయ మానవ హక్కుల కమిషన్\n3. జాతీయ లా కమిషన్\n4. జాతీయ వినియోగదారుల వివాదాల పరిష్కార కమిషన్", opts: ["కేవలం ఒకటి", "కేవలం రెండు", "కేవలం మూడు", "మొత్తం నాలుగు"], ans: 0 },
+            { q: "భారత రాష్ట్రపతికి సంబంధించి కింది ప్రకటనలలో ఎన్ని సరైనవి?\n1. రాష్ట్రపతి ఎన్నికను సుప్రీంకోర్టు చెల్లదని ప్రకటిస్తే, తీర్పు తేదీకి ముందు ఆయన చేసిన అన్ని విధులు చెల్లవు.\n2. కొన్ని రాష్ట్ర శాసనసభలు రద్దు అయ్యాయనే కారణంతో రాష్ట్రపతి ఎన్నికను వాయిదా వేయవచ్చు.\n3. రాష్ట్రపతికి బిల్లు సమర్పించినప్పుడు, ఆమోదం తెలపడానికి రాజ్యాంగం కాలపరిమితిని నిర్దేశిస్తుంది.", opts: ["కేవలం ఒకటి", "కేవలం రెండు", "మొత్తం మూడు", "ఏదీ కాదు"], ans: 3 },
+            { q: "పార్లమెంట్లో ఆర్థిక బిల్లు మరియు ద్రవ్య బిల్లు గురించి కింది ప్రకటనలలో ఎన్ని సరైనవి?\n1. లోక్సభ ఆర్థిక బిల్లును రాజ్యసభకు పంపినప్పుడు, రాజ్యసభ దానిని సవరించవచ్చు లేదా తిరస్కరించవచ్చు.\n2. లోక్సభ ద్రవ్య బిల్లును రాజ్యసభకు పంపినప్పుడు, దానిని సవరించలేదు లేదా తిరస్కరించలేదు, కేవలం సిఫార్సులు చేయగలదు.\n3. ద్రవ్య బిల్లుకు సంయుక్త సమావేశం ఉండదు, కానీ ఆర్థిక బిల్లుకు సంయుక్త సమావేశం అవసరం కావచ్చు.", opts: ["కేవలం ఒకటి", "కేవలం రెండు", "మొత్తం మూడు", "ఏదీ కాదు"], ans: 2 },
+            { q: "భారతదేశంలోని 'షెడ్యూల్డ్ ప్రాంతాలకు' సంబంధించి కింది ప్రకటనలలో ఎన్ని సరైనవి?\n1. రాష్ట్రంలో ఒక ప్రాంతాన్ని షెడ్యూల్డ్ ప్రాంతంగా రాష్ట్రపతి ఉత్తర్వు ద్వారా నోటిఫై చేస్తారు.\n2. అతిపెద్ద పరిపాలనా విభాగం జిల్లా మరియు అతిచిన్నది బ్లాక్ లోని గ్రామాల సమూహం.\n3. ముఖ్యమంత్రులు షెడ్యూల్డ్ ప్రాంతాల పరిపాలనపై కేంద్ర హోం మంత్రిత్వ శాఖకు వార్షిక నివేదికలు సమర్పించాలి.", opts: ["కేవలం ఒకటి", "కేవలం రెండు", "మొత్తం మూడు", "ఏదీ కాదు"], ans: 1 },
+            { q: "కింది ప్రకటనలను పరిశీలించండి:\nప్రకటన-I: ఆర్టికల్ 16(4) కింద రిజర్వేషన్ విధానాలు పరిపాలనా సామర్థ్యాన్ని కాపాడటానికి ఆర్టికల్ 335 ద్వారా పరిమితం చేయబడతాయని సుప్రీంకోర్టు పేర్కొంది.\nప్రకటన-II: ఆర్టికల్ 335 'పరిపాలనా సామర్థ్యం' అనే పదాన్ని నిర్వచిస్తుంది.", opts: ["రెండూ సరైనవి మరియు II సరైన వివరణ", "రెండూ సరైనవి కానీ II సరైన వివరణ కాదు", "ప్రకటన-I సరైనది, II తప్పు", "ప్రకటన-I తప్పు, II సరైనది"], ans: 2 },
+            { q: "కింది ప్రకటనలలో ఎన్ని సరైనవి?\n1. అంతర్గత అల్లర్ల నుండి రాష్ట్రాలను రక్షించే విధి కేంద్ర ప్రభుత్వానికి ఉంది.\n2. ముందస్తు నిర్బంధంలో ఉన్న వ్యక్తికి న్యాయ సలహాదారుని అందించడం నుండి రాజ్యాంగం రాష్ట్రాలకు మినహాయింపు ఇస్తుంది.\n3. POTA, 2002 ప్రకారం పోలీసుల ముందు నిందితుడు చేసిన నేరాంగీకారాన్ని సాక్ష్యంగా ఉపయోగించరాదు.", opts: ["కేవలం ఒకటి", "కేవలం రెండు", "మొత్తం మూడు", "ఏదీ కాదు"], ans: 1 },
+            { q: "భారత రాష్ట్రపతి ఎన్నికకు సంబంధించి కింది ప్రకటనలలో ఎన్ని సరైనవి?\n1. నామినేట్ అయిన సభ్యులు ఎలక్టోరల్ కాలేజీలో చేరడానికి అర్హులు.\n2. ఎన్నికైన అసెంబ్లీ స్థానాల సంఖ్య ఎక్కువగా ఉంటే, ఆ రాష్ట్ర ప్రతి MLA ఓటు విలువ ఎక్కువగా ఉంటుంది.\n3. మధ్యప్రదేశ్ ప్రతి MLA ఓటు విలువ కేరళ కంటే ఎక్కువగా ఉంటుంది.\n4. పుదుచ్చేరి ప్రతి MLA ఓటు విలువ అరుణాచల్ ప్రదేశ్ కంటే ఎక్కువగా ఉంటుంది.", opts: ["కేవలం ఒకటి", "కేవలం రెండు", "కేవలం మూడు", "మొత్తం నాలుగు"], ans: 0 },
+            { q: "హోం గార్డ్స్ (Home Guards) కు సంబంధించి కింది ప్రకటనలలో ఎన్ని సరైనవి?\n1. హోం గార్డ్స్ కేంద్ర ప్రభుత్వ చట్టం మరియు నియమాల క్రింద నియమించబడతారు.\n2. అంతర్గత భద్రతలో పోలీసులకు సహాయక దళంగా పనిచేయడం హోం గార్డ్స్ పాత్ర.\n3. సరిహద్దు/తీర ప్రాంతాలలో చొరబాట్లను నిరోధించడానికి బోర్డర్ వింగ్ హోం గార్డ్స్ బెటాలియన్లను ఏర్పాటు చేశారు.", opts: ["కేవలం ఒకటి", "కేవలం రెండు", "మొత్తం మూడు", "ఏదీ కాదు"], ans: 1 },
+            { q: "కింది జతలలో ఎన్ని సరిగ్గా జతపరచబడ్డాయి? (చర్య : చట్టం)\n1. పోలీసు/సైనిక యూనిఫాం అనధికారికంగా ధరించడం : అధికారిక రహస్యాల చట్టం, 1923\n2. విధి నిర్వహణలో ఉన్న అధికారిని తప్పుదోవ పట్టించడం : భారత సాక్ష్యాధార చట్టం, 1872\n3. ప్రమాదకర వేడుకల కాల్పులు : ఆయుధాల (సవరణ) చట్టం, 2019", opts: ["కేవలం ఒకటి", "కేవలం రెండు", "మొత్తం మూడు", "ఏదీ కాదు"], ans: 1 },
+            { q: "భారత ఫ్లాగ్ కోడ్, 2002 ప్రకారం భారత జాతీయ జెండాకు సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\nప్రకటన-I: భారత జాతీయ జెండా ప్రామాణిక పరిమాణాలలో ఒకటి 600 mm x 400 mm.\nప్రకటన-II: జెండా పొడవు మరియు ఎత్తు (వెడల్పు) నిష్పత్తి 3 : 2 ఉండాలి.", opts: ["రెండూ సరైనవి మరియు II సరైన వివరణ", "రెండూ సరైనవి కానీ II సరైన వివరణ కాదు", "ప్రకటన-I సరైనది, II తప్పు", "ప్రకటన-I తప్పు, II సరైనది"], ans: 3 },
+            { q: "రాజ్యాంగ దినోత్సవానికి సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\nప్రకటన-I: పౌరులలో రాజ్యాంగ విలువలను ప్రోత్సహించడానికి ప్రతి సంవత్సరం నవంబర్ 26న రాజ్యాంగ దినోత్సవాన్ని జరుపుకుంటారు.\nప్రకటన-II: 1949 నవంబర్ 26న రాజ్యాంగ పరిషత్ డాక్టర్ బి.ఆర్. అంబేద్కర్ అధ్యక్షతన ముసాయిదా కమిటీని ఏర్పాటు చేసింది.", opts: ["రెండూ సరైనవి మరియు II సరైన వివరణ", "రెండూ సరైనవి కానీ II సరైన వివరణ కాదు", "ప్రకటన-I సరైనది, II తప్పు", "ప్రకటన-I తప్పు, II సరైనది"], ans: 2 },
+            { q: "కోర్టు ధిక్కరణకు (Contempt of Court) సంబంధించి కింది ప్రకటనలలో ఏవి సరైనవి?\n1. హెచ్.ఎన్. సన్యాల్ కమిటీ నివేదిక ఆధారంగా కోర్టు ధిక్కరణ చట్టం, 1971 ఆమోదించబడింది.\n2. సుప్రీంకోర్టు, హైకోర్టులకు తమ ధిక్కరణకు శిక్షించే అధికారాన్ని రాజ్యాంగం కల్పించింది.\n3. భారత రాజ్యాంగం సివిల్ ధిక్కరణ మరియు క్రిమినల్ ధిక్కరణలను నిర్వచిస్తుంది.\n4. కోర్టు ధిక్కరణపై చట్టాలు చేసే అధికారం పార్లమెంట్కు ఉంది.", opts: ["1 మరియు 2 మాత్రమే", "1, 2 మరియు 4 మాత్రమే", "3 మరియు 4 మాత్రమే", "3 మాత్రమే"], ans: 1 },
+            { q: "భారతదేశానికి సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. ప్రభుత్వ న్యాయ అధికారులు, న్యాయ సంస్థలు న్యాయవాదులుగా గుర్తించబడ్డారు, కానీ కార్పొరేట్ న్యాయవాదులు, పేటెంట్ అటార్నీలు మినహాయించబడ్డారు.\n2. న్యాయ విద్య మరియు న్యాయ కళాశాలల గుర్తింపు నియమాలను రూపొందించే అధికారం బార్ కౌన్సిల్లకు ఉంది.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 1 },
+            { q: "రాజ్యాంగ సవరణ బిల్లుకు సంబంధించి కింది ప్రకటనలలో ఏవి సరైనవి?\n1. రాజ్యాంగాన్ని సవరించే బిల్లుకు భారత రాష్ట్రపతి ముందస్తు సిఫార్సు అవసరం.\n2. రాజ్యాంగ సవరణ బిల్లును రాష్ట్రపతికి సమర్పించినప్పుడు, ఆయన ఆమోదం తెలపడం తప్పనిసరి.\n3. దీనిని ఉభయ సభలు ప్రత్యేక మెజారిటీతో ఆమోదించాలి మరియు సంయుక్త సమావేశానికి అవకాశం లేదు.", opts: ["1 మరియు 2 మాత్రమే", "2 మరియు 3 మాత్రమే", "1 మరియు 3 మాత్రమే", "1, 2 మరియు 3"], ans: 1 },
+            { q: "కేంద్ర మంత్రిమండలికి సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. భారత రాజ్యాంగం మంత్రులను క్యాబినెట్, స్వతంత్ర హోదా గల సహాయ, సహాయ మరియు ఉప మంత్రి అని నాలుగు వర్గాలుగా వర్గీకరిస్తుంది.\n2. ప్రధానమంత్రితో సహా కేంద్ర మంత్రుల సంఖ్య లోక్సభ మొత్తం సభ్యుల సంఖ్యలో 15 శాతానికి మించరాదు.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 1 },
+            { q: "కింది వాటిలో లోక్సభ యొక్క ప్రత్యేక అధికారం/అధికారాలు ఏవి?\n1. అత్యవసర పరిస్థితి ప్రకటనను ఆమోదించడం\n2. మంత్రిమండలిపై అవిశ్వాస తీర్మానాన్ని ఆమోదించడం\n3. భారత రాష్ట్రపతిని అభిశంసించడం", opts: ["1 మరియు 2", "2 మాత్రమే", "1 మరియు 3", "3 మాత్రమే"], ans: 1 },
+            { q: "భారతదేశంలో పార్టీ ఫిరాయింపుల నిరోధక చట్టానికి సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. నామినేట్ అయిన శాసనసభ్యుడు సభకు నియమితులైన ఆరు నెలలలోపు ఏ రాజకీయ పార్టీలోనూ చేరకూడదని చట్టం పేర్కొంటుంది.\n2. ఫిరాయింపు కేసును సభాధ్యక్షుడు నిర్ణయించడానికి చట్టం ఎటువంటి కాలపరిమితిని నిర్దేశించలేదు.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 1 },
+            { q: "అటార్నీ జనరల్కు సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. పార్లమెంట్ సమావేశాలలో పాల్గొనడానికి అనుమతి ఉన్న ప్రభుత్వ అధికారులు అటార్నీ జనరల్ మరియు సొలిసిటర్ జనరల్ మాత్రమే.\n2. రాజ్యాంగం ప్రకారం, తనను నియమించిన ప్రభుత్వం రాజీనామా చేసినప్పుడు అటార్నీ జనరల్ రాజీనామా సమర్పిస్తారు.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 3 },
+            { q: "భారత న్యాయస్థానాలు జారీ చేసే రిట్లకు సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. ప్రజా విధిని అప్పగించకపోతే ప్రైవేట్ సంస్థపై మాండమస్ రిట్ జారీ చేయబడదు.\n2. ప్రభుత్వ కంపెనీ అయినప్పటికీ ఒక కంపెనీపై మాండమస్ రిట్ జారీ చేయబడదు.\n3. కో-వారంటో రిట్ పొందడానికి ప్రజాస్ఫూర్తి గల ఏ వ్యక్తి అయినా కోర్టును ఆశ్రయించవచ్చు.", opts: ["1 మరియు 2 మాత్రమే", "2 మరియు 3 మాత్రమే", "1 మరియు 3 మాత్రమే", "1, 2 మరియు 3"], ans: 2 },
+            { q: "లోక్సభ డిప్యూటీ స్పీకర్కు సంబంధించి కింది ప్రకటనలలో ఏవి సరైనవి?\n1. స్పీకర్ నిర్ణయించిన తేదీన డిప్యూటీ స్పీకర్ ఎన్నిక జరుగుతుంది.\n2. డిప్యూటీ స్పీకర్ ప్రధాన ప్రతిపక్షం లేదా అధికార పార్టీ నుండి ఉండాలని తప్పనిసరి నిబంధన ఉంది.\n3. సభకు అధ్యక్షత వహించినప్పుడు స్పీకర్తో సమాన అధికారాలు ఉంటాయి మరియు ఆయన రూలింగ్లపై అప్పీల్ ఉండదు.\n4. స్పీకర్ తీర్మానాన్ని ప్రతిపాదించి ప్రధానమంత్రి బలపరిచే సంప్రదాయం ఉంది.", opts: ["1 మరియు 3 మాత్రమే", "1, 2 మరియు 3", "3 మరియు 4 మాత్రమే", "2 మరియు 4 మాత్రమే"], ans: 0 },
+            { q: "ఒక నిర్దిష్ట ప్రాంతాన్ని ఐదవ షెడ్యూల్ కిందకు తీసుకువస్తే, దాని పర్యవసానాన్ని ఏ ప్రకటన ఉత్తమంగా ప్రతిబింబిస్తుంది?", opts: ["గిరిజన ప్రజల భూమిని గిరిజనేతరులకు బదిలీ చేయడాన్ని నిరోధిస్తుంది.", "ఆ ప్రాంతంలో స్థానిక స్వపరిపాలన సంస్థను ఏర్పాటు చేస్తుంది.", "ఆ ప్రాంతాన్ని కేంద్రపాలిత ప్రాంతంగా మారుస్తుంది.", "అటువంటి రాష్ట్రం ప్రత్యేక హోదా రాష్ట్రంగా ప్రకటించబడుతుంది."], ans: 0 },
+            { q: "భారత రాజ్యాంగం ప్రకారం సంపద కేంద్రీకరణ దేనిని ఉల్లంఘిస్తుంది?", opts: ["సమానత్వపు హక్కు", "ఆదేశిక సూత్రాలు (Directive Principles of State Policy)", "స్వేచ్ఛా హక్కు", "సంక్షేమ భావన"], ans: 1 },
+            { q: "భారతదేశంలో ఆస్తి హక్కు (Right to Property) యొక్క స్థితి ఏమిటి?", opts: ["పౌరులకు మాత్రమే అందుబాటులో ఉన్న చట్టపరమైన హక్కు", "ఏ వ్యక్తికైనా (any person) అందుబాటులో ఉన్న చట్టపరమైన హక్కు", "పౌరులకు మాత్రమే అందుబాటులో ఉన్న ప్రాథమిక హక్కు", "ప్రాథమిక హక్కు కాదు, చట్టపరమైన హక్కు కాదు"], ans: 1 },
+            { q: "1950 జనవరి 26న భారతదేశం యొక్క ఖచ్చితమైన రాజ్యాంగ స్థితి ఏమిటి?", opts: ["ప్రజాస్వామ్య గణతంత్ర రాజ్యం", "సార్వభౌమ ప్రజాస్వామ్య గణతంత్ర రాజ్యం", "సార్వభౌమ లౌకిక ప్రజాస్వామ్య గణతంత్ర రాజ్యం", "సార్వభౌమ సామ్యవాద లౌకిక ప్రజాస్వామ్య గణతంత్ర రాజ్యం"], ans: 1 },
+            { q: "భారత పౌరసత్వానికి సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. భారతదేశంలో ఒకే పౌరసత్వం మరియు ఒకే నివాస స్థలం ఉన్నాయి.\n2. పుట్టుకతో పౌరుడైన వ్యక్తి మాత్రమే దేశాధినేత కాగలరు.\n3. ఒకసారి పౌరసత్వం పొందిన విదేశీయుడిని ఎట్టి పరిస్థితుల్లోనూ పౌరసత్వం నుండి తొలగించలేరు.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 3", "2 మరియు 3"], ans: 0 },
+            { q: "భారత న్యాయవ్యవస్థకు సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. రాష్ట్రపతి ముందస్తు అనుమతితో CJI ఏ పదవీ విరమణ చేసిన సుప్రీంకోర్టు న్యాయమూర్తినైనా తిరిగి పనిచేయడానికి పిలవవచ్చు.\n2. సుప్రీంకోర్టు వలె హైకోర్టుకు కూడా తన సొంత తీర్పును సమీక్షించుకునే అధికారం ఉంది.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 2 },
+            { q: "భారత పార్లమెంట్ సమావేశాలకు సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. రాష్ట్రపతి తనకు తగినది అనిపించిన ప్రదేశంలో పార్లమెంట్ సమావేశాన్ని పిలవవచ్చు.\n2. రాజ్యాంగం సంవత్సరంలో మూడు సమావేశాలను నిర్దేశిస్తుంది, కానీ మూడింటినీ నిర్వహించడం తప్పనిసరి కాదు.\n3. పార్లమెంట్ సంవత్సరంలో కనీసం ఇన్ని రోజులు సమావేశం కావాలనే నిబంధన లేదు.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 3 మాత్రమే", "2 మరియు 3 మాత్రమే"], ans: 2 },
+            { q: "కింది ఏ విషయంలో రాజ్యసభకు లోక్సభతో సమాన అధికారాలు ఉన్నాయి?", opts: ["కొత్త అఖిల భారత సర్వీసులను ఏర్పాటు చేసే విషయంలో", "రాజ్యాంగాన్ని సవరించే విషయంలో", "ప్రభుత్వాన్ని తొలగించే విషయంలో", "కోత తీర్మానాలు ప్రవేశపెట్టడంలో"], ans: 1 },
+            { q: "భారత రాజ్యాంగంలోని తొమ్మిదవ షెడ్యూల్ ఎవరి ప్రధానమంత్రిత్వ కాలంలో ప్రవేశపెట్టబడింది?", opts: ["జవహర్ లాల్ నెహ్రూ", "లాల్ బహదూర్ శాస్త్రి", "ఇందిరా గాంధీ", "మొరార్జీ దేశాయ్"], ans: 0 },
+            { q: "ఆర్టికల్ 142 కింద అధికారాలపై సాధారణ చట్టాల నిషేధాలు వర్తించవంటే దాని అర్థం ఏమిటి?", opts: ["ఎన్నికల సంఘం నిర్ణయాలను ఏ కోర్టులోనూ సవాలు చేయలేము.", "భారత సుప్రీంకోర్టు తన అధికారాల వినియోగంలో పార్లమెంట్ చేసిన చట్టాలచే కట్టుబడి ఉండదు.", "క్యాబినెట్ సలహా లేకుండానే రాష్ట్రపతి ఆర్థిక అత్యవసర పరిస్థితి ప్రకటించవచ్చు.", "రాష్ట్ర శాసనసభలు కేంద్ర సమ్మతి లేకుండా చట్టాలు చేయలేవు."], ans: 1 },
+            { q: "భారత రాజ్యాంగంలోని ఐదవ మరియు ఆరవ షెడ్యూల్లలోని నిబంధనలు దేని కోసం రూపొందించబడ్డాయి?", opts: ["షెడ్యూల్డ్ తెగల ప్రయోజనాలను కాపాడటానికి", "రాష్ట్రాల మధ్య సరిహద్దులను నిర్ణయించడానికి", "పంచాయతీల అధికారాలు, బాధ్యతలను నిర్ణయించడానికి", "అన్ని సరిహద్దు రాష్ట్రాల ప్రయోజనాలను కాపాడటానికి"], ans: 0 },
+            { q: "భారత రాజ్యాంగ సంరక్షకుడు (Custodian of the Constitution of India) ఎవరు?", opts: ["భారత రాష్ట్రపతి", "భారత ప్రధానమంత్రి", "లోక్సభ సచివాలయం", "భారత సుప్రీంకోర్టు"], ans: 3 },
+            { q: "“భారతదేశ సార్వభౌమాధికారం, ఐక్యత మరియు సమగ్రతను కాపాడటం” అనే నిబంధన దేనిలో ఉంది?", opts: ["రాజ్యాంగ ప్రవేశిక", "ఆదేశిక సూత్రాలు", "ప్రాథమిక హక్కులు", "ప్రాథమిక విధులు"], ans: 3 },
+            { q: "పార్లమెంట్ యొక్క అతిపెద్ద కమిటీ (Largest Committee of the Parliament) ఏది?", opts: ["ప్రజా పద్దుల కమిటీ", "అంచనాల కమిటీ (Committee on Estimates)", "ప్రభుత్వ రంగ సంస్థల కమిటీ", "పిటిషన్ల కమిటీ"], ans: 1 },
+            { q: "కేంద్రం మరియు రాష్ట్రాల మధ్య వివాదాలను పరిష్కరించే సుప్రీంకోర్టు అధికారం ఏ పరిధిలోకి వస్తుంది?", opts: ["సలహా అధికార పరిధి", "అప్పీలేట్ అధికార పరిధి", "ప్రారంభ అధికార పరిధి", "రిట్ అధికార పరిధి"], ans: 2 },
+            { q: "భారత సుప్రీంకోర్టులో న్యాయమూర్తుల సంఖ్యను పెంచే అధికారం ఎవరికి ఉంది?", opts: ["భారత రాష్ట్రపతి", "పార్లమెంట్", "భారత ప్రధాన న్యాయమూర్తి", "లా కమిషన్"], ans: 1 },
+            { q: "1996లో రూపొందించిన PESA చట్టం లక్ష్యాలలో లేనిది ఏది?", opts: ["స్వపరిపాలనను అందించడం", "సాంప్రదాయ హక్కులను గుర్తించడం", "గిరిజన ప్రాంతాలలో స్వయంప్రతిపత్తి ప్రాంతాలను ఏర్పాటు చేయడం", "గిరిజన ప్రజలను దోపిడీ నుండి విముక్తి చేయడం"], ans: 2 },
+            { q: "2006 అటవీ హక్కుల చట్టం (FRA) కింద అటవీ హక్కులను నిర్ణయించే ప్రక్రియను ప్రారంభించే అధికారం ఎవరికి ఉంటుంది?", opts: ["రాష్ట్ర అటవీ శాఖ", "జిల్లా కలెక్టర్", "తహసీల్దార్ / BDO", "గ్రామ సభ"], ans: 3 },
+            { q: "ద్రవ్య బిల్లును రాజ్యసభ గణనీయంగా సవరిస్తే ఏమి జరుగుతుంది?", opts: ["రాజ్యసభ సిఫార్సులను అంగీకరిస్తూ లేదా అంగీకరించకుండా లోక్సభ బిల్లుతో ముందుకు వెళ్లవచ్చు", "లోక్సభ బిల్లును ఇకపై పరిశీలించలేదు", "లోక్సభ పునఃపరిశీలన కోసం రాజ్యసభకు బిల్లును పంపవచ్చు", "బిల్లు ఆమోదం కోసం రాష్ట్రపతి సంయుక్త సమావేశాన్ని పిలవవచ్చు"], ans: 0 },
+            { q: "పార్లమెంట్ ఉభయ సభల మధ్య ప్రతిష్టంభన ఏర్పడినప్పుడు ఏ బిల్లు ఆమోదానికి సంయుక్త సమావేశం పిలవబడుతుంది?\n1. సాధారణ బిల్లు\n2. ద్రవ్య బిల్లు\n3. రాజ్యాంగ సవరణ బిల్లు", opts: ["1 మాత్రమే", "2 మరియు 3 మాత్రమే", "1 మరియు 3 మాత్రమే", "1, 2 మరియు 3"], ans: 0 },
+            { q: "73వ రాజ్యాంగ సవరణ చట్టం, 1992 పంచాయతీ రాజ్ సంస్థలను ప్రోత్సహించడానికి వేటికి అవకాశం కల్పిస్తుంది?\n1. జిల్లా ప్రణాళికా కమిటీల ఏర్పాటు\n2. పంచాయతీ ఎన్నికలకు రాష్ట్ర ఎన్నికల సంఘాలు\n3. రాష్ట్ర ఆర్థిక సంఘాల ఏర్పాటు", opts: ["1 మాత్రమే", "1 మరియు 2 మాత్రమే", "2 మరియు 3 మాత్రమే", "1, 2 మరియు 3"], ans: 2 },
+            { q: "రాజ్యాంగబద్ధ ప్రభుత్వం (Constitutional Government) అనగా ఏమిటి?", opts: ["సమాఖ్య నిర్మాణం గల ఒక దేశపు ప్రాతినిధ్య ప్రభుత్వం", "నామమాత్రపు అధికారాలు గల అధినేత ఉండే ప్రభుత్వం", "శాసనసభ ఆధీనంలో నడిచే బహుళ పార్టీ ప్రభుత్వం", "రాజ్యాంగ నిబంధనలచే పరిమితం చేయబడిన ప్రభుత్వం"], ans: 3 },
+            { q: "భారతరత్న మరియు పద్మ పురస్కారాలకు సంబంధించి కింది ప్రకటనలలో ఏవి సరైనవి కావు?\n1. ఆర్టికల్ 18(1) ప్రకారం భారతరత్న, పద్మ పురస్కారాలు బిరుదులు.\n2. 1954లో స్థాపించబడిన పద్మ పురస్కారాలు ఒక్కసారి మాత్రమే నిలిపివేయబడ్డాయి.\n3. ఒక సంవత్సరంలో భారతరత్న గరిష్టంగా ఐదుగురికి పరిమితం చేయబడింది.", opts: ["1 మరియు 2 మాత్రమే", "2 మరియు 3 మాత్రమే", "1 మరియు 3 మాత్రమే", "1, 2 మరియు 3"], ans: 3 },
+            { q: "భారతదేశానికి సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. జ్యుడీషియల్ కస్టడీ అంటే నిందితుడు మేజిస్ట్రేట్ కస్టడీలో ఉండి జైలులో కాకుండా పోలీస్ స్టేషన్ లాకప్లో ఉంచబడటం.\n2. జ్యుడీషియల్ కస్టడీ సమయంలో, కోర్టు అనుమతి లేకుండా పోలీసు అధికారి నిందితుడిని విచారించడానికి అనుమతి లేదు.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 1 },
+            { q: "భారతదేశానికి సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. ఖైదీ తగిన కారణం చూపినప్పుడు పెరోల్ నిరాకరించలేము, ఎందుకంటే అది అతని/ఆమె హక్కు అవుతుంది.\n2. రాష్ట్ర ప్రభుత్వాలకు తమ స్వంత ఖైదీల పెరోల్ విడుదల నియమాలు ఉంటాయి.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 1 },
+            { q: "జాతీయ స్థాయిలో అటవీ హక్కుల చట్టం, 2006 సమర్థవంతంగా అమలు చేయడానికి నోడల్ ఏజెన్సీ ఏ మంత్రిత్వ శాఖ?", opts: ["పర్యావరణ, అటవీ మరియు వాతావరణ మార్పుల మంత్రిత్వ శాఖ", "పంచాయతీ రాజ్ మంత్రిత్వ శాఖ", "గ్రామీణాభివృద్ధి మంత్రిత్వ శాఖ", "గిరిజన వ్యవహారాల మంత్రిత్వ శాఖ"], ans: 3 },
+            { q: "కార్యనిర్వాహక అధికారులకు అనియంత్రిత విచక్షణాధికారం ఇచ్చే శాసనం భారత రాజ్యాంగంలోని ఏ ఆర్టికల్ను ఉల్లంఘిస్తుంది?", opts: ["ఆర్టికల్ 14", "ఆర్టికల్ 28", "ఆర్టికల్ 32", "ఆర్టికల్ 44"], ans: 0 },
+            { q: "భారత రాజకీయ వ్యవస్థ సమాఖ్య స్వభావం కలిగి ఉందని సూచించే ముఖ్య లక్షణం కింది వాటిలో ఏది?", opts: ["న్యాయవ్యవస్థ స్వతంత్రత రక్షించబడింది", "కేంద్ర శాసనసభలో సమాఖ్య విభాగాల నుండి ఎన్నికైన ప్రతినిధులు ఉంటారు", "కేంద్ర క్యాబినెట్లో ప్రాంతీయ పార్టీల ప్రతినిధులు ఉండవచ్చు", "ప్రాథమిక హక్కులను న్యాయస్థానాల ద్వారా అమలు చేయవచ్చు"], ans: 0 },
+            { q: "'రాజ్యం' (State) అనే పదాన్ని కింది వాటిలో ఏది ఉత్తమంగా నిర్వచిస్తుంది?", opts: ["బాహ్య నియంత్రణ లేకుండా ఒక నిర్దిష్ట భూభాగంలో శాశ్వతంగా నివసిస్తూ వ్యవస్థీకృత ప్రభుత్వాన్ని కలిగి ఉన్న ప్రజల సముదాయం", "ఒక నిర్దిష్ట భూభాగంలో రాజకీయంగా వ్యవస్థీకృతమైన ప్రజలు", "తమ స్వంత సంస్కృతి, సంప్రదాయంతో చాలా కాలంగా నివసిస్తున్న ప్రజలు", "కేంద్ర అధికారం మరియు స్వతంత్ర న్యాయవ్యవస్థతో నివసిస్తున్న సమాజం"], ans: 0 },
+            { q: "ఉదారవాద ప్రజాస్వామ్యంలో స్వేచ్ఛకు అత్యుత్తమ రక్షణగా ఏది నిలుస్తుంది?", opts: ["నిబద్ధత గల న్యాయవ్యవస్థ", "అధికారాల కేంద్రీకరణ", "ఎన్నికైన ప్రభుత్వం", "అధికారాల విభజన"], ans: 3 },
+            { q: "బ్రిటిష్ నమూనా నుండి మన పార్లమెంటరీ ప్రజాస్వామ్య నమూనా ఎలా భిన్నంగా ఉంటుంది?\n1. బ్రిటిష్ పార్లమెంట్ సర్వోన్నతమైనది, కానీ భారతదేశంలో పార్లమెంట్ శాసనాధికారం పరిమితమైనది.\n2. భారతదేశంలో చట్ట సవరణ రాజ్యాంగబద్ధత అంశాలను సుప్రీంకోర్టు రాజ్యాంగ ధర్మాసనానికి నివేదిస్తుంది.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 2 },
+            { q: "కేంద్ర ప్రభుత్వానికి సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. పరిపాలనా సంస్కరణల కోసం ఒక మంత్రి మరియు కార్యదర్శిని నియమించాలని ఎన్. గోపాలస్వామి అయ్యంగార్ కమిటీ సూచించింది.\n2. 1966 ARC సిఫార్సు మేరకు 1970లో సిబ్బంది విభాగం ఏర్పాటై ప్రధానమంత్రి ఆధీనంలో ఉంచబడింది.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 1 },
+            { q: "కింది ప్రకటనలను పరిశీలించండి:\n1. ఒక లోక్సభ ఎన్నికలో మూడు నియోజకవర్గాల నుండి అభ్యర్థులు పోటీ చేయకుండా నిరోధించే చట్టం లేదు.\n2. 1991 లోక్సభ ఎన్నికలలో శ్రీ దేవీ లాల్ మూడు నియోజకవర్గాల నుండి పోటీ చేశారు.\n3. ఒక అభ్యర్థి అన్నింటిలో గెలిస్తే, ఖాళీ చేసిన స్థానాల ఉప ఎన్నికల ఖర్చును అతని పార్టీ భరించాలి.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 3", "2 మరియు 3"], ans: 1 },
+            { q: "భారత రాజ్యాంగ ప్రవేశిక (Preamble) అనేది:", opts: ["రాజ్యాంగంలో ఒక భాగం కానీ ఎటువంటి చట్టపరమైన ప్రభావం లేదు", "రాజ్యాంగంలో భాగం కాదు మరియు ఎటువంటి చట్టపరమైన ప్రభావం లేదు", "రాజ్యాంగంలో ఒక భాగం మరియు ఏ ఇతర భాగంతో సమానమైన చట్టపరమైన ప్రభావం ఉంది", "రాజ్యాంగంలో ఒక భాగం కానీ ఇతర భాగాలతో సంబంధం లేకుండా స్వతంత్రంగా చట్టపరమైన ప్రభావం లేదు"], ans: 3 },
+            { q: "ప్రాథమిక హక్కులలోని ఏ విభాగంలో అంటరానితనాన్ని వివక్ష రూపంగా నిషేధించారు?", opts: ["దోపిడీకి వ్యతిరేక హక్కు", "స్వేచ్ఛా హక్కు", "రాజ్యాంగ పరిహారపు హక్కు", "సమానత్వపు హక్కు"], ans: 3 },
+            { q: "కార్యనిర్వాహక శాఖ నుండి న్యాయవ్యవస్థను వేరు చేయడం దేని ద్వారా నిర్దేశించబడింది?", opts: ["రాజ్యాంగ ప్రవేశిక", "ఆదేశిక సూత్రాలు", "ఏడవ షెడ్యూల్", "సాంప్రదాయ ఆచారం"], ans: 1 },
+            { q: "ప్రాథమిక హక్కులు కాకుండా, భారత రాజ్యాంగంలోని ఏ భాగాలు UDHR (1948) సూత్రాలను ప్రతిబింబిస్తాయి?\n1. ప్రవేశిక\n2. ఆదేశిక సూత్రాలు\n3. ప్రాథమిక విధులు", opts: ["1 మరియు 2 మాత్రమే", "2 మాత్రమే", "1 మరియు 3 మాత్రమే", "1, 2 మరియు 3"], ans: 3 },
+            { q: "భారత రాజ్యాంగంలోని IVవ భాగంలో ఉన్న నిబంధనలకు సంబంధించి కింది ప్రకటనలలో ఏది/ఏవి సరైనవి?\n1. అవి న్యాయస్థానాలచే అమలు చేయబడతాయి.\n2. అవి ఏ న్యాయస్థానంచేత అమలు చేయబడవు.\n3. ఈ భాగంలో పేర్కొన్న సూత్రాలు రాజ్యం చట్టాలు చేయడంలో ప్రభావం చూపాలి.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 3 మాత్రమే", "2 మరియు 3 మాత్రమే"], ans: 3 },
+            { q: "కింది ప్రకటనలను పరిశీలించండి:\n1. భారత రాజ్యాంగం సమాఖ్యవాదం, లౌకికవాదం, ప్రాథమిక హక్కులు మరియు ప్రజాస్వామ్యం పరంగా తన 'మౌలిక స్వరూపాన్ని' నిర్వచిస్తుంది.\n2. పౌరుల స్వేచ్ఛను కాపాడటానికి భారత రాజ్యాంగం 'న్యాయ సమీక్ష'కు అవకాశం కల్పిస్తుంది.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 3 },
+            { q: "కింది ప్రకటనలను పరిశీలించండి:\n1. ఓటు వేయడానికి అర్హత ఉన్న వ్యక్తి ఆ రాష్ట్ర శాసనసభ సభ్యుడు కాకపోయినా ఆరు నెలల పాటు రాష్ట్ర మంత్రి కావచ్చు.\n2. RPA, 1951 ప్రకారం ఐదేళ్ల జైలు శిక్ష పడిన వ్యక్తి విడుదలైన తర్వాత కూడా పోటీ చేయడానికి శాశ్వతంగా అనర్హుడవుతాడు.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 3 },
+            { q: "న్యాయ సేవల అధికార సంస్థలు కింది ఏ వర్గాల పౌరులకు ఉచిత న్యాయ సేవలను అందిస్తాయి?\n1. రూ. 1,00,000 లోపు ఆదాయం గల వ్యక్తి\n2. రూ. 2,00,000 లోపు ఆదాయం గల ట్రాన్స్ జెండర్\n3. రూ. 3,00,000 లోపు ఆదాయం గల OBC సభ్యుడు\n4. సీనియర్ సిటిజన్లందరూ", opts: ["1 మరియు 2 మాత్రమే", "3 మరియు 4 మాత్రమే", "2 మరియు 3 మాత్రమే", "1 మరియు 4 మాత్రమే"], ans: 0 },
+            { q: "భారత సందర్భంలో, ఉద్యోగస్వామ్యానికి (Bureaucracy) తగిన లక్షణం కింది వాటిలో ఏది?", opts: ["పార్లమెంటరీ ప్రజాస్వామ్య పరిధిని విస్తరించే సంస్థ", "సమాఖ్య నిర్మాణాన్ని బలోపేతం చేసే సంస్థ", "రాజకీయ స్థిరత్వం మరియు ఆర్థిక వృద్ధిని సులభతరం చేసే సంస్థ", "ప్రజా విధానాల అమలుకు ఒక సంస్థ"], ans: 3 },
+            { q: "పార్లమెంటరీ ప్రభుత్వ విధానం అనగా:", opts: ["పార్లమెంట్లోని అన్ని రాజకీయ పార్టీలకు ప్రభుత్వంలో ప్రాతినిధ్యం ఉంటుంది", "ప్రభుత్వం పార్లమెంట్కు బాధ్యత వహిస్తుంది మరియు పార్లమెంట్ దానిని తొలగించగలదు", "ప్రభుత్వం ప్రజలచే ఎన్నుకోబడుతుంది మరియు ప్రజలచే తొలగించబడుతుంది", "ప్రభుత్వం పార్లమెంట్చే ఎన్నుకోబడుతుంది కానీ నిర్ణీత కాలం ముగియకముందే తొలగించబడదు"], ans: 1 },
+            { q: "సుప్రీంకోర్టు న్యాయమూర్తి అభిశంసనకు సంబంధించి కింది ప్రకటనలలో ఏవి సరైనవి?\n1. న్యాయమూర్తుల (విచారణ) చట్టం, 1968 ప్రకారం అభిశంసన తీర్మానాన్ని లోక్సభ స్పీకర్ తిరస్కరించలేరు.\n2. 'అసమర్థత మరియు నిరూపితమైన దుష్ప్రవర్తన' అంటే ఏమిటో భారత రాజ్యాంగం నిర్వచిస్తుంది.\n3. అభిశంసన ప్రక్రియ వివరాలు న్యాయమూర్తుల (విచారణ) చట్టం, 1968లో ఇవ్వబడ్డాయి.\n4. తీర్మానం ప్రతి సభలో మొత్తం సభ్యుల మెజారిటీ మరియు హాజరై ఓటు వేసిన వారిలో 2/3 మెజారిటీతో ఆమోదించబడాలి.", opts: ["1 మరియు 2", "3 మాత్రమే", "3 మరియు 4 మాత్రమే", "1, 3 మరియు 4"], ans: 2 },
+            { q: "'లాభదాయక పదవి' (Office of Profit) కి సంబంధించి కింది ప్రకటనలలో ఏవి సరైనవి?\n1. పార్లమెంట్ (అనర్హత నివారణ) చట్టం, 1959 అనేక పదవులకు మినహాయింపు ఇస్తుంది.\n2. పైన పేర్కొన్న చట్టం ఐదుసార్లు సవరించబడింది.\n3. 'లాభదాయక పదవి' అనే పదం భారత రాజ్యాంగంలో చక్కగా నిర్వచించబడింది.", opts: ["1 మరియు 2 మాత్రమే", "3 మాత్రమే", "2 మరియు 3 మాత్రమే", "1, 2 మరియు 3"], ans: 0 },
+            { q: "ఏ షెడ్యూల్ క్రింద గిరిజన భూమిని మైనింగ్ కోసం ప్రైవేట్ పార్టీలకు బదిలీ చేయడం చెల్లదని ప్రకటించవచ్చు?", opts: ["మూడవ షెడ్యూల్", "ఐదవ షెడ్యూల్", "తొమ్మిదవ షెడ్యూల్", "పన్నెండవ షెడ్యూల్"], ans: 1 },
+            { q: "రాష్ట్ర శాసనసభకు సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. సంవత్సరపు మొదటి సమావేశం ప్రారంభంలో గవర్నర్ సభ సభ్యులను ఉద్దేశించి సాంప్రదాయ ప్రసంగం చేస్తారు.\n2. ఒక నిర్దిష్ట అంశంపై రాష్ట్ర శాసనసభకు నియమం లేనప్పుడు, అది ఆ విషయంలో లోక్సభ నియమాన్ని అనుసరిస్తుంది.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 2 },
+            { q: "భారత రాష్ట్రపతి ఎన్నికకు సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. ప్రతి MLA ఓటు విలువ రాష్ట్రాన్ని బట్టి మారుతుంది.\n2. లోక్సభ MPల ఓటు విలువ రాజ్యసభ MPల ఓటు విలువ కంటే ఎక్కువగా ఉంటుంది.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 0 },
+            { q: "శాసనసభ స్పీకర్కు సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. శాసనసభ సభ్యత్వం కోల్పోతే స్పీకర్ తన పదవిని ఖాళీ చేయాలి.\n2. శాసనసభ రద్దు అయినప్పుడల్లా, స్పీకర్ తక్షణమే తన పదవిని ఖాళీ చేయాలి.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 0 },
+            { q: "చట్టం మరియు స్వేచ్ఛ మధ్య అత్యంత సముచిత సంబంధాన్ని కింది వాటిలో ఏది ప్రతిబింబిస్తుంది?", opts: ["ఎక్కువ చట్టాలు ఉంటే, తక్కువ స్వేచ్ఛ ఉంటుంది.", "చట్టాలు లేకపోతే, స్వేచ్ఛ ఉండదు.", "స్వేచ్ఛ ఉంటే, చట్టాలను ప్రజలే చేయాలి.", "చట్టాలు తరచుగా మారితే, స్వేచ్ఛ ప్రమాదంలో పడుతుంది."], ans: 1 },
+            { q: "రాష్ట్ర గవర్నర్కు సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. గవర్నర్ పదవీకాలంలో ఏ కోర్టులోనూ ఆయనపై క్రిమినల్ చర్యలు ప్రారంభించరాదు.\n2. గవర్నర్ పదవీకాలంలో ఆయన జీతభత్యాలు తగ్గించరాదు.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 2 },
+            { q: "“సమన్యాయ పాలన” (Rule of Law) యొక్క ప్రధాన లక్షణాలుగా కింది వేటిని పరిగణిస్తారు?\n1. అధికారాల పరిమితి\n2. చట్టం ముందు సమానత్వం\n3. ప్రభుత్వం పట్ల ప్రజల బాధ్యత\n4. స్వేచ్ఛ మరియు పౌర హక్కులు", opts: ["1 మరియు 3 మాత్రమే", "2 మరియు 4 మాత్రమే", "1, 2 మరియు 4 మాత్రమే", "1, 2, 3 మరియు 4"], ans: 2 },
+            { q: "ఒక రాష్ట్ర విషయంలో భారత రాష్ట్రపతి ఆర్టికల్ 356 కింద తన అధికారాన్ని వినియోగిస్తే, అప్పుడు:", opts: ["ఆ రాష్ట్ర శాసనసభ స్వయంచాలకంగా రద్దు అవుతుంది.", "ఆ రాష్ట్ర శాసనసభ అధికారాలు పార్లమెంట్ ద్వారా లేదా పార్లమెంట్ అధికారం క్రింద వినియోగించబడతాయి.", "ఆ రాష్ట్రంలో ఆర్టికల్ 19 సస్పెండ్ అవుతుంది.", "ఆ రాష్ట్రానికి సంబంధించి రాష్ట్రపతి స్వయంగా శాసనాలు చేయవచ్చు."], ans: 1 },
+            { q: "కార్యనిర్వాహక శాఖ నియమాలు, ఉప-నియమాలను సక్రమంగా రూపొందిస్తుందో లేదో పరిశీలించి నివేదించే పార్లమెంటరీ కమిటీ ఏది?", opts: ["ప్రభుత్వ హామీల కమిటీ", "సబార్డినేట్ లెజిస్లేషన్ కమిటీ", "నియమాల కమిటీ", "బిజినెస్ అడ్వైజరీ కమిటీ"], ans: 1 },
+            { q: "లోక్సభలో ప్రతిపక్ష నాయకుడికి సంబంధించి కింది ప్రకటనలలో ఏవి సరైనవి?\n1. మొదటి లోక్సభలో ప్రతిపక్షంలో అతిపెద్ద ఏకైక పార్టీ స్వతంత్ర పార్టీ.\n2. లోక్సభలో మొదటిసారిగా 1969లో “ప్రతిపక్ష నాయకుడు” గుర్తించబడ్డారు.\n3. ఒక పార్టీకి కనీసం 75 మంది సభ్యులు లేకపోతే, దాని నాయకుడిని ప్రతిపక్ష నాయకుడిగా గుర్తించలేరు.", opts: ["1 మరియు 3 మాత్రమే", "2 మాత్రమే", "2 మరియు 3 మాత్రమే", "1, 2 మరియు 3"], ans: 1 },
+            { q: "భారత రాజ్యాంగంలోని తొమ్మిదవ షెడ్యూల్కు సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. భారత పార్లమెంట్ ఒక నిర్దిష్ట చట్టాన్ని రాజ్యాంగంలోని తొమ్మిదవ షెడ్యూల్లో ఉంచగలదు.\n2. తొమ్మిదవ షెడ్యూల్లో ఉంచిన చట్టం చెల్లుబాటును ఏ న్యాయస్థానమూ పరిశీలించలేదు మరియు దానిపై తీర్పు ఇవ్వలేదు.", opts: ["1 మాత్రమే", "2 మాత్రమే", "1 మరియు 2 రెండూ", "1 లేదా 2 రెండూ కావు"], ans: 0 },
+            { q: "భారత ఎన్నికల సంఘానికి సంబంధించి కింది ప్రకటనలను పరిశీలించండి:\n1. భారత ఎన్నికల సంఘం ఐదుగురు సభ్యుల సంస్థ.\n2. ఎన్నికల షెడ్యూల్ను కేంద్ర హోం మంత్రిత్వ శాఖ నిర్ణయిస్తుంది.\n3. గుర్తింపు పొందిన రాజకీయ పార్టీల చీలికలు/విలీనాలకు సంబంధించిన వివాదాలను ఎన్నికల సంఘం పరిష్కరిస్తుంది.", opts: ["1 మరియు 2 మాత్రమే", "2 మాత్రమే", "2 మరియు 3 మాత్రమే", "3 మాత్రమే"], ans: 3 },
+            { q: "దోపిడీకి వ్యతిరేక హక్కు ద్వారా కింది వేటిని ప్రతిపాదించారు?\n1. మానవ అక్రమ రవాణా, బలవంతపు చాకిరీ నిషేధం\n2. అంటరానితనం నిర్మూలన\n3. మైనారిటీల ప్రయోజనాల రక్షణ\n4. కర్మాగారాలు, గనులలో బాలకార్మిక నిషేధం", opts: ["1, 2 మరియు 4 మాత్రమే", "2, 3 మరియు 4 మాత్రమే", "1 మరియు 4 మాత్రమే", "1, 2, 3 మరియు 4"], ans: 2 },
+            { q: "రాష్ట్రపతి పాలన విధించినప్పుడు కింది వాటిలో ఏవి తప్పనిసరిగా జరిగే పర్యవసానాలు కావు?\n1. రాష్ట్ర శాసనసభ రద్దు\n2. రాష్ట్ర మంత్రిమండలి తొలగింపు\n3. స్థానిక సంస్థల రద్దు", opts: ["1 మరియు 2 మాత్రమే", "1 మరియు 3 మాత్రమే", "2 మరియు 3 మాత్రమే", "1, 2 మరియు 3"], ans: 1 },
+            { q: "భారత సుప్రీంకోర్టు స్వయంప్రతిపత్తిని కాపాడటానికి ఉన్న నిబంధనలు ఏవి?\n1. సుప్రీంకోర్టు న్యాయమూర్తుల నియామకంలో రాష్ట్రపతి CJI ని సంప్రదించాలి.\n2. సుప్రీంకోర్టు న్యాయమూర్తులను CJI మాత్రమే తొలగించగలరు.\n3. న్యాయమూర్తుల జీతాలు భారత సంఘటిత నిధిపై భారం చేయబడతాయి.\n4. సుప్రీంకోర్టు సిబ్బంది నియామకాలు CJI సంప్రదింపుల తర్వాతే ప్రభుత్వం చేస్తుంది.", opts: ["1 మరియు 3 మాత్రమే", "3 మరియు 4 మాత్రమే", "4 మాత్రమే", "1, 2, 3 మరియు 4"], ans: 0 },
+            { q: "భారత రాజ్యాంగంలోని కింది ఏ నిబంధనలు విద్యపై ప్రభావం చూపుతాయి?\n1. ఆదేశిక సూత్రాలు\n2. గ్రామీణ, పట్టణ స్థానిక సంస్థలు\n3. ఐదవ షెడ్యూల్\n4. ఆరవ షెడ్యూల్\n5. ఏడవ షెడ్యూల్", opts: ["1 మరియు 2 మాత్రమే", "3, 4 మరియు 5 మాత్రమే", "1, 2 మరియు 5 మాత్రమే", "1, 2, 3, 4 మరియు 5"], ans: 3 }
+        ];
+
+        const OPT_LABELS = ['a)', 'b)', 'c)', 'd)'];
+        const TOTAL_DURATION_SEC = 90 * 60; // 90 Minutes
+
+        // ==================== STATE ====================
+        let currentIdx = 0;
+        let answers = [];
+        let visited = [];
+        let markedForReview = [];
+        let timeLeft = TOTAL_DURATION_SEC;
+        let timerInterval = null;
+        let studentName = '';
+        let currentReviewFilter = 'all';
+
+        // ==================== DOM ELEMENTS ====================
+        const startScreen = document.getElementById('start-screen');
+        const examScreen = document.getElementById('exam-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const submitModal = document.getElementById('submit-modal');
+
+        const studentNameInput = document.getElementById('student-name-input');
+        const sidebarStudentName = document.getElementById('sidebar-student-name');
+        const resultStudentName = document.getElementById('result-student-name');
+
+        const timerBox = document.getElementById('timer-box');
+        const timerDisplay = document.getElementById('timer-display');
+        const qNumberBadge = document.getElementById('q-number-badge');
+        const qReviewTag = document.getElementById('q-review-tag');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const paletteGrid = document.getElementById('palette-grid');
+
+        const paletteSidebar = document.getElementById('palette-sidebar');
+        const paletteBackdrop = document.getElementById('palette-backdrop');
+
+        // ==================== INITIALIZATION ====================
+        function initState() {
+            currentIdx = 0;
+            answers = new Array(QUESTIONS.length).fill(null);
+            visited = new Array(QUESTIONS.length).fill(false);
+            markedForReview = new Array(QUESTIONS.length).fill(false);
+            timeLeft = TOTAL_DURATION_SEC;
+            currentReviewFilter = 'all';
+            timerBox.classList.remove('timer-danger');
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function startExam() {
+            initState();
+            studentName = studentNameInput.value.trim();
+            sidebarStudentName.textContent = studentName ? `అభ్యర్థి: ${studentName}` : 'అభ్యర్థి: Student';
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            examScreen.classList.remove('hidden');
+
+            buildPalette();
+            goToQuestion(0);
+            startTimer();
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerDisplay.textContent = formatTime(timeLeft);
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    timeLeft = 0;
+                    timerDisplay.textContent = '00:00';
+                    finalizeExam();
+                    return;
+                }
+                timerDisplay.textContent = formatTime(timeLeft);
+                if (timeLeft <= 600) {
+                    timerBox.classList.add('timer-danger');
+                }
+            }, 1000);
+        }
+
+        // ==================== PALETTE & COUNTS ====================
+        function buildPalette() {
+            paletteGrid.innerHTML = '';
+            for (let i = 0; i < QUESTIONS.length; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `pal-btn-${i}`;
+                btn.textContent = i + 1;
+                btn.className = 'palette-btn h-9 rounded-lg text-xs font-en font-bold cursor-pointer status-not-visited';
+                btn.addEventListener('click', () => {
+                    goToQuestion(i);
+                    closeMobilePalette();
+                });
+                paletteGrid.appendChild(btn);
+            }
+        }
+
+        function getStatusCounts() {
+            let answered = 0;
+            let notAnswered = 0;
+            let reviewOnly = 0;
+            let ansReview = 0;
+            let notVisited = 0;
+
+            for (let i = 0; i < QUESTIONS.length; i++) {
+                const hasAns = answers[i] !== null;
+                const isRev = markedForReview[i];
+                const isVis = visited[i];
+
+                if (hasAns && isRev) ansReview++;
+                else if (hasAns) answered++;
+                else if (isRev) reviewOnly++;
+                else if (isVis) notAnswered++;
+                else notVisited++;
+            }
+            return { answered, notAnswered, reviewOnly, ansReview, notVisited };
+        }
+
+        function updatePaletteUI() {
+            for (let i = 0; i < QUESTIONS.length; i++) {
+                const btn = document.getElementById(`pal-btn-${i}`);
+                if (!btn) continue;
+
+                btn.classList.remove(
+                    'status-not-visited',
+                    'status-not-answered',
+                    'status-answered',
+                    'status-review',
+                    'status-answered-review',
+                    'current-q'
+                );
+
+                const hasAns = answers[i] !== null;
+                const isRev = markedForReview[i];
+                const isVis = visited[i];
+
+                if (hasAns && isRev) btn.classList.add('status-answered-review');
+                else if (hasAns) btn.classList.add('status-answered');
+                else if (isRev) btn.classList.add('status-review');
+                else if (isVis) btn.classList.add('status-not-answered');
+                else btn.classList.add('status-not-visited');
+
+                if (i === currentIdx) btn.classList.add('current-q');
+            }
+
+            const counts = getStatusCounts();
+            document.getElementById('count-answered').textContent = counts.answered;
+            document.getElementById('count-not-answered').textContent = counts.notAnswered;
+            document.getElementById('count-review').textContent = counts.reviewOnly;
+            document.getElementById('count-ans-review').textContent = counts.ansReview;
+            document.getElementById('count-not-visited').textContent = counts.notVisited;
+        }
+
+        // ==================== QUESTION RENDERING ====================
+        function goToQuestion(idx) {
+            if (idx < 0 || idx >= QUESTIONS.length) return;
+            currentIdx = idx;
+            visited[currentIdx] = true;
+
+            const qObj = QUESTIONS[currentIdx];
+            qNumberBadge.textContent = `ప్రశ్న ${currentIdx + 1} / ${QUESTIONS.length}`;
+            questionText.textContent = `${currentIdx + 1}. ${qObj.q}`;
+
+            if (markedForReview[currentIdx]) {
+                qReviewTag.classList.remove('hidden');
+            } else {
+                qReviewTag.classList.add('hidden');
+            }
+
+            // Render options
+            optionsContainer.innerHTML = '';
+            qObj.opts.forEach((optText, optIdx) => {
+                const isSelected = answers[currentIdx] === optIdx;
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3 cursor-pointer ${
+                    isSelected
+                        ? 'bg-blue-50 border-blue-600 shadow-sm'
+                        : 'bg-white border-slate-200 hover:border-blue-400 hover:bg-slate-50'
+                }`;
+                card.innerHTML = `
+                    <span class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center font-en font-bold text-sm ${
+                        isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 border border-slate-300'
+                    }">${OPT_LABELS[optIdx]}</span>
+                    <span class="text-sm sm:text-base font-semibold text-slate-800 leading-snug pt-0.5">${optText}</span>
+                `;
+                card.addEventListener('click', () => {
+                    answers[currentIdx] = optIdx;
+                    goToQuestion(currentIdx);
+                });
+                optionsContainer.appendChild(card);
+            });
+
+            document.getElementById('prev-btn').disabled = currentIdx === 0;
+            const saveNextBtn = document.getElementById('save-next-btn');
+            saveNextBtn.textContent = currentIdx === QUESTIONS.length - 1 ? 'సేవ్ చేయండి (Save)' : 'సేవ్ & తదుపరి →';
+
+            updatePaletteUI();
+        }
+
+        // ==================== NAVIGATION ACTIONS ====================
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            if (currentIdx > 0) goToQuestion(currentIdx - 1);
+        });
+
+        document.getElementById('clear-btn').addEventListener('click', () => {
+            answers[currentIdx] = null;
+            markedForReview[currentIdx] = false;
+            goToQuestion(currentIdx);
+        });
+
+        document.getElementById('review-next-btn').addEventListener('click', () => {
+            markedForReview[currentIdx] = true;
+            if (currentIdx < QUESTIONS.length - 1) {
+                goToQuestion(currentIdx + 1);
+            } else {
+                goToQuestion(currentIdx);
+            }
+        });
+
+        document.getElementById('save-next-btn').addEventListener('click', () => {
+            markedForReview[currentIdx] = false;
+            if (currentIdx < QUESTIONS.length - 1) {
+                goToQuestion(currentIdx + 1);
+            } else {
+                updatePaletteUI();
+            }
+        });
+
+        // ==================== MOBILE PALETTE DRAWER ====================
+        function openMobilePalette() {
+            paletteSidebar.classList.remove('translate-x-full');
+            paletteBackdrop.classList.remove('hidden');
+        }
+        function closeMobilePalette() {
+            paletteSidebar.classList.add('translate-x-full');
+            paletteBackdrop.classList.add('hidden');
+        }
+        document.getElementById('mobile-palette-btn').addEventListener('click', openMobilePalette);
+        document.getElementById('close-palette-btn').addEventListener('click', closeMobilePalette);
+        paletteBackdrop.addEventListener('click', closeMobilePalette);
+
+        // ==================== FULLSCREEN TOGGLE ====================
+        function toggleFullscreen() {
+            try {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                } else {
+                    document.exitFullscreen().catch(() => {});
+                }
+            } catch (e) {}
+        }
+        document.getElementById('fullscreen-btn').addEventListener('click', toggleFullscreen);
+        document.getElementById('exam-header').addEventListener('dblclick', toggleFullscreen);
+
+        // ==================== SUBMISSION MODAL ====================
+        function openSubmitModal() {
+            const counts = getStatusCounts();
+            document.getElementById('modal-answered').textContent = counts.answered + counts.ansReview;
+            document.getElementById('modal-not-answered').textContent = counts.notAnswered;
+            document.getElementById('modal-review').textContent = counts.reviewOnly + counts.ansReview;
+            document.getElementById('modal-not-visited').textContent = counts.notVisited;
+            submitModal.classList.remove('hidden');
+        }
+
+        function closeSubmitModal() {
+            submitModal.classList.add('hidden');
+        }
+
+        document.getElementById('open-submit-modal-btn').addEventListener('click', openSubmitModal);
+        document.getElementById('sidebar-submit-btn').addEventListener('click', () => {
+            closeMobilePalette();
+            openSubmitModal();
+        });
+        document.getElementById('cancel-submit-btn').addEventListener('click', closeSubmitModal);
+        document.getElementById('confirm-submit-btn').addEventListener('click', finalizeExam);
+
+        // ==================== RESULT & REVIEW ====================
+        function finalizeExam() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            closeSubmitModal();
+            closeMobilePalette();
+
+            let correct = 0;
+            let wrong = 0;
+            let unattempted = 0;
+
+            QUESTIONS.forEach((qObj, idx) => {
+                if (answers[idx] === null) unattempted++;
+                else if (answers[idx] === qObj.ans) correct++;
+                else wrong++;
+            });
+
+            const timeTakenSec = TOTAL_DURATION_SEC - timeLeft;
+            const accuracy = Math.round((correct / QUESTIONS.length) * 100);
+
+            resultStudentName.textContent = studentName ? `విద్యార్థి పేరు: ${studentName}` : '';
+            document.getElementById('res-score').textContent = `${correct} / ${QUESTIONS.length}`;
+            document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-unattempted').textContent = unattempted;
+            document.getElementById('res-time').textContent = formatTime(timeTakenSec);
+
+            examScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            renderReview('all');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderReview(filter) {
+            currentReviewFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isActive = btn.dataset.filter === filter;
+                btn.className = `filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold cursor-pointer ${
+                    isActive ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`;
+            });
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            let shownCount = 0;
+            QUESTIONS.forEach((qObj, idx) => {
+                const userAns = answers[idx];
+                const isUnattempted = userAns === null;
+                const isCorrect = !isUnattempted && userAns === qObj.ans;
+                const isWrong = !isUnattempted && userAns !== qObj.ans;
+
+                if (filter === 'correct' && !isCorrect) return;
+                if (filter === 'wrong' && !isWrong) return;
+                if (filter === 'unattempted' && !isUnattempted) return;
+
+                shownCount++;
+                const statusBadge = isCorrect
+                    ? '<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">✓ సరైనది (+1)</span>'
+                    : isWrong
+                        ? '<span class="px-2.5 py-1 rounded-md bg-rose-100 text-rose-800 text-xs font-bold">✕ తప్పు (0)</span>'
+                        : '<span class="px-2.5 py-1 rounded-md bg-slate-200 text-slate-700 text-xs font-bold">• వదిలేసినది (0)</span>';
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5';
+
+                let optsHTML = '';
+                qObj.opts.forEach((optText, oIdx) => {
+                    let cls = 'bg-slate-50 border-slate-200 text-slate-700';
+                    let tag = '';
+                    if (oIdx === qObj.ans) {
+                        cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+                        tag = '<span class="ml-auto text-xs font-extrabold text-emerald-700">✓ సరైన సమాధానం</span>';
+                    } else if (oIdx === userAns && isWrong) {
+                        cls = 'bg-rose-50 border-rose-500 text-rose-900 font-bold';
+                        tag = '<span class="ml-auto text-xs font-extrabold text-rose-700">✕ మీ సమాధానం</span>';
+                    }
+                    optsHTML += `
+                        <div class="p-3 rounded-xl border ${cls} flex items-center gap-2.5 text-sm sm:text-base">
+                            <span class="font-en font-bold">${OPT_LABELS[oIdx]}</span>
+                            <span>${optText}</span>
+                            ${tag}
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="font-bold text-sm text-blue-700">ప్రశ్న ${idx + 1}</span>
+                        ${statusBadge}
+                    </div>
+                    <div class="text-sm sm:text-base font-bold text-slate-900 whitespace-pre-line mb-4 leading-relaxed">${qObj.q}</div>
+                    <div class="space-y-2">${optsHTML}</div>
+                `;
+                reviewList.appendChild(card);
+            });
+
+            if (shownCount === 0) {
+                reviewList.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 font-bold">
+                        ఈ విభాగంలో ప్రశ్నలు ఏవీ లేవు.
+                    </div>
+                `;
+            }
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => renderReview(btn.dataset.filter));
+        });
+
+        document.getElementById('start-exam-btn').addEventListener('click', startExam);
+        document.getElementById('retake-btn').addEventListener('click', () => {
+            resultScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

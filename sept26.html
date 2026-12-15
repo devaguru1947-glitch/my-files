@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul Academy — by Rahul Sir | September 2026 Complete Current Affairs Workbook &amp; CBT (01–30 Sept 2026)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-slate: #0b1220;
+            --card-navy: #111c33;
+            --accent-gold: #f59e0b;
+            --accent-cyan: #38bdf8;
+            --accent-emerald: #10b981;
+            --accent-rose: #f43f5e;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans Telugu', 'Plus Jakarta Sans', 'Inter', sans-serif;
+            background-color: var(--bg-slate);
+            color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .telugu-font { font-family: 'Noto Sans Telugu', sans-serif; line-height: 1.72; }
+        .en-font { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+
+        body::before {
+            content: "RAHUL ACADEMY • BY RAHUL SIR • SEPTEMBER 2026";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-26deg);
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: clamp(1.7rem, 5vw, 4.1rem);
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: rgba(56, 189, 248, 0.032);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #070d19; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        .map-viewport-india {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 600 / 680;
+            margin: 0 auto;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid #263859;
+            background: #071324;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+        }
+        .map-viewport-world {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1000 / 520;
+            margin: 0 auto;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid #263859;
+            background: #071324;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+        }
+        .map-bg-svg { width: 100%; height: 100%; display: block; user-select: none; }
+        .ra-map-watermark {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(11, 18, 32, 0.92);
+            border: 1px solid rgba(245, 158, 11, 0.55);
+            color: #f59e0b;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            pointer-events: none;
+            z-index: 25;
+        }
+
+        @keyframes pinPulse {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.95; }
+            75% { transform: translate(-50%, -50%) scale(2.25); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(2.25); opacity: 0; }
+        }
+        .html-map-pin {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .html-map-pin .pin-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background: rgba(56, 189, 248, 0.55);
+            animation: pinPulse 2s infinite ease-out;
+            pointer-events: none;
+        }
+        .html-map-pin .pin-dot {
+            position: relative;
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #0b1220;
+            color: #f59e0b;
+            border: 2px solid #38bdf8;
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+        .html-map-pin:hover .pin-dot { transform: scale(1.22); border-color: #f59e0b; }
+        .html-map-pin.pin-selected .pin-dot {
+            background: #f59e0b;
+            color: #0b1220;
+            border-color: #ffffff;
+            transform: scale(1.3);
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.95);
+        }
+        .html-map-pin .pin-label-tag {
+            position: absolute;
+            left: 26px;
+            white-space: nowrap;
+            background: rgba(11, 18, 32, 0.96);
+            color: #f8fafc;
+            border: 1px solid #38bdf8;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.18s ease;
+        }
+        .html-map-pin:hover .pin-label-tag,
+        .html-map-pin.pin-selected .pin-label-tag { opacity: 1; }
+        .html-map-pin.flip-left .pin-label-tag { left: auto; right: 26px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- ==================== TOP STICKY HEADER ==================== -->
+    <header class="bg-[#0b1220]/95 backdrop-blur-md border-b border-amber-500/30 sticky top-0 z-50 px-3 sm:px-6 py-3 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black flex items-center justify-center text-lg shadow-lg shrink-0 en-font">
+                    RA
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-sm sm:text-lg md:text-xl font-black tracking-tight text-white en-font">
+                            RAHUL ACADEMY — BY RAHUL SIR
+                        </h1>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50 text-[11px] font-black en-font">
+                            SEPTEMBER 2026 COMPLETE (01–30 SEPT 2026 • 563 ITEMS)
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-sky-300 font-semibold telugu-font mt-0.5">
+                        01–30 సెప్టెంబర్ 2026 సంపూర్ణ కరెంట్ అఫైర్స్ వర్క్‌బుక్ &amp; CBT • NABARD Grade A • RBI Grade B • SEBI • UPSC • APPSC/TSPSC • SSC
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center bg-[#111c33] p-1 rounded-xl border border-slate-700 text-xs">
+                    <button type="button" onclick="setLangMode('both')" id="lang-both" class="px-2.5 py-1.5 rounded-lg font-extrabold bg-amber-400 text-slate-950 transition">
+                        Dual TE+EN
+                    </button>
+                    <button type="button" onclick="setLangMode('te')" id="lang-te" class="px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition telugu-font">
+                        తెలుగు Only
+                    </button>
+                    <button type="button" onclick="setLangMode('en')" id="lang-en" class="px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition en-font">
+                        English Only
+                    </button>
+                </div>
+
+                <button type="button" onclick="downloadWorkbookHtml()" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black shadow-lg transition flex items-center gap-1.5">
+                    <span>⬇️</span>
+                    <span>Download HTML</span>
+                </button>
+                <button type="button" onclick="toggleFullScreen()" class="px-3 py-2 rounded-xl bg-[#111c33] hover:bg-slate-800 text-amber-300 border border-slate-700 text-xs font-extrabold transition flex items-center gap-1.5">
+                    <span>🔲</span>
+                    <span class="hidden sm:inline">Full Screen</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Primary 4-Tab Student Navigation Bar (Matching novt26.html style without "Interactive" word) -->
+        <nav class="max-w-7xl mx-auto mt-3 pt-2.5 border-t border-slate-800/90 flex flex-wrap items-center gap-2">
+            <button type="button" onclick="switchTab('notes')" id="tab-notes" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-400 text-slate-950 shadow-md transition flex items-center justify-center gap-2">
+                <span>📚</span>
+                <span>1. Study Notes &amp; Five to Remember (01–30 Sept)</span>
+            </button>
+            <button type="button" onclick="switchTab('maps')" id="tab-maps" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-[#111c33] hover:bg-slate-800 text-slate-200 border border-slate-700 transition flex items-center justify-center gap-2">
+                <span>🗺️</span>
+                <span>2. India &amp; World Map Atlas (01–30 Sept)</span>
+            </button>
+            <button type="button" onclick="switchTab('flash')" id="tab-flash" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-[#111c33] hover:bg-slate-800 text-slate-200 border border-slate-700 transition flex items-center justify-center gap-2">
+                <span>⚡</span>
+                <span>3. Quick Revision &amp; Flashcards (30 Cards)</span>
+            </button>
+            <button type="button" onclick="switchTab('cbt')" id="tab-cbt" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-[#111c33] hover:bg-slate-800 text-slate-200 border border-slate-700 transition flex items-center justify-center gap-2">
+                <span>📝</span>
+                <span>4. Timed CBT Mock Test (50 Bilingual MCQs)</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 relative z-10">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: STUDY NOTES & FIVE TO REMEMBER (01–30 SEPTEMBER 2026)          -->
+        <!-- ===================================================================== -->
+        <section id="view-notes" class="space-y-5">
+            <div class="bg-[#111c33] border border-slate-800 rounded-2xl p-4 space-y-3.5 shadow-xl">
+                <div id="date-pills-bar" class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mr-1">Date Capsules (01–30 Sept):</span>
+                    <button type="button" onclick="setDateFilter('all')" id="dbtn-all" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-400 text-slate-950 transition">All 01–30 Sept (563 Items)</button>
+                    <button type="button" onclick="setDateFilter('w1')" id="dbtn-w1" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#0b1220] text-slate-200 hover:text-white border border-slate-700">01–06 Sept</button>
+                    <button type="button" onclick="setDateFilter('w2')" id="dbtn-w2" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#0b1220] text-slate-200 hover:text-white border border-slate-700">07–12 Sept</button>
+                    <button type="button" onclick="setDateFilter('w3')" id="dbtn-w3" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#0b1220] text-slate-200 hover:text-white border border-slate-700">13–18 Sept</button>
+                    <button type="button" onclick="setDateFilter('w4')" id="dbtn-w4" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#0b1220] text-slate-200 hover:text-white border border-slate-700">19–24 Sept</button>
+                    <button type="button" onclick="setDateFilter('w5')" id="dbtn-w5" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#0b1220] text-slate-200 hover:text-white border border-slate-700">25–30 Sept</button>
+                </div>
+
+                <!-- 9 Topic Category Filter Pills + Real-Time Search Box -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-slate-800">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="setTopicCat('all')" id="tcat-all" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-400 text-slate-950">All Categories</button>
+                        <button type="button" onclick="setTopicCat('bank')" id="tcat-bank" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/20">🏦 Banking, RBI &amp; SEBI</button>
+                        <button type="button" onclick="setTopicCat('econ')" id="tcat-econ" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-teal-300 border border-teal-500/30 hover:bg-teal-500/20">📈 Economy &amp; Semicon 2.0</button>
+                        <button type="button" onclick="setTopicCat('polity')" id="tcat-polity" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-sky-300 border border-sky-500/30 hover:bg-sky-500/20">⚖️ Polity, Schemes &amp; States</button>
+                        <button type="button" onclick="setTopicCat('agri')" id="tcat-agri" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20">🌾 Agriculture &amp; Environment</button>
+                        <button type="button" onclick="setTopicCat('sci')" id="tcat-sci" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-purple-300 border border-purple-500/30 hover:bg-purple-500/20">🚀 Science, Space &amp; Quantum</button>
+                        <button type="button" onclick="setTopicCat('def')" id="tcat-def" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-rose-300 border border-rose-500/30 hover:bg-rose-500/20">🛡️ Defence &amp; Security</button>
+                        <button type="button" onclick="setTopicCat('intl')" id="tcat-intl" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-blue-300 border border-blue-500/30 hover:bg-blue-500/20">🌍 BRICS, SCO &amp; Indices</button>
+                        <button type="button" onclick="setTopicCat('sports')" id="tcat-sports" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-amber-300 border border-amber-500/30 hover:bg-amber-500/20">🏆 Sports, Awards &amp; Cinema</button>
+                        <button type="button" onclick="setTopicCat('days')" id="tcat-days" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-slate-300 border border-slate-500/30 hover:bg-slate-700/40">🗓️ Important Days &amp; Obituaries</button>
+                    </div>
+
+                    <div class="w-full sm:w-80">
+                        <input type="text" id="notes-search-input" oninput="renderNotes()" placeholder="🔍 Search Forex $785.7B, EPFO ₹25k, EOS-05, BRICS, Tarang Shakti..."
+                            class="w-full px-3.5 py-2 rounded-xl bg-[#0b1220] border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-sky-400">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collapsible Five to Remember Banner -->
+            <div class="bg-gradient-to-r from-amber-500/15 via-[#111c33] to-amber-500/10 border border-amber-400/50 rounded-2xl p-4 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-xs sm:text-sm telugu-font">
+                            ⭐ Five to Remember (ఐదు ముఖ్య అంశాలు) — 01–30 Sept 2026 Complete Revision Sheet
+                        </span>
+                        <span id="ftr-count-badge" class="text-xs font-bold text-sky-300 en-font">Showing All 5 Weekly Capsules (01–30 Sept 2026)</span>
+                    </div>
+                    <button type="button" onclick="toggleFiveBox()" id="ftr-toggle-btn" class="px-3 py-1 rounded-lg bg-[#0b1220] hover:bg-slate-800 text-amber-300 border border-amber-400/40 text-xs font-extrabold transition">
+                        ▾ Collapse / Expand
+                    </button>
+                </div>
+                <div id="five-to-remember-container" class="mt-3 space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Rich Bilingual Study Cards Grid -->
+            <div id="notes-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: INDIA & WORLD MAP ATLAS (01–30 SEPTEMBER 2026)                 -->
+        <!-- ===================================================================== -->
+        <section id="view-maps" class="hidden space-y-4">
+            <div class="bg-[#111c33] border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="switchMapType('india')" id="mapbtn-india" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-400 text-slate-950 transition">
+                        🇮🇳 India Map Atlas (20 Pins)
+                    </button>
+                    <button type="button" onclick="switchMapType('world')" id="mapbtn-world" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0b1220] text-slate-200 border border-slate-700 hover:text-white transition">
+                        🌍 World Map Atlas (15 Pins)
+                    </button>
+                    <input type="file" id="custom-map-file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleCustomMapUpload(event)">
+                    <button type="button" onclick="document.getElementById('custom-map-file').click()" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 text-xs font-extrabold transition">
+                        📁 Upload Custom Map JPG/PNG
+                    </button>
+                    <button type="button" id="btn-reset-custom-map" onclick="resetCustomMap()" class="hidden px-3 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-bold">
+                        ↺ Restore Built-in SVG Map
+                    </button>
+                </div>
+                <div class="text-xs text-amber-300 font-bold telugu-font">
+                    01–30 సెప్టెంబర్ 2026 వార్తల్లో నిలిచిన భారత &amp; ప్రపంచ ప్రదేశాలు • పిన్‌లపై క్లిక్ చేయండి
+                </div>
+            </div>
+
+            <!-- India Map Panel -->
+            <div id="india-map-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <div class="lg:col-span-5 bg-[#111c33] border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-2xl">
+                    <div class="flex items-center justify-between px-1 pb-2 text-xs">
+                        <span class="font-bold text-sky-400">🇮🇳 India Places in News (01–30 Sept 2026)</span>
+                        <span class="text-slate-400">Click Pin #1–#20</span>
+                    </div>
+                    <div class="map-viewport-india">
+                        <img id="india-custom-bg" src="" alt="Custom India Map" class="hidden w-full h-full object-contain">
+                        <svg id="india-builtin-svg" viewBox="0 0 600 680" class="map-bg-svg" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="indOcean" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#071930"/>
+                                    <stop offset="100%" stop-color="#061426"/>
+                                </linearGradient>
+                                <linearGradient id="indLand" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#1e3a5f"/>
+                                    <stop offset="100%" stop-color="#162d4c"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="600" height="680" fill="url(#indOcean)"/>
+                            <g stroke="#1e3a5f" stroke-width="0.7" opacity="0.55">
+                                <line x1="0" y1="170" x2="600" y2="170"/>
+                                <line x1="0" y1="335" x2="600" y2="335" stroke="#f59e0b" stroke-dasharray="5 3" opacity="0.75"/>
+                                <line x1="0" y1="500" x2="600" y2="500"/>
+                                <line x1="200" y1="0" x2="200" y2="680"/>
+                                <line x1="400" y1="0" x2="400" y2="680"/>
+                            </g>
+                            <text x="10" y="330" fill="#f59e0b" font-family="Inter, sans-serif" font-size="8.5" font-weight="800" opacity="0.8">TROPIC OF CANCER (23.5°N)</text>
+                            <path d="M 258,598 Q 272,592 280,610 Q 285,632 272,645 Q 256,646 252,626 Q 250,608 258,598 Z" fill="#102542" stroke="#38bdf8" stroke-width="1" opacity="0.75"/>
+                            <path d="M 162,22 L 185,18 L 212,26 L 236,42 L 256,56 L 265,78 L 245,92 L 238,112 L 252,128 L 268,148 L 292,162 L 315,172 L 348,182 L 372,188 L 385,176 L 398,176 L 402,195 L 424,196 L 448,192 L 466,184 L 478,162 L 502,148 L 534,142 L 562,155 L 575,176 L 564,198 L 548,216 L 538,238 L 534,264 L 520,275 L 510,256 L 504,274 L 494,272 L 492,248 L 478,242 L 456,242 L 450,224 L 425,222 L 412,235 L 416,262 L 425,286 L 412,298 L 394,295 L 385,315 L 368,338 L 345,365 L 312,395 L 284,424 L 266,456 L 256,496 L 252,535 L 234,568 L 216,594 L 204,596 L 188,566 L 172,522 L 154,472 L 138,415 L 128,365 L 118,342 L 106,356 L 82,364 L 56,352 L 48,332 L 66,318 L 46,308 L 46,294 L 74,288 L 96,292 L 94,272 L 78,255 L 88,232 L 112,202 L 134,174 L 146,154 L 142,135 L 156,118 L 154,96 L 142,76 L 146,52 Z"
+                                fill="url(#indLand)" stroke="#38bdf8" stroke-width="1.65" stroke-linejoin="round"/>
+                            <g fill="url(#indLand)" stroke="#38bdf8" stroke-width="1.2">
+                                <path d="M 488,452 L 494,450 L 495,472 L 489,474 Z"/>
+                                <path d="M 489,478 L 495,478 L 495,498 L 489,498 Z"/>
+                                <path d="M 494,536 L 500,536 L 501,552 L 495,552 Z"/>
+                                <path d="M 498,562 L 505,562 L 506,580 L 499,580 Z"/>
+                            </g>
+                            <g fill="#38bdf8" opacity="0.85">
+                                <circle cx="115" cy="522" r="2.2"/>
+                                <circle cx="122" cy="534" r="2"/>
+                                <circle cx="112" cy="546" r="2.2"/>
+                            </g>
+                        </svg>
+                        <div id="india-pins-box"></div>
+                        <div class="ra-map-watermark">RAHUL ACADEMY • INDIA ATLAS (20 PINS)</div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-3">
+                    <div id="india-pin-chips" class="flex flex-wrap gap-1.5"></div>
+                    <div id="india-pin-detail" class="bg-[#111c33] border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- World Map Panel -->
+            <div id="world-map-panel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <div class="lg:col-span-7 bg-[#111c33] border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-2xl">
+                    <div class="flex items-center justify-between px-1 pb-2 text-xs">
+                        <span class="font-bold text-sky-400">🌍 World Places in News (01–30 Sept 2026)</span>
+                        <span class="text-slate-400">Click Pin #1–#15</span>
+                    </div>
+                    <div class="map-viewport-world">
+                        <img id="world-custom-bg" src="" alt="Custom World Map" class="hidden w-full h-full object-contain">
+                        <svg id="world-builtin-svg" viewBox="0 0 1000 520" class="map-bg-svg" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="1000" height="520" fill="#071930"/>
+                            <g stroke="#1e3a5f" stroke-width="0.7" opacity="0.55">
+                                <line x1="0" y1="65" x2="1000" y2="65" stroke-dasharray="4 4"/>
+                                <line x1="0" y1="130" x2="1000" y2="130"/>
+                                <line x1="0" y1="275" x2="1000" y2="275" stroke="#38bdf8"/>
+                                <line x1="0" y1="390" x2="1000" y2="390"/>
+                                <line x1="250" y1="0" x2="250" y2="520"/>
+                                <line x1="500" y1="0" x2="500" y2="520"/>
+                                <line x1="750" y1="0" x2="750" y2="520"/>
+                            </g>
+                            <g fill="#1e3a5f" stroke="#38bdf8" stroke-width="1.2" stroke-linejoin="round">
+                                <path d="M 45,88 L 95,72 L 118,88 L 112,115 L 82,118 L 50,108 Z"/>
+                                <path d="M 118,88 L 195,74 L 265,86 L 295,115 L 268,148 L 245,175 L 222,202 L 238,228 L 210,235 L 182,212 L 155,180 L 135,142 L 112,115 Z"/>
+                                <path d="M 315,38 L 382,32 L 402,62 L 372,96 L 332,92 L 312,66 Z"/>
+                                <path d="M 248,248 L 292,246 L 332,276 L 352,315 L 335,368 L 302,422 L 282,462 L 268,458 L 265,402 L 252,340 L 238,288 Z"/>
+                                <path d="M 442,148 L 462,144 L 474,122 L 495,95 L 535,84 L 568,96 L 575,135 L 552,155 L 522,158 L 502,168 L 484,158 L 464,166 L 444,164 Z"/>
+                                <path d="M 448,112 L 462,106 L 466,125 L 450,127 Z"/>
+                                <path d="M 446,178 L 495,175 L 548,185 L 578,215 L 598,242 L 585,285 L 568,342 L 542,395 L 515,398 L 498,350 L 490,295 L 452,275 L 434,238 L 436,202 Z"/>
+                                <path d="M 552,175 L 598,172 L 622,195 L 615,232 L 582,242 L 560,212 Z"/>
+                                <path d="M 575,85 L 685,68 L 815,72 L 915,86 L 935,112 L 885,135 L 855,168 L 838,205 L 795,218 L 762,212 L 738,238 L 718,262 L 702,222 L 675,205 L 635,195 L 598,172 L 575,135 Z"/>
+                                <path d="M 762,212 L 792,222 L 798,255 L 782,268 L 770,245 Z"/>
+                                <path d="M 762,274 L 786,294 L 780,302 L 756,282 Z"/>
+                                <path d="M 804,268 L 832,266 L 835,292 L 806,294 Z"/>
+                                <path d="M 812,345 L 878,338 L 912,368 L 902,412 L 855,422 L 812,402 L 804,372 Z"/>
+                            </g>
+                        </svg>
+                        <div id="world-pins-box"></div>
+                        <div class="ra-map-watermark">RAHUL ACADEMY • WORLD ATLAS (15 PINS)</div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-3">
+                    <div id="world-pin-chips" class="flex flex-wrap gap-1.5"></div>
+                    <div id="world-pin-detail" class="bg-[#111c33] border border-slate-800 rounded-2xl p-5 shadow-2xl space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: QUICK REVISION & FLASHCARDS (30 CARDS + KEY NUMBERS CHEAT)     -->
+        <!-- ===================================================================== -->
+        <section id="view-flash" class="hidden space-y-5">
+            <div class="bg-[#111c33] border border-slate-800 rounded-2xl p-4 space-y-3 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-xs en-font">⚡ ACTIVE RECALL FLASHCARDS</span>
+                        <select id="fc-date-select" onchange="applyFlashFilters()" class="px-3 py-1.5 rounded-xl bg-[#0b1220] border border-slate-700 text-xs font-extrabold text-white focus:outline-none focus:border-sky-400">
+                            <option value="all">All Dates (01–30 Sept 2026 • 30 Cards)</option>
+                            <option value="w1">01–06 September 2026</option>
+                            <option value="w2">07–12 September 2026</option>
+                            <option value="w3">13–18 September 2026</option>
+                            <option value="w4">19–24 September 2026</option>
+                            <option value="w5">25–30 September 2026</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <span id="fc-mastered-pill" class="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs font-black en-font">
+                            ✅ Mastered: 0 / 30
+                        </span>
+                        <button type="button" onclick="shuffleFlashDeck()" class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/40 text-xs font-extrabold transition">
+                            🔀 Shuffle Deck
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800">
+                    <button type="button" onclick="setFlashCat('all')" id="fcat-all" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-400 text-slate-950">All Categories</button>
+                    <button type="button" onclick="setFlashCat('bank')" id="fcat-bank" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/20">🏦 Banking &amp; RBI</button>
+                    <button type="button" onclick="setFlashCat('econ')" id="fcat-econ" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-teal-300 border border-teal-500/30 hover:bg-teal-500/20">📈 Economy &amp; Semicon 2.0</button>
+                    <button type="button" onclick="setFlashCat('polity')" id="fcat-polity" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-sky-300 border border-sky-500/30 hover:bg-sky-500/20">⚖️ Polity &amp; Schemes</button>
+                    <button type="button" onclick="setFlashCat('agri')" id="fcat-agri" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20">🌾 Agri &amp; Env</button>
+                    <button type="button" onclick="setFlashCat('sci')" id="fcat-sci" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-purple-300 border border-purple-500/30 hover:bg-purple-500/20">🚀 Space &amp; Quantum</button>
+                    <button type="button" onclick="setFlashCat('def')" id="fcat-def" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-rose-300 border border-rose-500/30 hover:bg-rose-500/20">🛡️ Defence</button>
+                    <button type="button" onclick="setFlashCat('intl')" id="fcat-intl" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-blue-300 border border-blue-500/30 hover:bg-blue-500/20">🌍 BRICS &amp; Indices</button>
+                    <button type="button" onclick="setFlashCat('sports')" id="fcat-sports" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-amber-300 border border-amber-500/30 hover:bg-amber-500/20">🏆 Sports &amp; Awards</button>
+                </div>
+            </div>
+
+            <!-- Full-Width Active Recall Flashcard Box -->
+            <div class="bg-[#111c33] border-2 border-slate-800 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                    <div class="flex items-center gap-2">
+                        <span id="fc-badge" class="px-3 py-1 rounded-lg bg-violet-600 text-white text-xs font-extrabold en-font">SEPT 2026</span>
+                        <span id="fc-cat-tag" class="px-3 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-400/30 text-xs font-bold">Category</span>
+                    </div>
+                    <span id="fc-counter" class="text-sm font-black text-amber-300 en-font">Card 1 / 30</span>
+                </div>
+
+                <div class="bg-[#0b1220] border border-slate-700/90 rounded-2xl p-5 sm:p-6 space-y-3">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">ACTIVE RECALL QUESTION / ప్రశ్న</div>
+                    <p id="fc-prompt-te" class="text-base sm:text-xl font-bold text-white telugu-font"></p>
+                    <p id="fc-prompt-en" class="text-sm sm:text-base font-semibold text-amber-300 en-font pt-2.5 border-t border-dashed border-slate-800"></p>
+                </div>
+
+                <div id="fc-answer-box" class="hidden bg-emerald-950/60 border-l-4 border-emerald-400 rounded-r-2xl p-5 space-y-2">
+                    <div class="text-xs font-black text-emerald-300 uppercase">✅ EXAM ANSWER &amp; KEY FACTS / సరైన సమాధానం:</div>
+                    <p id="fc-ans-te" class="text-sm sm:text-lg font-bold text-white telugu-font"></p>
+                    <p id="fc-ans-en" class="text-xs sm:text-sm text-emerald-200 en-font pt-1"></p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2">
+                    <button type="button" onclick="prevFlashcard()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs sm:text-sm transition">
+                        ⏮ Previous
+                    </button>
+                    <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-none justify-center">
+                        <button type="button" onclick="toggleFlashAnswer()" id="fc-reveal-btn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm shadow-md transition">
+                            👁️ Flip Card
+                        </button>
+                        <button type="button" onclick="toggleMasteredCard()" id="fc-master-btn" class="px-4 py-2.5 rounded-xl bg-[#0b1220] hover:bg-amber-500/20 text-amber-300 border border-amber-400/50 font-extrabold text-xs sm:text-sm transition">
+                            ⭐ Mark as Mastered
+                        </button>
+                    </div>
+                    <button type="button" onclick="nextFlashcard()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm transition">
+                        Next Card ⏭
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam-Ready Key Numbers & Facts Cheat Sheet -->
+            <div class="bg-[#111c33] border border-amber-400/40 rounded-2xl p-5 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-xs en-font">📊 BY THE NUMBERS • EXAM-READY CHEAT SHEET</span>
+                        <h3 class="text-base sm:text-lg font-black text-white mt-1 telugu-font">01–30 సెప్టెంబర్ 2026 ముఖ్య గణాంకాలు, అవార్డులు &amp; స్టాటిక్ లింకులు</h3>
+                    </div>
+                    <span class="text-xs font-bold text-sky-300 en-font">RAHUL ACADEMY • HIGH-YIELD REVISION</span>
+                </div>
+                <div id="key-numbers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 4: TIMED CBT MOCK TEST (50 BILINGUAL MCQs • 50 MINUTES)           -->
+        <!-- ===================================================================== -->
+        <section id="view-cbt" class="hidden space-y-4">
+            <div id="cbt-test-panel" class="space-y-4">
+                <div class="bg-[#111c33] border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded bg-rose-600 text-white text-xs font-extrabold">SEPTEMBER 2026 CBT • 50 MCQs</span>
+                            <div class="flex items-center bg-[#0b1220] p-0.5 rounded-lg border border-slate-700 text-[11px]">
+                                <button type="button" onclick="setMarkingScheme('rbi')" id="mark-rbi" class="px-2.5 py-1 rounded font-extrabold bg-amber-400 text-slate-950">NABARD / RBI / SEBI / SSC: +1.00 / -0.25</button>
+                                <button type="button" onclick="setMarkingScheme('upsc')" id="mark-upsc" class="px-2.5 py-1 rounded font-bold text-slate-300 hover:text-white">UPSC Prelims: +2.00 / -0.66</button>
+                            </div>
+                            <label class="flex items-center gap-1.5 text-xs font-bold text-sky-300 cursor-pointer ml-1">
+                                <input type="checkbox" id="cbt-instant-toggle" onchange="renderCbtQuestion()" class="accent-sky-400 w-3.5 h-3.5">
+                                <span>Instant Explanation</span>
+                            </label>
+                        </div>
+                        <h2 class="text-sm sm:text-base font-black text-white mt-1 telugu-font">01–30 సెప్టెంబర్ 2026 సంపూర్ణ కరెంట్ అఫైర్స్ • 50 నిమిషాల టైమ్డ్ CBT మాక్ టెస్ట్</h2>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="bg-[#0b1220] border border-amber-400/60 px-3.5 py-1.5 rounded-xl text-center">
+                            <div class="text-[10px] text-slate-400 font-bold uppercase">Time Left</div>
+                            <div id="cbt-timer-display" class="text-base sm:text-lg font-black text-amber-300 en-font">50:00</div>
+                        </div>
+                        <button type="button" onclick="submitCbtExam()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition">
+                            ✅ Submit Test
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                    <div class="lg:col-span-8 bg-[#111c33] border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <div class="flex items-center gap-2">
+                                <span id="cbt-q-badge" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 text-xs font-extrabold">Q.1 • Sept 2026</span>
+                                <span id="cbt-q-topic" class="text-xs font-bold text-slate-400">Category</span>
+                            </div>
+                            <button type="button" onclick="toggleMarkReview()" id="cbt-mark-btn" class="px-3 py-1 rounded-lg bg-[#0b1220] hover:bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-extrabold transition">
+                                🚩 Mark for Review
+                            </button>
+                        </div>
+
+                        <div id="cbt-q-te" class="text-base sm:text-lg font-bold text-white telugu-font"></div>
+                        <div id="cbt-q-en" class="text-sm sm:text-base font-semibold text-amber-300 en-font pt-2.5 border-t border-dashed border-slate-700"></div>
+
+                        <div id="cbt-opts-container" class="space-y-2.5 pt-2"></div>
+
+                        <div id="cbt-instant-box" class="hidden bg-cyan-950/80 border-l-4 border-amber-400 p-3.5 rounded-r-xl text-xs sm:text-sm text-sky-100 space-y-1">
+                            <div class="font-extrabold text-amber-300">💡 Instant Explanation / వివరణ:</div>
+                            <div id="cbt-inst-te" class="telugu-font"></div>
+                            <div id="cbt-inst-en" class="en-font text-sky-200 pt-1"></div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-800">
+                            <button type="button" onclick="clearCbtResponse()" class="px-3.5 py-2 rounded-xl bg-[#0b1220] hover:bg-slate-800 text-slate-300 text-xs font-bold border border-slate-700">
+                                ✖ Clear Response
+                            </button>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="navCbt(-1)" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold">
+                                    ⏮ Previous
+                                </button>
+                                <button type="button" onclick="navCbt(1)" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black">
+                                    Save &amp; Next ⏭
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 bg-[#111c33] border border-slate-800 rounded-2xl p-4 space-y-3 shadow-xl">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Question Palette (1 – 50)</span>
+                            <span id="cbt-attempted-pill" class="text-xs font-black text-emerald-400 en-font">0 / 50</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-300">
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Answered</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> Marked</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#0b1220] border border-slate-600 inline-block"></span> Unvisited</span>
+                        </div>
+                        <div id="cbt-palette-grid" class="grid grid-cols-5 gap-1.5 pt-1 max-h-[380px] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CBT Scorecard & Category-Wise Accuracy Breakdown -->
+            <div id="cbt-results-panel" class="hidden space-y-5">
+                <div class="bg-gradient-to-r from-[#111c33] via-sky-950/60 to-[#111c33] border-2 border-amber-400/60 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-xs en-font">RAHUL ACADEMY • SEPTEMBER 2026 (01–30 SEPT) CBT SCORECARD</span>
+                            <h2 class="text-xl sm:text-2xl font-black text-white mt-1.5 telugu-font">01–30 సెప్టెంబర్ 2026 సంపూర్ణ కరెంట్ అఫైర్స్ — పరీక్ష ఫలితాలు</h2>
+                        </div>
+                        <button type="button" onclick="retakeCbtExam()" class="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs sm:text-sm transition">
+                            ↻ Retake 50-MCQ Test
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                        <div class="bg-[#0b1220] border border-slate-800 rounded-xl p-3.5 text-center">
+                            <div id="res-correct" class="text-2xl font-black text-emerald-400 en-font">0 / 50</div>
+                            <div class="text-xs text-slate-400 font-bold mt-1">Correct</div>
+                        </div>
+                        <div class="bg-[#0b1220] border border-slate-800 rounded-xl p-3.5 text-center">
+                            <div id="res-wrong" class="text-2xl font-black text-rose-400 en-font">0</div>
+                            <div class="text-xs text-slate-400 font-bold mt-1">Wrong</div>
+                        </div>
+                        <div class="bg-[#0b1220] border border-slate-800 rounded-xl p-3.5 text-center">
+                            <div id="res-skip" class="text-2xl font-black text-slate-300 en-font">0</div>
+                            <div class="text-xs text-slate-400 font-bold mt-1">Unattempted</div>
+                        </div>
+                        <div class="bg-[#0b1220] border border-slate-800 rounded-xl p-3.5 text-center">
+                            <div id="res-net" class="text-2xl font-black text-amber-300 en-font">0.00 / 50</div>
+                            <div id="res-net-label" class="text-xs text-slate-400 font-bold mt-1">NABARD / RBI (+1.00 / -0.25)</div>
+                        </div>
+                        <div class="bg-[#0b1220] border border-slate-800 rounded-xl p-3.5 text-center">
+                            <div id="res-acc" class="text-2xl font-black text-sky-400 en-font">0%</div>
+                            <div class="text-xs text-slate-400 font-bold mt-1">Accuracy</div>
+                        </div>
+                    </div>
+
+                    <div id="res-topic-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2"></div>
+                </div>
+
+                <h3 class="text-lg font-black text-amber-300 telugu-font">📋 పూర్తి సమాధానాలు మరియు వివరణలు (Full Bilingual Explanations):</h3>
+                <div id="cbt-review-list" class="space-y-3.5"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#0b1220] border-t border-slate-800/90 text-slate-400 text-xs py-4 px-4 mt-8 relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>© 2026 <strong class="text-amber-400">RAHUL ACADEMY — by Rahul Sir</strong> • September 2026 Complete Current Affairs Workbook &amp; CBT (01–30 Sept 2026 • 563 Items)</span>
+            <span>NABARD Grade A • RBI Grade B • SEBI Grade A • APPSC / TSPSC • UPSC / SSC</span>
+        </div>
+    </footer>
+
+    <script>
+        const FIVE_TO_REMEMBER = [
+            { day: 'w1', label: "CAPSULE 1 • 01–06 SEPTEMBER 2026 — FIVE TO REMEMBER", items: [
+                { te: "1. భారత విదేశీ మారక నిల్వలు (Forex Reserves) ఒక్క వారంలో $44.9B పెరిగి $785.7 బిలియన్ల ఆల్-టైమ్ రికార్డు స్థాయికి చేరుకున్నాయి (ప్రపంచంలో 4వ స్థానం).", en: "India's forex reserves surged by $44.9B in a single week to hit a record $785.7 billion (4th largest globally)." },
+                { te: "2. 26వ షాంఘై సహకార సంస్థ (SCO) శిఖరాగ్ర సమావేశం కిర్గిజిస్తాన్ బిష్కెక్‌లో జరిగింది (బిష్కెక్ డిక్లరేషన్ ఆమోదం; 2026–27 అధ్యక్ష బాధ్యతలు పాకిస్తాన్‌కు).", en: "26th SCO Summit held in Bishkek, Kyrgyzstan (adopted Bishkek Declaration; Pakistan assumed 2026–27 chairship)." },
+                { te: "3. ISRO 4 సెప్టెంబర్ 2026న శ్రీహరికోట నుండి GSLV-F17 ద్వారా భూస్థిర కక్ష్య భూ-పరిశీలన ఉపగ్రహం EOS-05 (GISAT-1A) ను విజయవంతంగా ప్రయోగించింది.", en: "ISRO launched geosynchronous Earth-imaging satellite EOS-05 (formerly GISAT-1A) aboard GSLV-F17 on 4 September 2026." },
+                { te: "4. భారత నౌకాదళం ముంబైలో రెండవ నిస్తార్-క్లాస్ డైవింగ్ సపోర్ట్ వెసెల్ 'INS నిపుణ్' ను ప్రారంభించింది; IAF స్వదేశీ ఖగాంతక్-243 గ్లైడ్ బాంబ్ పరీక్ష.", en: "Indian Navy commissioned second Nistar-class Diving Support Vessel INS Nipun in Mumbai; IAF tested indigenous Khagantak-243 glide bomb." },
+                { te: "5. 68వ రామన్ మెగసెసే అవార్డులు 2026 విజేతలు: టామీ కోహ్ (సింగపూర్), రునా ఖాన్ (బంగ్లాదేశ్), బో కీ (మయన్మార్); రోజర్ ఫెడరర్ టెన్నిస్ హాల్ ఆఫ్ ఫేమ్‌లో చేరిక.", en: "68th Ramon Magsaysay Awards 2026 won by Tommy Koh, Runa Khan, and Bo Kyi; Roger Federer inducted into International Tennis Hall of Fame." }
+            ]},
+            { day: 'w2', label: "CAPSULE 2 • 07–12 SEPTEMBER 2026 — FIVE TO REMEMBER", items: [
+                { te: "1. 18వ బ్రిక్స్ (BRICS) శిఖరాగ్ర సమావేశం 12–13 సెప్టెంబర్ 2026న భారత అధ్యక్షతన న్యూఢిల్లీలో జరిగింది (11 పూర్తి స్థాయి సభ్యదేశాలు).", en: "18th BRICS Summit held in New Delhi (12–13 Sept 2026) under India's chairship (11 full members)." },
+                { te: "2. విజయవాడకు చెందిన కోస్టల్ లోకల్ ఏరియా బ్యాంక్ లిమిటెడ్‌ను RBI చట్టం 1934 రెండవ షెడ్యూల్‌లో చేర్చుతూ షెడ్యూల్డ్ బ్యాంక్ హోదా కల్పించారు.", en: "Coastal Local Area Bank Limited (Vijayawada) was included in the Second Schedule of the RBI Act, 1934 as a Scheduled Bank." },
+                { te: "3. 9 రాష్ట్రాల్లో ₹20,804 కోట్ల విలువైన 8 రైల్వే మల్టీట్రాకింగ్ ప్రాజెక్టులకు (+656 km) మరియు ₹565.50 కోట్ల DILRMP 3.0 (14-అంకెల ULPIN) కు ఆమోదం.", en: "CCEA approved 8 railway multitracking projects worth ₹20,804 crore across 9 states; DILRMP 3.0 launched with ₹565.50 crore outlay." },
+                { te: "4. PM మత్స్య సంపద యోజన (₹20,050 Cr) 6 సంవత్సరాలు మరియు PM కిసాన్ మాన్‌ధన్ యోజన 7 సంవత్సరాలు పూర్తి చేసుకున్నాయి; ఛత్తీస్‌గఢ్ ₹500 Cr NIPUN మిషన్.", en: "PM Matsya Sampada Yojana (₹20,050 cr) completed 6 years and PM-KMY completed 7 years; Chhattisgarh approved ₹500-cr NIPUN Mission." },
+                { te: "5. లడఖ్ కోసం రాజ్యాంగంలోని పార్ట్ XXI కింద కొత్త ఆర్టికల్ 371(K) చేర్చాలని హోం మంత్రిత్వ శాఖ ప్రతిపాదించింది; 46వ చెస్ ఒలింపియాడ్‌లో భారత్ నోనా గప్రిందాష్విలి ట్రోఫీ నిలబెట్టుకుంది.", en: "MHA proposed inserting Article 371(K) under Part XXI for Ladakh; India retained Nona Gaprindashvili Trophy at 46th Chess Olympiad." }
+            ]},
+            { day: 'w3', label: "CAPSULE 3 • 13–18 SEPTEMBER 2026 — FIVE TO REMEMBER", items: [
+                { te: "1. 17 సెప్టెంబర్ 2026 నుండి అమల్లోకి వచ్చేలా EPFO తప్పనిసరి వేతన పరిమితిని ₹15,000 నుండి ₹25,000/నెలకు కేంద్ర మంత్రివర్గం పెంచింది (51+ లక్షల మంది కొత్త కార్మికులకు ప్రయోజనం).", en: "Union Cabinet raised mandatory EPFO wage ceiling from ₹15,000 to ₹25,000/month effective 17 Sept 2026, covering 51+ lakh additional employees." },
+                { te: "2. MeitY ₹1.27 లక్షల కోట్ల (₹1,27,500 Cr) 'సెమికాన్ 2.0' (Semicon 2.0) కార్యచరణ ప్రణాళికను నోటిఫై చేసింది; యశోభూమిలో 5వ SEMICON India 2026 ప్రారంభం.", en: "MeitY notified the operational framework for the ₹1.27 lakh crore (₹1,27,500 cr) Semicon 2.0 programme; 5th SEMICON India 2026 inaugurated." },
+                { te: "3. NPCI సవరించిన UPI MDR ఫ్రేమ్‌వర్క్ (15 అక్టోబర్ 2026 నుండి): P2P & ₹2,000 వరకు P2M ఉచితం; ₹2,000 పైన P2M పై 0.4% (గరిష్టంగా ₹300), అత్యవసర రంగాలకు ఫ్లాట్ ₹5.", en: "NPCI revised UPI MDR framework (eff. 15 Oct 2026): P2P & P2M up to ₹2,000 free; P2M >₹2,000 at 0.4% (capped at ₹300), essential sectors flat ₹5." },
+                { te: "4. SEBI రెగ్యులేటరీ శాండ్‌బాక్స్ కింద REC & L&T చెరో ₹500 కోట్లతో (మొత్తం ₹1,000 కోట్లు) భారత్ తొలి టోకనైజ్డ్ కార్పొరేట్ బాండ్లను NSE లో జారీ చేశాయి.", en: "REC and L&T issued India's first tokenised corporate bonds worth ₹1,000 crore on NSE under SEBI's Regulatory Sandbox." },
+                { te: "5. గుజరాత్ గాంధీనగర్‌లో 10వ వరల్డ్ సర్క్యులర్ ఎకానమీ ఫోరమ్ (WCEF) 2026 జరిగింది (దక్షిణ ఆసియాలో తొలిసారి); ₹23,731 కోట్ల GOBARdhan మార్గదర్శకాలు విడుదల.", en: "Gandhinagar hosted the 10th World Circular Economy Forum (WCEF) 2026; operational guidelines issued for ₹23,731-cr GOBARdhan scheme." }
+            ]},
+            { day: 'w4', label: "CAPSULE 4 • 19–24 SEPTEMBER 2026 — FIVE TO REMEMBER", items: [
+                { te: "1. పంజాబ్ & హర్యానాలోని 2,550+ చిన్న రైతులకు DBT ద్వారా ₹2.9 కోట్లకు పైగా భారత్ తొలి క్షేత్ర స్థాయి 'సాయిల్ కార్బన్ పేమెంట్స్' (Soil Carbon Payments) అందజేశారు.", en: "Over 2,550 small farmers in Punjab & Haryana received >₹2.9 crore via DBT in India's first farm-level soil carbon payments." },
+                { te: "2. 2025–26లో భారత సాఫ్ట్‌వేర్ & ITES ఎగుమతులు 8.2% పెరిగి $221.4 బిలియన్లకు చేరాయి (US వాటా 54.1%); 81వ UNGA సముద్ర మట్టాల పెరుగుదలపై డిక్లరేషన్ ఆమోదం.", en: "India's software & ITES exports rose 8.2% to $221.4 billion in FY26; 81st UNGA adopted UN Declaration on Sea Level Rise." },
+                { te: "3. కన్యాకుమారి/తమిళనాడు పిచావరం మడ అడవుల మొత్తం ఆర్థిక విలువ (TEV) ₹2,485.38 కోట్లుగా అంచనా (బ్లూ కార్బన్ విలువ ₹1,612.40 Cr — 65%).", en: "Total Economic Value (TEV) of Pichavaram mangroves estimated at ₹2,485.38 crore (blue carbon ₹1,612.40 cr or 65%)." },
+                { te: "4. 2024 దాదాసాహెబ్ ఫాల్కే అవార్డుకు సీనియర్ కన్నడ నటుడు అనంత్ నాగ్ ఎంపికయ్యారు; ఆస్కార్ 2027కు భారత్ అధికారిక ఎంట్రీగా మరాఠీ చిత్రం 'గోంధల్' ఎంపిక.", en: "Veteran actor Anant Nag selected for 2024 Dadasaheb Phalke Award; Marathi film 'Gondhal' chosen as India's official Oscars 2027 entry." },
+                { te: "5. ఆసియా క్రీడల్లో భారత్ మహిళల 4x400m రిలే స్వర్ణం గెలుచుకుంది; నైరోబీ (కెన్యా) 2029 వరల్డ్ అథ్లెటిక్స్ ఛాంపియన్‌షిప్స్ ఆతిథ్య నగరంగా ఎంపిక.", en: "India won women's 4x400m relay gold at Asian Games; Nairobi (Kenya) selected to host 2029 World Athletics Championships." }
+            ]},
+            { day: 'w5', label: "CAPSULE 5 • 25–30 SEPTEMBER 2026 — FIVE TO REMEMBER", items: [
+                { te: "1. OECD తన సెప్టెంబర్ 2026 నివేదికలో FY27 భారత GDP వృద్ధి అంచనాను 6.3% నుండి 7.1% కి పెంచింది; ఆగస్టు 2026 IIP పారిశ్రామిక వృద్ధి 8% కి చేరింది.", en: "OECD raised India's FY27 GDP growth forecast from 6.3% to 7.1%; August 2026 Industrial Growth (IIP) rose to 8%." },
+                { te: "2. సాగరమాల ఫైనాన్స్ కార్పొరేషన్ భారత్ తొలి 'బ్లూ బాండ్' జారీకి సిద్ధమైంది; గుజరాత్ కాండ్లా దీన్‌దయాళ్ పోర్ట్‌లో భారత్ తొలి పోర్ట్-ఆధారిత ఇ-మిథనాల్ ప్లాంట్ (₹2,300 Cr).", en: "Sagarmala Finance Corporation planned India's maiden Blue Bond; India's first port-based e-methanol plant (₹2,300 cr) set up at Kandla." },
+                { te: "3. రాజస్థాన్ జోధ్‌పూర్‌లో 40 దేశాల భాగస్వామ్యంతో IAF బహుళజాతి వైమానిక విన్యాసం 'తరంగ్ శక్తి 2026' (Tarang Shakti 2026) ప్రారంభమైంది.", en: "IAF commenced 2nd edition of multinational air exercise Tarang Shakti 2026 (40 countries) at Jodhpur, Rajasthan." },
+                { te: "4. IIT ఢిల్లీ పరిశోధకులు భారత్ తొలి స్వదేశీ వర్కింగ్ 'మైక్రో-GPU' ను అభివృద్ధి చేశారు; పాట్నాలో భారత్ తొలి విక్టిమ్ రైట్స్ సెంటర్ (VRC) ప్రారంభం.", en: "IIT Delhi researchers developed India's first working indigenous micro-GPU; India's first Victim Rights Centre inaugurated in Patna." },
+                { te: "5. WEF ట్రావెల్ & టూరిజం డెవలప్‌మెంట్ ఇండెక్స్ 2026లో భారత్ 9 స్థానాలు ఎగబాకి 31వ ర్యాంక్ సాధించింది; GFCI 40లో GIFT సిటీ 37వ స్థానం.", en: "India jumped 9 places to 31st in WEF Travel & Tourism Development Index 2026; GIFT City ranked 37th in GFCI 40." }
+            ]}
+        ];
+
+        const NOTES_DATA = [
+            // --- BANKING, RBI & SEBI ---
+            { day: 'w1', cat: 'bank', badge: 'BANKING & RBI • SEPT 2026',
+              titleTe: "రికార్డు $785.7B ఫారెక్స్ నిల్వలు, EPFO ₹25,000 వేతన పరిమితి, UPI MDR & టోకనైజ్డ్ బాండ్లు",
+              titleEn: "Record $785.7B Forex Reserves, EPFO ₹25,000 Ceiling, UPI MDR & Tokenised Bonds",
+              ptsTe: [
+                "భారత విదేశీ మారక నిల్వలు ఒక్క వారంలో $44.9B పెరిగి $785.7 బిలియన్ల ఆల్-టైమ్ రికార్డు స్థాయికి చేరుకున్నాయి (ప్రపంచంలో 4వ స్థానం); జూలై 2026లో RBI రికార్డు స్థాయిలో $18.65B ఫారెక్స్ కొనుగోలు చేసింది.",
+                "17 సెప్టెంబర్ 2026 నుండి EPFO తప్పనిసరి వేతన పరిమితిని ₹15,000 నుండి ₹25,000/నెలకు కేంద్ర మంత్రివర్గం పెంచింది (51+ లక్షల మంది కొత్త కార్మికులకు ప్రయోజనం).",
+                "NPCI సవరించిన UPI MDR ఫ్రేమ్‌వర్క్ (15 అక్టోబర్ 2026 నుండి): P2P & ₹2,000 వరకు P2M ఉచితం; ₹2,000 పైన P2M పై 0.4% (గరిష్టంగా ₹300), రైల్వే/ఇంధనం/టెలికాం/బీమా రంగాలకు ఫ్లాట్ ₹5, క్యాపిటల్ మార్కెట్లకు 0.02%.",
+                "SEBI రెగ్యులేటరీ శాండ్‌బాక్స్ కింద REC & L&T చెరో ₹500 కోట్లతో (మొత్తం ₹1,000 కోట్లు) భారత్ తొలి టోకనైజ్డ్ కార్పొరేట్ బాండ్లను NSE లో జారీ చేశాయి; గ్లోబల్ ఫిన్‌టెక్ ఫెస్ట్ 2026 లో SEBI 'Demat 2.0' పైలట్ ప్రారంభం.",
+                "విజయవాడ కోస్టల్ లోకల్ ఏరియా బ్యాంక్‌కు షెడ్యూల్డ్ బ్యాంక్ హోదా; ICICI బ్యాంక్‌లో 9.99% వాటా కొనుగోలుకు LIC కి RBI ఆమోదం; ICICI ప్రుడెన్షియల్ లైఫ్ పేరు 'ICICI లైఫ్ ఇన్సూరెన్స్' గా మార్పు; బ్యాంకర్స్ బుక్స్ ఎవిడెన్స్ యాక్ట్ 2026 (1 అక్టోబర్ 2026 నుండి అమలు)."
+              ],
+              ptsEn: [
+                "India's forex reserves surged by $44.9B in a single week to hit a record $785.7 billion (4th largest globally); RBI net purchased a record $18.65B in July 2026.",
+                "Union Cabinet raised mandatory EPFO wage ceiling from ₹15,000 to ₹25,000/month effective 17 Sept 2026, adding 51+ lakh workers under EPF/EPS/EDLI.",
+                "NPCI revised UPI MDR (eff. 15 Oct 2026): P2P & P2M up to ₹2,000 free; P2M >₹2,000 at 0.4% (capped at ₹300), essential sectors flat ₹5, capital markets 0.02%.",
+                "REC and L&T issued India's first tokenised corporate bonds worth ₹1,000 crore on NSE; SEBI launched Demat 2.0 pilot at Global Fintech Fest 2026.",
+                "Coastal Local Area Bank (Vijayawada) granted Scheduled Bank status; LIC approved to acquire up to 9.99% in ICICI Bank; ICICI Prudential Life renamed ICICI Life Insurance; Bankers' Books Evidence Act 2026 effective 1 Oct 2026."
+              ]},
+
+            // --- ECONOMY & SEMICONDUCTORS ---
+            { day: 'w3', cat: 'econ', badge: 'ECONOMY & INFRA • SEPT 2026',
+              titleTe: "Q1 FY27 GDP 7.8%, సెమికాన్ 2.0 (₹1.27 లక్షల Cr), సాఫ్ట్‌వేర్ ఎగుమతులు $221.4B & బ్లూ బాండ్",
+              titleEn: "Q1 FY27 GDP 7.8%, Semicon 2.0 (₹1.27 Lakh Cr), Software Exports $221.4B & Blue Bond",
+              ptsTe: [
+                "2022–23 బేస్ ఇయర్ సిరీస్‌లో Q1 FY27 లో భారత వాస్తవ GDP వృద్ధి 7.8% (GVA 8.2%, తయారీ 9.2%, సేవలు ~10%); ఆగస్టు 2026 IIP పారిశ్రామిక వృద్ధి 8%; OECD FY27 GDP అంచనా 7.1% కి పెంపు.",
+                "₹1.27 లక్షల కోట్ల (₹1,27,500 Cr) 'సెమికాన్ 2.0' కార్యచరణ ప్రణాళికను MeitY నోటిఫై చేసింది; యశోభూమిలో 5వ SEMICON India 2026 ప్రారంభం; ChipIN సెంటర్‌లో 73 టేప్-అవుట్లతో కర్ణాటక #1.",
+                "2025–26లో భారత సాఫ్ట్‌వేర్ & ITES ఎగుమతులు 8.2% పెరిగి $221.4 బిలియన్లకు చేరాయి (US వాటా 54.1%); ఏప్రిల్–ఆగస్టు 2026 మొత్తం ఎగుమతులు 15.5% పెరిగి USD 399.27 బిలియన్లు.",
+                "సాగరమాల ఫైనాన్స్ కార్పొరేషన్ భారత్ తొలి 'బ్లూ బాండ్' జారీ; గుజరాత్ కాండ్లా పోర్ట్‌లో ₹2,300 కోట్ల పోర్ట్-ఆధారిత ఇ-మిథనాల్ ప్లాంట్; దక్షిణ రైల్వే 100% బ్రాడ్-గేజ్ విద్యుదీకరణ (5,068 route km); రాయ్‌గఢ్ దిఘి వద్ద ₹27,000 కోట్ల గ్రీన్‌ఫీల్డ్ షిప్‌బిల్డింగ్ క్లస్టర్.",
+                "OptoSAR శాటిలైట్ ఇమేజింగ్‌కు US పేటెంట్ పొందిన తొలి భారతీయ స్టార్టప్‌గా GalaxEye నిలిచింది; ప్యాసింజర్ వాహనాల కోసం JSW గ్రూప్–వోక్స్‌వ్యాగన్ 51:49 JV; జీరో-ఎమిషన్ ట్రక్కుల కోసం NITI ఆయోగ్ 'PACT' ప్లాట్‌ఫారమ్."
+              ],
+              ptsEn: [
+                "India's real GDP grew 7.8% in Q1 FY27 (real GVA 8.2%, manufacturing 9.2%); August 2026 IIP grew 8%; OECD raised FY27 GDP forecast to 7.1%.",
+                "MeitY notified operational framework for ₹1.27 lakh crore (₹1,27,500 cr) Semicon 2.0; 5th SEMICON India 2026 held at Yashobhoomi; Karnataka led ChipIN Centre with 73 tape-outs.",
+                "India's software & ITES exports rose 8.2% to $221.4 billion in FY26 (US 54.1% share); Apr–Aug 2026 combined exports rose 15.5% to USD 399.27 billion.",
+                "Sagarmala Finance Corporation planned India's maiden Blue Bond; ₹2,300-cr port-based e-methanol plant at Kandla; Southern Railway achieved 100% broad-gauge electrification; ₹27,000-cr Dighi shipbuilding cluster.",
+                "GalaxEye became first Indian startup to secure US patent for OptoSAR satellite imaging; JSW–Volkswagen proposed 51:49 JV; NITI Aayog launched PACT platform for zero-emission trucks."
+              ]},
+
+            // --- POLITY, SCHEMES & STATES ---
+            { day: 'w2', cat: 'polity', badge: 'POLITY & SCHEMES • SEPT 2026',
+              titleTe: "లడఖ్ ఆర్టికల్ 371(K), LPG బయోమెట్రిక్ ఆధార్, DILRMP 3.0 & ₹20,804 Cr రైల్వే ప్రాజెక్టులు",
+              titleEn: "Ladakh Article 371(K), LPG Biometric Aadhaar, DILRMP 3.0 & ₹20,804 Cr Railway Projects",
+              ptsTe: [
+                "లడఖ్ కోసం రాజ్యాంగంలోని పార్ట్ XXI కింద కొత్త ఆర్టికల్ 371(K) చేర్చాలని హోం మంత్రిత్వ శాఖ ప్రతిపాదించింది; 1 అక్టోబర్ 2026 నుండి సబ్సిడీ LPG రీఫిల్ బుకింగ్‌కు బయోమెట్రిక్ ఆధార్ తప్పనిసరి.",
+                "₹565.50 కోట్ల వ్యయంతో DILRMP 3.0 (2026–31) మార్గదర్శకాలు విడుదల (ప్రతి భూమికి 14-అంకెల ULPIN); మధ్యప్రదేశ్ 50 లక్షల గ్రామీణ ఆస్తుల ఉచిత రిజిస్ట్రేషన్ కోసం స్వామిత్వ అధికార్ అభిలేఖ్ యోజన ప్రారంభించింది.",
+                "9 రాష్ట్రాల్లో ₹20,804 కోట్ల విలువైన 8 రైల్వే మల్టీట్రాకింగ్ ప్రాజెక్టులకు (+656 km) CCEA ఆమోదం; 6 రాష్ట్రాల మధ్య ₹15,000 కోట్ల కిషౌ మల్టీపర్పస్ ప్రాజెక్ట్ (422 MW, టోన్స్ నది) ఒప్పందం.",
+                "PM మత్స్య సంపద యోజన (₹20,050 Cr) 6 ఏళ్లు, PM కిసాన్ మాన్‌ధన్ యోజన 7 ఏళ్లు, PM విశ్వకర్మ (₹13,000 Cr) 3 ఏళ్లు & DDU-GKY 12 ఏళ్లు పూర్తి చేసుకున్నాయి; జల్ సంచయ్ జన్ భాగీదారీ 3.0లో ఛత్తీస్‌గఢ్ #1.",
+                "డ్రైవింగ్ లైసెన్స్ దరఖాస్తుదారులకు కంప్యూటర్ ఆధారిత హజార్డ్ పర్సెప్షన్ టెస్ట్ (HPT) తప్పనిసరి చేసిన తొలి రాష్ట్రం కేరళ; పాట్నాలో భారత్ తొలి విక్టిమ్ రైట్స్ సెంటర్ ప్రారంభం."
+              ],
+              ptsEn: [
+                "MHA proposed inserting Article 371(K) under Part XXI for Ladakh; biometric Aadhaar authentication made mandatory for subsidised domestic LPG refills from 1 Oct 2026.",
+                "DILRMP 3.0 launched with ₹565.50 crore outlay assigning 14-digit ULPIN; MP launched Swamitva Adhikar Abhilekh Yojana for free registration of 50 lakh rural properties.",
+                "CCEA approved 8 railway multitracking projects worth ₹20,804 crore across 9 states; 6 states signed pact for ₹15,000-cr Kishau Multipurpose Project (422 MW).",
+                "PMMSY completed 6 years, PM-KMY 7 years, PM Vishwakarma 3 years, and DDU-GKY 12 years; Chhattisgarh ranked 1st in Jal Sanchay Jan Bhagidari 3.0.",
+                "Kerala became first state to mandate computer-based Hazard Perception Test (HPT) for driving licences; India's first Victim Rights Centre opened in Patna."
+              ]},
+
+            // --- AGRICULTURE & ENVIRONMENT ---
+            { day: 'w4', cat: 'agri', badge: 'AGRICULTURE & ENVIRONMENT • SEPT 2026',
+              titleTe: "సాయిల్ కార్బన్ పేమెంట్స్, GOBARdhan (₹23,731 Cr), పిచావరం మడ అడవులు & UNCCD COP17",
+              titleEn: "Soil Carbon Payments, GOBARdhan (₹23,731 Cr), Pichavaram Mangroves & UNCCD COP17",
+              ptsTe: [
+                "పంజాబ్ & హర్యానాలోని 2,550+ చిన్న రైతులకు DBT ద్వారా ₹2.9 కోట్లకు పైగా భారత్ తొలి క్షేత్ర స్థాయి 'సాయిల్ కార్బన్ పేమెంట్స్' అందజేశారు (డైరెక్ట్ సీడెడ్ రైస్ & పునరుత్పత్తి వ్యవసాయం).",
+                "₹23,731 కోట్ల GOBARdhan పథకం మార్గదర్శకాలు విడుదల: 2036 మార్చి 31 వరకు అడ్మినిస్టర్డ్ CBG ధర ₹2,110/MMBTU (~₹98/kg) మరియు CGD సంస్థలకు 3% (FY27) నుండి 5% (FY29+) బ్లెండింగ్ తప్పనిసరి.",
+                "తమిళనాడు పిచావరం మడ అడవుల మొత్తం ఆర్థిక విలువ (TEV) ₹2,485.38 కోట్లుగా అంచనా (బ్లూ కార్బన్ ₹1,612.40 Cr — 65%); మంగోలియా ఉలాన్‌బాతర్‌లో UNCCD COP17 (USD 400M డ్రాట్ రెసిలియెన్స్ ఫెసిలిటీ).",
+                "ఉత్తరాఖండ్ అలకనంద బేసిన్‌లో 219 హ్యాంగింగ్ గ్లేసియర్లకు ముప్పు; OPU-IVF ద్వారా తొలి బద్రీ దూడ జననం; ICAR-CAZRI జోధ్‌పూర్ CAZRI Moth-4, 5, 6 & 7 రకాలు 35 రోజుల కరువును తట్టుకున్నాయి.",
+                "అరుణాచల్ వెస్ట్ కామెంగ్‌లో Ophiopogon japonicus మొక్క తొలిసారి గుర్తింపు; పశ్చిమ కనుమల్లో Osbeckia ulotricha & మహారాష్ట్రలో Gegeneophis chandgadi (సిసిలియన్) ఆవిష్కరణ; భారత్ చీతాల సంఖ్య 52 కి పెంపు."
+              ],
+              ptsEn: [
+                "Over 2,550 small farmers in Punjab & Haryana received >₹2.9 crore via DBT in India's first farm-level soil carbon payments.",
+                "GOBARdhan scheme (₹23,731 cr) guidelines fixed Administered CBG Price at ₹2,110/MMBTU (~₹98/kg) till 2036 and CGD blending from 3% to 5%.",
+                "Pichavaram mangroves' Total Economic Value estimated at ₹2,485.38 crore (blue carbon 65%); UNCCD COP17 held in Ulaanbaatar, Mongolia.",
+                "Study identified 219 hanging glaciers at risk in Alaknanda basin; first Badri calf born via OPU-IVF; CAZRI Moth-4 to 7 survived 35-day dry spell.",
+                "Ophiopogon japonicus recorded for first time in India (Arunachal Pradesh); Gegeneophis chandgadi discovered in Maharashtra; India's cheetah count reached 52."
+              ]},
+
+            // --- SCIENCE, SPACE & QUANTUM ---
+            { day: 'w1', cat: 'sci', badge: 'SPACE & QUANTUM • SEPT 2026',
+              titleTe: "ISRO EOS-05 ప్రయోగం, IIT ఢిల్లీ మైక్రో-GPU, IISc FQCI క్వాంటం హబ్ & ఆర్టెమిస్ అకార్డ్స్",
+              titleEn: "ISRO EOS-05 Launch, IIT Delhi Micro-GPU, IISc FQCI Quantum Hub & Artemis Accords",
+              ptsTe: [
+                "4 సెప్టెంబర్ 2026న శ్రీహరికోట నుండి GSLV-F17 ద్వారా భూస్థిర కక్ష్య (35,786 km) భూ-పరిశీలన ఉపగ్రహం EOS-05 (GISAT-1A) ను ISRO విజయవంతంగా ప్రయోగించింది & 220 kN CE20 క్రయోజెనిక్ ఇంజిన్ పరీక్షించింది.",
+                "₹6,003.65 కోట్ల నేషనల్ క్వాంటం మిషన్ (NQM) కింద బెంగళూరు IISc లో 'ఫౌండేషన్ ఫర్ క్వాంటం కంప్యూటింగ్ ఇన్నోవేషన్ (FQCI)' స్థాపన; నాసా ఆర్టెమిస్ అకార్డ్స్‌లో 71వ సభ్యదేశంగా తుర్కియే చేరిక.",
+                "IIT ఢిల్లీ పరిశోధకులు భారత్ తొలి స్వదేశీ వర్కింగ్ 'మైక్రో-GPU' ను అభివృద్ధి చేశారు; BAM-H24 రాకెట్ ఇంధనం కోసం DRDO & హైదరాబాద్ యూనివర్సిటీకి పేటెంట్ నెం. 599900 లభించింది.",
+                "ఒడిశా సంబల్‌పూర్‌లో 51వ డాప్లర్ వెదర్ రాడార్ ప్రారంభం; భువనేశ్వర్‌లో AI సెంటర్ ఆఫ్ ఎక్సలెన్స్‌కు MeitY ఆమోదం; చైనా GJ-21 స్టెల్త్ UAV & Type 076 Sichuan పరీక్షలు."
+              ],
+              ptsEn: [
+                "ISRO launched geosynchronous Earth-imaging satellite EOS-05 aboard GSLV-F17 on 4 Sept 2026 and hot-tested 220 kN CE20 cryogenic engine.",
+                "IISc Bengaluru established Foundation for Quantum Computing Innovation (FQCI) under ₹6,003.65-cr NQM; Türkiye became 71st Artemis Accords signatory.",
+                "IIT Delhi researchers developed India's first working indigenous micro-GPU; DRDO & University of Hyderabad received Patent No. 599900 for BAM-H24.",
+                "51st Doppler Weather Radar inaugurated in Sambalpur, Odisha; MeitY approved AI CoE in Bhubaneswar; China tested GJ-21 stealth UAV."
+              ]},
+
+            // --- DEFENCE & SECURITY ---
+            { day: 'w5', cat: 'def', badge: 'DEFENCE & SECURITY • SEPT 2026',
+              titleTe: "INS నిపుణ్, తరంగ్ శక్తి 2026 (40 దేశాలు), AASHVAST ల్యాబ్ & ఖగాంతక్-243",
+              titleEn: "INS Nipun, Tarang Shakti 2026 (40 Nations), AASHVAST Lab & Khagantak-243",
+              ptsTe: [
+                "భారత నౌకాదళం ముంబైలో హిందుస్థాన్ షిప్‌యార్డ్ నిర్మించిన రెండవ నిస్తార్-క్లాస్ డైవింగ్ సపోర్ట్ వెసెల్ 'INS నిపుణ్' ను ప్రారంభించింది; ₹586 కోట్లతో 3,257 ట్యాంక్ APU ల ఒప్పందం.",
+                "రాజస్థాన్ జోధ్‌పూర్‌లో 40 దేశాల భాగస్వామ్యంతో IAF బహుళజాతి వైమానిక విన్యాసం 'తరంగ్ శక్తి 2026' (F-35 స్టెల్త్ ఫైటర్ల తొలి భాగస్వామ్యం) & జపాన్‌తో 'వీర్ గార్డియన్ 2026' నిర్వహణ.",
+                "డ్రోన్లలో చైనా విడిభాగాలను గుర్తించడానికి న్యూఢిల్లీలో భారత సైన్యం 'AASHVAST ల్యాబ్' ఏర్పాటు; IAF 300-kg స్వదేశీ లాంగ్-రేంజ్ గ్లైడ్ బాంబ్ 'ఖగాంతక్-243' & 'KAL' డ్రోన్ పరీక్ష.",
+                "బికనీర్ & ఆలీలో 22వ భారత్–US విన్యాసం యుద్ధ అభ్యాస్ 2026, కజకిస్తాన్‌లో KAZIND-2026, ఫ్రాన్స్‌లో VARUNA, మలేషియాలో సముద్ర లక్ష్మణ 2026; CRPF COBRA తొలి మహిళా IG గా సంజుక్త పరాశర్."
+              ],
+              ptsEn: [
+                "Indian Navy commissioned second Nistar-class Diving Support Vessel INS Nipun in Mumbai; MoD signed ₹586-cr contract for 3,257 tank APUs.",
+                "IAF hosted multinational Exercise Tarang Shakti 2026 (40 countries, maiden US F-35 participation) and India–Japan Veer Guardian 2026 in Jodhpur.",
+                "Indian Army set up AASHVAST Lab in New Delhi to detect Chinese drone components; IAF tested 300-kg Khagantak-243 glide bomb and KAL OWA drone.",
+                "22nd Yudh Abhyas 2026, KAZIND-2026, VARUNA & Samudra Laksamana 2026 held; Sanjukta Parashar became first woman IG of CRPF COBRA."
+              ]},
+
+            // --- BRICS, SCO & GLOBAL INDICES ---
+            { day: 'w2', cat: 'intl', badge: 'BRICS, SCO & INDICES • SEPT 2026',
+              titleTe: "18వ BRICS సదస్సు (న్యూఢిల్లీ), 26వ SCO సదస్సు, గ్లోబల్ ఇండిసెస్ & UNESCO సైట్లు",
+              titleEn: "18th BRICS Summit (New Delhi), 26th SCO Summit, Global Indices & UNESCO Sites",
+              ptsTe: [
+                "18వ బ్రిక్స్ (BRICS) సదస్సు 12–13 సెప్టెంబర్ 2026న న్యూఢిల్లీలో జరిగింది (11 సభ్యదేశాలు); 26వ SCO సదస్సు బిష్కెక్‌లో బిష్కెక్ డిక్లరేషన్ ఆమోదించింది (2026–27 అధ్యక్షత పాకిస్తాన్‌కు).",
+                "RAKSHA: రక్షణ మంత్రిత్వ శాఖ 10-ఏళ్ల డిఫెన్స్ డిప్లొమసీ విజన్ డాక్యుమెంట్ 'RAKSHA' విడుదల & 16వ ఏరో ఇండియా (8–12 ఫిబ్రవరి 2027, బెంగళూరు) ప్రకటన; CBAM మినహాయింపు కోసం భారత్ CCTS కు UK గుర్తింపు.",
+                "గ్లోబల్ ఇండిసెస్: GFCI 40లో GIFT సిటీ 37వ స్థానం (ముంబై 49, ఢిల్లీ 56); WEF ట్రావెల్ & టూరిజం ఇండెక్స్ 2026లో భారత్ 31వ ర్యాంక్ (+9 స్థానాలు); గ్లోబల్ బిజినెస్ క్లైమేట్ సర్వే 2026లో భారత్ #1; గ్లోబల్ జెండర్ గ్యాప్ ఇండెక్స్ 2026లో 131వ స్థానం (64.5%); NITI ఆయోగ్ IEMI 2025లో ఢిల్లీ #1.",
+                "UNESCO తాత్కాలిక జాబితాలో 4 భారతీయ ప్రదేశాలు: రంగ్‌పూర్–శివసాగర్ హిస్టారిక్ ఎన్‌సెంబుల్ (అస్సాం), కలోనియల్ పీనల్ సెటిల్‌మెంట్ (అండమాన్), నికోబారీస్ కల్చరల్ కంటిన్యుటీ, షెఖావతి పెయింటెడ్ హవేలీ టౌన్స్ (రాజస్థాన్)."
+              ],
+              ptsEn: [
+                "18th BRICS Summit held in New Delhi (12–13 Sept 2026); 26th SCO Summit in Bishkek adopted Bishkek Declaration (Pakistan took 2026–27 chair).",
+                "MoD released 10-year defence diplomacy document 'RAKSHA' and announced 16th Aero India (8–12 Feb 2027, Bengaluru); UK recognised India's CCTS under CBAM.",
+                "Global Indices: GIFT City ranked 37th in GFCI 40; India jumped to 31st in WEF TTDI 2026; India ranked 1st in Global Business Climate Survey 2026; 131st in Global Gender Gap Index 2026; Delhi topped IEMI 2025.",
+                "Four Indian sites added to UNESCO Tentative List: Rangpur-Sivasagar Ensemble, Colonial Penal Settlement, Nicobarese Cultural Continuity, and Painted Haveli Towns of Shekhawati."
+              ]},
+
+            // --- SPORTS, AWARDS & IMPORTANT DAYS ---
+            { day: 'w4', cat: 'sports', badge: 'SPORTS, AWARDS & DAYS • SEPT 2026',
+              titleTe: "మహిళల T20 ఆసియా కప్, 46వ చెస్ ఒలింపియాడ్, మెగసెసే 2026, దాదాసాహెబ్ ఫాల్కే & ఆస్కార్ ఎంట్రీ",
+              titleEn: "Women's T20 Asia Cup, 46th Chess Olympiad, Magsaysay 2026, Dadasaheb Phalke & Oscars Entry",
+              ptsTe: [
+                "దుబాయ్ ఫైనల్‌లో శ్రీలంకను 72 పరుగుల తేడాతో ఓడించి భారత్ 2026 మహిళల T20 ఆసియా కప్ గెలుచుకుంది (షఫాలీ వర్మ 68); సమర్‌కండ్ 46వ చెస్ ఒలింపియాడ్‌లో భారత్ నోనా గప్రిందాష్విలి ట్రోఫీ నిలబెట్టుకుంది.",
+                "ఆర్చరీ వరల్డ్ కప్ ఫైనల్‌లో వ్యక్తిగత రికర్వ్ స్వర్ణం గెలిచిన తొలి భారత పురుష ఆర్చర్‌గా ధీరజ్ బొమ్మదేవర నిలిచారు; సాత్విక్–చిరాగ్ 2026 చైనా మాస్టర్స్ గెలుపు; ఆసియా క్రీడల్లో భారత్ 30+ పతకాలు; లియోనెల్ మెస్సీ అంతర్జాతీయ ఫుట్‌బాల్ రిటైర్మెంట్.",
+                "68వ రామన్ మెగసెసే అవార్డులు 2026: టామీ కోహ్, రునా ఖాన్ & బో కీ; 2024 దాదాసాహెబ్ ఫాల్కే అవార్డుకు సీనియర్ నటుడు అనంత్ నాగ్ ఎంపిక; ఆస్కార్ 2027కు భారత్ అధికారిక ఎంట్రీగా మరాఠీ చిత్రం 'గోంధల్'.",
+                "ముఖ్య నియామకాలు & రోజులు: RBI ఎగ్జిక్యూటివ్ డైరెక్టర్‌గా సుమన్ రే; Apple CEO గా జాన్ టెర్నస్; WFP ఎగ్జిక్యూటివ్ డైరెక్టర్‌గా ల్యూక్ J. లిండ్‌బర్గ్; సెప్టెంబర్ 5 (ఉపాధ్యాయ దినోత్సవం), సెప్టెంబర్ 14 (హిందీ దివస్), సెప్టెంబర్ 15 (ఇంజనీర్స్ డే), సెప్టెంబర్ 16 (ఓజోన్ డే), సెప్టెంబర్ 25 (అంత్యోదయ దివస్)."
+              ],
+              ptsEn: [
+                "India defeated Sri Lanka by 72 runs in Dubai to win 2026 Women's T20 Asia Cup; India retained Nona Gaprindashvili Trophy at 46th Chess Olympiad.",
+                "Dhiraj Bommadevara became first Indian male recurve archer to win Archery World Cup Final gold; Satwik-Chirag won China Masters 2026; Lionel Messi retired.",
+                "68th Ramon Magsaysay Awards 2026 won by Tommy Koh, Runa Khan & Bo Kyi; Anant Nag named for 2024 Dadasaheb Phalke Award; Marathi film 'Gondhal' chosen for Oscars 2027.",
+                "Suman Ray appointed RBI ED; John Ternus became Apple CEO; Key Days: Sept 5 (Teachers' Day), Sept 14 (Hindi Diwas), Sept 15 (Engineer's Day), Sept 16 (Ozone Day), Sept 25 (Antyodaya Diwas)."
+              ]}
+        ];
+
+        const INDIA_MAP_PINS = [
+            { id: 1, top: 27.5, left: 37.8, nameTe: "న్యూఢిల్లీ — 18వ BRICS సదస్సు & SEMICON India 2026", nameEn: "New Delhi — 18th BRICS Summit & SEMICON India 2026", descTe: "18వ బ్రిక్స్ సదస్సు (12–13 సెప్టెంబర్), యశోభూమిలో 5వ SEMICON India 2026, డ్రైల్యాండ్ కాంగ్రెస్ 2026 & బారాపుల్లా ఫేజ్-3 (₹1,635 Cr) ప్రారంభం.", descEn: "Hosted 18th BRICS Summit (12–13 Sept), 5th SEMICON India 2026 at Yashobhoomi, Dryland Congress 2026 & Barapullah Phase-3 (₹1,635 cr)." },
+            { id: 2, top: 41.5, left: 17.5, nameTe: "గాంధీనగర్, కాండ్లా & సబర్మతి (గుజరాత్) — WCEF 2026", nameEn: "Gandhinagar, Kandla & Sabarmati, Gujarat — WCEF 2026", descTe: "గాంధీనగర్‌లో 10వ వరల్డ్ సర్క్యులర్ ఎకానమీ ఫోరమ్ (WCEF) 2026; కాండ్లా పోర్ట్‌లో ₹2,300 Cr పోర్ట్-ఆధారిత ఇ-మిథనాల్ ప్లాంట్; సబర్మతి నుండి భారత్ తొలి LNG రైలు; GFCI 40లో GIFT సిటీ 37వ స్థానం.", descEn: "Gandhinagar hosted 10th WCEF 2026; ₹2,300-cr e-methanol plant at Kandla; India's first LNG-powered train from Sabarmati; GIFT City ranked 37th in GFCI 40." },
+            { id: 3, top: 10.5, left: 36.5, nameTe: "లడఖ్ (స్తోక్ & జన్‌స్కార్) & తంగ్ధర్ (J&K) — ఆర్టికల్ 371(K)", nameEn: "Ladakh (Stok & Zanskar) & Tangdhar (J&K) — Article 371(K)", descTe: "లడఖ్ కోసం రాజ్యాంగంలో ఆర్టికల్ 371(K) చేర్చాలని MHA ప్రతిపాదన; స్తోక్ గ్రామ హిమనీనద నీటి ప్రాజెక్ట్; జన్‌స్కార్ తొలి మహిళా ఆర్మీ అధికారిణి స్టాంజిన్ త్సాంగ్యాంగ్; తంగ్ధర్‌లో ఆపరేషన్ దృష్టి.", descEn: "MHA proposed inserting Article 371(K) for Ladakh; Stok glacial water project; Stanzin Tsangyang became Zanskar's first woman Army officer; Operation Drishti in Tangdhar." },
+            { id: 4, top: 24.5, left: 82.5, flipLeft: true, nameTe: "వెస్ట్ కామెంగ్ & తవాంగ్ (అరుణాచల్ ప్రదేశ్)", nameEn: "West Kameng & Tawang, Arunachal Pradesh", descTe: "వెస్ట్ కామెంగ్‌లో 2,185m ఎత్తులో Ophiopogon japonicus మొక్క భారత్‌లో తొలిసారి గుర్తింపు; తవాంగ్ పాంగ్‌కాంగ్ టెంగ్ త్సో సరస్సులో Schizopygopsis waddellii చేప గుర్తింపు.", descEn: "Ophiopogon japonicus recorded for the first time in India in West Kameng; snow-trout Schizopygopsis waddellii recorded at Pangkang Teng Tso Lake, Tawang." },
+            { id: 5, top: 75.5, left: 40.5, nameTe: "పిచావరం & చెన్నై (తమిళనాడు) — ₹2,485 Cr మడ అడవుల TEV", nameEn: "Pichavaram & Chennai, Tamil Nadu — ₹2,485 Cr Mangrove TEV", descTe: "పిచావరం మడ అడవుల మొత్తం ఆర్థిక విలువ ₹2,485.38 కోట్లుగా అంచనా; చెన్నైలో ఒలింపిక్ సిటీ ప్రణాళిక; దక్షిణ రైల్వే 100% బ్రాడ్-గేజ్ విద్యుదీకరణ పూర్తి.", descEn: "Total Economic Value of Pichavaram mangroves estimated at ₹2,485.38 crore; Tamil Nadu planned Olympic City in Chennai; Southern Railway completed 100% electrification." },
+            { id: 6, top: 47.8, left: 57.5, flipLeft: true, nameTe: "సంబల్‌పూర్, భువనేశ్వర్ & మేరామండలి (ఒడిశా)", nameEn: "Sambalpur, Bhubaneswar & Meramandali, Odisha", descTe: "సంబల్‌పూర్ జమాదర్‌పాలిలో 51వ డాప్లర్ వెదర్ రాడార్ ప్రారంభం; భువనేశ్వర్‌లో AI CoE కు MeitY ఆమోదం; ఒడిశా ₹2.1 లక్షల కోట్ల పెట్టుబడి MoUలు; మేరామండలిలో టాటా స్టీల్ COG ఇంజెక్షన్ ప్రాజెక్ట్.", descEn: "51st Doppler Weather Radar inaugurated in Sambalpur; MeitY approved AI CoE in Bhubaneswar; Odisha signed ₹2.1 lakh cr MoUs; Tata Steel COG injection at Meramandali." },
+            { id: 7, top: 28.8, left: 22.5, nameTe: "జోధ్‌పూర్ & బికనీర్ (రాజస్థాన్) — తరంగ్ శక్తి 2026", nameEn: "Jodhpur & Bikaner, Rajasthan — Tarang Shakti 2026", descTe: "జోధ్‌పూర్‌లో 40 దేశాలతో IAF బహుళజాతి విన్యాసం 'తరంగ్ శక్తి 2026' & జపాన్‌తో 'వీర్ గార్డియన్ 2026'; బికనీర్‌లో 22వ భారత్–US విన్యాసం యుద్ధ అభ్యాస్ 2026; పోఖ్రాన్‌లో తొలి డ్రోనాథాన్-2026.", descEn: "IAF hosted multinational Exercise Tarang Shakti 2026 (40 countries) and Veer Guardian 2026 in Jodhpur; 22nd Yudh Abhyas 2026 held in Bikaner." },
+            { id: 8, top: 52.8, left: 23.5, nameTe: "ముంబై, దిఘి, పూణే & మేల్‌ఘాట్ (మహారాష్ట్ర)", nameEn: "Mumbai, Dighi, Pune & Melghat, Maharashtra", descTe: "ముంబైలో INS నిపుణ్ ప్రారంభం & 7వ గ్లోబల్ ఫిన్‌టెక్ ఫెస్ట్ 2026; దిఘి వద్ద ₹27,000 Cr గ్రీన్‌ఫీల్డ్ షిప్‌బిల్డింగ్ క్లస్టర్; 2032 UCI రోడ్ వరల్డ్ ఛాంపియన్‌షిప్స్ ఆతిథ్యం పూణేకు.", descEn: "INS Nipun commissioned & 7th Global Fintech Fest held in Mumbai; ₹27,000-cr Dighi shipbuilding cluster; Pune to host 2032 UCI Road World Championships." },
+            { id: 9, top: 37.5, left: 41.5, nameTe: "దేపాల్‌పూర్, సెహోర్, కునో & జబల్‌పూర్ (మధ్యప్రదేశ్)", nameEn: "Depalpur, Sehore, Kuno & Jabalpur, Madhya Pradesh", descTe: "స్వచ్ఛ షెహర్ జోడి కింద జీరో లెగసీ వేస్ట్ సాధించిన తొలి నగరంగా దేపాల్‌పూర్ నిలిచింది; సెహోర్‌లో PMGSY-4 ప్రారంభం; జబల్‌పూర్‌లో ₹472 Cr ట్యాంక్ ఓవర్‌హాల్ కేంద్రం.", descEn: "Depalpur became first city under Swachh Shehar Jodi to achieve Zero Legacy Waste; PMGSY-4 launched in Sehore; ₹472-cr tank overhaul facility at Jabalpur." },
+            { id: 10, top: 30.8, left: 75.5, flipLeft: true, nameTe: "శివసాగర్ (అస్సాం) — రంగ్‌పూర్-శివసాగర్ UNESCO సైట్", nameEn: "Sivasagar, Assam — Rangpur-Sivasagar UNESCO Tentative Site", descTe: "18వ శతాబ్దపు తై-అహోమ్ పట్టణ కేంద్రం 'రంగ్‌పూర్-శివసాగర్ హిస్టారిక్ ఎన్‌సెంబుల్' UNESCO తాత్కాలిక జాబితాలో చేరిక; అస్సాం ఉపాధ్యాయుడు రాజేష్ బోర్డోలోయ్‌కు జాతీయ అవార్డు.", descEn: "Rangpur-Sivasagar Historic Ensemble added to India's UNESCO Tentative List; Assam teacher Rajesh Bordoloi won National Teachers Award 2026." },
+            { id: 11, top: 21.5, left: 37.5, nameTe: "డెహ్రాడూన్, పంత్‌నగర్ & రిషికేశ్–కర్ణప్రయాగ్ (ఉత్తరాఖండ్)", nameEn: "Dehradun, Pantnagar & Rishikesh-Karnaprayag, Uttarakhand", descTe: "OPU-IVF ద్వారా తొలి బద్రీ దూడ జననం; 125-km రిషికేశ్–కర్ణప్రయాగ్ రైలు ప్రాజెక్ట్ 41వ టన్నెల్ బ్రేక్‌త్రూ పూర్తి; ముఖ్యమంత్రి యువ భవిష్య నిర్మాణ్ యోజన ప్రారంభం.", descEn: "First Badri calf born via OPU-IVF; Rishikesh–Karnaprayag 125-km rail project completed 41st tunnel breakthrough." },
+            { id: 12, top: 34.5, left: 56.5, flipLeft: true, nameTe: "పాట్నా (బీహార్) — భారత్ తొలి విక్టిమ్ రైట్స్ సెంటర్", nameEn: "Patna, Bihar — India's First Victim Rights Centre", descTe: "పాట్నాలోని బీహార్ స్టేట్ లీగల్ సర్వీసెస్ అథారిటీలో భారత్ తొలి విక్టిమ్ రైట్స్ సెంటర్ ప్రారంభం; ఫుడ్ ప్రాసెసింగ్ పార్క్ కోసం UAE AIM గ్లోబల్ ఫౌండేషన్‌తో బీహార్ ఒప్పందం.", descEn: "India's first Victim Rights Centre inaugurated in Patna; Bihar partnered with UAE's AIM Global Foundation for a Food Processing Park." },
+            { id: 13, top: 43.5, left: 50.5, nameTe: "ఛత్తీస్‌గఢ్ — జల్ సంచయ్ జన్ భాగీదారీ 3.0లో #1", nameEn: "Chhattisgarh — #1 in Jal Sanchay Jan Bhagidari 3.0 & NIPUN", descTe: "జల్ సంచయ్ జన్ భాగీదారీ 3.0లో ఛత్తీస్‌గఢ్ దేశంలో 1వ స్థానం సాధించింది మరియు 33 జిల్లాలలో ₹500 కోట్ల CM స్టార్టప్ & NIPUN మిషన్ ఆమోదించింది.", descEn: "Chhattisgarh ranked 1st nationally in Jal Sanchay Jan Bhagidari 3.0 and approved ₹500-cr CM Startup & NIPUN Mission." },
+            { id: 14, top: 73.5, left: 32.5, nameTe: "కొచ్చి, కాసరగోడ్ & మతికెట్టన్ షోలా (కేరళ)", nameEn: "Kochi, Kasaragod & Mathikettan Shola, Kerala", descTe: "డ్రైవింగ్ లైసెన్స్‌లకు కంప్యూటర్ ఆధారిత హజార్డ్ పర్సెప్షన్ టెస్ట్ తప్పనిసరి చేసిన తొలి రాష్ట్రం కేరళ; కొచ్చిలో CSL–డ్రైడాక్స్ వరల్డ్ ₹1,800 Cr JV; మతికెట్టన్ షోలాలో కొత్త లైకెన్ ఆవిష్కరణ.", descEn: "Kerala became first state to mandate Hazard Perception Test for driving licences; CSL–Drydocks World ₹1,800-cr JV in Kochi." },
+            { id: 15, top: 65.5, left: 28.5, nameTe: "బెంగళూరు (కర్ణాటక) — ఏరో ఇండియా 2027 & IISc FQCI", nameEn: "Bengaluru, Karnataka — Aero India 2027 & IISc FQCI", descTe: "8–12 ఫిబ్రవరి 2027న యెలహంకలో 16వ ఏరో ఇండియా; IISc లో క్వాంటం కంప్యూటింగ్ హబ్ FQCI; బెంగళూరు క్యాంపస్ కోసం యూనివర్సిటీ ఆఫ్ లండన్ బిర్క్‌బెక్‌కు UGC ఆమోదం.", descEn: "16th Aero India scheduled at Yelahanka (8–12 Feb 2027); IISc established FQCI; Birkbeck, University of London got UGC nod for Bengaluru campus." },
+            { id: 16, top: 53.5, left: 40.5, nameTe: "హైదరాబాద్ & గొల్లల గుడి (తెలంగాణ) — జాతీయ స్మారకం", nameEn: "Hyderabad & Gollala Gudi, Telangana — National Monument", descTe: "AMASR చట్టం 1958 కింద గొల్లల గుడి ఆలయాన్ని జాతీయ ప్రాధాన్యత కలిగిన స్మారక చిహ్నంగా ప్రకటించారు (తెలంగాణలో 10 ASI ప్రదేశాలు).", descEn: "Gollala Gudi temple declared Monument of National Importance under AMASR Act 1958 (taking Telangana's ASI sites to 10)." },
+            { id: 17, top: 53.8, left: 48.8, nameTe: "విశాఖపట్నం & విజయవాడ (ఆంధ్రప్రదేశ్)", nameEn: "Visakhapatnam & Vijayawada, Andhra Pradesh", descTe: "విజయవాడ కోస్టల్ లోకల్ ఏరియా బ్యాంక్‌కు షెడ్యూల్డ్ బ్యాంక్ హోదా; విశాఖపట్నం ఈస్టర్న్ నావల్ కమాండ్‌లో కొలంబో సెక్యూరిటీ కాంక్లేవ్ టేబుల్ టాప్ విన్యాసం.", descEn: "Coastal Local Area Bank (Vijayawada) became a Scheduled Bank; Colombo Security Conclave Table Top Exercise held in Visakhapatnam." },
+            { id: 18, top: 39.5, left: 56.5, flipLeft: true, nameTe: "హజారీబాగ్ & జార్ఖండ్ — రాబందుల సురక్షిత ఆవాసం", nameEn: "Hazaribagh & Jharkhand — Vulture Safe Habitat & BharatNet", descTe: "హజారీబాగ్‌ను రాబందుల సురక్షిత ఆవాసంగా ప్రకటించారు; జార్ఖండ్‌లోని 4,395 గ్రామ పంచాయతీలలో సవరించిన భారత్‌నెట్ కోసం ₹1,684 కోట్లు ఆమోదం.", descEn: "Hazaribagh designated Vulture Safe Habitat; ₹1,684 crore approved for Amended BharatNet across 4,395 Gram Panchayats in Jharkhand." },
+            { id: 19, top: 84.5, left: 82.8, flipLeft: true, nameTe: "అండమాన్ & నికోబార్ దీవులు — రెండు UNESCO సైట్లు", nameEn: "Andaman & Nicobar Islands — Two UNESCO Tentative Sites", descTe: "సెల్యులార్ జైలు కలోనియల్ పీనల్ సెటిల్‌మెంట్ మరియు నికోబారీస్ కల్చరల్ కంటిన్యుటీ UNESCO తాత్కాలిక జాబితాలో చేర్చబడ్డాయి.", descEn: "Colonial Penal Settlement (Cellular Jail) and Nicobarese Cultural Continuity added to UNESCO Tentative List." },
+            { id: 20, top: 62.5, left: 23.5, nameTe: "గోవా — గోవా పోలీసులకు ప్రెసిడెంట్స్ కలర్", nameEn: "Goa — President's Colour to Goa Police & Pencak Silat 2027", descTe: "గోవా పోలీసులకు ప్రెసిడెంట్స్ కలర్ లభించింది & సైబర్ క్రైమ్ హెల్ప్‌లైన్ 1930 కోసం AI కాల్ ఏజెంట్ ప్రారంభం; 2027 ఏషియన్ పెన్కాక్ సిలాట్ ఛాంపియన్‌షిప్ గోవాలో.", descEn: "Goa Police received President's Colour and launched AI call agent for helpline 1930; Goa to host 2027 Asian Pencak Silat Championship." }
+        ];
+
+        const WORLD_MAP_PINS = [
+            { id: 1, top: 27.5, left: 68.5, nameTe: "బిష్కెక్ (కిర్గిజిస్తాన్) — 26వ SCO సదస్సు", nameEn: "Bishkek, Kyrgyzstan — 26th SCO Summit & Bishkek Declaration", descTe: "25 ఏళ్ల SCO వేడుకల సందర్భంగా బిష్కెక్‌లో 26వ SCO సదస్సు జరిగింది (బిష్కెక్ డిక్లరేషన్ ఆమోదం; 2026–27 అధ్యక్షత పాకిస్తాన్‌కు).", descEn: "Bishkek hosted the 26th SCO Summit (31 Aug–1 Sept 2026) marking 25 years of SCO; leaders signed Bishkek Declaration and handed presidency to Pakistan." },
+            { id: 2, top: 31.5, left: 78.5, flipLeft: true, nameTe: "ఉలాన్‌బాతర్ (మంగోలియా) — UNCCD COP17", nameEn: "Ulaanbaatar, Mongolia — UNCCD COP17", descTe: "మంగోలియా ఉలాన్‌బాతర్‌లో UNCCD COP17 జరిగింది (USD 400M డ్రాట్ రెసిలియెన్స్ ఇన్వెస్ట్‌మెంట్ ఫెసిలిటీ ప్రారంభం; COP18 2028లో ఈజిప్ట్ షర్మ్ ఎల్-షేక్‌లో).", descEn: "UNCCD COP17 held in Ulaanbaatar, Mongolia (17–28 Aug 2026), launching the USD 400M Drought Resilience Investment Facility." },
+            { id: 3, top: 35.8, left: 84.5, flipLeft: true, nameTe: "ఐచి-నగోయా & ఇజు ఒషిమా (జపాన్) — ఆసియా క్రీడలు 2026", nameEn: "Aichi-Nagoya & Izu Oshima, Japan — Asian Games 2026", descTe: "ఐచి-నగోయా ఆసియా క్రీడల్లో భారత్ 30+ పతకాలు గెలుచుకుంది (మహిళల 4x400m రిలే స్వర్ణం, ఈషా సింగ్ రజతం, మీరాబాయి చాను తొలి ఆసియా క్రీడల పతకం).", descEn: "India won 30+ medals at Aichi-Nagoya Asian Games 2026 (including Women's 4x400m relay gold, Esha Singh silver, Mirabai Chanu first Asian Games medal)." },
+            { id: 4, top: 38.5, left: 79.5, flipLeft: true, nameTe: "షాంఘై & షెన్‌జెన్ (చైనా) — WorldSkills 2026 & చైనా మాస్టర్స్", nameEn: "Shanghai & Shenzhen, China — WorldSkills 2026 & China Masters", descTe: "షాంఘైలో జరిగిన 48వ WorldSkills పోటీలలో భారత్ 10వ స్థానం సాధించింది (6 రజతం, 20 మెడలియన్స్ ఫర్ ఎక్సలెన్స్); సాత్విక్–చిరాగ్ 2026 చైనా మాస్టర్స్ గెలుపు.", descEn: "India secured 10th position at 48th WorldSkills in Shanghai (6 Silver, 20 Medallions for Excellence); Satwik-Chirag won 2026 China Masters." },
+            { id: 5, top: 28.5, left: 64.5, nameTe: "సమర్‌కండ్ (ఉజ్బెకిస్తాన్) — 46వ చెస్ ఒలింపియాడ్", nameEn: "Samarkand, Uzbekistan — 46th Chess Olympiad", descTe: "ఉజ్బెకిస్తాన్ సమర్‌కండ్‌లో జరిగిన 46వ చెస్ ఒలింపియాడ్‌లో భారత్ నోనా గప్రిందాష్విలి ట్రోఫీని నిలబెట్టుకుంది.", descEn: "India retained the Nona Gaprindashvili Trophy at the 46th Chess Olympiad held in Samarkand, Uzbekistan." },
+            { id: 6, top: 53.5, left: 70.2, nameTe: "కొలంబో (శ్రీలంక) — రాజ్‌నాథ్ సింగ్ పర్యటన & SLINEX-26", nameEn: "Colombo, Sri Lanka — Rajnath Singh Visit & SLINEX-26", descTe: "దాదాపు 40 ఏళ్ల తర్వాత శ్రీలంకలో పర్యటించిన తొలి భారత రక్షణ మంత్రి రాజ్‌నాథ్ సింగ్ (L70 తుపాకుల అప్‌గ్రేడ్ కోసం 3 రక్షణ MoUలు); కొలంబోలో INS ఉదయగిరి పర్యటన.", descEn: "Defence Minister Rajnath Singh visited Sri Lanka (first in ~40 years), signing 3 MoUs to upgrade L70 anti-aircraft guns; INS Udaygiri visited Colombo." },
+            { id: 7, top: 51.5, left: 77.5, flipLeft: true, nameTe: "లుముట్ (మలేషియా) & సింగపూర్ — సముద్ర లక్ష్మణ & UPI QR", nameEn: "Lumut (Malaysia) & Singapore — Samudra Laksamana & UPI QR", descTe: "మలేషియా లుముట్‌లో 4వ భారత్–మలేషియా నౌకాదళ విన్యాసం సముద్ర లక్ష్మణ 2026; సింగపూర్ వ్యాపారుల వద్ద UPI QR చెల్లింపుల కోసం NIPL–FOMO Pay ఒప్పందం.", descEn: "4th India–Malaysia naval exercise Samudra Laksamana 2026 held at Lumut; NIPL and FOMO Pay enabled UPI QR payments across Singapore." },
+            { id: 8, top: 55.5, left: 84.5, flipLeft: true, nameTe: "దిలి (తైమూర్-లెస్టే) — 79వ WHO సౌత్-ఈస్ట్ ఆసియా సదస్సు", nameEn: "Dili, Timor-Leste — 79th WHO South-East Asia Session", descTe: "7–10 సెప్టెంబర్ 2026న తైమూర్-లెస్టే దిలిలో 79వ WHO రీజినల్ కమిటీ సమావేశం జరిగింది.", descEn: "79th WHO Regional Committee Session for South-East Asia was held in Dili, Timor-Leste (7–10 September 2026)." },
+            { id: 9, top: 27.5, left: 49.2, nameTe: "పారిస్, టౌలాన్ & మోంజా (ఫ్రాన్స్/ఇటలీ) — స్పేస్ సమ్మిట్", nameEn: "Paris, Toulon & Monza (France/Italy) — Space Summit & BAPS", descTe: "పారిస్‌లో తొలి ఇంటర్నేషనల్ స్పేస్ సమ్మిట్ 2026 (€20B ఒప్పందాలు) & ఫ్రాన్స్ తొలి BAPS హిందూ దేవాలయం ప్రారంభం; టౌలాన్‌లో 24వ వరుణ విన్యాసం; మోంజా ఇటాలియన్ GP విజేత కిమి ఆంటోనెల్లి.", descEn: "Paris hosted inaugural International Space Summit 2026 and inauguration of France's first traditional stone BAPS Hindu Mandir; Kimi Antonelli won Italian GP." },
+            { id: 10, top: 31.5, left: 18.5, nameTe: "న్యూయార్క్ & హ్యూస్టన్ (USA) — 81వ UNGA & G20 ఎనర్జీ", nameEn: "New York & Houston, USA — 81st UNGA & G20 Energy Consensus", descTe: "81వ UNGA సముద్ర మట్టాల పెరుగుదల డిక్లరేషన్, 'కరెక్ట్ ది మ్యాప్' & నవంబర్ 27 బాల్య వివాహాల నిర్మూలన తీర్మానం ఆమోదం; 2026 US ఓపెన్ విజేతలు జ్వెరెవ్ & రైబాకినా.", descEn: "81st UNGA adopted UN Declaration on Sea Level Rise, 'Correct the Map' & Nov 27 Child Marriage resolution; Zverev & Rybakina won 2026 US Open." },
+            { id: 11, top: 34.5, left: 54.5, nameTe: "తుర్కియే — NASA ఆర్టెమిస్ అకార్డ్స్‌లో 71వ సభ్యదేశం", nameEn: "Türkiye — 71st Signatory to NASA's Artemis Accords", descTe: "శాంతియుత అంతరిక్ష అన్వేషణ కోసం NASA ఆర్టెమిస్ అకార్డ్స్‌లో తుర్కియే 71వ దేశంగా (7వ పశ్చిమ ఆసియా దేశం) చేరింది.", descEn: "Türkiye became the 71st country (and 7th West Asian nation) to sign NASA's Artemis Accords." },
+            { id: 12, top: 47.5, left: 54.5, nameTe: "నైరోబీ (కెన్యా) — 2029 వరల్డ్ అథ్లెటిక్స్ ఛాంపియన్‌షిప్స్", nameEn: "Nairobi, Kenya — Host of 2029 World Athletics Championships", descTe: "ఆఫ్రికా ఖండంలో తొలిసారిగా 2029 వరల్డ్ అథ్లెటిక్స్ ఛాంపియన్‌షిప్స్ ఆతిథ్య నగరంగా కెన్యాలోని నైరోబీ ఎంపికైంది.", descEn: "Nairobi, Kenya was selected to host the 2029 World Athletics Championships—the first edition ever in Africa." },
+            { id: 13, top: 31.5, left: 61.5, nameTe: "ఓస్కెమెన్ (కజకిస్తాన్) — 9వ విన్యాసం KAZIND-2026", nameEn: "Oskemen, Kazakhstan — 9th Exercise KAZIND-2026", descTe: "కజకిస్తాన్‌లోని ఓస్కెమెన్‌లో 9వ భారత్–కజకిస్తాన్ ఉమ్మడి సైనిక విన్యాసం KAZIND-2026 నిర్వహించబడింది.", descEn: "The 9th India–Kazakhstan Joint Military Exercise KAZIND-2026 was conducted at Oskemen, Kazakhstan." },
+            { id: 14, top: 46.5, left: 79.5, flipLeft: true, nameTe: "డా నాంగ్ (వియత్నాం) — పికిల్‌బాల్ వరల్డ్ కప్ 2026", nameEn: "Da Nang, Vietnam — Pickleball World Cup 2026", descTe: "వియత్నాం డా నాంగ్‌లో జరిగిన పికిల్‌బాల్ వరల్డ్ కప్ 2026లో భారత్ 41 పతకాలతో (7 స్వర్ణం, 17 రజతం, 17 కాంస్యం) 4వ స్థానం సాధించింది.", descEn: "India finished 4th at the Pickleball World Cup 2026 in Da Nang, Vietnam, winning 41 medals (7 gold, 17 silver, 17 bronze)." },
+            { id: 15, top: 58.5, left: 30.5, nameTe: "బొలీవియా — కొత్త టైగర్ క్యాట్ జాతి 'Leopardus tilcayo'", nameEn: "Bolivia — New Tiger Cat Species 'Leopardus tilcayo'", descTe: "బొలీవియాలో 1.4 మిలియన్ సంవత్సరాల క్రితం విడిపోయిన కొత్త టైగర్ క్యాట్ జాతి 'Leopardus tilcayo' ను శాస్త్రవేత్తలు గుర్తించారు.", descEn: "Scientists identified a new tiger cat species, Leopardus tilcayo, in Bolivia whose lineage diverged ~1.4 million years ago." }
+        ];
+
+        const FLASHCARDS_DATA = [
+            { id: 1, day: 'w1', cat: 'bank', badge: 'BANKING & RBI • SEPT 2026', pTe: "సెప్టెంబర్ 2026లో భారత విదేశీ మారక నిల్వలు (Forex Reserves) ఏ ఆల్-టైమ్ రికార్డు స్థాయికి చేరుకున్నాయి?", pEn: "To what all-time high did India's foreign exchange reserves rise in September 2026, and what record monthly forex purchase did RBI make in July 2026?", aTe: "$785.7 బిలియన్లు (ఒక్క వారంలో $44.9B పెరుగుదల; ప్రపంచంలో 4వ స్థానం; జూలై 2026లో RBI రికార్డు $18.65B ఫారెక్స్ కొనుగోలు).", aEn: "Forex reserves hit a record $785.7 billion (up $44.9B in a single week, 4th largest globally); RBI net purchased a record $18.65 billion in July 2026." },
+            { id: 2, day: 'w3', cat: 'bank', badge: 'EPFO & LABOUR • SEPT 2026', pTe: "17 సెప్టెంబర్ 2026 నుండి అమల్లోకి వచ్చేలా EPFO తప్పనిసరి వేతన పరిమితిని ₹15,000 నుండి ఎంతకు పెంచారు?", pEn: "From what amount to what monthly limit did the Union Cabinet raise the mandatory EPFO wage ceiling effective 17 September 2026?", aTe: "నెలకు ₹15,000 నుండి ₹25,000 కి పెంచారు (51+ లక్షల మంది అదనపు ఉద్యోగులకు తప్పనిసరి EPF/EPS/EDLI కవరేజ్).", aEn: "Raised from ₹15,000 to ₹25,000 per month, bringing over 51 lakh additional employees under mandatory EPF/EPS/EDLI coverage." },
+            { id: 3, day: 'w3', cat: 'bank', badge: 'UPI & PAYMENTS • SEPT 2026', pTe: "NPCI సవరించిన UPI MDR ఫ్రేమ్‌వర్క్ (15 అక్టోబర్ 2026 నుండి) ప్రకారం ₹2,000 పైన P2M చెల్లింపులపై ఎంత MDR వర్తిస్తుంది?", pEn: "Under NPCI's revised UPI MDR framework (effective 15 Oct 2026), what MDR applies to P2M >₹2,000, essential sectors, and capital markets?", aTe: "సాధారణ P2M >₹2,000 పై 0.4% (గరిష్టంగా ₹300); రైల్వే/ఇంధనం/టెలికాం/బీమా రంగాలకు ఫ్లాట్ ₹5; క్యాపిటల్ మార్కెట్లకు 0.02% (గరిష్టంగా ₹300); P2P ఉచితం.", aEn: "P2P & P2M up to ₹2,000: Zero MDR; P2M >₹2,000: 0.4% (capped at ₹300); Essential sectors: Flat ₹5; Capital markets: 0.02% (capped at ₹300)." },
+            { id: 4, day: 'w3', cat: 'bank', badge: 'CAPITAL MARKETS • SEPT 2026', pTe: "SEBI రెగ్యులేటరీ శాండ్‌బాక్స్ కింద NSE లో ₹1,000 కోట్ల విలువైన భారత్ తొలి టోకనైజ్డ్ కార్పొరేట్ బాండ్లను జారీ చేసిన రెండు సంస్థలు ఏవి?", pEn: "Which two companies issued India's first tokenised corporate bonds worth ₹1,000 crore on NSE under SEBI's Regulatory Sandbox?", aTe: "REC మరియు L&T (చెరో ₹500 కోట్లు చొప్పున మొత్తం ₹1,000 కోట్లు); SEBI 'Demat 2.0' పైలట్ కూడా ప్రారంభించింది.", aEn: "REC Limited and Larsen & Toubro (L&T) raised ₹500 crore each (total ₹1,000 crore) via tokenised corporate bonds on NSE; SEBI also launched Demat 2.0 pilot." },
+            { id: 5, day: 'w2', cat: 'bank', badge: 'BANKING STRUCTURE • SEPT 2026', pTe: "RBI చట్టం, 1934 రెండవ షెడ్యూల్‌లో చేర్చబడి షెడ్యూల్డ్ బ్యాంక్ హోదా పొందిన విజయవాడ బ్యాంక్ ఏది?", pEn: "Which Vijayawada-based bank was included in the Second Schedule of the RBI Act, 1934 to become a Scheduled Bank?", aTe: "కోస్టల్ లోకల్ ఏరియా బ్యాంక్ లిమిటెడ్ (Coastal Local Area Bank Limited — భారత్ తొలి లోకల్ ఏరియా బ్యాంక్, ప్రధాన కార్యాలయం విజయవాడ).", aEn: "Coastal Local Area Bank Limited (India's first Local Area Bank, HQ Vijayawada) was granted Scheduled Bank status." },
+            { id: 6, day: 'w5', cat: 'econ', badge: 'MACROECONOMY • SEPT 2026', pTe: "Q1 FY27 లో భారత వాస్తవ GDP వృద్ధి రేటు ఎంత, మరియు సెప్టెంబర్ 2026లో OECD భారత FY27 GDP వృద్ధి అంచనాను ఎంతకు పెంచింది?", pEn: "What was India's real GDP growth in Q1 FY27, and what FY27 GDP growth forecast did OECD and Moody's project in September 2026?", aTe: "Q1 FY27 వాస్తవ GDP వృద్ధి 7.8% (GVA 8.2%); OECD భారత FY27 అంచనాను 6.3% నుండి 7.1% కి పెంచింది (Moody's, ADB & S&P 7.0%).", aEn: "Q1 FY27 real GDP grew 7.8% (real GVA 8.2%); OECD raised FY27 GDP forecast to 7.1% (from 6.3%), while Moody's, ADB & S&P projected 7.0%." },
+            { id: 7, day: 'w3', cat: 'econ', badge: 'SEMICONDUCTORS • SEPT 2026', pTe: "MeitY నోటిఫై చేసిన 'సెమికాన్ 2.0' (Semicon 2.0) కార్యక్రమం మొత్తం వ్యయం ఎంత, మరియు ChipIN సెంటర్‌లో అగ్రస్థానం సాధించిన రాష్ట్రం ఏది?", pEn: "What is the total financial outlay of the Semicon 2.0 programme notified by MeitY, and which state led the ChipIN Centre?", aTe: "సెమికాన్ 2.0 వ్యయం: ₹1.27 లక్షల కోట్లు (₹1,27,500 కోట్లు); 81 సంస్థలు & 73 చిప్ టేప్-అవుట్లతో కర్ణాటక అగ్రస్థానం.", aEn: "Semicon 2.0 outlay: ₹1.27 lakh crore (₹1,27,500 crore); Karnataka led ChipIN Centre with 81 organisations and 73 chip tape-outs." },
+            { id: 8, day: 'w4', cat: 'econ', badge: 'PORTS & GREEN FUEL • SEPT 2026', pTe: "భారత్ తొలి 'బ్లూ బాండ్' జారీకి సిద్ధమైన సంస్థ ఏది, మరియు ₹2,300 కోట్ల భారత్ తొలి పోర్ట్-ఆధారిత ఇ-మిథనాల్ ప్లాంట్ ఎక్కడ ఏర్పాటవుతోంది?", pEn: "Which maritime lender planned India's maiden Blue Bond, and where is India's first port-based e-methanol plant (₹2,300 cr) being set up?", aTe: "సాగరమాల ఫైనాన్స్ కార్పొరేషన్ (బ్లూ బాండ్); గుజరాత్ కాండ్లా దీన్‌దయాళ్ పోర్ట్ అథారిటీలో భారత్ తొలి పోర్ట్-ఆధారిత ఇ-మిథనాల్ ప్లాంట్ (150 TPD).", aEn: "Sagarmala Finance Corporation planned India's maiden Blue Bond; India's first port-based e-methanol plant (150 TPD, ₹2,300 cr) is at Deendayal Port, Kandla." },
+            { id: 9, day: 'w3', cat: 'econ', badge: 'RAILWAYS & TRADE • SEPT 2026', pTe: "100% బ్రాడ్-గేజ్ విద్యుదీకరణ (5,068 route km) పూర్తి చేసిన రైల్వే జోన్ ఏది, మరియు FY26 లో భారత సాఫ్ట్‌వేర్ ఎగుమతుల విలువ ఎంత?", pEn: "Which railway zone achieved 100% broad-gauge electrification (5,068 route km), and what were India's software services exports in FY26?", aTe: "దక్షిణ రైల్వే (Southern Railway); FY26 లో భారత సాఫ్ట్‌వేర్ & ITES ఎగుమతులు 8.2% పెరిగి $221.4 బిలియన్లకు చేరాయి (US వాటా 54.1%).", aEn: "Southern Railway achieved 100% broad-gauge electrification; India's software & ITES exports rose 8.2% to $221.4 billion in FY26 (US 54.1% share)." },
+            { id: 10, day: 'w4', cat: 'agri', badge: 'CARBON MARKETS • SEPT 2026', pTe: "2,550+ చిన్న రైతులకు DBT ద్వారా ₹2.9 కోట్లకు పైగా భారత్ తొలి క్షేత్ర స్థాయి 'సాయిల్ కార్బన్ పేమెంట్స్' ఏ రెండు రాష్ట్రాల్లో అందజేశారు?", pEn: "Which two states saw India's first farm-level soil carbon payments (>₹2.9 crore via DBT) to over 2,550 small farmers?", aTe: "పంజాబ్ మరియు హర్యానా (డైరెక్ట్ సీడెడ్ రైస్ & పునరుత్పత్తి వ్యవసాయ పద్ధతులకు; రైతులకు నికర ఆదాయంలో 75% వాటా).", aEn: "Punjab and Haryana (for Direct Seeded Rice, minimum tillage & in-situ residue retention; farmers received 75% of net proceeds)." },
+            { id: 11, day: 'w4', cat: 'agri', badge: 'BIOENERGY • SEPT 2026', pTe: "₹23,731 కోట్ల GOBARdhan పథకం మార్గదర్శకాల ప్రకారం 2036 వరకు అడ్మినిస్టర్డ్ CBG ధర ఎంతగా నిర్ణయించారు?", pEn: "What is the outlay of the GOBARdhan scheme, and what Administered CBG Price was fixed under its September 2026 guidelines?", aTe: "GOBARdhan వ్యయం: ₹23,731 కోట్లు; అడ్మినిస్టర్డ్ CBG ధర: ₹2,110/MMBTU (~₹98/kg) 31 మార్చి 2036 వరకు (CGD బ్లెండింగ్ 3% నుండి 5%).", aEn: "GOBARdhan outlay: ₹23,731 crore; Administered CBG Price: ₹2,110/MMBTU (~₹98/kg) for 10 years up to 31 March 2036." },
+            { id: 12, day: 'w1', cat: 'agri', badge: 'BLUE CARBON • SEPT 2026', pTe: "తమిళనాడు పిచావరం మడ అడవుల మొత్తం ఆర్థిక విలువ (TEV) ఎంతగా అంచనా వేశారు, మరియు UNCCD COP17 ఎక్కడ జరిగింది?", pEn: "What Total Economic Value (TEV) was estimated for Tamil Nadu's Pichavaram mangroves, and where was UNCCD COP17 held?", aTe: "పిచావరం మడ అడవుల TEV: ₹2,485.38 కోట్లు (బ్లూ కార్బన్ ₹1,612.40 Cr — 65%); UNCCD COP17 మంగోలియా ఉలాన్‌బాతర్‌లో జరిగింది.", aEn: "Pichavaram mangroves TEV: ₹2,485.38 crore (blue carbon ₹1,612.40 cr or 65%); UNCCD COP17 was held in Ulaanbaatar, Mongolia." },
+            { id: 13, day: 'w2', cat: 'agri', badge: 'LIVESTOCK & CROPS • SEPT 2026', pTe: "సెప్టెంబర్ 2026లో OPU-IVF ద్వారా తొలి దూడకు జన్మనిచ్చిన ఉత్తరాఖండ్ పశువుల జాతి ఏది, మరియు 35 రోజుల కరువును తట్టుకున్న మోత్ బీన్ రకాలు ఏవి?", pEn: "Which Uttarakhand cattle breed produced its first calf via OPU-IVF in September 2026, and which moth bean varieties survived a 35-day dry spell?", aTe: "బద్రీ పశువులు (Badri cattle — ICAR-NDRI & GBPUAT పంత్‌నగర్); ICAR-CAZRI జోధ్‌పూర్ CAZRI Moth-4, 5, 6 మరియు 7 రకాలు.", aEn: "Badri cattle (at ICAR-NDRI & GBPUAT Pantnagar); ICAR-CAZRI Jodhpur's CAZRI Moth-4, 5, 6 and 7 survived a 35-day dry spell." },
+            { id: 14, day: 'w2', cat: 'polity', badge: 'LAND & WATER SCHEMES • SEPT 2026', pTe: "ప్రతి భూమికి 14-అంకెల ULPIN కేటాయించే DILRMP 3.0 వ్యయం ఎంత, మరియు జల్ సంచయ్ జన్ భాగీదారీ 3.0లో ప్రథమ స్థానం పొందిన రాష్ట్రం ఏది?", pEn: "What is the outlay of DILRMP 3.0 (2026–31), and which state ranked first nationally in Jal Sanchay Jan Bhagidari 3.0?", aTe: "DILRMP 3.0 వ్యయం: ₹565.50 కోట్లు (2026–31); జల్ సంచయ్ జన్ భాగీదారీ 3.0లో ఛత్తీస్‌గఢ్ దేశంలో 1వ స్థానం సాధించింది.", aEn: "DILRMP 3.0 outlay: ₹565.50 crore (assigning a 14-digit ULPIN to every land parcel); Chhattisgarh ranked 1st in Jal Sanchay Jan Bhagidari 3.0." },
+            { id: 15, day: 'w2', cat: 'polity', badge: 'RAILWAYS & SKILLING • SEPT 2026', pTe: "9 రాష్ట్రాలలో ₹20,804 కోట్ల వ్యయంతో CCEA ఎన్ని రైల్వే మల్టీట్రాకింగ్ ప్రాజెక్టులకు ఆమోదం తెలిపింది?", pEn: "How many railway multitracking projects were approved by CCEA for ₹20,804 crore, and what was the outlay for PM-SETU's 3 ITI clusters?", aTe: "8 రైల్వే మల్టీట్రాకింగ్ ప్రాజెక్టులు (+656 km, ₹20,804 కోట్లు); PM-SETU కింద 3 ITI క్లస్టర్లకు (భివాడి, మేడ్చల్, మీరట్) ₹735.70 కోట్లు ఆమోదం.", aEn: "8 railway multitracking projects (+656 km across 9 states) for ₹20,804 crore; PM-SETU approved ₹735.70 crore for Bhiwadi, Medchal & Meerut ITI clusters." },
+            { id: 16, day: 'w2', cat: 'polity', badge: 'AGRICULTURE & PENSION • SEPT 2026', pTe: "సెప్టెంబర్ 2026లో PM మత్స్య సంపద యోజన (₹20,050 Cr) మరియు PM కిసాన్ మాన్‌ధన్ యోజన ఎన్ని సంవత్సరాలు పూర్తి చేసుకున్నాయి?", pEn: "How many years did PM Matsya Sampada Yojana (₹20,050 cr) and PM Kisan Maandhan Yojana complete in September 2026?", aTe: "PMMSY 6 సంవత్సరాలు (10 సెప్టెంబర్ 2026) & PM-KMY 7 సంవత్సరాలు (12 సెప్టెంబర్ 2026) పూర్తి చేసుకున్నాయి; PM విశ్వకర్మ 3 ఏళ్లు (30 లక్షల రిజిస్ట్రేషన్లు).", aEn: "PMMSY completed 6 years (10 Sept 2026) and PM-KMY completed 7 years (12 Sept 2026); PM Vishwakarma completed 3 years with 30 lakh registrations." },
+            { id: 17, day: 'w2', cat: 'intl', badge: 'BRICS & SCO • SEPT 2026', pTe: "సెప్టెంబర్ 2026లో 18వ BRICS శిఖరాగ్ర సమావేశం మరియు 26వ SCO శిఖరాగ్ర సమావేశం ఎక్కడ జరిగాయి?", pEn: "Where were the 18th BRICS Summit and the 26th SCO Summit held in September 2026?", aTe: "18వ BRICS సదస్సు: న్యూఢిల్లీ, భారత్ (12–13 సెప్టెంబర్ 2026, 11 సభ్యదేశాలు); 26వ SCO సదస్సు: బిష్కెక్, కిర్గిజిస్తాన్ (బిష్కెక్ డిక్లరేషన్).", aEn: "18th BRICS Summit: New Delhi, India (12–13 Sept 2026, 11 full members); 26th SCO Summit: Bishkek, Kyrgyzstan (adopted Bishkek Declaration; Pakistan took 2026–27 chair)." },
+            { id: 18, day: 'w2', cat: 'polity', badge: 'POLITY & CONSTITUTION • SEPT 2026', pTe: "లడఖ్ కోసం నేరుగా ఎన్నికైన UT-స్థాయి పాలక మండలిని ఏర్పాటు చేయడానికి పార్ట్ XXI కింద ఏ కొత్త ఆర్టికల్ చేర్చాలని MHA ప్రతిపాదించింది?", pEn: "Which new constitutional article did MHA propose inserting under Part XXI to establish a directly elected governing body for Ladakh?", aTe: "పార్ట్ XXI కింద చాప్టర్ K గా ఆర్టికల్ 371(K) చేర్చాలని హోం మంత్రిత్వ శాఖ ప్రతిపాదించింది.", aEn: "Article 371(K) as Chapter K under Part XXI." },
+            { id: 19, day: 'w3', cat: 'intl', badge: 'GLOBAL INDICES • SEPT 2026', pTe: "GFCI 40లో GIFT సిటీ ర్యాంక్, WEF ట్రావెల్ & టూరిజం ఇండెక్స్ 2026లో భారత్ ర్యాంక్ & గ్లోబల్ జెండర్ గ్యాప్ ఇండెక్స్ 2026లో భారత్ ర్యాంక్ ఎంత?", pEn: "What ranks did GIFT City (GFCI 40), India (WEF Travel & Tourism Index 2026), and India (Global Gender Gap Index 2026) achieve?", aTe: "GIFT సిటీ: GFCI 40లో 37వ ర్యాంక్; WEF ట్రావెల్ & టూరిజం ఇండెక్స్ 2026లో భారత్ 31వ ర్యాంక్ (+9 స్థానాలు); గ్లోబల్ జెండర్ గ్యాప్ ఇండెక్స్ 2026లో 131వ స్థానం (64.5%).", aEn: "GIFT City: 37th in GFCI 40; India: 31st in WEF Travel & Tourism Development Index 2026 (+9 places); India: 131st in Global Gender Gap Index 2026 (64.5% parity)." },
+            { id: 20, day: 'w4', cat: 'polity', badge: 'EV & TRANSPORT • SEPT 2026', pTe: "NITI ఆయోగ్ ఇండియా ఎలక్ట్రిక్ మొబిలిటీ ఇండెక్స్ (IEMI) 2025లో అగ్రస్థానం పొందిన రాష్ట్రం/UT ఏది, మరియు హజార్డ్ పర్సెప్షన్ టెస్ట్ తప్పనిసరి చేసిన తొలి రాష్ట్రం ఏది?", pEn: "Which state/UT topped NITI Aayog's India Electric Mobility Index (IEMI) 2025, and which state became the first to mandate a Hazard Perception Test?", aTe: "IEMI 2025లో ఢిల్లీ అగ్రస్థానం (మహారాష్ట్ర & కర్ణాటక తర్వాతి స్థానాలు); డ్రైవింగ్ లైసెన్స్‌లకు కంప్యూటర్ ఆధారిత హజార్డ్ పర్సెప్షన్ టెస్ట్ తప్పనిసరి చేసిన తొలి రాష్ట్రం కేరళ.", aEn: "Delhi topped IEMI 2025 (followed by Maharashtra & Karnataka); Kerala became the first state to mandate a computer-based Hazard Perception Test (HPT) for driving licences." },
+            { id: 21, day: 'w4', cat: 'intl', badge: 'UNESCO HERITAGE • SEPT 2026', pTe: "సెప్టెంబర్ 2026లో UNESCO ప్రపంచ వారసత్వ తాత్కాలిక జాబితాలో చేర్చబడిన 4 భారతీయ ప్రదేశాలు ఏవి?", pEn: "Which four Indian cultural sites were added to India's UNESCO World Heritage Tentative List in September 2026?", aTe: "1. రంగ్‌పూర్–శివసాగర్ హిస్టారిక్ ఎన్‌సెంబుల్ (అస్సాం), 2. కలోనియల్ పీనల్ సెటిల్‌మెంట్ (అండమాన్), 3. నికోబారీస్ కల్చరల్ కంటిన్యుటీ, 4. షెఖావతి పెయింటెడ్ హవేలీ టౌన్స్ (రాజస్థాన్).", aEn: "1. Rangpur-Sivasagar Historic Ensemble (Assam), 2. Colonial Penal Settlement (Andamans), 3. Nicobarese Cultural Continuity, and 4. Painted Haveli Towns of Shekhawati (Rajasthan)." },
+            { id: 22, day: 'w1', cat: 'sci', badge: 'SPACE & QUANTUM • SEPT 2026', pTe: "4 సెప్టెంబర్ 2026న GSLV-F17 ద్వారా ISRO ప్రయోగించిన ఉపగ్రహం ఏది, మరియు నేషనల్ క్వాంటం మిషన్ కింద FQCI ఏర్పాటు చేసిన సంస్థ ఏది?", pEn: "Which geosynchronous Earth observation satellite did ISRO launch on 4 September 2026, and which institute established FQCI under NQM?", aTe: "EOS-05 (GISAT-1A); ₹6,003.65 కోట్ల నేషనల్ క్వాంటం మిషన్ కింద IISc బెంగళూరు 'ఫౌండేషన్ ఫర్ క్వాంటం కంప్యూటింగ్ ఇన్నోవేషన్ (FQCI)' ఏర్పాటు చేసింది.", aEn: "EOS-05 (formerly GISAT-1A) launched aboard GSLV-F17; IISc Bengaluru established the Foundation for Quantum Computing Innovation (FQCI) under the ₹6,003.65-cr National Quantum Mission." },
+            { id: 23, day: 'w1', cat: 'def', badge: 'DEFENCE VISION • SEPT 2026', pTe: "కర్తవ్య భవన్‌లో విడుదల చేసిన భారత్ 10-ఏళ్ల డిఫెన్స్ డిప్లొమసీ విజన్ డాక్యుమెంట్ పేరు, మరియు 16వ ఏరో ఇండియా 2027 ఎక్కడ జరగనుంది?", pEn: "What is the name of India's 10-year defence diplomacy vision document released at Kartavya Bhawan, and where will Aero India 2027 be held?", aTe: "'RAKSHA' (10-ఏళ్ల డిఫెన్స్ డిప్లొమసీ రోడ్‌మ్యాప్); 16వ ఏరో ఇండియా 8–12 ఫిబ్రవరి 2027న బెంగళూరు యెలహంకలో జరగనుంది.", aEn: "'RAKSHA' (10-year defence diplomacy roadmap); 16th Aero India will be held at Air Force Station, Yelahanka, Bengaluru (8–12 February 2027)." },
+            { id: 24, day: 'w5', cat: 'def', badge: 'INDIAN NAVY & IAF • SEPT 2026', pTe: "భారత నౌకాదళం ప్రారంభించిన 2వ నిస్తార్-క్లాస్ డైవింగ్ సపోర్ట్ వెసెల్ పేరు, మరియు 40 దేశాలతో 'తరంగ్ శక్తి 2026' ఎక్కడ జరిగింది?", pEn: "Which second Nistar-class Diving Support Vessel did the Indian Navy commission, and where did IAF host multinational Exercise Tarang Shakti 2026?", aTe: "INS నిపుణ్ (ముంబైలో ప్రారంభం); రాజస్థాన్ జోధ్‌పూర్‌లో 40 దేశాలతో IAF 'తరంగ్ శక్తి 2026' విన్యాసం నిర్వహించింది.", aEn: "INS Nipun (commissioned in Mumbai); IAF hosted Exercise Tarang Shakti 2026 (40 countries) at Jodhpur, Rajasthan." },
+            { id: 25, day: 'w3', cat: 'def', badge: 'DEFENCE TECH • SEPT 2026', pTe: "డ్రోన్లలో చైనా విడిభాగాలను గుర్తించడానికి భారత సైన్యం ఏర్పాటు చేసిన ల్యాబ్ పేరు, మరియు IAF పరీక్షించిన స్వదేశీ గ్లైడ్ బాంబ్ ఏది?", pEn: "What is the name of the lab set up by the Indian Army to detect Chinese components in drones, and what indigenous glide bomb did IAF test?", aTe: "AASHVAST ల్యాబ్ (న్యూఢిల్లీ DG EME HQ); IAF 300-kg స్వదేశీ లాంగ్-రేంజ్ గ్లైడ్ బాంబ్ 'ఖగాంతక్-243' (Khagantak-243) పరీక్షించింది.", aEn: "AASHVAST Lab (at DG EME HQ, New Delhi); IAF tested the 300-kg indigenous Long-Range Glide Bomb 'Khagantak-243'." },
+            { id: 26, day: 'w4', cat: 'sports', badge: 'AWARDS • SEPT 2026', pTe: "68వ రామన్ మెగసెసే అవార్డులు 2026 విజేతలు ఎవరు, మరియు 2024 దాదాసాహెబ్ ఫాల్కే అవార్డుకు ఎవరు ఎంపికయ్యారు?", pEn: "Who won the 68th Ramon Magsaysay Awards 2026, and who was named for the Dadasaheb Phalke Award 2024?", aTe: "68వ రామన్ మెగసెసే అవార్డులు 2026: టామీ కోహ్, రునా ఖాన్ & బో కీ; 2024 దాదాసాహెబ్ ఫాల్కే అవార్డు: సీనియర్ కన్నడ నటుడు అనంత్ నాగ్.", aEn: "68th Ramon Magsaysay Awards 2026: Tommy Koh, Runa Khan, and Bo Kyi; Dadasaheb Phalke Award 2024: Veteran Kannada actor Anant Nag." },
+            { id: 27, day: 'w4', cat: 'sports', badge: 'CINEMA & BOOKS • SEPT 2026', pTe: "ఆస్కార్ 2027కు భారత్ అధికారిక ఎంట్రీగా ఎంపికైన మరాఠీ చిత్రం ఏది, మరియు TIFF 2026లో ప్లాట్‌ఫారమ్ ప్రైజ్ గెలుచుకున్న నాగా చిత్రం ఏది?", pEn: "Which Marathi film was selected as India's official entry for Oscars 2027, and which Naga film won the Platform Prize at TIFF 2026?", aTe: "మరాఠీ చిత్రం 'గోంధల్' (Gondhal — దర్శకుడు సంతోష్ దవాఖర్); TIFF 2026 ప్లాట్‌ఫారమ్ ప్రైజ్ విజేత: నాగా చిత్రం 'Angh' (దర్శకుడు తేజా రియో).", aEn: "Marathi film 'Gondhal' (directed by Santosh Davakhar) was chosen for Oscars 2027; 'Angh' (by Theja Rio) won the Platform Prize at TIFF 2026." },
+            { id: 28, day: 'w3', cat: 'sports', badge: 'CRICKET & CHESS • SEPT 2026', pTe: "2026 మహిళల T20 ఆసియా కప్ ఫైనల్‌లో భారత్ ఏ దేశాన్ని ఓడించింది, మరియు 46వ చెస్ ఒలింపియాడ్‌లో భారత్ ఏ ట్రోఫీ నిలబెట్టుకుంది?", pEn: "Which team did India defeat in the 2026 Women's T20 Asia Cup final, and which trophy did India retain at the 46th Chess Olympiad?", aTe: "దుబాయ్ ఫైనల్‌లో శ్రీలంకను 72 పరుగుల తేడాతో ఓడించి భారత్ T20 ఆసియా కప్ గెలుచుకుంది; సమర్‌కండ్ 46వ చెస్ ఒలింపియాడ్‌లో నోనా గప్రిందాష్విలి ట్రోఫీ నిలబెట్టుకుంది.", aEn: "India defeated Sri Lanka by 72 runs in Dubai (Shafali Verma 68) to win the Women's T20 Asia Cup; India retained the Nona Gaprindashvili Trophy in Samarkand." },
+            { id: 29, day: 'w3', cat: 'sports', badge: 'ARCHERY & BADMINTON • SEPT 2026', pTe: "ఆర్చరీ వరల్డ్ కప్ ఫైనల్‌లో వ్యక్తిగత స్వర్ణం గెలిచిన తొలి భారత పురుష రికర్వ్ ఆర్చర్ ఎవరు, మరియు 2026 చైనా మాస్టర్స్ విజేతలు ఎవరు?", pEn: "Who became the first Indian male recurve archer to win individual gold at the Archery World Cup Final, and who won the 2026 China Masters?", aTe: "ధీరజ్ బొమ్మదేవర (ఆర్చరీ వరల్డ్ కప్ ఫైనల్ స్వర్ణం); 2026 చైనా మాస్టర్స్ విజేతలు: సాత్విక్‌సాయిరాజ్ రాంకిరెడ్డి & చిరాగ్ శెట్టి.", aEn: "Dhiraj Bommadevara won individual recurve gold at the Archery World Cup Final; Satwiksairaj Rankireddy and Chirag Shetty won the 2026 China Masters." },
+            { id: 30, day: 'w1', cat: 'days', badge: 'APPOINTMENTS • SEPT 2026', pTe: "1 సెప్టెంబర్ 2026 నుండి RBI ఎగ్జిక్యూటివ్ డైరెక్టర్‌గా ఎవరు నియమితులయ్యారు, మరియు టిమ్ కుక్ స్థానంలో Apple CEO గా ఎవరు బాధ్యతలు చేపట్టారు?", pEn: "Who was appointed RBI Executive Director from 1 September 2026, and who succeeded Tim Cook as Apple CEO?", aTe: "RBI ఎగ్జిక్యూటివ్ డైరెక్టర్: సుమన్ రే (DICGC & ప్రిమైసెస్ విభాగం); Apple కొత్త CEO: జాన్ టెర్నస్ (John Ternus).", aEn: "Suman Ray was appointed RBI Executive Director; John Ternus succeeded Tim Cook as Apple CEO." }
+        ];
+
+        const KEY_NUMBERS_CHEATSHEET = [
+            { fig: "$785.7 Billion", titleTe: "రికార్డు ఫారెక్స్ నిల్వలు (4వ స్థానం)", titleEn: "Record Forex Reserves (4th Globally)", descTe: "ఒక్క వారంలో $44.9B పెరిగి $785.7B రికార్డు; జూలై 2026లో RBI $18.65B ఫారెక్స్ కొనుగోలు.", descEn: "Rose by a record $44.9B in a single week; RBI net purchased a record $18.65B in July 2026." },
+            { fig: "₹25,000 / Month", titleTe: "సవరించిన EPFO వేతన పరిమితి", titleEn: "Revised EPFO Wage Ceiling", descTe: "17 సెప్టెంబర్ 2026 నుండి ₹15,000 నుండి ₹25,000 కి పెంపు; 51+ లక్షల మందికి అదనపు కవరేజ్.", descEn: "Hiked from ₹15,000 effective 17 Sept 2026, adding 51+ lakh workers under mandatory EPF/EPS/EDLI." },
+            { fig: "₹20,050 Crore", titleTe: "PM మత్స్య సంపద యోజన (6 ఏళ్లు)", titleEn: "PM Matsya Sampada Yojana (6 Years)", descTe: "10 సెప్టెంబర్ 2026న 6 ఏళ్లు పూర్తి; ప్రపంచ చేపల ఉత్పత్తిలో భారత్ 2వ స్థానం (~8% వాటా).", descEn: "Completed 6 years on 10 Sept 2026; India is the 2nd-largest fish producer (~8% global output)." },
+            { fig: "7.8% Q1 / 7.1% FY27", titleTe: "వాస్తవ GDP వృద్ధి & OECD అంచనా", titleEn: "Real GDP Growth & OECD Forecast", descTe: "Q1 FY27 GDP వృద్ధి 7.8% (GVA 8.2%); OECD FY27 అంచనా 7.1% కి పెంపు.", descEn: "Q1 FY27 GDP grew 7.8% (GVA 8.2%); OECD raised FY27 forecast to 7.1% (Moody's, ADB, S&P at 7.0%)." },
+            { fig: "₹1,27,500 Crore", titleTe: "సెమికాన్ 2.0 కార్యాచరణ ప్రణాళిక", titleEn: "Semicon 2.0 Operational Framework", descTe: "6 స్తంభాలు & 10 విభాగాలలో నిర్మాణం; ChipIN సెంటర్‌లో 73 టేప్-అవుట్లతో కర్ణాటక #1.", descEn: "Structured across 6 pillars and 10 categories; Karnataka led ChipIN Centre with 73 tape-outs." },
+            { fig: "₹20,804 Crore", titleTe: "8 రైల్వే మల్టీట్రాకింగ్ ప్రాజెక్టులు", titleEn: "8 Railway Multitracking Projects", descTe: "9 రాష్ట్రాలలోని 31 జిల్లాలలో ~656 km అదనపు రైల్వే లైన్ల కోసం CCEA ఆమోదం.", descEn: "CCEA approved 8 projects adding ~656 km across 31 districts in 9 states." },
+            { fig: "₹23,731 Crore", titleTe: "GOBARdhan పథకం మార్గదర్శకాలు", titleEn: "GOBARdhan Scheme Guidelines", descTe: "2036 వరకు CBG ధర ₹2,110/MMBTU (~₹98/kg); CGD బ్లెండింగ్ 3% నుండి 5% కి పెంపు.", descEn: "Administered CBG Price fixed at ₹2,110/MMBTU (~₹98/kg) up to 2036; CGD blending 3% to 5%." },
+            { fig: "₹2,485.38 Crore", titleTe: "పిచావరం మడ అడవుల TEV", titleEn: "Pichavaram Mangroves TEV", descTe: "పిచావరం మడ అడవుల ఆర్థిక విలువ ₹2,485.38 Cr; బ్లూ కార్బన్ విలువ ₹1,612.40 Cr (65%).", descEn: "Total Economic Value of Pichavaram mangroves; blue carbon asset value ₹1,612.40 crore (65%)." },
+            { fig: "₹6,003.65 Crore", titleTe: "నేషనల్ క్వాంటం మిషన్ & FQCI", titleEn: "National Quantum Mission & FQCI", descTe: "NQM (2023–31) కింద బెంగళూరు IISc లో క్వాంటం కంప్యూటింగ్ హబ్ FQCI స్థాపన.", descEn: "IISc Bengaluru established FQCI thematic hub under NQM (2023–31) targeting 50–1,000 qubits." },
+            { fig: "8% IIP / $221.4B IT", titleTe: "పారిశ్రామిక వృద్ధి & సాఫ్ట్‌వేర్ ఎగుమతులు", titleEn: "Industrial Growth & Software Exports", descTe: "ఆగస్టు 2026 IIP 8%; FY26 సాఫ్ట్‌వేర్ ఎగుమతులు 8.2% పెరిగి $221.4B (US వాటా 54.1%).", descEn: "August 2026 IIP rose to 8%; FY26 software & ITES exports rose 8.2% to $221.4B (US 54.1%)." },
+            { fig: "Rank 31st & 37th", titleTe: "WEF టూరిజం & GIFT సిటీ GFCI 40", titleEn: "WEF Tourism & GIFT City GFCI 40", descTe: "WEF TTDI 2026లో భారత్ 31వ ర్యాంక్ (+9 స్థానాలు); GFCI 40లో GIFT సిటీ 37వ స్థానం.", descEn: "India jumped 9 spots to 31st in WEF TTDI 2026; GIFT City ranked 37th in GFCI 40." },
+            { fig: "₹565.50 Cr & ₹13,000 Cr", titleTe: "DILRMP 3.0 & PM విశ్వకర్మ", titleEn: "DILRMP 3.0 & PM Vishwakarma", descTe: "DILRMP 3.0 లో 14-అంకెల ULPIN; PM విశ్వకర్మ 3 ఏళ్లలో 30 లక్షల రిజిస్ట్రేషన్లు.", descEn: "DILRMP 3.0 assigns 14-digit ULPIN; PM Vishwakarma completed 3 years with 30 lakh registrations." }
+        ];
+
+        const CBT_50_MCQS = [
+            { id: 1, day: 'Sept 2026', cat: 'Banking & RBI', qTe: "సెప్టెంబర్ 2026లో భారత విదేశీ మారక నిల్వలు (Forex Reserves) ఏ ఆల్-టైమ్ రికార్డు స్థాయికి చేరుకున్నాయి?", qEn: "To what all-time high did India's foreign exchange reserves rise in September 2026, making India the fourth-largest holder globally?", opts: ["(A) $729.3 బిలియన్లు", "(B) $785.7 బిలియన్లు (ఒక్క వారంలో $44.9B పెరుగుదల)", "(C) $695.4 బిలియన్లు", "(D) $810.2 బిలియన్లు"], ans: 1, expTe: "4 సెప్టెంబర్ 2026తో ముగిసిన వారంలో భారత ఫారెక్స్ నిల్వలు $44.9B పెరిగి $785.7 బిలియన్ల రికార్డు స్థాయికి చేరాయి.", expEn: "India's forex reserves surged by a record $44.9 billion in the week ended 4 September 2026 to reach an all-time high of $785.7 billion." },
+            { id: 2, day: 'Sept 2026', cat: 'Banking & Labour', qTe: "17 సెప్టెంబర్ 2026 నుండి అమల్లోకి వచ్చేలా కేంద్ర మంత్రివర్గం ఆమోదించిన సవరించిన నెలవారీ EPFO వేతన పరిమితి ఎంత?", qEn: "What is the revised monthly EPFO wage ceiling approved by the Union Cabinet effective 17 September 2026?", opts: ["(A) ₹20,000", "(B) ₹21,000", "(C) ₹25,000 (₹15,000 నుండి పెంపు; 51+ లక్షల మంది కొత్త కార్మికులు)", "(D) ₹30,000"], ans: 2, expTe: "17 సెప్టెంబర్ 2026 నుండి EPFO తప్పనిసరి వేతన పరిమితిని ₹15,000 నుండి ₹25,000/నెలకు పెంచారు.", expEn: "The Union Cabinet approved raising the EPFO wage ceiling from ₹15,000 to ₹25,000 per month effective 17 September 2026." },
+            { id: 3, day: 'Sept 2026', cat: 'Banking & Payments', qTe: "NPCI సవరించిన UPI MDR ఫ్రేమ్‌వర్క్ (15 అక్టోబర్ 2026 నుండి) ప్రకారం ₹2,000 పైన సాధారణ P2M చెల్లింపులపై ఎంత MDR వర్తిస్తుంది?", qEn: "Under NPCI's revised UPI MDR framework (effective 15 October 2026), what MDR applies to Person-to-Merchant (P2M) transactions above ₹2,000 in general categories?", opts: ["(A) 0.4% (గరిష్టంగా ₹300 క్యాప్)", "(B) 0.02% (గరిష్టంగా ₹300)", "(C) ఫ్లాట్ ₹5", "(D) 1.0% (గరిష్టంగా ₹500)"], ans: 0, expTe: "₹2,000 పైన సాధారణ P2M చెల్లింపులపై 0.4% MDR (గరిష్టంగా ₹300) వర్తిస్తుంది; P2P & ₹2,000 వరకు P2M ఉచితం.", expEn: "Under NPCI's revised UPI MDR framework, P2M transactions above ₹2,000 attract 0.4% MDR capped at ₹300, while P2P and P2M up to ₹2,000 remain free." },
+            { id: 4, day: 'Sept 2026', cat: 'Capital Markets', qTe: "SEBI రెగ్యులేటరీ శాండ్‌బాక్స్ కింద NSE లో ₹1,000 కోట్ల విలువైన భారత్ తొలి టోకనైజ్డ్ కార్పొరేట్ బాండ్లను జారీ చేసిన రెండు సంస్థలు ఏవి?", qEn: "Which two companies issued India's first tokenised corporate bonds worth ₹1,000 crore on NSE under SEBI's Regulatory Sandbox Framework?", opts: ["(A) SBI మరియు HDFC బ్యాంక్", "(B) REC మరియు L&T (చెరో ₹500 కోట్లు)", "(C) NTPC మరియు ONGC", "(D) IRFC మరియు PFC"], ans: 1, expTe: "REC మరియు L&T చెరో ₹500 కోట్లు (మొత్తం ₹1,000 కోట్లు) టోకనైజ్డ్ కార్పొరేట్ బాండ్లను NSE లో జారీ చేశాయి.", expEn: "REC and L&T each raised ₹500 crore (total ₹1,000 crore) through India's first tokenised corporate bond issuances on NSE." },
+            { id: 5, day: 'Sept 2026', cat: 'Banking & RBI', qTe: "RBI చట్టం, 1934 రెండవ షెడ్యూల్‌లో చేర్చబడి షెడ్యూల్డ్ బ్యాంక్ హోదా పొందిన విజయవాడ బ్యాంక్ ఏది?", qEn: "Which Vijayawada-based bank was included by the RBI in the Second Schedule of the RBI Act, 1934 to become a Scheduled Bank?", opts: ["(A) కోస్టల్ లోకల్ ఏరియా బ్యాంక్ లిమిటెడ్ (Coastal Local Area Bank Limited)", "(B) కృష్ణ భీమా సమృద్ధి LAB", "(C) సుభద్ర లోకల్ ఏరియా బ్యాంక్", "(D) క్యాపిటల్ లోకల్ ఏరియా బ్యాంక్"], ans: 0, expTe: "విజయవాడ ప్రధాన కార్యాలయంగా ఉన్న కోస్టల్ లోకల్ ఏరియా బ్యాంక్ లిమిటెడ్‌కు RBI షెడ్యూల్డ్ బ్యాంక్ హోదా కల్పించింది.", expEn: "The RBI included Vijayawada-based Coastal Local Area Bank Limited—India's first Local Area Bank—in the Second Schedule of the RBI Act, 1934." },
+            { id: 6, day: 'Sept 2026', cat: 'Banking & RBI', qTe: "సెప్టెంబర్ 2026లో మూడు విడతలలో నిర్వహించడానికి RBI ప్రకటించిన ఓపెన్ మార్కెట్ ఆపరేషన్ (OMO) విక్రయ కార్యక్రమం మొత్తం పరిమాణం ఎంత?", qEn: "What was the total size of the Open Market Operation (OMO) sale programme announced by the RBI in September 2026 across three tranches?", opts: ["(A) ₹50,000 కోట్లు", "(B) ₹75,000 కోట్లు", "(C) ₹1 ట్రిలియన్ (₹1,00,000 కోట్లు — ₹50,000 Cr + ₹25,000 Cr + ₹25,000 Cr)", "(D) ₹1.5 ట్రిలియన్"], ans: 2, expTe: "17, 21 & 28 సెప్టెంబర్ 2026 తేదీలలో మూడు విడతలలో ₹1 ట్రిలియన్ OMO విక్రయాలను RBI ప్రకటించింది.", expEn: "The RBI announced a ₹1 trillion OMO sale programme across three tranches (₹50,000 cr on 17 Sept, ₹25,000 cr on 21 Sept, and ₹25,000 cr on 28 Sept 2026)." },
+            { id: 7, day: 'Sept 2026', cat: 'Banking & Insurance', qTe: "22 సెప్టెంబర్ 2026 నుండి ICICI ప్రుడెన్షియల్ లైఫ్ ఇన్సూరెన్స్ కంపెనీ లిమిటెడ్ కొత్త పేరు ఏమిటి?", qEn: "What is the new corporate name of ICICI Prudential Life Insurance Company Limited effective from 22 September 2026?", opts: ["(A) ICICI భారత్ లైఫ్ ఇన్సూరెన్స్", "(B) ICICI లైఫ్ ఇన్సూరెన్స్ లిమిటెడ్ (ICICI Life Insurance Limited)", "(C) ICICI ప్రుసెక్యూర్ లైఫ్", "(D) ICICI జనరల్ & లైఫ్ లిమిటెడ్"], ans: 1, expTe: "ICICI ప్రుడెన్షియల్ లైఫ్ ఇన్సూరెన్స్ కంపెనీ లిమిటెడ్ తన పేరును ICICI లైఫ్ ఇన్సూరెన్స్ లిమిటెడ్‌గా మార్చుకుంది.", expEn: "ICICI Prudential Life Insurance Company Limited changed its name to ICICI Life Insurance Limited effective 22 September 2026." },
+            { id: 8, day: 'Sept 2026', cat: 'Banking & MSME', qTe: "MSME రుణాల కోసం ఇంటర్నేషనల్ ఫైనాన్స్ కార్పొరేషన్ (IFC) నుండి ఆర్థిక మంత్రిత్వ శాఖ ఎంత దీర్ఘకాలిక నిధులను పొందింది?", qEn: "How much long-term funding support did the Ministry of Finance secure from the International Finance Corporation (IFC) for MSME credit (routed via SIDBI and a lender syndicate)?", opts: ["(A) US$500 మిలియన్లు", "(B) US$750 మిలియన్లు", "(C) US$1 బిలియన్ (SIDBI కి $500M + రుణదాతల సిండికేట్ ద్వారా $500M)", "(D) US$2 బిలియన్లు"], ans: 2, expTe: "ఆర్థిక మంత్రిత్వ శాఖ MSME రుణాల కోసం IFC నుండి US$1 బిలియన్ నిధులను పొందింది.", expEn: "The Ministry of Finance secured US$1 billion from IFC (US$500M to SIDBI and US$500M via a lender syndicate) for MSME credit." },
+            { id: 9, day: 'Sept 2026', cat: 'Banking & RBI', qTe: "FRTB ను కలుపుతూ RBI జారీ చేసిన కొత్త బాసెల్ III మార్కెట్ రిస్క్ క్యాపిటల్ డైరెక్షన్స్, 2026 ఏ తేదీ నుండి అమల్లోకి వస్తాయి?", qEn: "From which date will the RBI's Commercial Banks – Minimum Capital Requirements for Market Risk Directions, 2026 (incorporating FRTB) apply?", opts: ["(A) 1 అక్టోబర్ 2026", "(B) 1 జనవరి 2027", "(C) 1 ఏప్రిల్ 2027", "(D) 1 జూలై 2027"], ans: 2, expTe: "FRTB ఫ్రేమ్‌వర్క్‌ను కలుపుతూ RBI జారీ చేసిన మార్కెట్-రిస్క్ క్యాపిటల్ నిబంధనలు 1 ఏప్రిల్ 2027 నుండి అమల్లోకి వస్తాయి.", expEn: "The RBI's new Basel III market-risk capital framework incorporating the Fundamental Review of the Trading Book (FRTB) applies from 1 April 2027." },
+            { id: 10, day: 'Sept 2026', cat: 'Banking & Maritime', qTe: "28 సెప్టెంబర్ 2026న భారతదేశపు మొట్టమొదటి 'బ్లూ బాండ్' (Blue Bond) ద్వారా నిధులు సమీకరించడానికి ప్రణాళిక చేసిన సంస్థ ఏది?", qEn: "Which Indian maritime lender planned to raise funds through the country's maiden Blue Bond on 28 September 2026?", opts: ["(A) సాగరమాల ఫైనాన్స్ కార్పొరేషన్ (Sagarmala Finance Corporation)", "(B) షిప్పింగ్ కార్పొరేషన్ ఆఫ్ ఇండియా", "(C) కొచ్చిన్ షిప్‌యార్డ్ ఫైనాన్స్", "(D) IRFC మారిటైమ్ వింగ్"], ans: 0, expTe: "భారతదేశపు తొలి మారిటైమ్ రుణ సంస్థ సాగరమాల ఫైనాన్స్ కార్పొరేషన్ తొలి బ్లూ బాండ్ జారీకి ప్రణాళిక చేసింది.", expEn: "Sagarmala Finance Corporation, India's first maritime lender, planned to issue India's maiden Blue Bond on 28 September 2026." },
+            { id: 11, day: 'Sept 2026', cat: 'Economy & GDP', qTe: "2022–23 బేస్ ఇయర్ సిరీస్‌లో Q1 FY27 (ఏప్రిల్–జూన్ 2026) లో భారతదేశం నమోదు చేసిన వాస్తవ GDP వృద్ధి రేటు ఎంత?", qEn: "What real GDP growth rate did India record in Q1 FY27 (April–June 2026) under the 2022–23 base-year series?", opts: ["(A) 6.9%", "(B) 7.3%", "(C) 7.8% (వాస్తవ GVA 8.2%)", "(D) 8.2%"], ans: 2, expTe: "Q1 FY27 లో భారత వాస్తవ GDP వృద్ధి 7.8% మరియు వాస్తవ GVA వృద్ధి 8.2% గా నమోదైంది.", expEn: "India's real GDP grew 7.8% in Q1 FY27, while real GVA grew 8.2%." },
+            { id: 12, day: 'Sept 2026', cat: 'Economy & GDP', qTe: "OECD ఎకనామిక్ అవుట్‌లుక్ ఇంటెరిమ్ రిపోర్ట్ సెప్టెంబర్ 2026లో భారత FY27 GDP వృద్ధి అంచనాను ఎంతకు పెంచింది?", qEn: "To what figure did the OECD Economic Outlook Interim Report September 2026 raise India's FY27 GDP growth forecast?", opts: ["(A) 6.7%", "(B) 6.9%", "(C) 7.1% (గత అంచనా 6.3% నుండి పెంపు)", "(D) 7.3%"], ans: 2, expTe: "OECD తన సెప్టెంబర్ 2026 నివేదికలో భారత FY27 GDP వృద్ధి అంచనాను 6.3% నుండి 7.1% కి పెంచింది.", expEn: "The OECD raised India's FY27 GDP growth forecast to 7.1% (up from 6.3% projected earlier)." },
+            { id: 13, day: 'Sept 2026', cat: 'Economy & Tech', qTe: "MeitY నోటిఫై చేసిన 'సెమికాన్ 2.0' (Semicon 2.0) కార్యక్రమం మొత్తం ఆర్థిక వ్యయం ఎంత?", qEn: "What is the total financial outlay of the Semicon 2.0 programme notified by MeitY?", opts: ["(A) ₹76,000 కోట్లు", "(B) ₹1.27 లక్షల కోట్లు (₹1,27,500 కోట్లు)", "(C) ₹50,000 కోట్లు", "(D) ₹2.00 లక్షల కోట్లు"], ans: 1, expTe: "MeitY ₹1.27 లక్షల కోట్ల (₹1,27,500 కోట్లు) సెమికాన్ 2.0 కార్యచరణ ప్రణాళికను నోటిఫై చేసింది.", expEn: "MeitY notified the operational framework for the ₹1.27 lakh crore (₹1,27,500 cr) Semicon 2.0 programme." },
+            { id: 14, day: 'Sept 2026', cat: 'Economy & Trade', qTe: "RBI సర్వే ప్రకారం 2025–26లో భారతదేశపు సాఫ్ట్‌వేర్ మరియు ITES ఎగుమతులు ఎంత శాతం పెరిగి ఎంతకు చేరాయి?", qEn: "By what percentage and to what value did India's software and ITES exports rise in 2025–26 according to the RBI survey?", opts: ["(A) 8.2% పెరిగి $221.4 బిలియన్లు (US వాటా 54.1%)", "(B) 12.5% పెరిగి $250.0 బిలియన్లు", "(C) 6.4% పెరిగి $198.5 బిలియన్లు", "(D) 10.1% పెరిగి $210.2 బిలియన్లు"], ans: 0, expTe: "2025–26లో భారత సాఫ్ట్‌వేర్ ఎగుమతులు 8.2% పెరిగి $221.4 బిలియన్లకు చేరుకున్నాయి.", expEn: "India's software and ITES exports rose 8.2% year-on-year to $221.4 billion in 2025–26, with the US accounting for 54.1%." },
+            { id: 15, day: 'Sept 2026', cat: 'Economy & Green Energy', qTe: "భారతదేశపు మొట్టమొదటి పోర్ట్-ఆధారిత ఇ-మిథనాల్ ఉత్పత్తి ప్లాంట్ (150 TPD సామర్థ్యం, ₹2,300 కోట్ల వ్యయం) ఎక్కడ ఏర్పాటవుతోంది?", qEn: "Where is India's first port-based e-methanol production plant (150 TPD capacity, ₹2,300 crore cost) being established?", opts: ["(A) పారాదీప్ పోర్ట్, ఒడిశా", "(B) దీన్‌దయాళ్ పోర్ట్ అథారిటీ, కాండ్లా, గుజరాత్", "(C) తూత్తుకుడి పోర్ట్, తమిళనాడు", "(D) జవహర్‌లాల్ నెహ్రూ పోర్ట్, ముంబై"], ans: 1, expTe: "గుజరాత్ కాండ్లాలోని దీన్‌దయాళ్ పోర్ట్ అథారిటీలో భారత్ తొలి పోర్ట్-ఆధారిత ఇ-మిథనాల్ ప్లాంట్ ఏర్పాటవుతోంది.", expEn: "India's first port-based e-methanol plant is being developed at Deendayal Port Authority, Kandla in partnership with Assam Petro-Chemicals Ltd." },
+            { id: 16, day: 'Sept 2026', cat: 'Economy & Industry', qTe: "ఆగస్టు 2026లో భారత పారిశ్రామిక ఉత్పత్తి సూచీ (IIP) ఎంత వృద్ధి రేటును నమోదు చేసింది?", qEn: "What growth rate did India's Index of Industrial Production (IIP) record in August 2026?", opts: ["(A) 7.35%", "(B) 6.80%", "(C) 8.0% (జూలై 2026లో 7.35% నుండి పెరుగుదల)", "(D) 8.8%"], ans: 2, expTe: "జూలై 2026లో 7.35% ఉన్న IIP వృద్ధి ఆగస్టు 2026లో 8% కి పెరిగింది.", expEn: "India's Index of Industrial Production (IIP) grew 8% in August 2026, up from 7.35% in July 2026." },
+            { id: 17, day: 'Sept 2026', cat: 'Agriculture & Carbon', qTe: "2,550 మందికి పైగా చిన్న రైతులకు DBT ద్వారా ₹2.9 కోట్లకు పైగా భారత్ తొలి క్షేత్ర స్థాయి 'సాయిల్ కార్బన్ పేమెంట్స్' ఏ రెండు రాష్ట్రాల్లో అందజేశారు?", qEn: "In which two states did over 2,550 small farmers receive India's first farm-level soil carbon payments (>₹2.9 crore via DBT)?", opts: ["(A) పంజాబ్ మరియు హర్యానా", "(B) ఉత్తరప్రదేశ్ మరియు బీహార్", "(C) మధ్యప్రదేశ్ మరియు రాజస్థాన్", "(D) మహారాష్ట్ర మరియు గుజరాత్"], ans: 0, expTe: "పంజాబ్ మరియు హర్యానాలోని 2,550+ చిన్న రైతులకు డైరెక్ట్ సీడెడ్ రైస్ & పునరుత్పత్తి వ్యవసాయానికి తొలి సాయిల్ కార్బన్ పేమెంట్స్ అందజేశారు.", expEn: "Over 2,550 small farmers in Punjab and Haryana received more than ₹2.9 crore through DBT for verified regenerative farming practices such as Direct Seeded Rice." },
+            { id: 18, day: 'Sept 2026', cat: 'Agriculture & Bioenergy', qTe: "₹23,731 కోట్ల GOBARdhan పథకం మార్గదర్శకాల ప్రకారం 31 మార్చి 2036 వరకు నిర్ణయించిన ప్రారంభ అడ్మినిస్టర్డ్ CBG ధర (ACP) ఎంత?", qEn: "What initial Administered CBG Price (ACP) was fixed under the ₹23,731 crore GOBARdhan scheme guidelines for at least 10 years up to 31 March 2036?", opts: ["(A) ₹1,500/MMBTU", "(B) ₹2,110/MMBTU (సుమారు ₹98/kg)", "(C) ₹2,500/MMBTU", "(D) ₹1,850/MMBTU"], ans: 1, expTe: "31 మార్చి 2036 వరకు అడ్మినిస్టర్డ్ CBG ధరను ₹2,110/MMBTU (~₹98/kg) గా నిర్ణయించారు.", expEn: "The operational guidelines for the ₹23,731 crore GOBARdhan scheme fixed the initial Administered CBG Price at ₹2,110/MMBTU (~₹98/kg) up to 31 March 2036." },
+            { id: 19, day: 'Sept 2026', cat: 'Environment & Blue Carbon', qTe: "తమిళనాడులోని పిచావరం మడ అడవుల మొత్తం ఆర్థిక విలువ (TEV) ఎంతగా ఇటీవలి అధ్యయనం అంచనా వేసింది?", qEn: "What Total Economic Value (TEV) did a recent study estimate for Tamil Nadu's Pichavaram mangroves?", opts: ["(A) ₹1,612.40 కోట్లు", "(B) ₹2,485.38 కోట్లు (బ్లూ కార్బన్ విలువ ₹1,612.40 Cr — 65%)", "(C) ₹3,120.50 కోట్లు", "(D) ₹1,830.00 కోట్లు"], ans: 1, expTe: "పిచావరం మడ అడవుల మొత్తం ఆర్థిక విలువ ₹2,485.38 కోట్లుగా అంచనా వేశారు.", expEn: "The Total Economic Value (TEV) of Pichavaram mangroves was estimated at ₹2,485.38 crore, of which ₹1,612.40 crore (65%) is blue carbon asset value." },
+            { id: 20, day: 'Sept 2026', cat: 'Environment & Summits', qTe: "17–28 ఆగస్టు 2026 వరకు UNCCD COP17 17వ సమావేశం ఎక్కడ జరిగింది?", qEn: "Where was the 17th Session of UNCCD COP17 held from 17–28 August 2026, coinciding with the UN International Year of Rangelands and Pastoralists?", opts: ["(A) షర్మ్ ఎల్-షేక్, ఈజిప్ట్", "(B) ఉలాన్‌బాతర్, మంగోలియా (Ulaanbaatar, Mongolia)", "(C) నైరోబీ, కెన్యా", "(D) బాన్, జర్మనీ"], ans: 1, expTe: "మంగోలియాలోని ఉలాన్‌బాతర్‌లో UNCCD COP17 జరిగింది (2028 COP18 ఈజిప్ట్‌లో జరగనుంది).", expEn: "UNCCD COP17 was held in Ulaanbaatar, Mongolia (17–28 August 2026), launching the USD 400 million Drought Resilience Investment Facility." },
+            { id: 21, day: 'Sept 2026', cat: 'Schemes & Land', qTe: "ప్రతి భూమికి 14-అంకెల ప్రత్యేక ID కేటాయించడానికి శివరాజ్ సింగ్ చౌహాన్ ప్రారంభించిన DILRMP 3.0 (2026–31) మొత్తం వ్యయం ఎంత?", qEn: "What is the total outlay of DILRMP 3.0 (2026–2031) launched by Union Minister Shivraj Singh Chouhan to assign a 14-digit unique ID to every land parcel?", opts: ["(A) ₹565.50 కోట్లు", "(B) ₹735.70 కోట్లు", "(C) ₹1,684 కోట్లు", "(D) ₹2,400 కోట్లు"], ans: 0, expTe: "2026–31 కాలానికి ₹565.50 కోట్ల వ్యయంతో సెంట్రల్ సెక్టార్ పథకంగా DILRMP 3.0 ప్రారంభించబడింది.", expEn: "DILRMP 3.0 was launched as a Central Sector Scheme with an outlay of ₹565.50 crore for 2026–2031." },
+            { id: 22, day: 'Sept 2026', cat: 'Schemes & Water', qTe: "క్యాచ్ ది రెయిన్ ప్రచారం కింద 'జల్ సంచయ్ జన్ భాగీదారీ 3.0' (JSJB 3.0) లో జాతీయ స్థాయిలో ప్రథమ స్థానం సాధించిన రాష్ట్రం ఏది?", qEn: "Which state secured the first position nationally in the third phase of Jal Sanchay Jan Bhagidari (JSJB 3.0) under the Catch the Rain campaign?", opts: ["(A) గుజరాత్", "(B) రాజస్థాన్", "(C) ఛత్తీస్‌గఢ్ (Chhattisgarh)", "(D) మధ్యప్రదేశ్"], ans: 2, expTe: "జల్ సంచయ్ జన్ భాగీదారీ 3.0లో ఛత్తీస్‌గఢ్ జాతీయ స్థాయిలో 1వ స్థానం సాధించింది.", expEn: "Chhattisgarh secured the first position nationally in Jal Sanchay Jan Bhagidari 3.0 (JSJB 3.0)." },
+            { id: 23, day: 'Sept 2026', cat: 'Schemes & Infrastructure', qTe: "సెప్టెంబర్ 2026లో 9 రాష్ట్రాలలో ₹20,804 కోట్ల వ్యయంతో CCEA ఎన్ని రైల్వే మల్టీట్రాకింగ్ ప్రాజెక్టులకు ఆమోదం తెలిపింది?", qEn: "How many railway multitracking projects costing ₹20,804 crore were approved by the CCEA across nine states in September 2026?", opts: ["(A) 6 ప్రాజెక్టులు", "(B) 8 ప్రాజెక్టులు (+656 km అదనపు రైల్వే నెట్‌వర్క్)", "(C) 10 ప్రాజెక్టులు", "(D) 12 ప్రాజెక్టులు"], ans: 1, expTe: "9 రాష్ట్రాలలోని 31 జిల్లాలలో ~656 km అదనపు రైల్వే లైన్లతో ₹20,804 కోట్ల 8 ప్రాజెక్టులకు CCEA ఆమోదం తెలిపింది.", expEn: "The CCEA approved eight railway multitracking projects worth ₹20,804 crore adding ~656 km across nine states." },
+            { id: 24, day: 'Sept 2026', cat: 'Schemes & Livestock', qTe: "కొత్తగా ప్రారంభించిన 'పశుధన్ బీమా పోర్టల్' కింద రైతు/లబ్ధిదారుల ప్రీమియం వాటా ఎంత శాతానికి తగ్గించబడింది?", qEn: "Under the newly launched Pashudhan Bima Portal, to what percentage was the farmer/beneficiary premium share reduced?", opts: ["(A) 10%", "(B) 15%", "(C) 20%", "(D) 25%"], ans: 1, expTe: "పశుధన్ బీమా పోర్టల్ కింద లబ్ధిదారుల ప్రీమియం వాటాను 15% కి తగ్గించారు.", expEn: "Under the Pashudhan Bima Portal, the beneficiary share of the livestock insurance premium was reduced to 15%." },
+            { id: 25, day: 'Sept 2026', cat: 'Schemes & Rural', qTe: "సెప్టెంబర్ 2026లో 12 సంవత్సరాలు పూర్తి చేసుకున్న DDU-GKY 2.0 కింద కనీస ప్లేస్‌మెంట్ వ్యవధిని 3 నెలల నుండి ఎన్ని నెలలకు పెంచారు?", qEn: "In May 2025 under DDU-GKY 2.0 (which completed 12 years in September 2026), the minimum placement duration was increased from 3 months to how many months?", opts: ["(A) 6 నెలలు", "(B) 9 నెలలు", "(C) 12 నెలలు", "(D) 4 నెలలు"], ans: 0, expTe: "DDU-GKY 2.0 కింద కనీస ప్లేస్‌మెంట్ వ్యవధిని 3 నెలల నుండి 6 నెలలకు పెంచారు.", expEn: "DDU-GKY 2.0 increased the minimum placement duration from 3 months to 6 months and expanded coverage to wage, self-employment and gig work." },
+            { id: 26, day: 'Sept 2026', cat: 'Polity & Constitution', qTe: "లడఖ్ కేంద్రపాలిత ప్రాంతం కోసం పార్ట్ XXI కింద చాప్టర్ K గా ఏ కొత్త రాజ్యాంగ నిబంధనను చేర్చాలని హోం మంత్రిత్వ శాఖ ప్రతిపాదించింది?", qEn: "Which new constitutional provision did the Ministry of Home Affairs propose inserting as Chapter K under Part XXI for the Union Territory of Ladakh?", opts: ["(A) ఆర్టికల్ 371(J)", "(B) ఆర్టికల్ 371(K)", "(C) ఆర్టికల్ 371(L)", "(D) ఆర్టికల్ 239AA"], ans: 1, expTe: "లడఖ్ కోసం శాసన అధికారాలతో నేరుగా ఎన్నికైన UT-స్థాయి పాలక మండలి కోసం ఆర్టికల్ 371(K) చేర్చాలని MHA ప్రతిపాదించింది.", expEn: "The MHA proposed inserting Article 371(K) under Part XXI to establish a directly elected UT-level governing body with legislative powers for Ladakh." },
+            { id: 27, day: 'Sept 2026', cat: 'Summits & Diplomacy', qTe: "భారతదేశపు 4వ అధ్యక్షతన 12–13 సెప్టెంబర్ 2026న 18వ బ్రిక్స్ (BRICS) శిఖరాగ్ర సమావేశం ఎక్కడ జరిగింది?", qEn: "Where was the 18th BRICS Summit held on 12–13 September 2026 under India's fourth Chairship?", opts: ["(A) బెంగళూరు", "(B) ముంబై", "(C) న్యూఢిల్లీ (New Delhi)", "(D) గాంధీనగర్"], ans: 2, expTe: "18వ BRICS శిఖరాగ్ర సమావేశం 12–13 సెప్టెంబర్ 2026న న్యూఢిల్లీలో జరిగింది.", expEn: "India hosted the 18th BRICS Summit in New Delhi on 12–13 September 2026, marking 20 years of BRICS." },
+            { id: 28, day: 'Sept 2026', cat: 'Summits & Diplomacy', qTe: "బిష్కెక్ డిక్లరేషన్ ఆమోదించిన 26వ షాంఘై సహకార సంస్థ (SCO) శిఖరాగ్ర సమావేశం ఏ నగరంలో జరిగింది?", qEn: "Which city hosted the 26th Shanghai Cooperation Organisation (SCO) Summit where leaders adopted the Bishkek Declaration?", opts: ["(A) అస్తానా, కజకిస్తాన్", "(B) బిష్కెక్, కిర్గిజిస్తాన్ (Bishkek, Kyrgyzstan)", "(C) తాష్కెంట్, ఉజ్బెకిస్తాన్", "(D) లాహోర్, పాకిస్తాన్"], ans: 1, expTe: "కిర్గిజిస్తాన్ రాజధాని బిష్కెక్‌లో 26వ SCO సదస్సు జరిగింది.", expEn: "Bishkek, Kyrgyzstan hosted the 26th SCO Summit (31 Aug–1 Sept 2026), adopting the Bishkek Declaration and handing over the 2026–27 presidency to Pakistan." },
+            { id: 29, day: 'Sept 2026', cat: 'Global Indices', qTe: "గ్లోబల్ ఫైనాన్షియల్ సెంటర్స్ ఇండెక్స్ 40వ ఎడిషన్ (GFCI 40) లో GIFT సిటీ సాధించిన ర్యాంక్ ఎంత?", qEn: "What rank did GIFT City secure in the 40th edition of the Global Financial Centres Index (GFCI 40)?", opts: ["(A) 31వ ర్యాంక్", "(B) 37వ ర్యాంక్ (ముంబై 49, ఢిల్లీ 56 కంటే ముందు)", "(C) 49వ ర్యాంక్", "(D) 56వ ర్యాంక్"], ans: 1, expTe: "GFCI 40లో GIFT సిటీ 37వ స్థానంలో, ముంబై 49వ స్థానంలో మరియు ఢిల్లీ 56వ స్థానంలో నిలిచాయి.", expEn: "GIFT City ranked 37th in GFCI 40, ahead of Mumbai (49th) and Delhi (56th)." },
+            { id: 30, day: 'Sept 2026', cat: 'Global Indices', qTe: "WEF ట్రావెల్ అండ్ టూరిజం డెవలప్‌మెంట్ ఇండెక్స్ (TTDI) 2026 10వ ఎడిషన్‌లో భారత్ 9 స్థానాలు ఎగబాకి ఎన్నవ ర్యాంక్ సాధించింది?", qEn: "To what rank did India jump (up 9 places) in the 10th edition of the WEF Travel and Tourism Development Index (TTDI) 2026?", opts: ["(A) 25వ ర్యాంక్", "(B) 31వ ర్యాంక్ (4.42 స్కోరు; జపాన్ #1)", "(C) 38వ ర్యాంక్", "(D) 42వ ర్యాంక్"], ans: 1, expTe: "WEF TTDI 2026 లో భారత్ 9 స్థానాలు ఎగబాకి 4.42 స్కోరుతో 31వ స్థానంలో నిలిచింది.", expEn: "India jumped 9 places to 31st with an overall score of 4.42 in the WEF Travel and Tourism Development Index 2026." },
+            { id: 31, day: 'Sept 2026', cat: 'Global Indices', qTe: "NITI ఆయోగ్ విడుదల చేసిన ఇండియా ఎలక్ట్రిక్ మొబిలిటీ ఇండెక్స్ (IEMI) 2025 లో అగ్రస్థానంలో నిలిచిన రాష్ట్రం లేదా కేంద్రపాలిత ప్రాంతం ఏది?", qEn: "Which state or Union Territory topped NITI Aayog's India Electric Mobility Index (IEMI) 2025?", opts: ["(A) మహారాష్ట్ర", "(B) కర్ణాటక", "(C) ఢిల్లీ (మహారాష్ట్ర & కర్ణాటక తర్వాతి స్థానాలు)", "(D) తమిళనాడు"], ans: 2, expTe: "NITI ఆయోగ్ IEMI 2025 లో ఢిల్లీ అగ్రస్థానంలో నిలవగా, మహారాష్ట్ర మరియు కర్ణాటక తర్వాతి స్థానాల్లో నిలిచాయి.", expEn: "Delhi topped NITI Aayog's India Electric Mobility Index (IEMI) 2025, followed by Maharashtra and Karnataka." },
+            { id: 32, day: 'Sept 2026', cat: 'Governance & Transport', qTe: "డిసెంబర్ 2026 నుండి డ్రైవింగ్ లైసెన్స్ దరఖాస్తుదారులకు కంప్యూటర్ ఆధారిత హజార్డ్ పర్సెప్షన్ టెస్ట్ (HPT) తప్పనిసరి చేసిన తొలి రాష్ట్రం ఏది?", qEn: "Which state became the first in India to introduce a mandatory computer-based Hazard Perception Test (HPT) for driving licence applicants from December 2026?", opts: ["(A) తమిళనాడు", "(B) కేరళ (Kerala)", "(C) కర్ణాటక", "(D) గోవా"], ans: 1, expTe: "డ్రైవింగ్ లైసెన్స్ దరఖాస్తుదారులకు కంప్యూటర్ ఆధారిత హజార్డ్ పర్సెప్షన్ టెస్ట్ (HPT) ప్రవేశపెట్టిన తొలి రాష్ట్రం కేరళ.", expEn: "Kerala became the first Indian state to mandate a computer-based Hazard Perception Test (HPT) for driving licence applicants." },
+            { id: 33, day: 'Sept 2026', cat: 'Heritage & UNESCO', qTe: "సెప్టెంబర్ 2026లో UNESCO ప్రపంచ వారసత్వ తాత్కాలిక జాబితాలో చేర్చబడిన భారతీయ సాంస్కృతిక ప్రదేశం ఏది?", qEn: "Which of the following four Indian cultural sites was added to India's UNESCO World Heritage Tentative List in September 2026?", opts: ["(A) రంగ్‌పూర్–శివసాగర్ హిస్టారిక్ ఎన్‌సెంబుల్ (అస్సాం)", "(B) కలోనియల్ పీనల్ సెటిల్‌మెంట్ (అండమాన్ దీవులు)", "(C) షెఖావతి పెయింటెడ్ హవేలీ టౌన్స్ (రాజస్థాన్)", "(D) పైవన్నీ (నికోబారీస్ కల్చరల్ కంటిన్యుటీతో పాటు)"], ans: 3, expTe: "రంగ్‌పూర్–శివసాగర్, కలోనియల్ పీనల్ సెటిల్‌మెంట్, నికోబారీస్ కల్చరల్ కంటిన్యుటీ & షెఖావతి హవేలీ టౌన్స్ — ఈ నాలుగు ప్రదేశాలు UNESCO తాత్కాలిక జాబితాలో చేర్చబడ్డాయి.", expEn: "All four sites—Rangpur-Sivasagar Historic Ensemble, Colonial Penal Settlement, Nicobarese Cultural Continuity, and Painted Haveli Towns of Shekhawati—were added to India's UNESCO Tentative List." },
+            { id: 34, day: 'Sept 2026', cat: 'Climate & Trade', qTe: "తన కార్బన్ బోర్డర్ అడ్జస్ట్‌మెంట్ మెకానిజం (CBAM) కింద ధరల ఉపశమనం కోసం భారత్ కార్బన్ క్రెడిట్ ట్రేడింగ్ స్కీమ్ (CCTS) ను గుర్తించిన దేశం ఏది?", qEn: "Which country recognised India's Carbon Credit Trading Scheme (CCTS) as a qualifying criterion for pricing relief under its Carbon Border Adjustment Mechanism (CBAM)?", opts: ["(A) యూరోపియన్ యూనియన్", "(B) యునైటెడ్ కింగ్‌డమ్ (United Kingdom)", "(C) జపాన్", "(D) కెనడా"], ans: 1, expTe: "యునైటెడ్ కింగ్‌డమ్ (UK) తన CBAM కింద ధరల ఉపశమనం కోసం భారత్ CCTS ను గుర్తించింది.", expEn: "The United Kingdom recognised India's CCTS for pricing relief under its CBAM, preventing double carbon taxation on Indian exporters." },
+            { id: 35, day: 'Sept 2026', cat: 'Space & ISRO', qTe: "4 సెప్టెంబర్ 2026న GSLV-F17 ద్వారా ISRO ప్రయోగించిన భూస్థిర కక్ష్య భూ-పరిశీలన ఉపగ్రహం (గతంలో GISAT-1A) పేరు ఏమిటి?", qEn: "Which geosynchronous Earth-imaging satellite (formerly GISAT-1A) did ISRO successfully launch aboard GSLV-F17 on 4 September 2026?", opts: ["(A) EOS-04", "(B) EOS-05", "(C) EOS-08", "(D) NVS-02"], ans: 1, expTe: "4 సెప్టెంబర్ 2026న శ్రీహరికోట నుండి GSLV-F17 ద్వారా ISRO EOS-05 (గతంలో GISAT-1A) ఉపగ్రహాన్ని ప్రయోగించింది.", expEn: "ISRO launched EOS-05 (formerly GISAT-1A) aboard GSLV-F17 from Sriharikota on 4 September 2026." },
+            { id: 36, day: 'Sept 2026', cat: 'Quantum & Science', qTe: "₹6,003.65 కోట్ల నేషనల్ క్వాంటం మిషన్ కింద 'ఫౌండేషన్ ఫర్ క్వాంటం కంప్యూటింగ్ ఇన్నోవేషన్ (FQCI)' ఏర్పాటు చేసిన సంస్థ ఏది?", qEn: "Which institution established the Foundation for Quantum Computing Innovation (FQCI) under the ₹6,003.65 crore National Quantum Mission?", opts: ["(A) IIT మద్రాస్", "(B) IISc బెంగళూరు", "(C) TIFR ముంబై", "(D) IIT ఢిల్లీ"], ans: 1, expTe: "IISc బెంగళూరు నేషనల్ క్వాంటం మిషన్ కింద క్వాంటం కంప్యూటింగ్ థీమాటిక్ హబ్ FQCI ని ఏర్పాటు చేసింది.", expEn: "IISc Bengaluru established the Foundation for Quantum Computing Innovation (FQCI) as a Quantum Computing Thematic Hub under NQM." },
+            { id: 37, day: 'Sept 2026', cat: 'Space Diplomacy', qTe: "సెప్టెంబర్ 2026లో NASA ఆర్టెమిస్ అకార్డ్స్‌లో 71వ సభ్యదేశంగా (7వ పశ్చిమ ఆసియా దేశం) చేరిన దేశం ఏది?", qEn: "Which country became the 71st signatory (and 7th West Asian nation) to join NASA's Artemis Accords in September 2026?", opts: ["(A) సౌదీ అరేబియా", "(B) తుర్కియే (Türkiye)", "(C) ఒమన్", "(D) ఖతార్"], ans: 1, expTe: "తుర్కియే NASA ఆర్టెమిస్ అకార్డ్స్‌లో 71వ సభ్యదేశంగా సంతకం చేసింది.", expEn: "Türkiye became the 71st country to sign NASA's Artemis Accords for safe and peaceful space exploration." },
+            { id: 38, day: 'Sept 2026', cat: 'Hardware & R&D', qTe: "ఏ IIT పరిశోధకులు భారత్ తొలి స్వదేశీ వర్కింగ్ 'మైక్రో-GPU' ను Spartan-7 FPGA పై అభివృద్ధి చేశారు?", qEn: "Researchers at which IIT developed India's first working and demonstrable indigenous micro-GPU prototyped on a Spartan-7 FPGA?", opts: ["(A) IIT బాంబే", "(B) IIT కాన్పూర్", "(C) IIT ఢిల్లీ", "(D) IIT మద్రాస్"], ans: 2, expTe: "IIT ఢిల్లీ పరిశోధకులు భారత్ తొలి స్వదేశీ వర్కింగ్ మైక్రో-GPU ను అభివృద్ధి చేశారు.", expEn: "Researchers at IIT Delhi developed India's first working indigenous micro-GPU using Register Transfer Language (RTL)." },
+            { id: 39, day: 'Sept 2026', cat: 'Defence & Navy', qTe: "31 ఆగస్టు 2026న ముంబైలో భారత నౌకాదళం ప్రారంభించిన రెండవ నిస్తార్-క్లాస్ డైవింగ్ సపోర్ట్ వెసెల్ పేరు ఏమిటి?", qEn: "Which second Nistar-class Diving Support Vessel (built by Hindustan Shipyard Limited) was commissioned by the Indian Navy on 31 August 2026 in Mumbai?", opts: ["(A) INS నిస్తార్", "(B) INS నిపుణ్ (INS Nipun)", "(C) INS ఉదయగిరి", "(D) INS త్రిశూల్"], ans: 1, expTe: "హిందుస్థాన్ షిప్‌యార్డ్ నిర్మించిన రెండవ నిస్తార్-క్లాస్ డైవింగ్ సపోర్ట్ వెసెల్ 'INS నిపుణ్' ముంబైలో ప్రారంభించబడింది.", expEn: "The Indian Navy commissioned INS Nipun, the second Nistar-class Diving Support Vessel, in Mumbai on 31 August 2026." },
+            { id: 40, day: 'Sept 2026', cat: 'Defence & IAF', qTe: "40 దేశాల భాగస్వామ్యంతో IAF బహుళజాతి వైమానిక విన్యాసం 'తరంగ్ శక్తి 2026' రెండవ ఎడిషన్ ఎక్కడ ప్రారంభమైంది?", qEn: "Where did the Indian Air Force commence the second edition of multinational air exercise Tarang Shakti 2026 (with 40 participating/observer nations)?", opts: ["(A) జోధ్‌పూర్, రాజస్థాన్", "(B) గ్వాలియర్, మధ్యప్రదేశ్", "(C) సూలూర్, తమిళనాడు", "(D) అంబాలా, హర్యానా"], ans: 0, expTe: "రాజస్థాన్ జోధ్‌పూర్ ఎయిర్ ఫోర్స్ స్టేషన్‌లో 40 దేశాలతో 'తరంగ్ శక్తి 2026' ప్రారంభమైంది.", expEn: "The IAF commenced the 2nd edition of Exercise Tarang Shakti 2026 at Air Force Station Jodhpur, Rajasthan." },
+            { id: 41, day: 'Sept 2026', cat: 'Defence & Army', qTe: "డ్రోన్లలో చైనా విడిభాగాలను గుర్తించడానికి న్యూఢిల్లీ DG EME ప్రధాన కార్యాలయంలో భారత సైన్యం ఏర్పాటు చేసిన ల్యాబ్ పేరు ఏమిటి?", qEn: "What is the name of the laboratory established by the Indian Army at DG EME headquarters in New Delhi to detect Chinese components in drones?", opts: ["(A) DRISHTI ల్యాబ్", "(B) AASHVAST ల్యాబ్", "(C) RAKSHA ల్యాబ్", "(D) KAVACH ల్యాబ్"], ans: 1, expTe: "డ్రోన్లలో చైనా విడిభాగాలను గుర్తించడానికి భారత సైన్యం 'AASHVAST ల్యాబ్' ను ఏర్పాటు చేసింది.", expEn: "The Indian Army established the AASHVAST Lab at DG EME HQ in New Delhi to screen and detect Chinese components in UAVs." },
+            { id: 42, day: 'Sept 2026', cat: 'Awards & Honours', qTe: "68వ రామన్ మెగసెసే అవార్డులు 2026 విజేతలుగా ఎంపికైన ముగ్గురు ప్రముఖులు ఎవరు?", qEn: "Who were named the three winners of the 68th Ramon Magsaysay Awards 2026?", opts: ["(A) టామీ కోహ్, రునా ఖాన్ మరియు బో కీ (Tommy Koh, Runa Khan and Bo Kyi)", "(B) సోనమ్ వాంగ్‌చుక్, భరత్ వాట్వాని మరియు రవీష్ కుమార్", "(C) కైలాష్ సత్యార్థి, అరుణా రాయ్ మరియు అన్షు గుప్తా", "(D) గౌతమ్ అదానీ, రతన్ టాటా మరియు అజీమ్ ప్రేమ్‌జీ"], ans: 0, expTe: "టామీ కోహ్ (సింగపూర్), రునా ఖాన్ (బంగ్లాదేశ్), మరియు బో కీ (మయన్మార్) 68వ రామన్ మెగసెసే అవార్డులు 2026 గెలుచుకున్నారు.", expEn: "Tommy Koh (Singapore), Runa Khan (Bangladesh), and Bo Kyi (Myanmar) won the 68th Ramon Magsaysay Awards 2026." },
+            { id: 43, day: 'Sept 2026', cat: 'Awards & Cinema', qTe: "72వ జాతీయ చలనచిత్ర అవార్డులలో 56వ దాదాసాహెబ్ ఫాల్కే అవార్డు (2024 సంవత్సరానికి) అందుకున్న సీనియర్ కన్నడ నటుడు ఎవరు?", qEn: "Which veteran Kannada actor was selected to receive the 56th Dadasaheb Phalke Award (for 2024) at the 72nd National Film Awards?", opts: ["(A) అనంత్ నాగ్ (Anant Nag)", "(B) రమేష్ అరవింద్", "(C) ప్రకాష్ రాజ్", "(D) శివ రాజ్‌కుమార్"], ans: 0, expTe: "సీనియర్ నటుడు అనంత్ నాగ్ 2024 దాదాసాహెబ్ ఫాల్కే అవార్డుకు ఎంపికయ్యారు.", expEn: "Veteran actor Anant Nag was selected for the Dadasaheb Phalke Award 2024—the second Kannada cinema artist after Dr. Rajkumar." },
+            { id: 44, day: 'Sept 2026', cat: 'Cinema & Oscars', qTe: "ఆస్కార్ 2027లో బెస్ట్ ఇంటర్నేషనల్ ఫీచర్ ఫిల్మ్ విభాగానికి భారత్ అధికారిక ఎంట్రీగా ఎంపికైన మరాఠీ చిత్రం ఏది?", qEn: "Which Marathi film directed by Santosh Davakhar was selected as India's official submission for the Best International Feature Film category at Oscars 2027?", opts: ["(A) కోర్ట్", "(B) గోంధల్ (Gondhal)", "(C) సైరాట్", "(D) పానీ"], ans: 1, expTe: "సంతోష్ దవాఖర్ దర్శకత్వం వహించిన మరాఠీ చిత్రం 'గోంధల్' 33 చిత్రాలలో ఆస్కార్ 2027కు భారత్ అధికారిక ఎంట్రీగా ఎంపికైంది.", expEn: "Marathi film 'Gondhal', directed by Santosh Davakhar, was selected from 33 entries as India's official entry for Oscars 2027." },
+            { id: 45, day: 'Sept 2026', cat: 'Sports & Cricket', qTe: "దుబాయ్ ఫైనల్‌లో శ్రీలంకను ఎన్ని పరుగుల తేడాతో ఓడించి భారత్ 2026 మహిళల T20 ఆసియా కప్ గెలుచుకుంది?", qEn: "By how many runs did India defeat Sri Lanka in the final in Dubai to win the 2026 Women's T20 Asia Cup?", opts: ["(A) 45 పరుగులు", "(B) 72 పరుగులు (షఫాలీ వర్మ 68 పరుగులు)", "(C) 60 పరుగులు", "(D) 8 వికెట్లు"], ans: 1, expTe: "దుబాయ్ ఫైనల్‌లో శ్రీలంకను 72 పరుగుల తేడాతో ఓడించి భారత్ 2026 మహిళల T20 ఆసియా కప్ గెలుచుకుంది.", expEn: "India defeated Sri Lanka by 72 runs in Dubai (with Shafali Verma scoring 68 off 39 balls) to win the 2026 Women's T20 Asia Cup." },
+            { id: 46, day: 'Sept 2026', cat: 'Sports & Chess', qTe: "ఉజ్బెకిస్తాన్ సమర్‌కండ్‌లో జరిగిన 46వ చెస్ ఒలింపియాడ్‌లో భారత్ ఏ ట్రోఫీని నిలబెట్టుకుంది?", qEn: "Which trophy did India retain at the 46th Chess Olympiad held in Samarkand, Uzbekistan?", opts: ["(A) హామిల్టన్-రస్సెల్ కప్", "(B) వెరా మెంచిక్ కప్", "(C) నోనా గప్రిందాష్విలి ట్రోఫీ (Nona Gaprindashvili Trophy)", "(D) FIDE ప్రెసిడెన్షియల్ కప్"], ans: 2, expTe: "సమర్‌కండ్ 46వ చెస్ ఒలింపియాడ్‌లో భారత్ నోనా గప్రిందాష్విలి ట్రోఫీని నిలబెట్టుకుంది.", expEn: "India retained the Nona Gaprindashvili Trophy (awarded for best combined performance in Open and Women's sections) at the 46th Chess Olympiad in Samarkand." },
+            { id: 47, day: 'Sept 2026', cat: 'Sports & Archery', qTe: "సెప్టెంబర్ 2026లో ఆర్చరీ వరల్డ్ కప్ ఫైనల్‌లో వ్యక్తిగత టైటిల్ గెలుచుకున్న తొలి భారత పురుష రికర్వ్ ఆర్చర్ ఎవరు?", qEn: "Who became the first Indian male recurve archer to win the individual title at the Archery World Cup Final in September 2026?", opts: ["(A) అతాను దాస్", "(B) తరుణ్‌దీప్ రాయ్", "(C) ధీరజ్ బొమ్మదేవర (Dhiraj Bommadevara)", "(D) ప్రవీణ్ జాదవ్"], ans: 2, expTe: "ఆర్చరీ వరల్డ్ కప్ ఫైనల్‌లో వ్యక్తిగత టైటిల్ గెలుచుకున్న తొలి భారత పురుష రికర్వ్ ఆర్చర్‌గా ధీరజ్ బొమ్మదేవర నిలిచారు.", expEn: "Dhiraj Bommadevara became the first Indian male recurve archer to win the individual title at the Archery World Cup Final." },
+            { id: 48, day: 'Sept 2026', cat: 'Sports & Football', qTe: "207 మ్యాచ్‌లు & 125 అంతర్జాతీయ గోల్స్‌తో 31 ఆగస్టు 2026న అంతర్జాతీయ ఫుట్‌బాల్‌కు రిటైర్మెంట్ ప్రకటించిన అర్జెంటీనా దిగ్గజం ఎవరు?", qEn: "Which Argentine football legend announced his retirement from international football on 31 August 2026 with 207 appearances and 125 international goals?", opts: ["(A) ఏంజెల్ డి మారియా", "(B) లియోనెల్ మెస్సీ (Lionel Messi)", "(C) సెర్గియో అగ్యురో", "(D) పాలో డైబాలా"], ans: 1, expTe: "లియోనెల్ మెస్సీ 31 ఆగస్టు 2026న అంతర్జాతీయ ఫుట్‌బాల్ నుండి రిటైర్మెంట్ ప్రకటించారు.", expEn: "Lionel Messi announced his retirement from international football for Argentina on 31 August 2026 after a 21-year international career." },
+            { id: 49, day: 'Sept 2026', cat: 'UN & Global Health', qTe: "ప్రతి సంవత్సరం ఏ తేదీని 'ఇంటర్నేషనల్ డే ఫర్ ది ఎలిమినేషన్ ఆఫ్ చైల్డ్ మ్యారేజ్' గా పాటించాలని UN జనరల్ అసెంబ్లీ ప్రకటించింది?", qEn: "On which date did the UN General Assembly proclaim the annual International Day for the Elimination of Child Marriage (with the first observance in 2026)?", opts: ["(A) 11 అక్టోబర్", "(B) 27 నవంబర్ (27 November)", "(C) 16 సెప్టెంబర్", "(D) 25 నవంబర్"], ans: 1, expTe: "4 సెప్టెంబర్ 2026న UNGA ప్రతి ఏటా నవంబర్ 27న బాల్య వివాహాల నిర్మూలన అంతర్జాతీయ దినోత్సవంగా ప్రకటించింది.", expEn: "On 4 September 2026, the UNGA adopted a resolution co-sponsored by India declaring 27 November as the International Day for the Elimination of Child Marriage." },
+            { id: 50, day: 'Sept 2026', cat: 'Appointments', qTe: "DICGC మరియు ప్రిమైసెస్ విభాగాలను పర్యవేక్షించడానికి 1 సెప్టెంబర్ 2026 నుండి RBI ఎగ్జిక్యూటివ్ డైరెక్టర్‌గా ఎవరు నియమితులయ్యారు?", qEn: "Who was appointed Executive Director of the Reserve Bank of India (RBI) effective 1 September 2026 to oversee DICGC and the Premises Department?", opts: ["(A) సుమన్ రే (Suman Ray)", "(B) రోహిత్ జైన్", "(C) పేమాన్ కార్గర్", "(D) ల్యూక్ J. లిండ్‌బర్గ్"], ans: 0, expTe: "1 సెప్టెంబర్ 2026 నుండి RBI ఎగ్జిక్యూటివ్ డైరెక్టర్‌గా సుమన్ రే నియమితులయ్యారు.", expEn: "Suman Ray was appointed Executive Director of the RBI from 1 September 2026 to oversee DICGC and the Premises Department." }
+        ];
+
+        let langMode = 'both';
+        let selectedDate = 'all';
+        let selectedCat = 'all';
+        let ftrExpanded = true;
+
+        let activeMapType = 'india';
+        let selectedIndiaPin = 1;
+        let selectedWorldPin = 1;
+
+        let flashDateFilter = 'all';
+        let flashCatFilter = 'all';
+        let activeFlashList = [...FLASHCARDS_DATA];
+        let fcIndex = 0;
+        let masteredIds = new Set();
+
+        let cbtIndex = 0;
+        let cbtAnswers = new Array(CBT_50_MCQS.length).fill(null);
+        let cbtMarked = new Array(CBT_50_MCQS.length).fill(false);
+        let cbtSeconds = 50 * 60;
+        let cbtTimerId = null;
+        let cbtSubmitted = false;
+        let markingScheme = 'rbi';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFiveToRemember();
+            renderNotes();
+            renderIndiaMapPins();
+            selectIndiaMapPin(1);
+            renderWorldMapPins();
+            selectWorldMapPin(1);
+            renderFlashcard();
+            renderKeyNumbersGrid();
+            renderCbtQuestion();
+        });
+
+        function downloadWorkbookHtml() {
+            const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'rahul_academy_by_rahul_sir_september_2026_complete_workbook_cbt.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function toggleFullScreen() {
+            const doc = window.document, docEl = doc.documentElement;
+            const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+            const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+            if (!doc.fullscreenElement && !doc.webkitFullscreenElement && !doc.msFullscreenElement) {
+                if (req) req.call(docEl).catch(() => {});
+            } else {
+                if (exit) exit.call(doc).catch(() => {});
+            }
+        }
+
+        function setLangMode(mode) {
+            langMode = mode;
+            ['both', 'te', 'en'].forEach(m => {
+                const btn = document.getElementById(`lang-${m}`);
+                btn.className = m === mode
+                    ? "px-2.5 py-1.5 rounded-lg font-extrabold bg-amber-400 text-slate-950 transition"
+                    : "px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition";
+            });
+            renderFiveToRemember();
+            renderNotes();
+            selectIndiaMapPin(selectedIndiaPin);
+            selectWorldMapPin(selectedWorldPin);
+            renderFlashcard();
+            renderKeyNumbersGrid();
+            if (!cbtSubmitted) renderCbtQuestion();
+            else renderCbtReviewList();
+        }
+
+        function switchTab(tab) {
+            ['notes', 'maps', 'flash', 'cbt'].forEach(t => {
+                const sec = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    sec.classList.remove('hidden');
+                    btn.className = "flex-1 sm:flex-none px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-400 text-slate-950 shadow-md transition flex items-center justify-center gap-2";
+                } else {
+                    sec.classList.add('hidden');
+                    btn.className = "flex-1 sm:flex-none px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-[#111c33] hover:bg-slate-800 text-slate-200 border border-slate-700 transition flex items-center justify-center gap-2";
+                }
+            });
+            if (tab === 'cbt' && !cbtSubmitted && !cbtTimerId) startCbtTimer();
+        }
+
+        const DATE_KEYS = ['all', 'w1', 'w2', 'w3', 'w4', 'w5'];
+
+        function setDateFilter(dayKey) {
+            selectedDate = dayKey;
+            DATE_KEYS.forEach(k => {
+                const btn = document.getElementById(`dbtn-${k}`);
+                if (!btn) return;
+                btn.className = k === dayKey
+                    ? "px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-400 text-slate-950 transition"
+                    : "px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#0b1220] text-slate-200 hover:text-white border border-slate-700";
+            });
+            renderFiveToRemember();
+            renderNotes();
+        }
+
+        function setTopicCat(cat) {
+            selectedCat = cat;
+            ['all', 'agri', 'bank', 'econ', 'polity', 'sci', 'def', 'intl', 'sports', 'days'].forEach(c => {
+                const btn = document.getElementById(`tcat-${c}`);
+                if (!btn) return;
+                btn.className = c === cat
+                    ? "px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-400 text-slate-950"
+                    : "px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-slate-300 border border-slate-700 hover:text-white";
+            });
+            renderNotes();
+        }
+
+        function toggleFiveBox() {
+            ftrExpanded = !ftrExpanded;
+            document.getElementById('five-to-remember-container').classList.toggle('hidden', !ftrExpanded);
+        }
+
+        function renderFiveToRemember() {
+            const box = document.getElementById('five-to-remember-container');
+            const list = selectedDate === 'all'
+                ? FIVE_TO_REMEMBER
+                : FIVE_TO_REMEMBER.filter(f => f.day === selectedDate);
+
+            document.getElementById('ftr-count-badge').textContent = selectedDate === 'all'
+                ? 'Showing All 5 Weekly Capsules (01–30 Sept 2026)'
+                : `Showing ${list[0]?.label || selectedDate}`;
+
+            box.innerHTML = list.map(block => `
+                <div class="bg-[#0b1220]/90 border border-slate-800 rounded-xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40 font-black text-xs en-font">${block.label}</span>
+                        <span class="text-[10px] font-bold text-slate-400 en-font">RAHUL ACADEMY</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                        ${block.items.map(it => `
+                            <div class="bg-[#111c33] border border-slate-800 rounded-lg p-2.5 text-xs">
+                                ${langMode !== 'en' ? `<p class="text-amber-100 font-semibold telugu-font">${it.te}</p>` : ''}
+                                ${langMode !== 'te' ? `<p class="text-slate-300 en-font mt-1">${it.en}</p>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderNotes() {
+            const q = (document.getElementById('notes-search-input').value || '').toLowerCase().trim();
+            const list = NOTES_DATA.filter(item => {
+                if (selectedDate !== 'all' && item.day !== selectedDate) return false;
+                if (selectedCat !== 'all' && item.cat !== selectedCat) return false;
+                if (q) {
+                    const hay = (item.titleTe + ' ' + item.titleEn + ' ' + item.ptsTe.join(' ') + ' ' + item.ptsEn.join(' ')).toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            const grid = document.getElementById('notes-cards-grid');
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full bg-[#111c33] border border-slate-800 rounded-2xl p-8 text-center text-slate-400 font-bold">No matching notes found for this Date / Category filter.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(item => `
+                <article class="bg-[#111c33] border border-slate-800 hover:border-amber-400/50 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between space-y-3 transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[11px] font-extrabold en-font">${item.badge}</span>
+                            <span class="text-[10px] font-bold text-slate-500 en-font">RAHUL ACADEMY</span>
+                        </div>
+                        ${langMode !== 'en' ? `<h3 class="text-base sm:text-lg font-black text-white telugu-font">${item.titleTe}</h3>` : ''}
+                        ${langMode !== 'te' ? `<h4 class="text-xs sm:text-sm font-bold text-amber-300 en-font mt-0.5">${item.titleEn}</h4>` : ''}
+
+                        <ul class="mt-3 space-y-2 text-xs sm:text-sm">
+                            ${item.ptsTe.map((pt, idx) => `
+                                <li class="flex items-start gap-2 bg-[#0b1220] border border-slate-800/90 rounded-xl p-2.5">
+                                    <span class="text-emerald-400 font-black mt-0.5">✓</span>
+                                    <div class="flex-1">
+                                        ${langMode !== 'en' ? `<div class="text-slate-100 telugu-font">${pt}</div>` : ''}
+                                        ${langMode !== 'te' && item.ptsEn[idx] ? `<div class="text-sky-200/90 text-xs en-font mt-1">${item.ptsEn[idx]}</div>` : ''}
+                                    </div>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function handleCustomMapUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const url = e.target.result;
+                if (activeMapType === 'india') {
+                    const img = document.getElementById('india-custom-bg');
+                    img.src = url;
+                    img.classList.remove('hidden');
+                    document.getElementById('india-builtin-svg').classList.add('hidden');
+                } else {
+                    const img = document.getElementById('world-custom-bg');
+                    img.src = url;
+                    img.classList.remove('hidden');
+                    document.getElementById('world-builtin-svg').classList.add('hidden');
+                }
+                document.getElementById('btn-reset-custom-map').classList.remove('hidden');
+                switchTab('maps');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetCustomMap() {
+            const iImg = document.getElementById('india-custom-bg');
+            const wImg = document.getElementById('world-custom-bg');
+            iImg.src = '';
+            wImg.src = '';
+            iImg.classList.add('hidden');
+            wImg.classList.add('hidden');
+            document.getElementById('india-builtin-svg').classList.remove('hidden');
+            document.getElementById('world-builtin-svg').classList.remove('hidden');
+            document.getElementById('btn-reset-custom-map').classList.add('hidden');
+        }
+
+        function switchMapType(type) {
+            activeMapType = type;
+            document.getElementById('india-map-panel').classList.toggle('hidden', type !== 'india');
+            document.getElementById('world-map-panel').classList.toggle('hidden', type !== 'world');
+            document.getElementById('mapbtn-india').className = type === 'india'
+                ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-400 text-slate-950 transition"
+                : "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0b1220] text-slate-200 border border-slate-700 hover:text-white transition";
+            document.getElementById('mapbtn-world').className = type === 'world'
+                ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-400 text-slate-950 transition"
+                : "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0b1220] text-slate-200 border border-slate-700 hover:text-white transition";
+        }
+
+        function renderIndiaMapPins() {
+            const box = document.getElementById('india-pins-box');
+            const chips = document.getElementById('india-pin-chips');
+            box.innerHTML = INDIA_MAP_PINS.map(p => `
+                <button type="button" onclick="selectIndiaMapPin(${p.id})" style="top:${p.top}%; left:${p.left}%;"
+                    class="html-map-pin ${p.flipLeft ? 'flip-left' : ''} ${p.id === selectedIndiaPin ? 'pin-selected' : ''}">
+                    <span class="pin-ring"></span>
+                    <span class="pin-dot">${p.id}</span>
+                    <span class="pin-label-tag telugu-font">${p.id}. ${p.nameTe}</span>
+                </button>
+            `).join('');
+
+            chips.innerHTML = INDIA_MAP_PINS.map(p => `
+                <button type="button" onclick="selectIndiaMapPin(${p.id})"
+                    class="px-2.5 py-1 rounded-full text-xs font-extrabold border transition telugu-font ${p.id === selectedIndiaPin ? 'bg-amber-400 text-slate-950 border-amber-200' : 'bg-[#111c33] text-slate-200 border-slate-700 hover:bg-slate-800'}">
+                    #${p.id} ${p.nameTe.split('—')[0].trim()}
+                </button>
+            `).join('');
+        }
+
+        function selectIndiaMapPin(id) {
+            selectedIndiaPin = id;
+            const p = INDIA_MAP_PINS.find(x => x.id === id) || INDIA_MAP_PINS[0];
+            renderIndiaMapPins();
+            document.getElementById('india-pin-detail').innerHTML = `
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-xs en-font">INDIA PIN #${String(p.id).padStart(2, '0')} • SEPTEMBER 2026</span>
+                    <span class="text-[10px] font-bold text-slate-400 en-font">RAHUL ACADEMY</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-black text-white telugu-font">${p.nameTe}</h3>
+                <p class="text-xs sm:text-sm font-bold text-amber-300 en-font">${p.nameEn}</p>
+                <div class="bg-[#0b1220] border border-slate-800 rounded-xl p-4 space-y-2">
+                    ${langMode !== 'en' ? `<p class="text-sm text-slate-100 telugu-font">${p.descTe}</p>` : ''}
+                    ${langMode !== 'te' ? `<p class="text-xs text-sky-200 en-font pt-1 border-t border-slate-800">${p.descEn}</p>` : ''}
+                </div>
+            `;
+        }
+
+        function renderWorldMapPins() {
+            const box = document.getElementById('world-pins-box');
+            const chips = document.getElementById('world-pin-chips');
+            box.innerHTML = WORLD_MAP_PINS.map(p => `
+                <button type="button" onclick="selectWorldMapPin(${p.id})" style="top:${p.top}%; left:${p.left}%;"
+                    class="html-map-pin ${p.flipLeft ? 'flip-left' : ''} ${p.id === selectedWorldPin ? 'pin-selected' : ''}">
+                    <span class="pin-ring"></span>
+                    <span class="pin-dot">${p.id}</span>
+                    <span class="pin-label-tag telugu-font">${p.id}. ${p.nameTe}</span>
+                </button>
+            `).join('');
+
+            chips.innerHTML = WORLD_MAP_PINS.map(p => `
+                <button type="button" onclick="selectWorldMapPin(${p.id})"
+                    class="px-2.5 py-1 rounded-full text-xs font-extrabold border transition telugu-font ${p.id === selectedWorldPin ? 'bg-amber-400 text-slate-950 border-amber-200' : 'bg-[#111c33] text-slate-200 border-slate-700 hover:bg-slate-800'}">
+                    #${p.id} ${p.nameTe.split('—')[0].trim()}
+                </button>
+            `).join('');
+        }
+
+        function selectWorldMapPin(id) {
+            selectedWorldPin = id;
+            const p = WORLD_MAP_PINS.find(x => x.id === id) || WORLD_MAP_PINS[0];
+            renderWorldMapPins();
+            document.getElementById('world-pin-detail').innerHTML = `
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-xs en-font">WORLD PIN #${String(p.id).padStart(2, '0')} • SEPTEMBER 2026</span>
+                    <span class="text-[10px] font-bold text-slate-400 en-font">RAHUL ACADEMY</span>
+                </div>
+                <h3 class="text-lg font-black text-white telugu-font">${p.nameTe}</h3>
+                <p class="text-xs font-bold text-amber-300 en-font">${p.nameEn}</p>
+                <div class="bg-[#0b1220] border border-slate-800 rounded-xl p-4 space-y-2">
+                    ${langMode !== 'en' ? `<p class="text-sm text-slate-100 telugu-font">${p.descTe}</p>` : ''}
+                    ${langMode !== 'te' ? `<p class="text-xs text-sky-200 en-font pt-1 border-t border-slate-800">${p.descEn}</p>` : ''}
+                </div>
+            `;
+        }
+
+        function applyFlashFilters() {
+            flashDateFilter = document.getElementById('fc-date-select').value;
+            activeFlashList = FLASHCARDS_DATA.filter(c => {
+                if (flashDateFilter !== 'all' && c.day !== flashDateFilter) return false;
+                if (flashCatFilter !== 'all' && c.cat !== flashCatFilter) return false;
+                return true;
+            });
+            fcIndex = 0;
+            renderFlashcard();
+        }
+
+        function setFlashCat(cat) {
+            flashCatFilter = cat;
+            ['all', 'agri', 'bank', 'econ', 'polity', 'sci', 'def', 'intl', 'sports'].forEach(c => {
+                const btn = document.getElementById(`fcat-${c}`);
+                if (!btn) return;
+                btn.className = c === cat
+                    ? "px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-400 text-slate-950"
+                    : "px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0b1220] text-slate-300 border border-slate-700 hover:text-white";
+            });
+            applyFlashFilters();
+        }
+
+        function shuffleFlashDeck() {
+            for (let i = activeFlashList.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [activeFlashList[i], activeFlashList[j]] = [activeFlashList[j], activeFlashList[i]];
+            }
+            fcIndex = 0;
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            document.getElementById('fc-mastered-pill').textContent = `✅ Mastered: ${masteredIds.size} / ${FLASHCARDS_DATA.length}`;
+            if (!activeFlashList.length) {
+                document.getElementById('fc-badge').textContent = 'NO CARDS';
+                document.getElementById('fc-cat-tag').textContent = 'FILTERED';
+                document.getElementById('fc-counter').textContent = '0 / 0';
+                document.getElementById('fc-prompt-te').textContent = 'ఈ ఫిల్టర్‌కు ఫ్లాష్‌కార్డులు లేవు. దయచేసి వేరే తేదీ లేదా విభాగం ఎంచుకోండి.';
+                document.getElementById('fc-prompt-en').textContent = 'No flashcards match this filter.';
+                document.getElementById('fc-answer-box').classList.add('hidden');
+                return;
+            }
+
+            const card = activeFlashList[fcIndex % activeFlashList.length];
+            document.getElementById('fc-badge').textContent = card.badge;
+            document.getElementById('fc-cat-tag').textContent = card.cat.toUpperCase();
+            document.getElementById('fc-counter').textContent = `Card ${(fcIndex % activeFlashList.length) + 1} / ${activeFlashList.length}`;
+
+            const pTe = document.getElementById('fc-prompt-te');
+            const pEn = document.getElementById('fc-prompt-en');
+            pTe.textContent = card.pTe;
+            pEn.textContent = card.pEn;
+            pTe.classList.toggle('hidden', langMode === 'en');
+            pEn.classList.toggle('hidden', langMode === 'te');
+
+            const aTe = document.getElementById('fc-ans-te');
+            const aEn = document.getElementById('fc-ans-en');
+            aTe.textContent = card.aTe;
+            aEn.textContent = card.aEn;
+            aTe.classList.toggle('hidden', langMode === 'en');
+            aEn.classList.toggle('hidden', langMode === 'te');
+
+            document.getElementById('fc-answer-box').classList.add('hidden');
+            document.getElementById('fc-reveal-btn').textContent = '👁️ Flip Card';
+
+            const isMastered = masteredIds.has(card.id);
+            const mBtn = document.getElementById('fc-master-btn');
+            mBtn.textContent = isMastered ? '✅ Mastered!' : '⭐ Mark as Mastered';
+            mBtn.className = isMastered
+                ? "px-4 py-2.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400 font-extrabold text-xs sm:text-sm transition"
+                : "px-4 py-2.5 rounded-xl bg-[#0b1220] hover:bg-amber-500/20 text-amber-300 border border-amber-400/50 font-extrabold text-xs sm:text-sm transition";
+        }
+
+        function toggleFlashAnswer() {
+            const box = document.getElementById('fc-answer-box');
+            const isHidden = box.classList.toggle('hidden');
+            document.getElementById('fc-reveal-btn').textContent = isHidden ? '👁️ Flip Card' : '🙈 Hide Answer';
+        }
+
+        function toggleMasteredCard() {
+            if (!activeFlashList.length) return;
+            const card = activeFlashList[fcIndex % activeFlashList.length];
+            if (masteredIds.has(card.id)) masteredIds.delete(card.id);
+            else masteredIds.add(card.id);
+            renderFlashcard();
+        }
+
+        function nextFlashcard() {
+            if (!activeFlashList.length) return;
+            fcIndex = (fcIndex + 1) % activeFlashList.length;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            if (!activeFlashList.length) return;
+            fcIndex = (fcIndex - 1 + activeFlashList.length) % activeFlashList.length;
+            renderFlashcard();
+        }
+
+        function renderKeyNumbersGrid() {
+            const grid = document.getElementById('key-numbers-grid');
+            grid.innerHTML = KEY_NUMBERS_CHEATSHEET.map(item => `
+                <div class="bg-[#0b1220] border border-slate-800 hover:border-sky-500/40 rounded-xl p-3.5 space-y-1.5 transition">
+                    <div class="text-sm sm:text-base font-black text-amber-400 en-font">${item.fig}</div>
+                    ${langMode !== 'en' ? `<div class="text-xs font-extrabold text-sky-300 telugu-font">${item.titleTe}</div>` : ''}
+                    ${langMode !== 'te' ? `<div class="text-xs font-bold text-slate-300 en-font">${item.titleEn}</div>` : ''}
+                    ${langMode !== 'en' ? `<p class="text-xs text-slate-200 telugu-font pt-1">${item.descTe}</p>` : ''}
+                    ${langMode !== 'te' ? `<p class="text-[11px] text-slate-400 en-font">${item.descEn}</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function setMarkingScheme(scheme) {
+            markingScheme = scheme;
+            document.getElementById('mark-upsc').className = scheme === 'upsc'
+                ? "px-2.5 py-1 rounded font-extrabold bg-amber-400 text-slate-950"
+                : "px-2.5 py-1 rounded font-bold text-slate-300 hover:text-white";
+            document.getElementById('mark-rbi').className = scheme === 'rbi'
+                ? "px-2.5 py-1 rounded font-extrabold bg-amber-400 text-slate-950"
+                : "px-2.5 py-1 rounded font-bold text-slate-300 hover:text-white";
+        }
+
+        function startCbtTimer() {
+            clearInterval(cbtTimerId);
+            cbtTimerId = setInterval(() => {
+                cbtSeconds--;
+                const m = Math.floor(Math.max(0, cbtSeconds) / 60);
+                const s = Math.max(0, cbtSeconds) % 60;
+                document.getElementById('cbt-timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                if (cbtSeconds <= 0) {
+                    clearInterval(cbtTimerId);
+                    submitCbtExam();
+                }
+            }, 1000);
+        }
+
+        function renderCbtQuestion() {
+            const q = CBT_50_MCQS[cbtIndex];
+            document.getElementById('cbt-q-badge').textContent = `Q.${q.id} • ${q.day}`;
+            document.getElementById('cbt-q-topic').textContent = q.cat;
+
+            const qTe = document.getElementById('cbt-q-te');
+            const qEn = document.getElementById('cbt-q-en');
+            qTe.textContent = q.qTe;
+            qEn.textContent = q.qEn;
+            qTe.classList.toggle('hidden', langMode === 'en');
+            qEn.classList.toggle('hidden', langMode === 'te');
+
+            document.getElementById('cbt-mark-btn').textContent = cbtMarked[cbtIndex] ? '🚩 Marked for Review' : '🚩 Mark for Review';
+
+            const saved = cbtAnswers[cbtIndex];
+            const instant = document.getElementById('cbt-instant-toggle')?.checked;
+
+            document.getElementById('cbt-opts-container').innerHTML = q.opts.map((opt, idx) => {
+                const isSel = saved === idx;
+                let cls = isSel
+                    ? "bg-sky-500/20 border-sky-400 text-sky-200 font-extrabold"
+                    : "bg-[#0b1220] hover:bg-slate-800 border-slate-700 text-slate-200 font-bold";
+
+                if (instant && saved !== null) {
+                    if (idx === q.ans) cls = "bg-emerald-950 border-emerald-400 text-emerald-200 font-extrabold";
+                    else if (isSel) cls = "bg-rose-950 border-rose-500 text-rose-200 font-extrabold";
+                }
+                return `
+                    <button type="button" onclick="selectCbtOption(${idx})"
+                        class="w-full text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm transition telugu-font ${cls}">
+                        ${opt}
+                    </button>
+                `;
+            }).join('');
+
+            const instBox = document.getElementById('cbt-instant-box');
+            if (instant && saved !== null) {
+                instBox.classList.remove('hidden');
+                document.getElementById('cbt-inst-te').textContent = q.expTe;
+                document.getElementById('cbt-inst-en').textContent = q.expEn;
+            } else {
+                instBox.classList.add('hidden');
+            }
+
+            const answeredCount = cbtAnswers.filter(a => a !== null).length;
+            document.getElementById('cbt-attempted-pill').textContent = `${answeredCount} / ${CBT_50_MCQS.length}`;
+            renderCbtPalette();
+        }
+
+        function renderCbtPalette() {
+            document.getElementById('cbt-palette-grid').innerHTML = CBT_50_MCQS.map((_, idx) => {
+                let cls = "bg-[#0b1220] text-slate-300 border-slate-700";
+                if (cbtMarked[idx]) cls = "bg-amber-500 text-slate-950 border-amber-300";
+                else if (cbtAnswers[idx] !== null) cls = "bg-emerald-500 text-slate-950 border-emerald-300";
+                if (idx === cbtIndex) cls += " ring-2 ring-amber-300";
+                return `<button type="button" onclick="jumpCbtQ(${idx})" class="py-1.5 rounded-lg text-xs font-black border en-font ${cls}">${idx + 1}</button>`;
+            }).join('');
+        }
+
+        function selectCbtOption(idx) {
+            cbtAnswers[cbtIndex] = idx;
+            renderCbtQuestion();
+        }
+
+        function clearCbtResponse() {
+            cbtAnswers[cbtIndex] = null;
+            renderCbtQuestion();
+        }
+
+        function toggleMarkReview() {
+            cbtMarked[cbtIndex] = !cbtMarked[cbtIndex];
+            renderCbtQuestion();
+        }
+
+        function navCbt(delta) {
+            cbtIndex = (cbtIndex + delta + CBT_50_MCQS.length) % CBT_50_MCQS.length;
+            renderCbtQuestion();
+        }
+
+        function jumpCbtQ(idx) {
+            cbtIndex = idx;
+            renderCbtQuestion();
+        }
+
+        function submitCbtExam() {
+            clearInterval(cbtTimerId);
+            cbtTimerId = null;
+            cbtSubmitted = true;
+
+            let correct = 0, wrong = 0, skip = 0;
+            const catMap = {};
+
+            CBT_50_MCQS.forEach((q, idx) => {
+                if (!catMap[q.cat]) catMap[q.cat] = { c: 0, tot: 0 };
+                catMap[q.cat].tot++;
+                const u = cbtAnswers[idx];
+                if (u === null) skip++;
+                else if (u === q.ans) {
+                    correct++;
+                    catMap[q.cat].c++;
+                } else wrong++;
+            });
+
+            const netScore = markingScheme === 'upsc'
+                ? (correct * 2) - (wrong * (2 / 3))
+                : (correct * 1) - (wrong * 0.25);
+            const maxMarks = markingScheme === 'upsc' ? 100 : 50;
+            const attempted = correct + wrong;
+            const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+            document.getElementById('res-correct').textContent = `${correct} / ${CBT_50_MCQS.length}`;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skip').textContent = skip;
+            document.getElementById('res-net').textContent = `${netScore.toFixed(2)} / ${maxMarks}`;
+            document.getElementById('res-net-label').textContent = markingScheme === 'upsc'
+                ? 'UPSC Prelims (+2.00 / -0.66)'
+                : 'NABARD / RBI / SEBI (+1.00 / -0.25)';
+            document.getElementById('res-acc').textContent = `${acc}%`;
+
+            document.getElementById('res-topic-breakdown').innerHTML = Object.entries(catMap).map(([name, st]) => `
+                <div class="bg-[#0b1220] border border-slate-800 rounded-xl p-3 flex items-center justify-between text-xs">
+                    <span class="font-extrabold text-sky-300 en-font">${name}</span>
+                    <span class="font-black text-emerald-400 en-font">${st.c} / ${st.tot}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('cbt-test-panel').classList.add('hidden');
+            document.getElementById('cbt-results-panel').classList.remove('hidden');
+            renderCbtReviewList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderCbtReviewList() {
+            const posMark = markingScheme === 'upsc' ? '+2.00' : '+1.00';
+            const negMark = markingScheme === 'upsc' ? '-0.66' : '-0.25';
+
+            document.getElementById('cbt-review-list').innerHTML = CBT_50_MCQS.map((q, idx) => {
+                const u = cbtAnswers[idx];
+                let badge = `<span class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 text-xs font-bold">Unattempted</span>`;
+                if (u !== null) {
+                    badge = u === q.ans
+                        ? `<span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">✓ Correct (${posMark})</span>`
+                        : `<span class="px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-xs font-extrabold">✗ Wrong (${negMark}) • Your Choice: ${q.opts[u]}</span>`;
+                }
+
+                return `
+                    <div class="bg-[#111c33] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-black text-sky-400 en-font">Q.${q.id} • ${q.day} • ${q.cat}</span>
+                            ${badge}
+                        </div>
+                        ${langMode !== 'en' ? `<p class="text-sm sm:text-base font-bold text-white telugu-font">${q.qTe}</p>` : ''}
+                        ${langMode !== 'te' ? `<p class="text-xs sm:text-sm font-semibold text-amber-300 en-font">${q.qEn}</p>` : ''}
+                        <div class="text-xs sm:text-sm font-extrabold text-emerald-400 telugu-font">✓ సరైన సమాధానం (Correct Answer): ${q.opts[q.ans]}</div>
+                        <div class="bg-cyan-950/70 border-l-4 border-amber-400 p-3 rounded-r-xl text-xs sm:text-sm text-sky-100 space-y-1">
+                            ${langMode !== 'en' ? `<div class="telugu-font">${q.expTe}</div>` : ''}
+                            ${langMode !== 'te' ? `<div class="en-font text-sky-200">${q.expEn}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function retakeCbtExam() {
+            cbtIndex = 0;
+            cbtAnswers = new Array(CBT_50_MCQS.length).fill(null);
+            cbtMarked = new Array(CBT_50_MCQS.length).fill(false);
+            cbtSeconds = 50 * 60;
+            cbtSubmitted = false;
+            document.getElementById('cbt-results-panel').classList.add('hidden');
+            document.getElementById('cbt-test-panel').classList.remove('hidden');
+            renderCbtQuestion();
+            startCbtTimer();
+        }
+    </script>
+</body>
+</html>

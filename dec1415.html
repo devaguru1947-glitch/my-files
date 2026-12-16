@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY — Online Computer-Based Test (CBT)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Telugu for crisp bilingual typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background-color: #eef2f6;
+      color: #1e293b;
+      user-select: none;
+    }
+
+    .telugu-text {
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+      line-height: 1.75;
+    }
+
+    /* Classic CBT Palette Shapes & Colors */
+    .palette-btn {
+      width: 40px;
+      height: 36px;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      position: relative;
+      border: 1px solid #94a3b8;
+    }
+
+    .palette-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+    }
+
+    .palette-btn.active-q {
+      outline: 2.5px solid #0f172a;
+      outline-offset: 2px;
+    }
+
+    /* 1. Not Visited - Light Gray Square */
+    .status-not-visited {
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      color: #1e293b;
+      border-radius: 4px;
+      border-color: #cbd5e1;
+    }
+
+    /* 2. Not Answered - Red / Orange-Red Shield */
+    .status-not-answered {
+      background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
+      border-radius: 4px 4px 14px 14px;
+      border-color: #b91c1c;
+    }
+
+    /* 3. Answered - Green Shield */
+    .status-answered {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      border-radius: 14px 14px 4px 4px;
+      border-color: #15803d;
+    }
+
+    /* 4. Marked for Review - Purple Circle */
+    .status-marked {
+      background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      border-radius: 9999px;
+      border-color: #5b21b6;
+    }
+
+    /* 5. Answered & Marked for Review - Purple Circle with Green Check Dot */
+    .status-answered-marked {
+      background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      border-radius: 9999px;
+      border-color: #5b21b6;
+    }
+    .status-answered-marked::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 12px;
+      height: 12px;
+      background-color: #22c55e;
+      border: 2px solid #ffffff;
+      border-radius: 9999px;
+    }
+
+    /* Legend Mini Badges */
+    .legend-badge {
+      width: 28px;
+      height: 25px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      border: 1px solid #94a3b8;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== GLOBAL TOP INSTITUTIONAL HEADER ==================== -->
+  <header class="bg-[#1e3a5f] text-white shadow-md border-b-4 border-[#3b82f6] sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left Branding -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-white text-[#1e3a5f] font-extrabold flex items-center justify-center text-lg shadow-inner border border-blue-200">
+          RA
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-wide uppercase text-white">
+              RAHUL ACADEMY
+            </h1>
+            <span class="hidden md:inline-block text-blue-200 font-semibold">—</span>
+            <span class="text-xs sm:text-sm font-semibold text-blue-100">
+              Online Computer-Based Test (CBT)
+            </span>
+          </div>
+          <p class="text-xs text-amber-300 font-medium telugu-text">
+            Daily Current Affairs Quiz: 13 &amp; 14 December 2026 | రోజువారీ కరెంట్ అఫైర్స్ క్విజ్
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Language Selector & Timer (Visible during exam) -->
+      <div class="flex items-center gap-2 sm:gap-4 ml-auto">
+        <!-- Global Language Mode Selector -->
+        <div class="flex items-center bg-[#152a47] border border-blue-400/40 rounded-lg px-2.5 py-1">
+          <label for="globalLangSelect" class="text-[11px] sm:text-xs text-blue-200 mr-2 font-medium hidden sm:inline">
+            Language / భాష:
+          </label>
+          <select id="globalLangSelect" onchange="changeLanguageMode(this.value)"
+            class="bg-transparent text-white text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer">
+            <option value="both" class="text-slate-900">Both (తెలుగు + English)</option>
+            <option value="te" class="text-slate-900">Telugu Only (తెలుగు మాత్రమే)</option>
+            <option value="en" class="text-slate-900">English Only</option>
+          </select>
+        </div>
+
+        <!-- Countdown Timer Pill (Active in Exam Screen) -->
+        <div id="headerTimerBox" class="hidden items-center gap-2 bg-[#0f172a] border border-amber-400/60 px-3 py-1.5 rounded-lg shadow">
+          <span class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold hidden sm:inline">Time Left:</span>
+          <span id="timerDisplay" class="font-mono text-base sm:text-lg font-extrabold text-amber-400">15:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SCREEN 1: INSTRUCTIONS & START SCREEN ==================== -->
+  <main id="startScreen" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+    <div class="bg-white rounded-xl shadow-md border border-slate-300 overflow-hidden">
+      <!-- Subheader Banner -->
+      <div class="bg-gradient-to-r from-[#e2e8f0] to-[#cbd5e1] px-6 py-4 border-b border-slate-300 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-800">
+            General Instructions &amp; CBT Exam Guidelines
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 telugu-text">
+            సాధారణ సూచనలు మరియు ఆన్‌లైన్ పరీక్ష నియమావళి — 13 &amp; 14 డిసెంబర్ 2026 కరెంట్ అఫైర్స్
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold border border-blue-300">
+          14 Questions • 5 Options (A–E)
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-6">
+        <!-- Candidate Details & Marking Configuration -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <label for="candidateNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Candidate Name / అభ్యర్థి పేరు
+            </label>
+            <input id="candidateNameInput" type="text" value="Rahul Academy Aspirant"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label for="markingSchemeSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Marking Scheme / మార్కుల విధానం
+            </label>
+            <select id="markingSchemeSelect"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="standard">Standard (+1 Correct, 0 Wrong)</option>
+              <option value="negative">Negative Marking (+1 Correct, -0.25 Wrong)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="startLangSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Preferred Medium / పరీక్ష భాష
+            </label>
+            <select id="startLangSelect" onchange="syncStartLanguage(this.value)"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="both">Bilingual (తెలుగు + English)</option>
+              <option value="te">Telugu Only (తెలుగు మాత్రమే)</option>
+              <option value="en">English Only</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Exam Overview Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="p-3 rounded-lg bg-blue-50 border border-blue-200">
+            <div class="text-xs text-blue-700 font-semibold">Total Questions</div>
+            <div class="text-xl font-extrabold text-blue-950">14</div>
+          </div>
+          <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+            <div class="text-xs text-emerald-700 font-semibold">Options per Q</div>
+            <div class="text-xl font-extrabold text-emerald-950">5 (A – E)</div>
+          </div>
+          <div class="p-3 rounded-lg bg-amber-50 border border-amber-200">
+            <div class="text-xs text-amber-700 font-semibold">Duration</div>
+            <div class="text-xl font-extrabold text-amber-950">15 Mins</div>
+          </div>
+          <div class="p-3 rounded-lg bg-purple-50 border border-purple-200">
+            <div class="text-xs text-purple-700 font-semibold">Post-Test Review</div>
+            <div class="text-sm sm:text-base font-extrabold text-purple-950 mt-0.5">Full Explanations</div>
+          </div>
+        </div>
+
+        <!-- Question Palette Symbol Guide -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-white">
+          <h3 class="text-sm font-bold text-slate-800 mb-3 border-b border-slate-200 pb-2">
+            Question Palette Color &amp; Symbol Legend (ప్రశ్నల ప్యాలెట్ సూచికలు):
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-3">
+              <span class="legend-badge status-not-visited">1</span>
+              <span>You have <strong>not visited</strong> the question yet.</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="legend-badge status-not-answered">2</span>
+              <span>You have <strong>not answered</strong> the question.</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="legend-badge status-answered">3</span>
+              <span>You have <strong>answered</strong> the question.</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="legend-badge status-marked">4</span>
+              <span>You have <strong>marked for review</strong> (unanswered).</span>
+            </div>
+            <div class="flex items-center gap-3 sm:col-span-2">
+              <span class="legend-badge status-answered-marked">5</span>
+              <span><strong>Answered &amp; Marked for Review</strong> (will be considered for evaluation).</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bullet Instructions -->
+        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-5 telugu-text">
+          <li>Click <strong>Save &amp; Next</strong> to save your selected option and move to the next question.</li>
+          <li>Click <strong>Mark for Review &amp; Next</strong> if you wish to revisit the question later before final submission.</li>
+          <li>Click <strong>Clear Response</strong> to deselect any chosen option for the current question.</li>
+          <li>You can switch between <strong>Both (Telugu + English)</strong>, <strong>Telugu Only</strong>, or <strong>English Only</strong> anytime during the exam.</li>
+          <li>After clicking <strong>Submit Test</strong>, your complete scorecard along with detailed Telugu &amp; English explanations will be displayed immediately.</li>
+        </ul>
+
+        <!-- Start Button -->
+        <div class="pt-2 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-xs text-slate-500">
+            Ensure stable attention. Timer starts immediately upon clicking begin.
+          </p>
+          <button onclick="startExam()"
+            class="w-full sm:w-auto px-8 py-3 rounded-lg bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-sm sm:text-base shadow-lg transition transform active:scale-95 cursor-pointer">
+            I am ready to begin / పరీక్ష ప్రారంభించండి →
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== SCREEN 2: LIVE CBT EXAM INTERFACE ==================== -->
+  <section id="examScreen" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-2 sm:px-4 py-3">
+    <div class="flex flex-col lg:flex-row gap-3 h-full">
+
+      <!-- LEFT COLUMN: QUESTION AREA & BOTTOM ACTION BAR (72% width on desktop) -->
+      <div class="flex-1 flex flex-col bg-white rounded-lg shadow border border-slate-300 overflow-hidden">
+        <!-- Section & Question Header Strip -->
+        <div class="bg-[#dbeafe] border-b border-blue-300 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded bg-[#1e3a5f] text-white text-xs font-bold uppercase">
+              Section: Current Affairs (13–14 Dec 2026)
+            </span>
+            <span id="questionMarksBadge" class="text-xs font-semibold text-slate-700 bg-white px-2 py-0.5 rounded border border-slate-300">
+              Marks: +1 / 0
+            </span>
+          </div>
+
+          <!-- Per-Question Quick Language Toggle -->
+          <div class="flex items-center gap-1 bg-white rounded-md p-0.5 border border-slate-300 text-xs">
+            <button type="button" onclick="changeLanguageMode('both')" data-lang-btn="both"
+              class="lang-pill px-2 py-1 rounded font-semibold transition cursor-pointer">
+              Both
+            </button>
+            <button type="button" onclick="changeLanguageMode('te')" data-lang-btn="te"
+              class="lang-pill px-2 py-1 rounded font-semibold transition cursor-pointer telugu-text">
+              తెలుగు
+            </button>
+            <button type="button" onclick="changeLanguageMode('en')" data-lang-btn="en"
+              class="lang-pill px-2 py-1 rounded font-semibold transition cursor-pointer">
+              English
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Number Sub-bar -->
+        <div class="bg-slate-100 border-b border-slate-300 px-4 py-2 flex items-center justify-between">
+          <h2 id="questionNumberHeading" class="text-sm sm:text-base font-extrabold text-slate-800">
+            Question No. 1 of 14
+          </h2>
+          <span id="questionStatusTag" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">
+            Not Answered
+          </span>
+        </div>
+
+        <!-- Scrollable Question Stem & 5 Radio Options (A - E) -->
+        <div class="p-4 sm:p-6 flex-1 overflow-y-auto space-y-5">
+          <!-- Question Stem Container -->
+          <div id="questionStemContainer" class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- 5 Options List -->
+          <div id="optionsListContainer" class="space-y-2.5">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar (Classic CBT Layout) -->
+        <div class="bg-[#e2e8f0] border-t border-slate-300 px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="handleMarkForReviewAndNext()"
+              class="px-3 sm:px-4 py-2 rounded bg-[#6d28d9] hover:bg-[#5b21b6] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+              Mark for Review &amp; Next
+            </button>
+            <button type="button" onclick="handleClearResponse()"
+              class="px-3 sm:px-4 py-2 rounded bg-white hover:bg-slate-100 text-slate-800 border border-slate-400 text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+              Clear Response
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="handlePreviousQuestion()" id="prevBtn"
+              class="px-3 py-2 rounded bg-slate-600 hover:bg-slate-700 disabled:opacity-40 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+              ← Prev
+            </button>
+            <button type="button" onclick="handleSaveAndNext()"
+              class="px-4 sm:px-6 py-2 rounded bg-[#16a34a] hover:bg-[#15803d] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+              Save &amp; Next →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR: CANDIDATE INFO, STATUS COUNTS & QUESTION PALETTE -->
+      <aside class="w-full lg:w-[340px] xl:w-[360px] flex flex-col bg-white rounded-lg shadow border border-slate-300 overflow-hidden shrink-0">
+        <!-- Candidate Profile Strip -->
+        <div class="bg-[#f1f5f9] border-b border-slate-300 p-3 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-[#1e3a5f] text-white flex items-center justify-center font-bold text-base shrink-0 border-2 border-blue-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div id="sidebarCandidateName" class="text-sm font-extrabold text-slate-800 truncate">
+              Rahul Academy Aspirant
+            </div>
+            <div class="text-xs text-slate-500 font-medium">
+              Roll ID: RA-2026-1214
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Status Count Grid -->
+        <div class="p-3 border-b border-slate-300 bg-white">
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span id="countAnswered" class="legend-badge status-answered">0</span>
+              <span class="font-medium text-slate-700">Answered</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="countNotAnswered" class="legend-badge status-not-answered">1</span>
+              <span class="font-medium text-slate-700">Not Answered</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="countNotVisited" class="legend-badge status-not-visited">13</span>
+              <span class="font-medium text-slate-700">Not Visited</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="countMarked" class="legend-badge status-marked">0</span>
+              <span class="font-medium text-slate-700">Marked for Review</span>
+            </div>
+            <div class="flex items-center gap-2 col-span-2">
+              <span id="countAnsweredMarked" class="legend-badge status-answered-marked">0</span>
+              <span class="font-medium text-slate-700">Answered &amp; Marked for Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Palette Header -->
+        <div class="bg-[#1e3a5f] text-white px-3 py-2 text-xs font-bold uppercase tracking-wider flex items-center justify-between">
+          <span>Question Palette</span>
+          <span>14 Questions</span>
+        </div>
+
+        <!-- Palette Grid -->
+        <div class="p-3.5 bg-[#e0f2fe]/50 flex-1 overflow-y-auto">
+          <p class="text-[11px] font-semibold text-slate-600 mb-2.5">Choose a Question:</p>
+          <div id="questionPaletteGrid" class="grid grid-cols-5 gap-2.5 place-items-center">
+            <!-- 14 buttons rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Submit Test Button Footer -->
+        <div class="p-3 bg-slate-100 border-t border-slate-300">
+          <button type="button" onclick="openSubmitModal()"
+            class="w-full py-2.5 px-4 rounded-lg bg-[#0284c7] hover:bg-[#0369a1] text-white font-extrabold text-sm uppercase tracking-wide shadow transition cursor-pointer">
+            Submit Test / పరీక్ష సమర్పించండి
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== SUBMIT CONFIRMATION MODAL ==================== -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full shadow-2xl border border-slate-300 overflow-hidden">
+      <div class="bg-[#1e3a5f] text-white px-5 py-3.5 font-bold text-base flex items-center justify-between">
+        <span>Exam Summary &amp; Final Submission</span>
+        <button onclick="closeSubmitModal()" class="text-slate-300 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-sm text-slate-700 telugu-text">
+          Are you sure you want to submit your test? Once submitted, you will view your score and detailed explanations.
+        </p>
+
+        <div class="border border-slate-200 rounded-lg overflow-hidden text-xs sm:text-sm">
+          <table class="w-full text-left">
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-slate-50">
+                <td class="px-3 py-2 font-semibold text-slate-700">Total Questions</td>
+                <td class="px-3 py-2 font-bold text-right">14</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 font-semibold text-emerald-700">Answered</td>
+                <td id="modalAnswered" class="px-3 py-2 font-bold text-right text-emerald-700">0</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="px-3 py-2 font-semibold text-purple-700">Answered &amp; Marked for Review</td>
+                <td id="modalAnsweredMarked" class="px-3 py-2 font-bold text-right text-purple-700">0</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 font-semibold text-red-600">Not Answered (Visited)</td>
+                <td id="modalNotAnswered" class="px-3 py-2 font-bold text-right text-red-600">0</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="px-3 py-2 font-semibold text-slate-600">Not Visited</td>
+                <td id="modalNotVisited" class="px-3 py-2 font-bold text-right text-slate-600">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button onclick="closeSubmitModal()"
+            class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer">
+            Cancel / వెనక్కి
+          </button>
+          <button onclick="finalizeExam()"
+            class="px-5 py-2 rounded-lg bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-bold shadow cursor-pointer">
+            Yes, Submit Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 3: POST-SUBMISSION RESULTS & EXPLANATIONS ==================== -->
+  <section id="resultScreen" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+    <!-- Top Result Summary Card -->
+    <div class="bg-white rounded-xl shadow-md border border-slate-300 overflow-hidden">
+      <div class="bg-gradient-to-r from-[#1e3a5f] to-[#2563eb] text-white px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded bg-amber-400 text-slate-900 text-xs font-extrabold uppercase mb-1">
+            Official CBT Scorecard &amp; Solutions
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">
+            RAHUL ACADEMY — Performance Report
+          </h2>
+          <p id="resultCandidateMeta" class="text-xs sm:text-sm text-blue-100 mt-0.5">
+            Candidate: Rahul Academy Aspirant • Daily Current Affairs (13 &amp; 14 Dec 2026)
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 no-print">
+          <button onclick="window.print()"
+            class="px-4 py-2 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+            🖨️ Print / Save PDF
+          </button>
+          <button onclick="retakeTest()"
+            class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-extrabold shadow transition cursor-pointer">
+            ↻ Retake Test
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Metric Boxes -->
+      <div class="p-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-center">
+          <div class="text-xs font-bold text-blue-700 uppercase">Total Score</div>
+          <div id="resScore" class="text-2xl font-extrabold text-blue-950 mt-1">0 / 14</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+          <div class="text-xs font-bold text-emerald-700 uppercase">Correct</div>
+          <div id="resCorrect" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-center">
+          <div class="text-xs font-bold text-red-700 uppercase">Incorrect</div>
+          <div id="resIncorrect" class="text-2xl font-extrabold text-red-600 mt-1">0</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-300 text-center">
+          <div class="text-xs font-bold text-slate-600 uppercase">Unattempted</div>
+          <div id="resSkipped" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-center">
+          <div class="text-xs font-bold text-purple-700 uppercase">Accuracy</div>
+          <div id="resAccuracy" class="text-2xl font-extrabold text-purple-900 mt-1">0%</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-center">
+          <div class="text-xs font-bold text-amber-700 uppercase">Time Taken</div>
+          <div id="resTimeTaken" class="text-2xl font-extrabold text-amber-900 mt-1">00:00</div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs Bar -->
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="filterReview('all')" data-filter="all"
+            class="review-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#1e3a5f] text-white cursor-pointer">
+            All Questions (14)
+          </button>
+          <button onclick="filterReview('correct')" data-filter="correct"
+            class="review-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 cursor-pointer">
+            Correct (<span id="tabCorrectCount">0</span>)
+          </button>
+          <button onclick="filterReview('incorrect')" data-filter="incorrect"
+            class="review-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 cursor-pointer">
+            Incorrect (<span id="tabIncorrectCount">0</span>)
+          </button>
+          <button onclick="filterReview('skipped')" data-filter="skipped"
+            class="review-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 cursor-pointer">
+            Unattempted (<span id="tabSkippedCount">0</span>)
+          </button>
+        </div>
+
+        <div class="text-xs text-slate-500 font-medium">
+          Use the top Language selector to toggle Telugu / English explanations anytime.
+        </div>
+      </div>
+    </div>
+
+    <!-- Detailed Question-by-Question Review & Explanations List -->
+    <div id="reviewQuestionsContainer" class="space-y-5">
+      <!-- Rendered dynamically after submission -->
+    </div>
+  </section>
+
+  <!-- ==================== JAVASCRIPT DATA & CBT ENGINE ==================== -->
+  <script>
+    /**
+     * Complete Bilingual Dataset (Telugu & English) for all 14 Current Affairs Questions (13 & 14 December 2026)
+     * Option indices: 0 -> A/ఎ, 1 -> B/బి, 2 -> C/సి, 3 -> D/డి, 4 -> E/ఇ
+     */
+    const QUIZ_DATA = [
+      {
+        id: 1,
+        qTe: "రూ. 10,000 కోట్లకు పైబడిన డిపాజిట్లు కలిగిన గ్రామీణ సహకార బ్యాంకుల (RCB)కు ఆర్‌బిఐ గరిష్ట వ్యక్తిగత గృహ రుణ పరిమితిని ఎంతకు పెంచింది?",
+        qEn: "To what amount has the RBI raised the maximum individual housing loan limit for Rural Cooperative Banks (RCBs) with deposits exceeding ₹10,000 crore?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "రూ. 75 లక్షలు", en: "₹75 lakh" },
+          { labelTe: "బి", labelEn: "B", te: "రూ. 1.40 కోట్లు", en: "₹1.40 crore" },
+          { labelTe: "సి", labelEn: "C", te: "రూ. 2 కోట్లు", en: "₹2 crore" },
+          { labelTe: "డి", labelEn: "D", te: "రూ. 3 కోట్లు", en: "₹3 crore" },
+          { labelTe: "ఇ", labelEn: "E", te: "రూ. 5 కోట్లు", en: "₹5 crore" }
+        ],
+        correctIndex: 3,
+        expTe: "1 ఏప్రిల్ 2027 నుండి అమలులోకి వచ్చేలా, గరిష్ట పరిమితి రూ. 75 లక్షల నుండి రూ. 3 కోట్లకు పెరిగింది. ఈ కొత్త పరిమితులు డిపాజిట్ పరిమాణాన్ని బట్టి శ్రేణులుగా విభజించబడ్డాయి: రూ. 1,000 కోట్ల నుండి రూ. 10,000 కోట్ల వరకు డిపాజిట్లు ఉన్న బ్యాంకులకు రూ. 2 కోట్లు, రూ. 100–1,000 కోట్ల శ్రేణికి రూ. 1.40 కోట్లు, మరియు రూ. 100 కోట్లు లేదా అంతకంటే తక్కువ డిపాజిట్లు ఉన్న బ్యాంకులకు రూ. 60 లక్షలు. ఈ పరిమితిని డిపాజిట్ బేస్‌కు అనుసంధానించడం వల్ల, బలమైన బ్యాలెన్స్ షీట్లు ఉన్న బ్యాంకుల వద్దే పెద్ద రుణ ఎక్స్‌పోజర్‌లు ఉంటాయి.",
+        expEn: "Effective from April 1, 2027, the maximum individual housing loan ceiling has been raised from ₹75 lakh to ₹3 crore. The revised limits are tiered by deposit size: ₹2 crore for banks with deposits between ₹1,000 crore and ₹10,000 crore, ₹1.40 crore for the ₹100–1,000 crore tier, and ₹60 lakh for banks with deposits of ₹100 crore or less. Linking the cap to the deposit base ensures larger loan exposures rest with banks holding stronger balance sheets."
+      },
+      {
+        id: 2,
+        qTe: "ఆర్థిక రంగంలో ఆర్టిఫిషియల్ ఇంటెలిజెన్స్ (RAAI) బాధ్యతాయుత స్వీకరణపై ఆర్‌బిఐ మార్గదర్శకాలు, 2026కు ఎన్ని మార్గదర్శక సూత్రాలు ఆధారం?",
+        qEn: "How many guiding principles form the basis of the RBI Guidelines on Responsible Adoption of Artificial Intelligence in the Financial Sector (RAAI), 2026?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "ఐదు", en: "Five" },
+          { labelTe: "బి", labelEn: "B", te: "ఆరు", en: "Six" },
+          { labelTe: "సి", labelEn: "C", te: "ఏడు", en: "Seven" },
+          { labelTe: "డి", labelEn: "D", te: "ఎనిమిది", en: "Eight" },
+          { labelTe: "ఇ", labelEn: "E", te: "పది", en: "Ten" }
+        ],
+        correctIndex: 2,
+        expTe: "RAAI మార్గదర్శకాలు ఏడు సూత్రాలపై ఆధారపడి ఉన్నాయి: విశ్వాసమే పునాది, ప్రజలే ప్రథమం, రక్షణలతో కూడిన ఆవిష్కరణ, నిష్పక్షపాతం మరియు సమానత్వం, జవాబుదారీతనం, రూపకల్పనలోనే అర్థమయ్యేలా ఉండటం, మరియు భద్రత, స్థితిస్థాపకత మరియు సుస్థిరత. ఇది స్వచ్ఛందమైనది, నిర్దేశితం కానిది మరియు సూత్ర-ఆధారితమైనది, కాబట్టి నియంత్రిత సంస్థలు కఠినమైన నియమావళి లేకుండా AIని ఉపయోగించడానికి స్పష్టమైన దిశానిర్దేశం పొందుతాయి, అదే సమయంలో AI-ఆధారిత ఆర్థిక సేవల వల్ల కలిగే నష్టాలను కూడా దృష్టిలో ఉంచుకుంటాయి.",
+        expEn: "The RAAI guidelines are anchored on seven principles: Trust is the Foundation, People First, Innovation with Guardrails, Fairness and Equity, Accountability, Understandable by Design, and Safety, Resilience and Sustainability. The framework is voluntary, non-prescriptive, and principle-based, giving regulated entities clear direction to deploy AI without rigid rules while mitigating risks associated with AI-driven financial services."
+      },
+      {
+        id: 3,
+        qTe: "FY27 మరియు FY28 రెండింటికీ భారతదేశానికి మూడీస్ రేటింగ్స్ ఎంత GDP వృద్ధి రేటును అంచనా వేసింది?",
+        qEn: "What GDP growth rate has Moody's Ratings projected for India for both FY27 and FY28?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "6.2%", en: "6.2%" },
+          { labelTe: "బి", labelEn: "B", te: "6.5%", en: "6.5%" },
+          { labelTe: "సి", labelEn: "C", te: "6.8%", en: "6.8%" },
+          { labelTe: "డి", labelEn: "D", te: "7%", en: "7%" },
+          { labelTe: "ఇ", labelEn: "E", te: "7.5%", en: "7.5%" }
+        ],
+        correctIndex: 3,
+        expTe: "బలమైన దేశీయ డిమాండ్ మరియు మెరుగైన ఉత్పాదకత కారణంగా, మౌలిక సదుపాయాల నిర్మాణం మరియు డిజిటలైజేషన్‌ను కీలక చోదకాలుగా పేర్కొంటూ, రెండు సంవత్సరాలలోనూ 7% వృద్ధి ఉంటుందని మూడీస్ అంచనా వేస్తోంది. భారతదేశం యొక్క PPP-సర్దుబాటు చేసిన తలసరి ఆదాయం 2014లో USD 4,900 నుండి 2025 నాటికి సుమారు USD 11,800కి పెరిగిందని కూడా ఇది పేర్కొంది. రిస్క్ విషయానికి వస్తే, గృహ రుణాలు 31 మార్చి 2026 నాటికి GDPలో 49.1%కి పెరిగాయి, ఇది 2021–2025 సగటు అయిన 43.1% కంటే చాలా ఎక్కువ, ఇది బ్యాంకులపై ఒత్తిడిని పెంచవచ్చు.",
+        expEn: "Moody's projects 7% growth in both fiscal years, driven by resilient domestic demand and improved productivity, citing infrastructure buildout and digitalisation as key catalysts. It also noted India's PPP-adjusted per capita income rose from USD 4,900 in 2014 to nearly USD 11,800 by 2025. On the risk side, household debt climbed to 49.1% of GDP as of March 31, 2026—significantly above the 2021–2025 average of 43.1%—which could add pressure on banks."
+      },
+      {
+        id: 4,
+        qTe: "అసురక్షిత WASH వలన కలిగే వ్యాధి భారంపై WHO నివేదిక ప్రకారం, 2000 మరియు 2023 మధ్య WASH మెరుగుదలల ద్వారా ప్రపంచవ్యాప్తంగా కాపాడబడిన ప్రాణాలలో భారతదేశం వాటా ఎంత?",
+        qEn: "According to the WHO report on the burden of disease from unsafe WASH, what was India's share of global lives saved through WASH improvements between 2000 and 2023?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "35%", en: "35%" },
+          { labelTe: "బి", labelEn: "B", te: "45%", en: "45%" },
+          { labelTe: "సి", labelEn: "C", te: "55%", en: "55%" },
+          { labelTe: "డి", labelEn: "D", te: "65%", en: "65%" },
+          { labelTe: "ఇ", labelEn: "E", te: "75%", en: "75%" }
+        ],
+        correctIndex: 3,
+        expTe: "ప్రపంచవ్యాప్తంగా సుమారు 3.8 మిలియన్ల (38 లక్షల) మంది ప్రాణాలు కాపాడబడగా, అందులో భారతదేశంలో మెరుగైన తాగునీరు, పారిశుధ్యం మరియు పరిశుభ్రత వల్ల దాదాపు 2.5 మిలియన్ల (65%) మంది ప్రాణాలు కాపాడబడ్డాయి. ఈ నివేదిక అబుదాబిలో జరిగిన ఐక్యరాజ్యసమితి జల సదస్సులో విడుదల చేయబడింది. సాధించిన ప్రయోజనాలు పెద్దవే అయినప్పటికీ, 2023లో భారతదేశంలో వాష్ (WASH) సంబంధిత మరణాలు 3,72,000గా నమోదయ్యాయి, ఇది ప్రపంచంలోనే అత్యధికం. వీటిలో దాదాపు 87% అతిసార వ్యాధుల వల్ల సంభవించాయి.",
+        expEn: "Out of approximately 3.8 million lives saved globally, around 2.5 million (65%) were saved in India due to improved drinking water, sanitation, and hygiene (WASH). The report was launched at the UN Water Conference in Abu Dhabi. Despite substantial gains, India still recorded 3,72,000 WASH-related deaths in 2023—the highest globally—with nearly 87% caused by diarrhoeal diseases."
+      },
+      {
+        id: 5,
+        qTe: "కొత్త EPFO పోర్టల్, ECRలను ఫైల్ చేయకపోవడంపై వచ్చే హెచ్చరికలకు యజమానులు స్పందించడానికి వీలు కల్పిస్తుంది. ECR అంటే ఏమిటి?",
+        qEn: "The new EPFO portal enables employers to respond to alerts regarding non-filing of ECRs. What does ECR stand for?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "ఎలక్ట్రానిక్ చలాన్-కమ్-రిటర్న్స్", en: "Electronic Challan-cum-Returns" },
+          { labelTe: "బి", labelEn: "B", te: "యజమాని వాటా రిజిస్టర్", en: "Employer Contribution Register" },
+          { labelTe: "సి", labelEn: "C", te: "ఎలక్ట్రానిక్ కంప్లయన్స్ రిపోర్ట్", en: "Electronic Compliance Report" },
+          { labelTe: "డి", labelEn: "D", te: "ఉద్యోగి క్లెయిమ్ రికార్డ్", en: "Employee Claim Record" },
+          { labelTe: "ఇ", labelEn: "E", te: "సంస్థ వాటా రిటర్న్", en: "Establishment Contribution Return" }
+        ],
+        correctIndex: 0,
+        expTe: "కార్మిక మరియు ఉపాధి మంత్రిత్వ శాఖ ఆధ్వర్యంలోని ఎంప్లాయీస్ ప్రావిడెంట్ ఫండ్ ఆర్గనైజేషన్, ఎలక్ట్రానిక్ చలాన్-కమ్-రిటర్న్స్ దాఖలు చేయకపోవడం మరియు పీఎఫ్ బకాయిలను చెల్లించకపోవడం వంటి సమస్యలను పరిష్కరించడానికి ఈ పోర్టల్‌ను ప్రారంభించింది. యజమానులు చెల్లింపులను ధృవీకరించవచ్చు, బకాయిలను అంగీకరించవచ్చు, చెల్లించకపోవడానికి గల కారణాలను వివరించవచ్చు, పాక్షికంగా చెల్లించవచ్చు మరియు పత్రాలను అప్‌లోడ్ చేయవచ్చు. SMS మరియు వాట్సాప్ ద్వారా హెచ్చరికలు పంపబడతాయి, మరియు ప్రతి జవాబుపై సమయ ముద్ర వేయబడి, అది ఆ సంస్థకు అనుసంధానించబడి ఉంటుంది.",
+        expEn: "The Employees' Provident Fund Organisation (EPFO), under the Ministry of Labour & Employment, launched this portal to address non-filing of Electronic Challan-cum-Returns (ECR) and non-payment of PF dues. Employers can confirm payments, admit dues, explain reasons for non-payment, make partial remittances, and upload documents. Alerts are sent via SMS and WhatsApp, and every response is timestamped and linked to the establishment."
+      },
+      {
+        id: 6,
+        qTe: "భారతదేశం మరియు బంగ్లాదేశ్ మధ్య 1996లో జరిగిన గంగా (ఫరక్కా) జల ఒప్పందంపై ఏ ఇద్దరు నాయకులు సంతకం చేశారు?",
+        qEn: "Which two leaders signed the 1996 Ganga (Farakka) Water Treaty between India and Bangladesh?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "HD దేవెగౌడ మరియు షేక్ హసీనా", en: "H.D. Deve Gowda and Sheikh Hasina" },
+          { labelTe: "బి", labelEn: "B", te: "PV నరసింహారావు మరియు ఖలీదా జియా", en: "P.V. Narasimha Rao and Khaleda Zia" },
+          { labelTe: "సి", labelEn: "C", te: "IK గుజ్రాల్ మరియు షేక్ హసీనా", en: "I.K. Gujral and Sheikh Hasina" },
+          { labelTe: "డి", labelEn: "D", te: "అటల్ బిహారీ వాజ్‌పేయి మరియు షేక్ హసీనా", en: "Atal Bihari Vajpayee and Sheikh Hasina" },
+          { labelTe: "ఇ", labelEn: "E", te: "HD దేవెగౌడ మరియు ఖలీదా జియా", en: "H.D. Deve Gowda and Khaleda Zia" }
+        ],
+        correctIndex: 0,
+        expTe: "1996 డిసెంబర్ 12న సంతకం చేయబడిన ఈ ఒప్పందం, గంగా నదిలో నీటి ప్రవాహం తక్కువగా ఉండే కాలంలో దాని ప్రవాహాలను 30 సంవత్సరాల పాటు పంచుకోవాలని నిర్ధారించింది. దీనికి స్వయంచాలకంగా పొడిగింపు లేనందున మరియు పరస్పర సంప్రదింపుల ద్వారా మాత్రమే పునరుద్ధరించగలిగినందున, ఇది 2026 డిసెంబర్ 12న ముగిసింది. 1975లో ప్రారంభించబడిన పశ్చిమ బెంగాల్‌లోని ఫరక్కా బ్యారేజ్, పూడికను తొలగించడానికి మరియు కోల్‌కతా పోర్టును నౌకాయానానికి అనువుగా ఉంచడానికి నీటిని హుగ్లీ నదిలోకి మళ్లిస్తుంది. దీర్ఘకాలంగా కొనసాగుతున్న ఈ వివాదానికి ఇదే మూల కారణం.",
+        expEn: "Signed on December 12, 1996, by Indian PM H.D. Deve Gowda and Bangladesh PM Sheikh Hasina, the treaty governed the sharing of Ganga lean-season flows for 30 years. Because it had no automatic extension and could only be renewed by mutual consultation, it expired on December 12, 2026. Commissioned in 1975, the Farakka Barrage in West Bengal diverts water into the Hooghly River to flush silt and keep Kolkata Port navigable, lying at the root of the longstanding dispute."
+      },
+      {
+        id: 7,
+        qTe: "అంతర్జాతీయ ఒప్పందాలు మరియు సంధులను అమలు చేయడానికి చట్టాలు చేసే అధికారాన్ని భారత రాజ్యాంగంలోని ఏ అధికరణ పార్లమెంటుకు కల్పిస్తుంది?",
+        qEn: "Which Article of the Indian Constitution empowers Parliament to enact laws for implementing international treaties and agreements?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "ఆర్టికల్ 51", en: "Article 51" },
+          { labelTe: "బి", labelEn: "B", te: "ఆర్టికల్ 73", en: "Article 73" },
+          { labelTe: "సి", labelEn: "C", te: "ఆర్టికల్ 245", en: "Article 245" },
+          { labelTe: "డి", labelEn: "D", te: "ఆర్టికల్ 253", en: "Article 253" },
+          { labelTe: "ఇ", labelEn: "E", te: "ఆర్టికల్ 262", en: "Article 262" }
+        ],
+        correctIndex: 3,
+        expTe: "ఆర్టికల్ 253, రాష్ట్ర జాబితాలోని అంశాలపై కూడా ఒప్పందాలు మరియు అంతర్జాతీయ ఒప్పందాలను అమలు చేయడానికి, భారతదేశం మొత్తానికి లేదా దానిలోని ఏ భాగానికైనా చట్టాలు చేసే అధికారాన్ని పార్లమెంటుకు ఇస్తుంది. ఒక నిర్దేశక సూత్రమైన ఆర్టికల్ 51, అంతర్జాతీయ చట్టం మరియు ఒప్పంద బాధ్యతల పట్ల గౌరవాన్ని పెంపొందించాలని రాష్ట్రాన్ని కోరుతుంది. ఫరక్కా ఒప్పందం గడువు ముగియడం మరియు ఏప్రిల్ 2025 నుండి భారతదేశం సింధు జలాల ఒప్పందాన్ని నిలిపివేయడం వంటి సందర్భంలో ఈ రెండూ తెరపైకి వచ్చాయి.",
+        expEn: "Article 253 grants Parliament the power to make laws for the whole or any part of India to implement treaties and international agreements, even on subjects in the State List. Article 51, a Directive Principle, directs the State to foster respect for international law and treaty obligations. Both provisions came into focus following the expiry of the Farakka Treaty and India's suspension of the Indus Waters Treaty since April 2025."
+      },
+      {
+        id: 8,
+        qTe: "మిడ్‌వెస్ట్ ఎనర్జీ ఏర్పాటు చేసిన భారతదేశపు మొట్టమొదటి సమీకృత వాణిజ్య-స్థాయి రేర్ ఎర్త్ పర్మనెంట్ మాగ్నెట్ (REPM) ప్లాంట్ ఏ రకమైన అయస్కాంతాలను ఉత్పత్తి చేస్తుంది?",
+        qEn: "Which type of magnets will India's first integrated commercial-scale Rare Earth Permanent Magnet (REPM) plant, set up by Midwest Energy, produce?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "సమారియం-కోబాల్ట్ (SmCo) అయస్కాంతాలు", en: "Samarium-Cobalt (SmCo) magnets" },
+          { labelTe: "బి", labelEn: "B", te: "సింటెర్డ్ నియోడైమియం-ఐరన్-బోరాన్ (NdFeB) అయస్కాంతాలు", en: "Sintered Neodymium-Iron-Boron (NdFeB) magnets" },
+          { labelTe: "సి", labelEn: "C", te: "ఫెర్రైట్ అయస్కాంతాలు", en: "Ferrite magnets" },
+          { labelTe: "డి", labelEn: "D", te: "అల్నికో అయస్కాంతాలు", en: "Alnico magnets" },
+          { labelTe: "ఇ", labelEn: "E", te: "బాండెడ్ సిరామిక్ అయస్కాంతాలు", en: "Bonded ceramic magnets" }
+        ],
+        correctIndex: 1,
+        expTe: "అరుదైన భూ మూలకాల ఆక్సైడ్‌లను లోహాలు, మిశ్రమలోహాలు మరియు పూర్తిస్థాయి అయస్కాంతాలుగా మార్చే పారిశ్రామిక సామర్థ్యం భారతదేశానికి లేనందున, ప్రస్తుతం అది తన సింటెర్డ్ NdFeB అయస్కాంతాలన్నింటినీ దిగుమతి చేసుకుంటోంది; ఈ గొలుసుకట్టు ప్రక్రియలో చైనా ఆధిపత్యం చెలాయిస్తోంది. NdFeB అయస్కాంతాలు అత్యంత బలమైన రకం మరియు ఇవి EV మోటార్లు, పవన టర్బైన్లు, ఎలక్ట్రానిక్స్ మరియు రక్షణ వ్యవస్థలకు శక్తినిస్తాయి, అయితే SmCo అయస్కాంతాలు అధిక ఉష్ణోగ్రతలను మెరుగ్గా తట్టుకుంటాయి. అరుదైన భూ మూలకాలు 17 ఉన్నాయి: 15 లాంథనైడ్‌లతో పాటు స్కాండియం మరియు యట్రియం.",
+        expEn: "Because India lacked industrial capacity to convert rare earth oxides into metals, alloys, and finished magnets, it currently imports 100% of its sintered NdFeB magnets—a supply chain dominated by China. NdFeB magnets are the strongest permanent magnets and power EV motors, wind turbines, electronics, and defence systems (whereas SmCo magnets tolerate higher temperatures). There are 17 rare earth elements: the 15 lanthanides plus scandium and yttrium."
+      },
+      {
+        id: 9,
+        qTe: "భారత్-కెనడా సమగ్ర ఆర్థిక భాగస్వామ్య ఒప్పందం (CEPA) ప్రకారం, 2030 నాటికి ఏ ద్వైపాక్షిక వాణిజ్య లక్ష్యాన్ని నిర్దేశించారు?",
+        qEn: "Under the India–Canada Comprehensive Economic Partnership Agreement (CEPA), what bilateral trade target has been set for 2030?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "C$30 బిలియన్లు", en: "C$30 billion" },
+          { labelTe: "బి", labelEn: "B", te: "C$50 బిలియన్లు", en: "C$50 billion" },
+          { labelTe: "సి", labelEn: "C", te: "C$70 బిలియన్లు", en: "C$70 billion" },
+          { labelTe: "డి", labelEn: "D", te: "C$100 బిలియన్లు", en: "C$100 billion" },
+          { labelTe: "ఇ", labelEn: "E", te: "C$120 బిలియన్లు", en: "C$120 billion" }
+        ],
+        correctIndex: 2,
+        expTe: "2030 నాటికి C$70 బిలియన్ల వాణిజ్యాన్ని లక్ష్యంగా పెట్టుకుని, 2026 డిసెంబర్ 12న ఒట్టావాలో జరిగిన CEPA చర్చల ముగింపును ప్రధాని మోదీ మరియు కెనడా ప్రధాని మార్క్ కార్నీ ప్రకటించారు. ఇది నేటి స్థాయికి దాదాపు రెట్టింపు. ఇది పూర్తిగా అమల్లోకి వచ్చిన తర్వాత, 95% పైగా వాణిజ్యంపై సుంకాలు మరియు సుంకేతర అడ్డంకులను తొలగిస్తుంది. CEPA అనేది FTA కంటే విస్తృతమైనది, ఇది సేవలు, పెట్టుబడులు మరియు మేధో సంపత్తిని కూడా కవర్ చేస్తుంది; భారతదేశం 2022లో యూఏఈతో ఒక ఒప్పందంపై సంతకం చేసింది.",
+        expEn: "PM Modi and Canadian PM Mark Carney announced the conclusion of CEPA negotiations in Ottawa on December 12, 2026, setting a bilateral trade target of C$70 billion by 2030—nearly double current levels. Once fully implemented, it eliminates tariffs and non-tariff barriers on over 95% of trade. A CEPA is broader than an FTA, covering services, investments, and intellectual property; India notably signed a CEPA with the UAE in 2022."
+      },
+      {
+        id: 10,
+        qTe: "10 డిసెంబర్ 2026న ప్రారంభించబడిన భారత్-అమెరికా ఇంధన భద్రతా భాగస్వామ్యం యొక్క నాలుగు మూలస్తంభాలలో కింది వాటిలో ఏది ఒకటి కాదు?",
+        qEn: "Which of the following is NOT one of the four pillars of the India–US Energy Security Partnership launched on December 10, 2026?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "చమురు మరియు గ్యాస్", en: "Oil and Gas" },
+          { labelTe: "బి", labelEn: "B", te: "విద్యుత్", en: "Power / Electricity" },
+          { labelTe: "సి", labelEn: "C", te: "కీలక ఖనిజాలు", en: "Critical Minerals" },
+          { labelTe: "డి", labelEn: "D", te: "అభివృద్ధి చెందుతున్న ఇంధనాలు మరియు సాంకేతికతలు", en: "Emerging Fuels and Technologies" },
+          { labelTe: "ఇ", labelEn: "E", te: "అణు సంలీన పరిశోధన", en: "Nuclear Fusion Research" }
+        ],
+        correctIndex: 4,
+        expTe: "హర్దీప్ సింగ్ పూరి మరియు యూఎస్ ఇంధన కార్యదర్శి క్రిస్ రైట్ వర్చువల్‌గా ప్రారంభించిన ఈ భాగస్వామ్యం నాలుగు స్తంభాలపై ఆధారపడి ఉంది: చమురు మరియు గ్యాస్, విద్యుత్, అభివృద్ధి చెందుతున్న ఇంధనాలు మరియు సాంకేతికతలు, మరియు కీలక ఖనిజాలు. పని చేసే రంగాలలో ఇంధన నిల్వ, స్మార్ట్ మీటరింగ్, భూఉష్ణ శక్తి మరియు బొగ్గు వాయువుగా మార్చడం వంటివి ఉన్నాయి. ఇరుపక్షాలు మూడు అవగాహన ఒప్పందాలపై (బొగ్గు వాయువుగా మార్చడం, వ్యూహాత్మక పెట్రోలియం నిల్వలు మరియు మీథేన్ హైడ్రేట్లు) కూడా పనిచేస్తున్నాయి మరియు గ్యాస్ మరియు ఇంధన నిల్వ టాస్క్ ఫోర్స్‌లను బలోపేతం చేస్తాయి.",
+        expEn: "Virtually launched by Union Minister Hardeep Singh Puri and US Energy Secretary Chris Wright, the partnership rests on four pillars: Oil and Gas, Power, Emerging Fuels and Technologies, and Critical Minerals. Workstreams include energy storage, smart metering, geothermal energy, and coal gasification. Both sides are also advancing three MoUs (coal gasification, strategic petroleum reserves, and methane hydrates) and strengthening gas and energy storage task forces."
+      },
+      {
+        id: 11,
+        qTe: "మధ్యవర్తిత్వం ద్వారా సరిహద్దుల మధ్య తల్లిదండ్రుల పిల్లల తొలగింపు వివాదాలను పరిష్కరించడానికి ప్రారంభించబడిన మైత్రి పోర్టల్‌ను ఏ సంస్థ అభివృద్ధి చేసింది?",
+        qEn: "Which organization developed the Maitri Portal, launched to resolve cross-border parental child removal disputes through mediation?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "జాతీయ బాలల హక్కుల పరిరక్షణ కమిషన్ (NCPCR)", en: "National Commission for Protection of Child Rights (NCPCR)" },
+          { labelTe: "బి", labelEn: "B", te: "జాతీయ మహిళా కమిషన్ (NCW)", en: "National Commission for Women (NCW)" },
+          { labelTe: "సి", labelEn: "C", te: "జాతీయ మానవ హక్కుల కమిషన్ (NHRC)", en: "National Human Rights Commission (NHRC)" },
+          { labelTe: "డి", labelEn: "D", te: "విదేశీ వ్యవహారాల మంత్రిత్వ శాఖ (MEA)", en: "Ministry of External Affairs (MEA)" },
+          { labelTe: "ఇ", labelEn: "E", te: "జాతీయ న్యాయ సేవల అథారిటీ (NALSA)", en: "National Legal Services Authority (NALSA)" }
+        ],
+        correctIndex: 0,
+        expTe: "కేంద్ర మంత్రి అన్నపూర్ణా దేవి 10 డిసెంబర్ 2026న న్యూఢిల్లీలో ఈ పోర్టల్‌ను ప్రారంభించారు. దరఖాస్తులు భారత రాయబార కార్యాలయం లేదా హైకమిషన్ మరియు విదేశీ వ్యవహారాల మంత్రిత్వ శాఖ (MEA) ద్వారా NCPCR మధ్యవర్తిత్వ విభాగానికి వెళ్తాయి. మధ్యవర్తిత్వం ఆరు నెలల్లోపు ముగిసి, పరస్పరం అంగీకరించిన తల్లిదండ్రుల ప్రణాళికతో అంతం కావాలి. ఇది పరిష్కారానికి ఒక ప్రత్యామ్నాయ మార్గం మరియు కోర్టు విచారణలకు ప్రత్యామ్నాయం కాదు.",
+        expEn: "Union Minister Annpurna Devi launched the Maitri Portal in New Delhi on December 10, 2026. Applications route through the Indian Embassy or High Commission and the Ministry of External Affairs (MEA) to the NCPCR Mediation Cell. Mediation is designed to conclude within six months with a mutually agreed parenting plan. It serves as an alternative dispute resolution avenue and is not a substitute for court proceedings."
+      },
+      {
+        id: 12,
+        qTe: "CBIC ఏర్పాటు చేసిన భారతదేశపు మొట్టమొదటి జాతీయ కస్టమ్స్ మరియు GST మ్యూజియం అయిన ధరోహర్ ఏ నగరంలో ఉంది?",
+        qEn: "In which city is 'Dharohar', India's first National Museum of Customs and GST established by CBIC, located?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "పనాజీ, గోవా", en: "Panaji, Goa" },
+          { labelTe: "బి", labelEn: "B", te: "కొచ్చి, కేరళ", en: "Kochi, Kerala" },
+          { labelTe: "సి", labelEn: "C", te: "ముంబై, మహారాష్ట్ర", en: "Mumbai, Maharashtra" },
+          { labelTe: "డి", labelEn: "D", te: "లోథల్, గుజరాత్", en: "Lothal, Gujarat" },
+          { labelTe: "ఇ", labelEn: "E", te: "విశాఖపట్నం, ఆంధ్రప్రదేశ్", en: "Visakhapatnam, Andhra Pradesh" }
+        ],
+        correctIndex: 0,
+        expTe: "ధరోహర్‌ను 11 జూన్ 2022న ఆర్థిక మంత్రి నిర్మలా సీతారామన్ దేశానికి అంకితం చేశారు. ఇది పనాజీలోని 400 ఏళ్ల పురాతన బ్లూ బిల్డింగ్‌లో ఉంది మరియు ఇందులో ఎనిమిది గ్యాలరీలు ఉన్నాయి. ప్రదర్శనలలో లోథాల్ ఓడరేవు యొక్క డయోరమాలు, పురాతన నాణేలు, ఐన్-ఇ-అక్బరీ తాళపత్రం, దండి మార్చ్ వస్తువులు, చోళ నటరాజు మరియు కస్టమ్స్ వారు స్వాధీనం చేసుకున్న పురాతన వస్తువులు ఉన్నాయి. లోథాల్ ప్రదర్శనలలో కనిపిస్తుంది, కానీ మ్యూజియం ఉన్న ప్రదేశంగా కాదు.",
+        expEn: "'Dharohar' was dedicated to the nation by Finance Minister Nirmala Sitharaman on June 11, 2022. Housed in the 400-year-old Blue Building in Panaji, Goa, it features eight galleries showcasing dioramas of Lothal port, ancient coins, an Ain-i-Akbari manuscript, Dandi March memorabilia, a Chola Nataraja bronze, and antiquities seized by Customs. Lothal appears inside the exhibits, not as the museum's location."
+      },
+      {
+        id: 13,
+        qTe: "2026 ప్రపంచ చెస్ ఛాంపియన్‌షిప్‌ను గెలిచి 19వ ప్రపంచ ఛాంపియన్‌గా నిలిచినది ఎవరు?",
+        qEn: "Who won the 2026 World Chess Championship to become the 19th World Chess Champion?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "డి. గుకేష్", en: "D. Gukesh" },
+          { labelTe: "బి", labelEn: "B", te: "జావోఖిర్ సిందరోవ్", en: "Javokhir Sindarov" },
+          { labelTe: "సి", labelEn: "C", te: "నోడిర్బెక్ అబ్దుసత్తోరోవ్", en: "Nodirbek Abdusattorov" },
+          { labelTe: "డి", labelEn: "D", te: "అలిరెజా ఫిరౌజ్జా", en: "Alireza Firouzja" },
+          { labelTe: "ఇ", labelEn: "E", te: "ఫాబియానో కరువానా", en: "Fabiano Caruana" }
+        ],
+        correctIndex: 1,
+        expTe: "2026 నవంబర్ 22 నుండి డిసెంబర్ 12 వరకు జెనీవాలో జరిగిన మ్యాచ్‌లో ఉజ్బెకిస్తాన్‌కు చెందిన జవోఖిర్ సిందరోవ్, భారతదేశానికి చెందిన డిఫెండింగ్ ఛాంపియన్ డి. గుకేష్‌ను 7.5–5.5 తేడాతో ఓడించాడు. 21 ఏళ్ల వయసులో, మ్యాచ్-ప్లే ఫార్మాట్‌లో టైటిల్ గెలుచుకున్న మొదటి ఉజ్బెక్ ఆటగాడిగా మరియు రెండవ అతి పిన్న వయస్కుడైన నిస్సందేహ ఛాంపియన్‌గా నిలిచాడు. అతను 2.5 మిలియన్ డాలర్ల ప్రైజ్ పూల్ నుండి 1.45 మిలియన్ డాలర్లను గెలుచుకున్నాడు.",
+        expEn: "In the championship match held in Geneva from November 22 to December 12, 2026, Uzbekistan's Javokhir Sindarov defeated defending champion D. Gukesh of India by 7.5–5.5. At age 21, he became the first Uzbek player to win the title in match-play format and the second-youngest undisputed world champion, earning $1.45 million from the $2.5 million prize pool."
+      },
+      {
+        id: 14,
+        qTe: "AK-203 రైఫిళ్లను తయారుచేసే భారత్-రష్యా సంయుక్త సంస్థ, ఇప్పుడు SHER గా పూర్తిగా స్వదేశీకరించబడింది, అది ఏ ప్రదేశంలో ఉంది?",
+        qEn: "Where is the India–Russia joint venture facility manufacturing AK-203 rifles—now 100% indigenised as 'SHER'—located?",
+        options: [
+          { labelTe: "ఎ", labelEn: "A", te: "కోర్వా, అమేథి (ఉత్తరప్రదేశ్)", en: "Korwa, Amethi (Uttar Pradesh)" },
+          { labelTe: "బి", labelEn: "B", te: "కాన్పూర్ (ఉత్తర ప్రదేశ్)", en: "Kanpur (Uttar Pradesh)" },
+          { labelTe: "సి", labelEn: "C", te: "జబల్పూర్ (మధ్యప్రదేశ్)", en: "Jabalpur (Madhya Pradesh)" },
+          { labelTe: "డి", labelEn: "D", te: "ఇషాపూర్ (పశ్చిమ బెంగాల్)", en: "Ichapur (West Bengal)" },
+          { labelTe: "ఇ", labelEn: "E", te: "తిరుచిరాపల్లి (తమిళనాడు)", en: "Tiruchirappalli (Tamil Nadu)" }
+        ],
+        correctIndex: 0,
+        expTe: "ఈ జాయింట్ వెంచర్‌ను 2019లో అమేథీ జిల్లాలోని కోర్వాలో ఏర్పాటు చేశారు. మూడేళ్లలో, రైఫిల్‌లోని స్వదేశీ భాగాల శాతం సుమారు 5% నుండి 100%కి పెరిగింది మరియు పూర్తిగా భారతీయ వెర్షన్‌కు షేర్ (SHER) అని పేరు పెట్టారు. అసలు ఒప్పందం సుమారు ఆరు లక్షల రైఫిళ్లకు సంబంధించినది, ఇది చిన్న ఆయుధాల రంగంలో స్వావలంబన దిశగా ఒక కీలకమైన అడుగు.",
+        expEn: "Established in 2019 at Korwa in Amethi district, Uttar Pradesh, the joint venture scaled indigenous content in the rifle from roughly 5% to 100% within three years, with the fully indigenised Indian version christened 'SHER'. The original contract covers over six lakh rifles, marking a major milestone toward self-reliance in small arms manufacturing."
+      }
+    ];
+
+    /* ==================== STATE MANAGEMENT ==================== */
+    const TOTAL_DURATION_SECONDS = 15 * 60; // 15 Minutes
+    let currentScreen = 'start'; // 'start' | 'exam' | 'result'
+    let languageMode = 'both'; // 'both' | 'te' | 'en'
+    let candidateName = 'Rahul Academy Aspirant';
+    let negativeMarking = false;
+
+    let currentQuestionIndex = 0;
+    let remainingSeconds = TOTAL_DURATION_SECONDS;
+    let timerInterval = null;
+    let examStartTime = null;
+    let examEndTime = null;
+
+    // Per-question state array
+    // status: 'not-visited' | 'not-answered' | 'answered' | 'marked' | 'answered-marked'
+    let questionStates = [];
+    let currentReviewFilter = 'all';
+
+    function initQuestionStates() {
+      questionStates = QUIZ_DATA.map((_, idx) => ({
+        selectedOption: null,
+        status: idx === 0 ? 'not-answered' : 'not-visited'
+      }));
+    }
+
+    /* ==================== LANGUAGE SWITCHING ==================== */
+    function syncStartLanguage(val) {
+      document.getElementById('globalLangSelect').value = val;
+      changeLanguageMode(val);
+    }
+
+    function changeLanguageMode(mode) {
+      languageMode = mode;
+      document.getElementById('globalLangSelect').value = mode;
+      const startSel = document.getElementById('startLangSelect');
+      if (startSel) startSel.value = mode;
+
+      // Highlight per-question quick pills
+      document.querySelectorAll('.lang-pill').forEach(btn => {
+        if (btn.dataset.langBtn === mode) {
+          btn.classList.add('bg-[#1e3a5f]', 'text-white');
+          btn.classList.remove('text-slate-700', 'hover:bg-slate-100');
+        } else {
+          btn.classList.remove('bg-[#1e3a5f]', 'text-white');
+          btn.classList.add('text-slate-700', 'hover:bg-slate-100');
+        }
+      });
+
+      if (currentScreen === 'exam') {
+        renderCurrentQuestion();
+      } else if (currentScreen === 'result') {
+        renderReviewList(currentReviewFilter);
+      }
+    }
+
+    /* ==================== START EXAM ==================== */
+    function startExam() {
+      const nameInput = document.getElementById('candidateNameInput').value.trim();
+      candidateName = nameInput || 'Rahul Academy Aspirant';
+      negativeMarking = document.getElementById('markingSchemeSelect').value === 'negative';
+
+      document.getElementById('sidebarCandidateName').textContent = candidateName;
+      document.getElementById('questionMarksBadge').textContent = negativeMarking
+        ? 'Marks: +1 / -0.25'
+        : 'Marks: +1 / 0';
+
+      initQuestionStates();
+      currentQuestionIndex = 0;
+      remainingSeconds = TOTAL_DURATION_SECONDS;
+      examStartTime = Date.now();
+
+      // Switch screens
+      currentScreen = 'exam';
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.remove('hidden');
+      document.getElementById('headerTimerBox').classList.remove('hidden');
+      document.getElementById('headerTimerBox').classList.add('flex');
+
+      changeLanguageMode(languageMode);
+      renderPalette();
+      updateStatusCounts();
+      renderCurrentQuestion();
+      startTimer();
+    }
+
+    /* ==================== COUNTDOWN TIMER ==================== */
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          finalizeExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, remainingSeconds) / 60);
+      const secs = Math.max(0, remainingSeconds) % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const timerEl = document.getElementById('timerDisplay');
+      timerEl.textContent = formatted;
+
+      if (remainingSeconds <= 120) {
+        timerEl.classList.remove('text-amber-400');
+        timerEl.classList.add('text-red-400', 'animate-pulse');
+      } else {
+        timerEl.classList.add('text-amber-400');
+        timerEl.classList.remove('text-red-400', 'animate-pulse');
+      }
+    }
+
+    /* ==================== RENDER QUESTION & OPTIONS ==================== */
+    function renderCurrentQuestion() {
+      const q = QUIZ_DATA[currentQuestionIndex];
+      const state = questionStates[currentQuestionIndex];
+
+      // Mark visited if it was not-visited
+      if (state.status === 'not-visited') {
+        state.status = 'not-answered';
+        updateStatusCounts();
+        renderPalette();
+      }
+
+      document.getElementById('questionNumberHeading').textContent =
+        `Question No. ${currentQuestionIndex + 1} of ${QUIZ_DATA.length}`;
+
+      // Status Pill
+      const statusMap = {
+        'not-answered': { text: 'Not Answered', cls: 'bg-red-100 text-red-700 border border-red-300' },
+        'answered': { text: 'Answered', cls: 'bg-emerald-100 text-emerald-800 border border-emerald-300' },
+        'marked': { text: 'Marked for Review', cls: 'bg-purple-100 text-purple-800 border border-purple-300' },
+        'answered-marked': { text: 'Answered & Marked for Review', cls: 'bg-purple-100 text-purple-800 border border-emerald-400' }
+      };
+      const stInfo = statusMap[state.status] || statusMap['not-answered'];
+      const statusTag = document.getElementById('questionStatusTag');
+      statusTag.textContent = stInfo.text;
+      statusTag.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${stInfo.cls}`;
+
+      // Render Question Stem based on languageMode
+      const stemEl = document.getElementById('questionStemContainer');
+      let stemHTML = '';
+      if (languageMode === 'both' || languageMode === 'te') {
+        stemHTML += `<p class="text-base sm:text-lg font-semibold text-slate-900 telugu-text">${q.id}. ${q.qTe}</p>`;
+      }
+      if (languageMode === 'both') {
+        stemHTML += `<div class="border-t border-slate-200 my-1"></div>`;
+      }
+      if (languageMode === 'both' || languageMode === 'en') {
+        stemHTML += `<p class="text-sm sm:text-base font-medium text-slate-700 leading-relaxed">${q.id}. ${q.qEn}</p>`;
+      }
+      stemEl.innerHTML = stemHTML;
+
+      // Render 5 Options (A - E)
+      const optionsEl = document.getElementById('optionsListContainer');
+      optionsEl.innerHTML = q.options.map((opt, idx) => {
+        const isSelected = state.selectedOption === idx;
+        let optTextHTML = '';
+
+        if (languageMode === 'both') {
+          optTextHTML = `
+            <div class="text-sm sm:text-base font-semibold text-slate-900 telugu-text">${opt.te}</div>
+            <div class="text-xs sm:text-sm text-slate-600">${opt.en}</div>
+          `;
+        } else if (languageMode === 'te') {
+          optTextHTML = `<div class="text-sm sm:text-base font-semibold text-slate-900 telugu-text">${opt.te}</div>`;
+        } else {
+          optTextHTML = `<div class="text-sm sm:text-base font-medium text-slate-800">${opt.en}</div>`;
+        }
+
+        const badgeLabel = languageMode === 'te' ? opt.labelTe : (languageMode === 'en' ? opt.labelEn : `${opt.labelEn} / ${opt.labelTe}`);
+
+        return `
+          <label onclick="selectOption(${idx})"
+            class="flex items-start gap-3.5 p-3.5 rounded-lg border-2 transition cursor-pointer ${
+              isSelected
+                ? 'border-[#2563eb] bg-blue-50/90 shadow-xs'
+                : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'
+            }">
+            <input type="radio" name="cbtOption" ${isSelected ? 'checked' : ''}
+              class="mt-1 w-4 h-4 accent-[#2563eb] cursor-pointer shrink-0" />
+            <span class="px-2 py-0.5 rounded text-xs font-extrabold shrink-0 mt-0.5 ${
+              isSelected ? 'bg-[#2563eb] text-white' : 'bg-slate-200 text-slate-700'
+            }">
+              ${badgeLabel}
+            </span>
+            <div class="flex-1 min-w-0">
+              ${optTextHTML}
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      // Update Prev button disabled state
+      document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+    }
+
+    /* ==================== OPTION SELECTION & CBT ACTIONS ==================== */
+    function selectOption(optionIdx) {
+      questionStates[currentQuestionIndex].selectedOption = optionIdx;
+      renderCurrentQuestion();
+    }
+
+    function handleSaveAndNext() {
+      const state = questionStates[currentQuestionIndex];
+      if (state.selectedOption !== null) {
+        state.status = 'answered';
+      } else {
+        state.status = 'not-answered';
+      }
+      updateStatusCounts();
+      renderPalette();
+      goToNextQuestion();
+    }
+
+    function handleMarkForReviewAndNext() {
+      const state = questionStates[currentQuestionIndex];
+      if (state.selectedOption !== null) {
+        state.status = 'answered-marked';
+      } else {
+        state.status = 'marked';
+      }
+      updateStatusCounts();
+      renderPalette();
+      goToNextQuestion();
+    }
+
+    function handleClearResponse() {
+      const state = questionStates[currentQuestionIndex];
+      state.selectedOption = null;
+      state.status = 'not-answered';
+      updateStatusCounts();
+      renderPalette();
+      renderCurrentQuestion();
+    }
+
+    function handlePreviousQuestion() {
+      if (currentQuestionIndex > 0) {
+        jumpToQuestion(currentQuestionIndex - 1);
+      }
+    }
+
+    function goToNextQuestion() {
+      if (currentQuestionIndex < QUIZ_DATA.length - 1) {
+        jumpToQuestion(currentQuestionIndex + 1);
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpToQuestion(targetIdx) {
+      // Before leaving current question, if it had a selected option but wasn't explicitly saved/marked, preserve intuitive state
+      currentQuestionIndex = targetIdx;
+      if (questionStates[targetIdx].status === 'not-visited') {
+        questionStates[targetIdx].status = 'not-answered';
+      }
+      renderPalette();
+      updateStatusCounts();
+      renderCurrentQuestion();
+    }
+
+    /* ==================== PALETTE & STATUS COUNTERS ==================== */
+    function renderPalette() {
+      const grid = document.getElementById('questionPaletteGrid');
+      grid.innerHTML = questionStates.map((st, idx) => {
+        const activeClass = idx === currentQuestionIndex ? 'active-q' : '';
+        return `
+          <button type="button" onclick="jumpToQuestion(${idx})"
+            class="palette-btn status-${st.status} ${activeClass}"
+            title="Question ${idx + 1}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getCountsSummary() {
+      let answered = 0;
+      let notAnswered = 0;
+      let notVisited = 0;
+      let marked = 0;
+      let answeredMarked = 0;
+
+      questionStates.forEach(st => {
+        if (st.status === 'answered') answered++;
+        else if (st.status === 'not-answered') notAnswered++;
+        else if (st.status === 'not-visited') notVisited++;
+        else if (st.status === 'marked') marked++;
+        else if (st.status === 'answered-marked') answeredMarked++;
+      });
+
+      return { answered, notAnswered, notVisited, marked, answeredMarked };
+    }
+
+    function updateStatusCounts() {
+      const c = getCountsSummary();
+      document.getElementById('countAnswered').textContent = c.answered;
+      document.getElementById('countNotAnswered').textContent = c.notAnswered;
+      document.getElementById('countNotVisited').textContent = c.notVisited;
+      document.getElementById('countMarked').textContent = c.marked;
+      document.getElementById('countAnsweredMarked').textContent = c.answeredMarked;
+    }
+
+    /* ==================== SUBMISSION MODAL & RESULTS ==================== */
+    function openSubmitModal() {
+      const c = getCountsSummary();
+      document.getElementById('modalAnswered').textContent = c.answered;
+      document.getElementById('modalAnsweredMarked').textContent = c.answeredMarked;
+      document.getElementById('modalNotAnswered').textContent = c.notAnswered + c.marked;
+      document.getElementById('modalNotVisited').textContent = c.notVisited;
+      document.getElementById('submitModal').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submitModal').classList.add('hidden');
+    }
+
+    function finalizeExam() {
+      clearInterval(timerInterval);
+      closeSubmitModal();
+      examEndTime = Date.now();
+
+      currentScreen = 'result';
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('headerTimerBox').classList.add('hidden');
+      document.getElementById('headerTimerBox').classList.remove('flex');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      calculateAndRenderResults();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function calculateAndRenderResults() {
+      let correctCount = 0;
+      let incorrectCount = 0;
+      let skippedCount = 0;
+
+      QUIZ_DATA.forEach((q, idx) => {
+        const chosen = questionStates[idx].selectedOption;
+        if (chosen === null) {
+          skippedCount++;
+        } else if (chosen === q.correctIndex) {
+          correctCount++;
+        } else {
+          incorrectCount++;
+        }
+      });
+
+      const rawScore = negativeMarking
+        ? (correctCount * 1 - incorrectCount * 0.25)
+        : correctCount;
+      const formattedScore = Number.isInteger(rawScore) ? rawScore : rawScore.toFixed(2);
+
+      const attempted = correctCount + incorrectCount;
+      const accuracy = attempted > 0 ? Math.round((correctCount / attempted) * 100) : 0;
+
+      const elapsedSeconds = Math.min(
+        TOTAL_DURATION_SECONDS,
+        Math.max(1, Math.round((examEndTime - examStartTime) / 1000))
+      );
+      const tMins = Math.floor(elapsedSeconds / 60);
+      const tSecs = elapsedSeconds % 60;
+      const timeTakenStr = `${String(tMins).padStart(2, '0')}:${String(tSecs).padStart(2, '0')}`;
+
+      document.getElementById('resultCandidateMeta').textContent =
+        `Candidate: ${candidateName} • Daily Current Affairs Quiz: 13 & 14 December 2026`;
+      document.getElementById('resScore').textContent = `${formattedScore} / ${QUIZ_DATA.length}`;
+      document.getElementById('resCorrect').textContent = correctCount;
+      document.getElementById('resIncorrect').textContent = incorrectCount;
+      document.getElementById('resSkipped').textContent = skippedCount;
+      document.getElementById('resAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('resTimeTaken').textContent = timeTakenStr;
+
+      document.getElementById('tabCorrectCount').textContent = correctCount;
+      document.getElementById('tabIncorrectCount').textContent = incorrectCount;
+      document.getElementById('tabSkippedCount').textContent = skippedCount;
+
+      filterReview('all');
+    }
+
+    function filterReview(filterType) {
+      currentReviewFilter = filterType;
+      document.querySelectorAll('.review-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filterType) {
+          btn.classList.add('bg-[#1e3a5f]', 'text-white');
+          btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+        } else {
+          btn.classList.remove('bg-[#1e3a5f]', 'text-white');
+          btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+        }
+      });
+
+      renderReviewList(filterType);
+    }
+
+    function renderReviewList(filterType) {
+      const container = document.getElementById('reviewQuestionsContainer');
+      const itemsHTML = QUIZ_DATA.map((q, idx) => {
+        const chosen = questionStates[idx].selectedOption;
+        const isSkipped = chosen === null;
+        const isCorrect = !isSkipped && chosen === q.correctIndex;
+        const outcome = isSkipped ? 'skipped' : (isCorrect ? 'correct' : 'incorrect');
+
+        if (filterType !== 'all' && filterType !== outcome) {
+          return '';
+        }
+
+        // Badge styling
+        let badgeHTML = '';
+        let borderTopColor = '';
+        if (outcome === 'correct') {
+          badgeHTML = `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-extrabold">✓ Correct (+1)</span>`;
+          borderTopColor = 'border-l-4 border-l-emerald-500';
+        } else if (outcome === 'incorrect') {
+          const negText = negativeMarking ? '(-0.25)' : '(0)';
+          badgeHTML = `<span class="px-3 py-1 rounded-full bg-red-100 text-red-700 border border-red-300 text-xs font-extrabold">✗ Incorrect ${negText}</span>`;
+          borderTopColor = 'border-l-4 border-l-red-500';
+        } else {
+          badgeHTML = `<span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 border border-slate-300 text-xs font-extrabold">• Unattempted (0)</span>`;
+          borderTopColor = 'border-l-4 border-l-slate-400';
+        }
+
+        // Question Text
+        let qTextHTML = '';
+        if (languageMode === 'both' || languageMode === 'te') {
+          qTextHTML += `<p class="text-base font-bold text-slate-900 telugu-text">${q.id}. ${q.qTe}</p>`;
+        }
+        if (languageMode === 'both' || languageMode === 'en') {
+          qTextHTML += `<p class="text-sm font-semibold text-slate-700 mt-1">${q.id}. ${q.qEn}</p>`;
+        }
+
+        // Options List with Correct vs User Selected highlights
+        const optionsHTML = q.options.map((opt, optIdx) => {
+          const isRightAns = optIdx === q.correctIndex;
+          const isUserPick = optIdx === chosen;
+
+          let cardStyle = 'bg-slate-50 border-slate-200 text-slate-700';
+          let tag = '';
+
+          if (isRightAns && isUserPick) {
+            cardStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+            tag = `<span class="ml-auto text-[11px] font-extrabold px-2 py-0.5 rounded bg-emerald-600 text-white">Your Answer • Correct</span>`;
+          } else if (isRightAns) {
+            cardStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+            tag = `<span class="ml-auto text-[11px] font-extrabold px-2 py-0.5 rounded bg-emerald-600 text-white">Correct Answer</span>`;
+          } else if (isUserPick) {
+            cardStyle = 'bg-red-50 border-red-400 text-red-950 font-semibold';
+            tag = `<span class="ml-auto text-[11px] font-extrabold px-2 py-0.5 rounded bg-red-600 text-white">Your Answer</span>`;
+          }
+
+          let optContent = '';
+          if (languageMode === 'both') {
+            optContent = `<span class="telugu-text">${opt.te}</span> <span class="text-slate-500 text-xs">(${opt.en})</span>`;
+          } else if (languageMode === 'te') {
+            optContent = `<span class="telugu-text">${opt.te}</span>`;
+          } else {
+            optContent = `<span>${opt.en}</span>`;
+          }
+
+          const optLetter = languageMode === 'te' ? opt.labelTe : `${opt.labelEn} (${opt.labelTe})`;
+
+          return `
+            <div class="flex flex-wrap items-center gap-2.5 px-3.5 py-2.5 rounded-lg border ${cardStyle} text-sm">
+              <span class="font-extrabold text-xs px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-800">
+                ${optLetter}
+              </span>
+              <div class="flex-1 min-w-[200px]">${optContent}</div>
+              ${tag}
+            </div>
+          `;
+        }).join('');
+
+        // Detailed Explanation Block
+        let expHTML = '';
+        if (languageMode === 'both' || languageMode === 'te') {
+          expHTML += `
+            <div class="text-sm text-slate-800 telugu-text">
+              <span class="font-extrabold text-blue-900">వివరణ: </span>${q.expTe}
+            </div>
+          `;
+        }
+        if (languageMode === 'both') {
+          expHTML += `<div class="border-t border-amber-200 my-2"></div>`;
+        }
+        if (languageMode === 'both' || languageMode === 'en') {
+          expHTML += `
+            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <span class="font-extrabold text-blue-900">Explanation: </span>${q.expEn}
+            </div>
+          `;
+        }
+
+        return `
+          <article class="bg-white rounded-xl shadow-sm border border-slate-300 ${borderTopColor} overflow-hidden">
+            <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Question ${q.id}</span>
+              ${badgeHTML}
+            </div>
+
+            <div class="p-5 space-y-4">
+              <div>${qTextHTML}</div>
+
+              <div class="space-y-2">
+                ${optionsHTML}
+              </div>
+
+              <!-- Detailed Explanation Box -->
+              <div class="mt-4 p-4 rounded-xl bg-amber-50/80 border border-amber-300 space-y-2">
+                ${expHTML}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = itemsHTML || `
+        <div class="bg-white rounded-xl border border-slate-300 p-8 text-center text-slate-500 font-semibold">
+          No questions match this filter category.
+        </div>
+      `;
+    }
+
+    function retakeTest() {
+      clearInterval(timerInterval);
+      currentScreen = 'start';
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

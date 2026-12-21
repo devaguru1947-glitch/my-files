@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul Academy — by Rahul Sir | Level 1 – Foundation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #0b1220;
+            --card-bg: #111c33;
+            --sub-bg: #0b1220;
+            --border-col: #1e293b;
+            --text-main: #f8fafc;
+        }
+        body.night-mode {
+            --bg-page: #030712;
+            --card-bg: #090d16;
+            --sub-bg: #050811;
+            --border-col: #1e1b4b;
+            --text-main: #e2e8f0;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans Telugu', 'Plus Jakarta Sans', 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .surface-card { background-color: var(--card-bg); border-color: var(--border-col); }
+        .surface-sub { background-color: var(--sub-bg); border-color: var(--border-col); }
+        .telugu-font { font-family: 'Noto Sans Telugu', sans-serif; line-height: 1.75; }
+        .en-font { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="surface-card border-b border-amber-500/30 sticky top-0 z-50 px-3 sm:px-6 py-3 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black flex items-center justify-center text-lg shadow-lg shrink-0 en-font">
+                    RA
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-sm sm:text-lg md:text-xl font-black tracking-tight text-white en-font">
+                            RAHUL ACADEMY — BY RAHUL SIR
+                        </h1>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50 text-[11px] font-black en-font">
+                            LEVEL 1 – FOUNDATION
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-sky-300 font-semibold telugu-font mt-0.5">
+                        సాధారణ వడ్డీ &amp; చక్రవడ్డీ (25 MCQs)
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center surface-sub p-1 rounded-xl border text-xs">
+                    <button type="button" onclick="setLang('both')" id="lang-both" class="px-2.5 py-1.5 rounded-lg font-extrabold bg-amber-400 text-slate-950 transition">
+                        TE + EN
+                    </button>
+                    <button type="button" onclick="setLang('te')" id="lang-te" class="px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition telugu-font">
+                        తెలుగు
+                    </button>
+                    <button type="button" onclick="setLang('en')" id="lang-en" class="px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition en-font">
+                        English
+                    </button>
+                </div>
+
+                <button type="button" onclick="toggleNightMode()" id="night-btn" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black shadow-lg transition flex items-center gap-1.5">
+                    <span>🌙</span>
+                    <span id="night-label">Night Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+
+        <!-- START SCREEN -->
+        <section id="view-start" class="max-w-3xl mx-auto mt-4">
+            <div class="surface-card border-2 border-amber-400/40 rounded-3xl p-6 sm:p-10 shadow-2xl text-center space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-extrabold en-font">
+                    <span>LEVEL 1 – FOUNDATION</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-black text-white en-font">Level 1 – Foundation</h2>
+                <p class="text-sm sm:text-lg text-slate-300 telugu-font max-w-xl mx-auto">
+                    Build basic concepts and develop a reliable solving approach.
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto">
+                    <div class="surface-sub border rounded-2xl p-3.5">
+                        <div class="text-xl sm:text-2xl font-black text-amber-400 en-font">25</div>
+                        <div class="text-[11px] text-slate-400 font-bold mt-0.5">Questions</div>
+                    </div>
+                    <div class="surface-sub border rounded-2xl p-3.5">
+                        <div class="text-xl sm:text-2xl font-black text-sky-400 en-font">25 Min</div>
+                        <div class="text-[11px] text-slate-400 font-bold mt-0.5">Timer</div>
+                    </div>
+                    <div class="surface-sub border rounded-2xl p-3.5">
+                        <div class="text-xl sm:text-2xl font-black text-emerald-400 en-font">+3 / -1</div>
+                        <div class="text-[11px] text-slate-400 font-bold mt-0.5">Marking</div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="startPractice()" class="px-9 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base shadow-xl transition transform hover:scale-105 en-font">
+                    Start Practice
+                </button>
+            </div>
+        </section>
+
+        <!-- CBT PANEL -->
+        <section id="view-cbt" class="hidden space-y-4">
+            <div class="surface-card border rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded bg-rose-600 text-white text-xs font-extrabold en-font">LEVEL 1 – FOUNDATION • 25 MCQs</span>
+                        <label class="flex items-center gap-1.5 text-xs font-bold text-sky-300 cursor-pointer ml-1">
+                            <input type="checkbox" id="instant-toggle" onchange="renderQuestion()" class="accent-sky-400 w-3.5 h-3.5">
+                            <span>Instant Solution</span>
+                        </label>
+                    </div>
+                    <h2 class="text-sm sm:text-base font-black text-white mt-1 telugu-font">
+                        Level 1 – Foundation (సాధారణ వడ్డీ &amp; చక్రవడ్డీ)
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="surface-sub border border-amber-400/60 px-3.5 py-1.5 rounded-xl text-center">
+                        <div class="text-[10px] text-slate-400 font-bold uppercase">Time Left</div>
+                        <div id="cbt-timer" class="text-base sm:text-lg font-black text-amber-300 en-font">25:00</div>
+                    </div>
+                    <button type="button" onclick="submitTest()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition">
+                        ✅ Submit Test
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <div class="lg:col-span-8 surface-card border rounded-2xl p-5 sm:p-6 space-y-4 shadow-xl">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span id="q-badge" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 text-xs font-extrabold en-font">Question 1 of 25</span>
+                            <span id="q-topic" class="text-xs font-bold text-slate-400 en-font">Simple Interest</span>
+                        </div>
+                        <button type="button" onclick="toggleMark()" id="btn-mark" class="px-3 py-1 rounded-lg surface-sub hover:bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-extrabold transition">
+                            🚩 Mark for Review
+                        </button>
+                    </div>
+
+                    <div id="q-te" class="text-base sm:text-xl font-bold text-white telugu-font"></div>
+                    <div id="q-en" class="text-sm sm:text-base font-semibold text-amber-300 en-font pt-2 border-t border-dashed border-slate-800"></div>
+
+                    <div id="opts-box" class="space-y-2.5 pt-2"></div>
+
+                    <div id="sol-box" class="hidden bg-cyan-950/80 border-l-4 border-amber-400 p-4 rounded-r-xl text-sm text-sky-100 space-y-1">
+                        <div class="font-extrabold text-amber-300">💡 వివరణ / Solution:</div>
+                        <div id="sol-te" class="telugu-font"></div>
+                        <div id="sol-en" class="en-font text-sky-200"></div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-800">
+                        <button type="button" onclick="clearAns()" class="px-3.5 py-2 rounded-xl surface-sub hover:bg-slate-800 text-slate-300 text-xs font-bold border">
+                            ✖ Clear Response
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="nav(-1)" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold">
+                                ⏮ Previous
+                            </button>
+                            <button type="button" onclick="nav(1)" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black">
+                                Save &amp; Next ⏭
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 surface-card border rounded-2xl p-4 space-y-3 shadow-xl">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Question Palette (1 – 25)</span>
+                        <span id="attempted-pill" class="text-xs font-black text-emerald-400 en-font">0 / 25</span>
+                    </div>
+                    <div class="flex flex-wrap gap-3 text-[11px] font-bold text-slate-300">
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Answered</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> Marked</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded surface-sub border inline-block"></span> Unvisited</span>
+                    </div>
+                    <div id="palette-grid" class="grid grid-cols-5 gap-2 pt-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS PANEL -->
+        <section id="view-results" class="hidden space-y-5">
+            <div class="bg-gradient-to-r from-[#111c33] via-indigo-950/80 to-[#111c33] border-2 border-amber-400 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/80 pb-4">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs en-font">LEVEL 1 – FOUNDATION SCORE CARD</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white mt-2 en-font">Score Card — Level 1 Foundation</h2>
+                        <p class="text-xs sm:text-sm text-sky-300 telugu-font">మీ పరీక్ష పూర్తయింది • మొత్తం స్కోర్ మరియు వివరణలు క్రింద చూడండి</p>
+                    </div>
+                    <button type="button" onclick="retake()" class="px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs sm:text-sm transition">
+                        ↻ Retake Test
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    <div class="surface-sub border border-amber-400/50 rounded-2xl p-4 text-center">
+                        <div id="res-score" class="text-3xl font-black text-amber-300 en-font">0 / 75</div>
+                        <div class="text-[11px] text-slate-400 font-bold mt-1">Score (+3/-1)</div>
+                    </div>
+                    <div class="surface-sub border rounded-2xl p-4 text-center">
+                        <div id="res-correct" class="text-2xl font-black text-emerald-400 en-font">0</div>
+                        <div class="text-[11px] text-slate-400 font-bold mt-1">Correct</div>
+                    </div>
+                    <div class="surface-sub border rounded-2xl p-4 text-center">
+                        <div id="res-wrong" class="text-2xl font-black text-rose-400 en-font">0</div>
+                        <div class="text-[11px] text-slate-400 font-bold mt-1">Wrong</div>
+                    </div>
+                    <div class="surface-sub border rounded-2xl p-4 text-center">
+                        <div id="res-skip" class="text-2xl font-black text-slate-300 en-font">0</div>
+                        <div class="text-[11px] text-slate-400 font-bold mt-1">Unattempted</div>
+                    </div>
+                    <div class="surface-sub border rounded-2xl p-4 text-center">
+                        <div id="res-acc" class="text-2xl font-black text-sky-400 en-font">0%</div>
+                        <div class="text-[11px] text-slate-400 font-bold mt-1">Accuracy</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-lg font-black text-amber-300 telugu-font">📋 పూర్తి సమాధానాలు మరియు వివరణలు (Full Review):</h3>
+            <div id="review-list" class="space-y-3.5"></div>
+        </section>
+
+    </main>
+
+    <footer class="surface-card border-t text-slate-400 text-xs py-4 px-4 mt-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>© 2026 <strong class="text-amber-400">RAHUL ACADEMY — by Rahul Sir</strong> • Level 1 – Foundation</span>
+            <span>Telugu &amp; English Bilingual</span>
+        </div>
+    </footer>
+
+    <script>
+        const MCQS = [
+            { id: 1, topic: "Simple Interest", qTe: "సాధారణ వడ్డీపై ఉంచిన ఒక మొత్తం 3 సంవత్సరాలలో ₹825 మరియు 4 సంవత్సరాలలో ₹950 అవుతుంది. అయినా అసలు (Principal) ఎంత?", qEn: "A sum placed on simple interest amounts to ₹825 in 3 years and ₹950 in 4 years. What is the principal?", optsTe: ["A) ₹400", "B) ₹450", "C) ₹500", "D) ₹525"], optsEn: ["A) ₹400", "B) ₹450", "C) ₹500", "D) ₹525"], ans: 1, solTe: "1 సంవత్సరం వడ్డీ = ₹950 − ₹825 = ₹125. 3 సంవత్సరాల వడ్డీ = ₹375 ⇒ అసలు (P) = ₹825 − ₹375 = ₹450.", solEn: "1-year SI = ₹950 − ₹825 = ₹125. 3-year SI = ₹375 ⇒ Principal (P) = ₹825 − ₹375 = ₹450." },
+            { id: 2, topic: "Simple Interest", qTe: "ఒక వస్త్ర వ్యాపారి ₹1,25,000 అప్పు తీసుకుని 4 సంవత్సరాల తర్వాత ₹1,65,000 చెల్లించాడు. అదే రేటుతో ₹2,00,000 అప్పు తీసుకుంటే 7 సంవత్సరాల తర్వాత మొత్తం ఎంత చెల్లించాలి?", qEn: "A cloth merchant borrows ₹1,25,000 and repays ₹1,65,000 after 4 years. At the same rate, what amount must he repay on ₹2,00,000 after 7 years?", optsTe: ["A) ₹2,92,000", "B) ₹3,00,000", "C) ₹3,12,000", "D) ₹3,24,000"], optsEn: ["A) ₹2,92,000", "B) ₹3,00,000", "C) ₹3,12,000", "D) ₹3,24,000"], ans: 2, solTe: "SI = ₹40,000 ⇒ R = 8%. ₹2,00,000 పై 7 ఏళ్లకు SI = ₹1,12,000 ⇒ Amount = ₹3,12,000.", solEn: "SI = ₹40,000 ⇒ R = 8%. On ₹2,00,000 for 7 years at 8%, SI = ₹1,12,000 ⇒ Amount = ₹3,12,000." },
+            { id: 3, topic: "Simple Interest", qTe: "సాధారణ వడ్డీపై ఇచ్చిన ఒక మొత్తం కొంత కాలానికి అసలుకు 1.6 రెట్లు అవుతుంది. వడ్డీ రేటు కాలానికి సంఖ్యాత్మకంగా రెట్టింపు ఉంటే, సుమారు వార్షిక వడ్డీ రేటు ఎంత?", qEn: "A sum on simple interest becomes 1.6 times the principal. If the rate is numerically twice the time, what is the approximate annual rate?", optsTe: ["A) 8%", "B) 10%", "C) 11%", "D) 12%"], optsEn: ["A) 8%", "B) 10%", "C) 11%", "D) 12%"], ans: 2, solTe: "SI% = 60%, R = 2T ⇒ R²/2 = 60 ⇒ R = √120 ≈ 10.95% ≈ 11%.", solEn: "SI% = 60%, R = 2T ⇒ R²/2 = 60 ⇒ R = √120 ≈ 10.95% ≈ 11%." },
+            { id: 4, topic: "Simple Interest", qTe: "ఒక సహకార సంఘం ₹4.5 లక్షలు అప్పు తీసుకుని 9 సంవత్సరాల తర్వాత ₹6,12,000 తిరిగి చెల్లించింది. అయినా ప్రతి సంవత్సరం చెల్లించిన వడ్డీ ఎంత?", qEn: "A cooperative society borrowed ₹4.5 lakh and repaid ₹6,12,000 after 9 years. What is the interest paid per year?", optsTe: ["A) ₹15,000", "B) ₹16,200", "C) ₹18,000", "D) ₹20,000"], optsEn: ["A) ₹15,000", "B) ₹16,200", "C) ₹18,000", "D) ₹20,000"], ans: 2, solTe: "9 ఏళ్ల వడ్డీ = ₹1,62,000 ⇒ వార్షిక వడ్డీ = ₹18,000.", solEn: "Total SI = ₹1,62,000 ⇒ Annual SI = ₹18,000." },
+            { id: 5, topic: "Simple Interest", qTe: "ఒక ఫర్నిచర్ కంపెనీ 8 సంవత్సరాల తర్వాత ₹2,40,000 వడ్డీతో కలిపి మొత్తం ₹7,20,000 చెల్లించింది. అదే రేటు మరియు కాలానికి ₹1.5 లక్షలు అదనంగా అప్పు తీసుకుని ఉంటే మొత్తం ఎంత చెల్లించాల్సి వచ్చేది?", qEn: "A furniture company paid ₹7,20,000 including ₹2,40,000 interest after 8 years. What amount would it pay if it borrowed ₹1.5 lakh more for the same period and rate?", optsTe: ["A) ₹8,70,000", "B) ₹9,20,000", "C) ₹9,45,000", "D) ₹9,60,000"], optsEn: ["A) ₹8,70,000", "B) ₹9,20,000", "C) ₹9,45,000", "D) ₹9,60,000"], ans: 2, solTe: "P = ₹4,80,000, SI = 50% of P. అదనపు ₹1,50,000 పై వడ్డీ ₹75,000 ⇒ మొత్తం = ₹9,45,000.", solEn: "P = ₹4,80,000, SI = 50% of P. Extra ₹1,50,000 adds ₹75,000 interest ⇒ Total = ₹9,45,000." },
+            { id: 6, topic: "Simple Interest", qTe: "ఒక ఇంజనీర్ ₹6 లక్షలను రెండు సమాన భాగాలుగా చేసి, 8% మరియు 11% సాధారణ వడ్డీ రేట్ల వద్ద 5 సంవత్సరాలకు పెట్టుబడి పెట్టాడు. రెండింటి నుండి కలిపి వచ్చే మొత్తం వడ్డీ ఎంత?", qEn: "An engineer split ₹6 lakh into two equal parts and invested for 5 years at 8% and 11% SI. What is the combined interest?", optsTe: ["A) ₹2,40,000", "B) ₹2,70,000", "C) ₹2,85,000", "D) ₹3,00,000"], optsEn: ["A) ₹2,40,000", "B) ₹2,70,000", "C) ₹2,85,000", "D) ₹3,00,000"], ans: 2, solTe: "ప్రతి భాగం ₹3,00,000. మొత్తం SI% = (8+11)×5 = 95% ⇒ SI = ₹2,85,000.", solEn: "Each part = ₹3,00,000. Combined SI% = 95% ⇒ SI = ₹2,85,000." },
+            { id: 7, topic: "Simple Interest", qTe: "₹6,535 మొత్తంపై సంవత్సరానికి 10% సాధారణ వడ్డీ రేటుతో 6 సంవత్సరాల తర్వాత వచ్చే సాధారణ వడ్డీ ఎంత?", qEn: "What is the simple interest on ₹6,535 at 10% per annum for 6 years?", optsTe: ["A) ₹3,414", "B) ₹3,921", "C) ₹3,807", "D) ₹3,149"], optsEn: ["A) ₹3,414", "B) ₹3,921", "C) ₹3,807", "D) ₹3,149"], ans: 1, solTe: "SI% = 60% ⇒ SI = ₹6,535 × 0.6 = ₹3,921.", solEn: "SI% = 60% ⇒ SI = ₹3,921." },
+            { id: 8, topic: "Compound Interest", qTe: "సంవత్సరానికి 12% చక్రవడ్డీ చొప్పున 2 సంవత్సరాలలో వచ్చే చక్రవడ్డీ ₹2,544 అయితే, అసలు (Principal) ఎంత?", qEn: "If compound interest for 2 years at 12% per annum is ₹2,544, what is the principal?", optsTe: ["A) ₹9,600", "B) ₹10,000", "C) ₹10,500", "D) ₹12,000"], optsEn: ["A) ₹9,600", "B) ₹10,000", "C) ₹10,500", "D) ₹12,000"], ans: 1, solTe: "12% తో 2 ఏళ్ల CI% = 25.44% = ₹2,544 ⇒ P = ₹10,000.", solEn: "2-year CI% at 12% = 25.44% = ₹2,544 ⇒ P = ₹10,000." },
+            { id: 9, topic: "Compound Interest", qTe: "₹2,500 పై 10% చక్రవడ్డీ చొప్పున 4 సంవత్సరాల తర్వాత వచ్చే మొత్తం (Amount) ఎంత?", qEn: "What is the amount on ₹2,500 at 10% compound interest after 4 years?", optsTe: ["A) ₹3,500.25", "B) ₹3,600.50", "C) ₹3,660.25", "D) ₹3,750.25"], optsEn: ["A) ₹3,500.25", "B) ₹3,600.50", "C) ₹3,660.25", "D) ₹3,750.25"], ans: 2, solTe: "Amount = 2,500 × (1.1)⁴ = ₹3,660.25.", solEn: "Amount = 2,500 × (1.1)⁴ = ₹3,660.25." },
+            { id: 10, topic: "Compound Interest", qTe: "₹12,000 పై 15% చక్రవడ్డీ చొప్పున 3 సంవత్సరాల తర్వాత వచ్చే మొత్తం ఎంత?", qEn: "What is the amount on ₹12,000 at 15% compound interest after 3 years?", optsTe: ["A) ₹17,850.5", "B) ₹18,050.5", "C) ₹18,250.5", "D) ₹18,450.5"], optsEn: ["A) ₹17,850.5", "B) ₹18,050.5", "C) ₹18,250.5", "D) ₹18,450.5"], ans: 2, solTe: "Amount = 12,000 × (1.15)³ = ₹18,250.5.", solEn: "Amount = 12,000 × (1.15)³ = ₹18,250.5." },
+            { id: 11, topic: "Compound Interest", qTe: "ఒక వ్యక్తి ₹10,000 ను సంవత్సరానికి 5% చక్రవడ్డీ రేటుతో 3 సంవత్సరాలకు పెట్టుబడి పెడితే, 3 సంవత్సరాల చివర అతనికి వచ్చే మొత్తం ఎంత?", qEn: "If a person invests ₹10,000 at 5% compound interest for 3 years, what is the amount at the end of 3 years?", optsTe: ["A) ₹11,576.25", "B) ₹11,500", "C) ₹12,000", "D) ₹12,100"], optsEn: ["A) ₹11,576.25", "B) ₹11,500", "C) ₹12,000", "D) ₹12,100"], ans: 0, solTe: "Amount = 10,000 × (1.05)³ = ₹11,576.25.", solEn: "Amount = 10,000 × (1.05)³ = ₹11,576.25." },
+            { id: 12, topic: "Compound Interest", qTe: "ఒక సొమ్ము చక్రవడ్డీ రేటుతో 4 సంవత్సరాలలో రెట్టింపు అవుతుంది. అయినా అది ఎన్ని సంవత్సరాలలో 8 రెట్లు అవుతుంది?", qEn: "A sum doubles in 4 years at compound interest. In how many years will it become 8 times?", optsTe: ["A) 8 సంవత్సరాలు", "B) 10 సంవత్సరాలు", "C) 12 సంవత్సరాలు", "D) 16 సంవత్సరాలు"], optsEn: ["A) 8 years", "B) 10 years", "C) 12 years", "D) 16 years"], ans: 2, solTe: "2¹ → 4 ఏళ్లు ⇒ 2³ (8 రెట్లు) → 3 × 4 = 12 సంవత్సరాలు.", solEn: "2¹ in 4 years ⇒ 2³ in 3 × 4 = 12 years." },
+            { id: 13, topic: "Compound Interest", qTe: "వార్షిక చక్రవడ్డీపై ఉంచిన ఒక సొమ్ము 2 సంవత్సరాలలో ₹625 మరియు 3 సంవత్సరాలలో ₹675 అవుతుంది. అయినా వార్షిక వడ్డీ రేటు ఎంత?", qEn: "A sum on annual compound interest becomes ₹625 in 2 years and ₹675 in 3 years. What is the annual rate of interest?", optsTe: ["A) 7%", "B) 8%", "C) 6%", "D) 5%"], optsEn: ["A) 7%", "B) 8%", "C) 6%", "D) 5%"], ans: 1, solTe: "R = (675 − 625) / 625 × 100 = 8%.", solEn: "R = (675 − 625) / 625 × 100 = 8%." },
+            { id: 14, topic: "SI & CI Mixed", qTe: "సాధారణ వడ్డీపై 6 సంవత్సరాలలో మొత్తం 60% పెరుగుతుంది. అదే రేటుతో ₹12,000 పై 3 సంవత్సరాల తర్వాత వచ్చే చక్రవడ్డీ ఎంత?", qEn: "A sum increases by 60% in 6 years at SI. At the same rate, what is the CI on ₹12,000 after 3 years?", optsTe: ["A) ₹2,160", "B) ₹3,120", "C) ₹3,972", "D) ₹6,240"], optsEn: ["A) ₹2,160", "B) ₹3,120", "C) ₹3,972", "D) ₹6,240"], ans: 2, solTe: "R = 10%. 3 ఏళ్ల CI% = 33.1% ⇒ CI = ₹3,972.", solEn: "R = 10%. 3-year CI% = 33.1% ⇒ CI = ₹3,972." },
+            { id: 15, topic: "Compound Interest", qTe: "ఎంత అసలు రెండు సంవత్సరాలకు 10% చక్రవడ్డీ రేటుతో ₹605 మొత్తం అవుతుంది?", qEn: "What principal amounts to ₹605 in 2 years at 10% compound interest?", optsTe: ["A) ₹450", "B) ₹500", "C) ₹550", "D) ₹530"], optsEn: ["A) ₹450", "B) ₹500", "C) ₹550", "D) ₹530"], ans: 1, solTe: "121% = ₹605 ⇒ P = ₹500.", solEn: "121% = ₹605 ⇒ P = ₹500." },
+            { id: 16, topic: "Compound Interest", qTe: "సంవత్సరానికి 12% చొప్పున ₹12,500 పై 2 సంవత్సరాలలో వచ్చే చక్రవడ్డీ ఎంత?", qEn: "What is the compound interest on ₹12,500 for 2 years at 12% per annum?", optsTe: ["A) ₹3,000", "B) ₹2,980", "C) ₹3,050", "D) ₹3,180"], optsEn: ["A) ₹3,000", "B) ₹2,980", "C) ₹3,050", "D) ₹3,180"], ans: 3, solTe: "2 ఏళ్ల CI% = 25.44% ⇒ CI = ₹3,180.", solEn: "2-year CI% = 25.44% ⇒ CI = ₹3,180." },
+            { id: 17, topic: "Compound Interest", qTe: "ఎంత శాతం చక్రవడ్డీ రేటు ప్రకారం ₹1,800 రెండు సంవత్సరాలలో ₹2,178 అవుతుంది?", qEn: "At what rate of compound interest does ₹1,800 amount to ₹2,178 in 2 years?", optsTe: ["A) 11%", "B) 12%", "C) 10%", "D) 13%"], optsEn: ["A) 11%", "B) 12%", "C) 10%", "D) 13%"], ans: 2, solTe: "2,178 / 1,800 = (1.1)² ⇒ R = 10%.", solEn: "2,178 / 1,800 = (1.1)² ⇒ R = 10%." },
+            { id: 18, topic: "Compound Interest", qTe: "చక్రవడ్డీ ప్రకారము ఒక సంవత్సరంలో ₹750 మరియు రెండు సంవత్సరాలలో ₹900 అయితే అసలు ఎంత?", qEn: "If a sum under CI becomes ₹750 in 1 year and ₹900 in 2 years, what is the principal?", optsTe: ["A) ₹700", "B) ₹625", "C) ₹600", "D) ₹650"], optsEn: ["A) ₹700", "B) ₹625", "C) ₹600", "D) ₹650"], ans: 1, solTe: "P = A₁² / A₂ = (750 × 750) / 900 = ₹625.", solEn: "P = A₁² / A₂ = ₹625." },
+            { id: 19, topic: "SI & CI Mixed", qTe: "సాధారణ వడ్డీ ప్రకారము కొంత అసలు 8 సంవత్సరాలలో 40% పెరిగితే, అదే వడ్డీ రేటు ప్రకారం ₹30,000 కు రెండు సంవత్సరాలలో వచ్చే చక్రవడ్డీ ఎంత?", qEn: "If a principal grows by 40% in 8 years at SI, what is the CI on ₹30,000 for 2 years at the same rate?", optsTe: ["A) ₹6,150", "B) ₹7,687.5", "C) ₹4,612.5", "D) ₹3,075"], optsEn: ["A) ₹6,150", "B) ₹7,687.5", "C) ₹4,612.5", "D) ₹3,075"], ans: 3, solTe: "R = 5%. 2 ఏళ్ల CI% = 10.25% ⇒ CI = ₹3,075.", solEn: "R = 5%. 2-year CI% = 10.25% ⇒ CI = ₹3,075." },
+            { id: 20, topic: "CI – SI Difference", qTe: "X రూపాయలకు సంవత్సరానికి 12% వడ్డీ ప్రకారం రెండు సంవత్సరాలలో వచ్చే (CI–SI) తేడా ₹18 అయితే, X విలువ ఎంత?", qEn: "If the difference between CI and SI on ₹X for 2 years at 12% is ₹18, what is X?", optsTe: ["A) ₹1,250", "B) ₹1,280", "C) ₹1,340", "D) ₹1,300"], optsEn: ["A) ₹1,250", "B) ₹1,280", "C) ₹1,340", "D) ₹1,300"], ans: 0, solTe: "18 = X × (12/100)² ⇒ X = ₹1,250.", solEn: "18 = X × (12/100)² ⇒ X = ₹1,250." },
+            { id: 21, topic: "CI – SI Difference", qTe: "సంవత్సరానికి 5% వడ్డీ ప్రకారం 2 సంవత్సరాలలో చక్రవడ్డీ మరియు బారు వడ్డీల మధ్య తేడా ₹63 అయితే, అసలు ఎంత?", qEn: "If the difference between CI and SI for 2 years at 5% is ₹63, what is the principal?", optsTe: ["A) ₹24,600", "B) ₹24,800", "C) ₹25,200", "D) ₹25,500"], optsEn: ["A) ₹24,600", "B) ₹24,800", "C) ₹25,200", "D) ₹25,500"], ans: 2, solTe: "0.25% = ₹63 ⇒ P = ₹25,200.", solEn: "0.25% = ₹63 ⇒ P = ₹25,200." },
+            { id: 22, topic: "Compound Interest", qTe: "రెండు సంవత్సరాలలో ఎంత శాతం చక్రవడ్డీ ప్రకారము ₹1,200 అనేది ₹1,348.32 అవుతుంది?", qEn: "At what rate of compound interest does ₹1,200 become ₹1,348.32 in 2 years?", optsTe: ["A) 7.5%", "B) 6.5%", "C) 7%", "D) 6%"], optsEn: ["A) 7.5%", "B) 6.5%", "C) 7%", "D) 6%"], ans: 3, solTe: "CI% = 12.36% over 2 years ⇒ R = 6%.", solEn: "CI% = 12.36% over 2 years ⇒ R = 6%." },
+            { id: 23, topic: "SI & CI Mixed", qTe: "కొంత అసలు పై 2 సంవత్సరాలలో సంవత్సరానికి 10% వడ్డీ ప్రకారము ₹525 చక్రవడ్డీ లభించిన, అదే అసలు పై రెట్టింపు కాలానికి సగం వడ్డీ రేటుకు ఎంత సాధారణ వడ్డీ లభిస్తుంది?", qEn: "If CI on a sum for 2 years at 10% is ₹525, what is the SI on the same sum for double the time at half the rate?", optsTe: ["A) ₹1,000", "B) ₹500", "C) ₹200", "D) ₹800"], optsEn: ["A) ₹1,000", "B) ₹500", "C) ₹200", "D) ₹800"], ans: 1, solTe: "21% = ₹525 ⇒ P = ₹2,500. కొత్త T = 4, R = 5% ⇒ SI = ₹500.", solEn: "21% = ₹525 ⇒ P = ₹2,500. New T = 4, R = 5% ⇒ SI = ₹500." },
+            { id: 24, topic: "Compound Interest", qTe: "₹7,800 మొత్తంపై సంవత్సరానికి 5% చక్రవడ్డీ రేటుతో 3 సంవత్సరాల తర్వాత వచ్చే చక్రవడ్డీ ఎంత?", qEn: "What is the compound interest on ₹7,800 at 5% per annum after 3 years?", optsTe: ["A) ₹1,235.685", "B) ₹1,229.475", "C) ₹1,287.68", "D) ₹1,248.750"], optsEn: ["A) ₹1,235.685", "B) ₹1,229.475", "C) ₹1,287.68", "D) ₹1,248.750"], ans: 1, solTe: "3 ఏళ్ల CI% = 15.7625% ⇒ CI = ₹1,229.475.", solEn: "3-year CI% = 15.7625% ⇒ CI = ₹1,229.475." },
+            { id: 25, topic: "SI & CI Mixed", qTe: "₹19,800 మొత్తంపై 3 సంవత్సరాల చివర వచ్చిన సాధారణ వడ్డీ ₹7,128 అయితే, అదే మొత్తంపై అదే రేటుతో అదే కాలానికి వచ్చే చక్రవడ్డీ ఎంత?", qEn: "If SI on ₹19,800 for 3 years is ₹7,128, what is the CI on the same sum for the same period and rate?", optsTe: ["A) ₹8,934.6784", "B) ₹8,017.5744", "C) ₹7,861.8754", "D) ₹7,985.4200"], optsEn: ["A) ₹8,934.6784", "B) ₹8,017.5744", "C) ₹7,861.8754", "D) ₹7,985.4200"], ans: 1, solTe: "R = 12%. 3 ఏళ్ల CI% = 40.4928% ⇒ CI = ₹8,017.5744.", solEn: "R = 12%. 3-year CI% = 40.4928% ⇒ CI = ₹8,017.5744." }
+        ];
+
+        let lang = 'both';
+        let night = false;
+        let idx = 0;
+        let answers = new Array(MCQS.length).fill(null);
+        let marked = new Array(MCQS.length).fill(false);
+        let seconds = 25 * 60;
+        let timerId = null;
+        let submitted = false;
+
+        document.addEventListener('dblclick', (e) => {
+            if (e.target.closest('button, input, a')) return;
+            const doc = window.document;
+            const docEl = doc.documentElement;
+            const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+            const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+            if (!doc.fullscreenElement && !doc.webkitFullscreenElement && !doc.msFullscreenElement) {
+                if (req) req.call(docEl).catch(() => {});
+            } else {
+                if (exit) exit.call(doc).catch(() => {});
+            }
+        });
+
+        function toggleNightMode() {
+            night = !night;
+            document.body.classList.toggle('night-mode', night);
+            document.getElementById('night-label').textContent = night ? 'Day Mode' : 'Night Mode';
+            document.querySelector('#night-btn span').textContent = night ? '☀️' : '🌙';
+        }
+
+        function setLang(mode) {
+            lang = mode;
+            ['both', 'te', 'en'].forEach(m => {
+                const b = document.getElementById(`lang-${m}`);
+                b.className = m === mode
+                    ? "px-2.5 py-1.5 rounded-lg font-extrabold bg-amber-400 text-slate-950 transition"
+                    : "px-2.5 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition";
+            });
+            if (!submitted) renderQuestion();
+            else renderReview();
+        }
+
+        function startPractice() {
+            submitted = false;
+            document.getElementById('view-start').classList.add('hidden');
+            document.getElementById('view-results').classList.add('hidden');
+            document.getElementById('view-cbt').classList.remove('hidden');
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerId);
+            timerId = setInterval(() => {
+                seconds--;
+                const m = Math.floor(Math.max(0, seconds) / 60);
+                const s = Math.max(0, seconds) % 60;
+                document.getElementById('cbt-timer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                if (seconds <= 0) {
+                    clearInterval(timerId);
+                    submitTest();
+                }
+            }, 1000);
+        }
+
+        function renderQuestion() {
+            const q = MCQS[idx];
+            document.getElementById('q-badge').textContent = `Question ${q.id} of ${MCQS.length}`;
+            document.getElementById('q-topic').textContent = q.topic;
+
+            const qTe = document.getElementById('q-te');
+            const qEn = document.getElementById('q-en');
+            qTe.textContent = `${q.id}. ${q.qTe}`;
+            qEn.textContent = `${q.id}. ${q.qEn}`;
+            qTe.classList.toggle('hidden', lang === 'en');
+            qEn.classList.toggle('hidden', lang === 'te');
+
+            document.getElementById('btn-mark').textContent = marked[idx] ? '🚩 Marked for Review' : '🚩 Mark for Review';
+
+            const saved = answers[idx];
+            const instant = document.getElementById('instant-toggle')?.checked;
+
+            document.getElementById('opts-box').innerHTML = q.optsTe.map((optTe, i) => {
+                const optEn = q.optsEn[i];
+                const isSel = saved === i;
+                let cls = isSel
+                    ? "bg-sky-500/20 border-sky-400 text-sky-200 font-extrabold"
+                    : "surface-sub hover:bg-slate-800 text-slate-200 font-bold";
+                if (instant && saved !== null) {
+                    if (i === q.ans) cls = "bg-emerald-950 border-emerald-400 text-emerald-200 font-extrabold";
+                    else if (isSel) cls = "bg-rose-950 border-rose-500 text-rose-200 font-extrabold";
+                }
+                return `
+                    <button type="button" onclick="pick(${i})" class="w-full text-left p-3.5 rounded-xl border-2 text-sm transition ${cls}">
+                        ${lang !== 'en' ? `<div class="telugu-font">${optTe}</div>` : ''}
+                        ${lang !== 'te' ? `<div class="en-font text-xs text-amber-300 mt-0.5">${optEn}</div>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            const solBox = document.getElementById('sol-box');
+            if (instant && saved !== null) {
+                solBox.classList.remove('hidden');
+                document.getElementById('sol-te').textContent = q.solTe;
+                document.getElementById('sol-en').textContent = q.solEn;
+                document.getElementById('sol-te').classList.toggle('hidden', lang === 'en');
+                document.getElementById('sol-en').classList.toggle('hidden', lang === 'te');
+            } else {
+                solBox.classList.add('hidden');
+            }
+
+            document.getElementById('attempted-pill').textContent = `${answers.filter(a => a !== null).length} / ${MCQS.length}`;
+            renderPalette();
+        }
+
+        function renderPalette() {
+            document.getElementById('palette-grid').innerHTML = MCQS.map((_, i) => {
+                let cls = "surface-sub text-slate-300";
+                if (marked[i]) cls = "bg-amber-500 text-slate-950 border-amber-300";
+                else if (answers[i] !== null) cls = "bg-emerald-500 text-slate-950 border-emerald-300";
+                if (i === idx) cls += " ring-2 ring-amber-300";
+                return `<button type="button" onclick="jump(${i})" class="py-2 rounded-lg text-xs font-black border en-font ${cls}">${i + 1}</button>`;
+            }).join('');
+        }
+
+        function pick(i) { answers[idx] = i; renderQuestion(); }
+        function clearAns() { answers[idx] = null; renderQuestion(); }
+        function toggleMark() { marked[idx] = !marked[idx]; renderQuestion(); }
+        function nav(d) { idx = (idx + d + MCQS.length) % MCQS.length; renderQuestion(); }
+        function jump(i) { idx = i; renderQuestion(); }
+
+        function submitTest() {
+            clearInterval(timerId);
+            timerId = null;
+            submitted = true;
+
+            let c = 0, w = 0, s = 0;
+            MCQS.forEach((q, i) => {
+                if (answers[i] === null) s++;
+                else if (answers[i] === q.ans) c++;
+                else w++;
+            });
+
+            const score = (c * 3) - w;
+            const acc = (c + w) > 0 ? Math.round((c / (c + w)) * 100) : 0;
+
+            document.getElementById('res-score').textContent = `${score} / ${MCQS.length * 3}`;
+            document.getElementById('res-correct').textContent = c;
+            document.getElementById('res-wrong').textContent = w;
+            document.getElementById('res-skip').textContent = s;
+            document.getElementById('res-acc').textContent = `${acc}%`;
+
+            document.getElementById('view-cbt').classList.add('hidden');
+            document.getElementById('view-results').classList.remove('hidden');
+            renderReview();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderReview() {
+            document.getElementById('review-list').innerHTML = MCQS.map((q, i) => {
+                const u = answers[i];
+                let badge = `<span class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 text-xs font-bold">Unattempted (0)</span>`;
+                if (u !== null) {
+                    badge = u === q.ans
+                        ? `<span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">✓ Correct (+3)</span>`
+                        : `<span class="px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-xs font-extrabold">✗ Wrong (-1)</span>`;
+                }
+                return `
+                    <div class="surface-card border rounded-2xl p-4 sm:p-5 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-black text-sky-400 en-font">Q.${q.id} • ${q.topic}</span>
+                            ${badge}
+                        </div>
+                        ${lang !== 'en' ? `<p class="text-sm sm:text-base font-bold text-white telugu-font">${q.qTe}</p>` : ''}
+                        ${lang !== 'te' ? `<p class="text-xs sm:text-sm font-semibold text-amber-300 en-font">${q.qEn}</p>` : ''}
+                        <div class="text-xs sm:text-sm font-extrabold text-emerald-400 telugu-font">✓ Answer: ${q.optsTe[q.ans]}</div>
+                        <div class="bg-cyan-950/70 border-l-4 border-amber-400 p-3 rounded-r-xl text-xs sm:text-sm text-sky-100 space-y-1">
+                            ${lang !== 'en' ? `<div class="telugu-font">${q.solTe}</div>` : ''}
+                            ${lang !== 'te' ? `<div class="en-font text-sky-200">${q.solEn}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function retake() {
+            idx = 0;
+            answers = new Array(MCQS.length).fill(null);
+            marked = new Array(MCQS.length).fill(false);
+            seconds = 25 * 60;
+            startPractice();
+        }
+    </script>
+</body>
+</html>

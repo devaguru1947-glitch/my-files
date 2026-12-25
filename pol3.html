@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY - Polity Level 3 – Three-Statement (30 Bilingual MCQs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: #1e3a8a;
+      --bg-header-sub: #172554;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    body.night-mode {
+      --bg-page: #0b0f19;
+      --bg-surface: #111827;
+      --bg-sub: #1e293b;
+      --bg-header: #090d16;
+      --bg-header-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    :fullscreen, ::backdrop { background-color: var(--bg-page); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cbt-header {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+    .night-toggle.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .screen { display: none; flex: 1; padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .screen.active { display: block; }
+
+    .home-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 700px;
+      margin: 36px auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14); color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .home-card h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    .home-card p { color: var(--text-muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .meta-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: 0.9rem; font-weight: 700;
+    }
+    .meta-pill {
+      background: var(--bg-sub); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .q-prompt { font-size: 1.06rem; font-weight: 700; margin: 14px 0 18px; line-height: 1.65; white-space: pre-line; }
+    .te-sub { display: block; color: var(--primary); font-size: 0.99rem; margin-top: 10px; font-weight: 600; white-space: pre-line; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-sub);
+      color: var(--text-main); font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.16); }
+
+    .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-sec {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger); color: #fff; border: none;
+      padding: 11px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 14px; font-size: 0.95rem;
+    }
+
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .pal-btn {
+      height: 36px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.cur { outline: 2px solid #facc15; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unattempted { border-left: 5px solid var(--warning); }
+    .exp-box {
+      background: var(--bg-sub); border-left: 4px solid var(--primary);
+      padding: 12px 14px; margin-top: 10px; border-radius: 0 6px 6px 0;
+      font-size: 0.94rem; line-height: 1.65;
+    }
+    .exp-line { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-area">
+      <div class="brand-badge">RAHUL ACADEMY</div>
+      <div>
+        <div style="font-weight: 800;">Indian Polity CBT – Level 3 – Three-Statement</div>
+        <div style="font-size: 0.78rem; color: #cbd5e1;">30 Bilingual MCQs • Multi-Layer Concept Elimination</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select">
+        <option value="both">Both (EN + TE)</option>
+        <option value="en">English Only</option>
+        <option value="te">Telugu Only</option>
+      </select>
+      <button id="nightBtn" class="ctrl-btn night-toggle" type="button">Night Mode: OFF</button>
+      <button id="fsBtn" class="ctrl-btn" type="button">⛶ Full Screen</button>
+      <button id="homeBtn" class="ctrl-btn" type="button" style="display:none;">🏠 Home</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" class="screen active">
+    <div class="home-card">
+      <span class="tag">FOUNDATION</span>
+      <h1>Level 3 – Three-Statement MCQs</h1>
+      <p>లెవెల్ 3 – మూడు స్టేట్‌మెంట్లు (1773 రెగ్యులేటింగ్ చట్టం నుండి రాజ్యాంగ అమలు వరకు 30 మూడు-స్టేట్‌మెంట్ ప్రశ్నలు)</p>
+      <div class="meta-row">
+        <span class="meta-pill">30 MCQs</span>
+        <span class="meta-pill">+1 Correct / -0.25 Wrong</span>
+        <span class="meta-pill">Detailed EN + TE Review</span>
+      </div>
+      <button id="startBtn" class="btn-primary" type="button">Start Practice →</button>
+    </div>
+  </section>
+
+  <section id="examScreen" class="screen">
+    <div class="exam-layout">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color: var(--primary);">Level 3 – Three-Statement</strong>
+          <span id="qCounter" style="font-weight:700;"></span>
+        </div>
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="optionsBox" class="options"></div>
+        <div class="footer-bar">
+          <button id="prevBtn" class="btn-sec" type="button">◀ Prev</button>
+          <button id="clearBtn" class="btn-sec" type="button">Clear</button>
+          <button id="nextBtn" class="btn-primary" type="button">Save & Next ▶</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <div style="font-weight:800; color:var(--primary);">Question Palette (1–30)</div>
+        <div id="paletteGrid" class="palette"></div>
+        <button id="submitBtn" class="btn-submit" type="button">SUBMIT TEST</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:var(--primary);">Level 3 – Three-Statement – Scorecard & Review</h2>
+        <button id="retakeBtn" class="btn-primary" type="button">Retake Test</button>
+      </div>
+      <div id="resStats" class="stats-grid"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+
+  <script>
+    const QUESTIONS = [
+      {
+        q: "1. Consider the following statements regarding the Regulating Act, 1773:\n1. It created the office of Governor-General of Bengal, with Warren Hastings appointed as the first.\n2. It provided for a Supreme Court at Fort William, Calcutta.\n3. Le Maistre was appointed as the first Chief Justice of that Supreme Court.\nWhich of the statements given above is/are correct?",
+        te: "1. రెగ్యులేటింగ్ చట్టం, 1773కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ఇది 'గవర్నర్ జనరల్ ఆఫ్ బెంగాల్' పదవిని సృష్టించింది; వారెన్ హేస్టింగ్స్ మొదటి గవర్నర్ జనరల్‌గా నియమితులయ్యారు.\n2. కలకత్తాలోని ఫోర్ట్ విలియంలో సుప్రీంకోర్టు ఏర్పాటుకు నిబంధన చేసింది.\n3. ఆ సుప్రీంకోర్టు మొదటి ప్రధాన న్యాయమూర్తిగా లెమైస్టర్ నియమితులయ్యారు.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect because Sir Elijah Impey (not Le Maistre) was the first Chief Justice.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు, ఎందుకంటే మొదటి ప్రధాన న్యాయమూర్తి సర్ ఎలిజా ఇంపే (లెమైస్టర్ కాదు)."
+      },
+      {
+        q: "2. Consider the following statements regarding the Charter Act of 1813:\n1. It abolished the East India Company's trade monopoly with India.\n2. It retained the Company's monopoly over trade with China and trade in tea.\n3. It permitted English Missionaries to work in India.\nWhich of the statements given above is/are correct?",
+        te: "2. చార్టర్ చట్టం, 1813కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. భారతదేశంతో వ్యాపారంపై ఈస్ట్ ఇండియా కంపెనీ గుత్తాధిపత్యాన్ని రద్దు చేసింది.\n2. చైనాతో వ్యాపారం మరియు తేయాకు వ్యాపారంపై గుత్తాధిపత్యం కొనసాగింది.\n3. ఆంగ్ల మిషనరీలకు భారతదేశంలో పనిచేయడానికి అనుమతి లభించింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 3,
+        expEn: "All three statements are correct under the Charter Act of 1813.",
+        expTe: "1813 చార్టర్ చట్టం ప్రకారం మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "3. Consider the following statements regarding the Charter Act of 1833:\n1. It is also called the 'Saint Helena Act'.\n2. It appointed a Law Member to the Governor-General's Council.\n3. It ended the Company's commercial monopoly and made it purely a political and administrative body.\nWhich of the statements given above is/are correct?",
+        te: "3. చార్టర్ చట్టం, 1833కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. దీనిని 'సెయింట్ హెలెనా యాక్ట్' అని కూడా పిలుస్తారు.\n2. గవర్నర్ జనరల్ కౌన్సిల్‌లో లా మెంబర్ నియామకం జరిగింది.\n3. కంపెనీ వాణిజ్య గుత్తాధిపత్యం ముగిసి, పూర్తిగా రాజకీయ మరియు పరిపాలనా సంస్థగా మారింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 3,
+        expEn: "All three statements are correct. Lord William Bentinck also became the first Governor-General of India under this Act.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే. ఈ చట్టం ద్వారానే లార్డ్ విలియం బెంటింక్ భారతదేశ మొదటి గవర్నర్ జనరల్ అయ్యారు."
+      },
+      {
+        q: "4. Consider the following statements regarding Section 87 of the Charter Act of 1833:\n1. It prohibited disqualification from employment on grounds of religion, birth, descent, or colour.\n2. It gave Indians their first opportunity for some participation in governance.\n3. It replaced the open competition system of civil services.\nWhich of the statements given above is/are correct?",
+        te: "4. చార్టర్ చట్టం, 1833లోని సెక్షన్ 87కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. మతం, జన్మస్థలం, వంశం లేదా వర్ణం ఆధారంగా అనర్హత ఉండకూడదని పేర్కొంది.\n2. భారతీయులు పరిపాలనలో భాగస్వామ్యం పొందేందుకు తొలి అవకాశం కల్పించింది.\n3. ఇది సివిల్ సర్వీసెస్ బహిరంగ పోటీ విధానాన్ని రద్దు చేసింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect because open competition for civil services was introduced later by the Charter Act of 1853.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు, ఎందుకంటే బహిరంగ పోటీ విధానాన్ని 1853 చట్టం ప్రవేశపెట్టింది."
+      },
+      {
+        q: "5. Consider the following statements regarding Civil Services in British India:\n1. Charter Act of 1853 introduced open competition for recruiting civil servants.\n2. Lord Macaulay's Select Committee report (1854) introduced merit-based civil services.\n3. Competitive civil service examinations began in 1885.\nWhich of the statements given above is/are correct?",
+        te: "5. బ్రిటిష్ ఇండియాలో సివిల్ సర్వీసెస్‌కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. 1853 చార్టర్ చట్టం సివిల్ సర్వెంట్ల నియామకానికి బహిరంగ పోటీ విధానాన్ని ప్రవేశపెట్టింది.\n2. లార్డ్ మెకాలే సెలెక్ట్ కమిటీ నివేదిక (1854) మెరిట్ ఆధారిత సివిల్ సర్వీసెస్ భావనను ప్రవేశపెట్టింది.\n3. సివిల్ సర్వీసెస్ పోటీ పరీక్షలు 1885లో ప్రారంభమయ్యాయి.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 3,
+        expEn: "All three statements are correct according to the notes.",
+        expTe: "నోట్స్ ప్రకారం మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "6. Consider the following statements regarding the Government of India Act, 1858:\n1. It ended East India Company rule and transferred governance to the British Crown.\n2. It abolished the Board of Control and Court of Directors.\n3. It created the Council of the Secretary of State for India.\nWhich of the statements given above is/are correct?",
+        te: "6. గవర్నమెంట్ ఆఫ్ ఇండియా యాక్ట్, 1858కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. కంపెనీ పాలన ముగిసి, పాలనాధికారాలు బ్రిటిష్ క్రౌన్‌కు బదిలీ అయ్యాయి.\n2. బోర్డ్ ఆఫ్ కంట్రోల్ మరియు కోర్ట్ ఆఫ్ డైరెక్టర్స్ రద్దు చేయబడ్డాయి.\n3. సెక్రటరీ ఆఫ్ స్టేట్ ఫర్ ఇండియా కౌన్సిల్ సృష్టించబడింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 3,
+        expEn: "All three statements are correct under the Government of India Act, 1858.",
+        expTe: "1858 చట్టం ప్రకారం మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "7. Consider the following statements regarding the Indian Councils Act, 1861:\n1. It introduced provincial legislative councils.\n2. It recognized the portfolio system.\n3. It empowered the Viceroy to issue ordinances without legislative council approval.\nWhich of the statements given above is/are correct?",
+        te: "7. ఇండియన్ కౌన్సిల్స్ యాక్ట్, 1861కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ప్రావిన్షియల్ స్థాయిలో శాసన మండలులను ప్రవేశపెట్టింది.\n2. పోర్ట్‌ఫోలియో విధానాన్ని గుర్తించింది.\n3. శాసన మండలి ఆమోదం లేకుండానే ఆర్డినెన్సులు జారీ చేసే అధికారాన్ని వైస్రాయ్‌కు ఇచ్చింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 3,
+        expEn: "All three statements are correct under the Indian Councils Act, 1861.",
+        expTe: "1861 చట్టం ప్రకారం మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "8. Consider the following statements regarding the Indian Councils Act, 1892:\n1. It expanded the functioning of legislative councils.\n2. It gave legislative councils the power to discuss the Budget.\n3. It introduced separate electorates for Muslims.\nWhich of the statements given above is/are correct?",
+        te: "8. ఇండియన్ కౌన్సిల్స్ యాక్ట్, 1892కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. శాసన మండలుల పనితీరును విస్తృతం చేసింది.\n2. బడ్జెట్‌పై చర్చించే అధికారాన్ని శాసన మండలులకు ఇచ్చింది.\n3. ముస్లింలకు ప్రత్యేక నియోజకవర్గాలను ప్రవేశపెట్టింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect because separate electorates for Muslims were introduced by the Indian Councils Act, 1909.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు, ఎందుకంటే ముస్లింలకు ప్రత్యేక నియోజకవర్గాలు 1909 చట్టంలో వచ్చాయి."
+      },
+      {
+        q: "9. Consider the following statements regarding the Government of India Act, 1919:\n1. It is based on the Montagu-Chelmsford Reforms.\n2. It introduced Dyarchy in the provinces (Reserved and Transferred subjects).\n3. It abolished separate electorates introduced in 1909.\nWhich of the statements given above is/are correct?",
+        te: "9. గవర్నమెంట్ ఆఫ్ ఇండియా యాక్ట్, 1919కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ఇది మాంటెగ్-చెమ్స్‌ఫోర్డ్ సంస్కరణలపై ఆధారపడింది.\n2. ప్రావిన్సులలో ద్వంద్వ పాలనను (రిజర్వ్డ్, ట్రాన్స్‌ఫర్డ్) ప్రవేశపెట్టింది.\n3. 1909లో ప్రవేశపెట్టిన ప్రత్యేక నియోజకవర్గాలను రద్దు చేసింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect because the 1919 Act continued separate electorates and extended them to Sikhs, Europeans, Indian-Christians, and Anglo-Indians.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు, ఎందుకంటే 1919 చట్టం ప్రత్యేక నియోజకవర్గాలను కొనసాగించి ఇతర వర్గాలకు కూడా విస్తరించింది."
+      },
+      {
+        q: "10. Consider the following statements regarding the Government of India Act, 1935:\n1. It abolished Dyarchy in provinces and introduced it at the Centre.\n2. Residuary powers were vested in the Governor-General.\n3. It abolished the Council of the Secretary of State for India created in 1858.\nWhich of the statements given above is/are correct?",
+        te: "10. గవర్నమెంట్ ఆఫ్ ఇండియా యాక్ట్, 1935కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ప్రావిన్సులలో ద్వంద్వ పాలనను రద్దు చేసి, కేంద్రంలో ప్రవేశపెట్టింది.\n2. అవశిష్ట అధికారాలు గవర్నర్ జనరల్‌కు ఇవ్వబడ్డాయి.\n3. 1858లో సృష్టించిన సెక్రటరీ ఆఫ్ స్టేట్ కౌన్సిల్‌ను రద్దు చేసింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 3,
+        expEn: "All three statements are correct under the Government of India Act, 1935.",
+        expTe: "1935 చట్టం ప్రకారం మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "11. Consider the following statements regarding the 1935 Act provisions:\n1. Burma was separated from India effective April 1937.\n2. The Federal Court began functioning on October 1, 1937, with Sir Maurice Gwyer as Chief Justice.\n3. Article 123 (ordinance power) is traced to Section 42 of the 1935 Act.\nWhich of the statements given above is/are correct?",
+        te: "11. 1935 చట్ట నిబంధనలపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ఏప్రిల్ 1937 నుండి బర్మా భారతదేశం నుండి వేరు చేయబడింది.\n2. అక్టోబర్ 1, 1937న సర్ మారిస్ గ్వైర్ నేతృత్వంలో ఫెడరల్ కోర్టు ప్రారంభమైంది.\n3. ఆర్టికల్ 123 ఆర్డినెన్స్ అధికారం 1935 చట్టంలోని సెక్షన్ 42 నుండి తీసుకోబడింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 3,
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "12. Consider the following statements regarding the Cabinet Mission (1946):\n1. Its members were Sir Pethick-Lawrence, Stafford Cripps, and A.V. Alexander.\n2. William Wood was a member of the Cabinet Mission.\n3. Seats in provinces were allocated roughly at one representative per 10 lakh population.\nWhich of the statements given above is/are correct?",
+        te: "12. క్యాబినెట్ మిషన్ (1946)కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. సర్ పెతిక్ లారెన్స్, స్టాఫోర్డ్ క్రిప్స్, ఎ.వి. అలెగ్జాండర్ సభ్యులుగా ఉన్నారు.\n2. విలియం వుడ్ క్యాబినెట్ మిషన్‌లో సభ్యుడు.\n3. ప్రావిన్సులలో జనాభా ఆధారంగా సుమారు ప్రతి 10 లక్షలకు ఒక ప్రతినిధి చొప్పున సీట్లు కేటాయించారు.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 1,
+        expEn: "Statements 1 and 3 are correct. Statement 2 is incorrect because William Wood was NOT a member of the Cabinet Mission.",
+        expTe: "1 మరియు 3 స్టేట్‌మెంట్లు సరైనవి. 2వ స్టేట్‌మెంట్ తప్పు, ఎందుకంటే విలియం వుడ్ సభ్యుడు కాదు."
+      },
+      {
+        q: "13. Consider the following statements regarding the Constituent Assembly:\n1. Its first meeting took place on December 9, 1946.\n2. Jawaharlal Nehru moved the Objectives Resolution on December 13, 1946.\n3. The National Flag was adopted on August 15, 1947.\nWhich of the statements given above is/are correct?",
+        te: "13. రాజ్యాంగ సభకు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. మొదటి సమావేశం 1946 డిసెంబర్ 9న జరిగింది.\n2. 1946 డిసెంబర్ 13న నెహ్రూ లక్ష్యాల తీర్మానాన్ని ప్రవేశపెట్టారు.\n3. జాతీయ జెండాను 1947 ఆగస్టు 15న ఆమోదించారు.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect because the National Flag was officially adopted on July 22, 1947.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు, ఎందుకంటే జాతీయ జెండాను 1947 జూలై 22న ఆమోదించారు."
+      },
+      {
+        q: "14. Consider the following statements regarding the Drafting Committee:\n1. It had 7 members with Dr. B.R. Ambedkar as Chairman.\n2. Jawaharlal Nehru was a member of the Drafting Committee.\n3. B.N. Rau prepared the first draft containing 243 Articles and 13 Schedules.\nWhich of the statements given above is/are correct?",
+        te: "14. ముసాయిదా కమిటీకి సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. డా. బి.ఆర్. అంబేద్కర్ చైర్మన్‌గా 7గురు సభ్యులు ఉన్నారు.\n2. జవహర్‌లాల్ నెహ్రూ ముసాయిదా కమిటీలో సభ్యుడు.\n3. బి.ఎన్. రావు 243 ఆర్టికల్స్, 13 షెడ్యూల్స్‌తో మొదటి ముసాయిదా రూపొందించారు.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 1,
+        expEn: "Statements 1 and 3 are correct. Statement 2 is incorrect because Jawaharlal Nehru was not a member of the Drafting Committee.",
+        expTe: "1 మరియు 3 స్టేట్‌మెంట్లు సరైనవి. 2వ స్టేట్‌మెంట్ తప్పు, ఎందుకంటే నెహ్రూ ముసాయిదా కమిటీలో సభ్యుడు కాదు."
+      },
+      {
+        q: "15. Consider the following statements regarding the adoption of the Constitution:\n1. The Assembly took 2 years, 11 months, and 18 days.\n2. It worked for 165 days across 11 sessions.\n3. An extra 12th session was held on January 24, 1950 for signing.\nWhich of the statements given above is/are correct?",
+        te: "15. రాజ్యాంగ ఆమోదానికి సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. రాజ్యాంగ నిర్మాణానికి 2 సంవత్సరాల, 11 నెలల, 18 రోజులు పట్టింది.\n2. 11 సమావేశాలలో మొత్తం 165 రోజులు పనిచేసింది.\n3. సంతకాల కోసం 1950 జనవరి 24న అదనంగా 12వ సమావేశం జరిగింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 3,
+        expEn: "All three statements are correct according to the Constituent Assembly records in the PDF.",
+        expTe: "పీడీఎఫ్‌లోని రికార్డుల ప్రకారం మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "16. Consider the following statements regarding the Regulating Act, 1773 and Pitt's India Act, 1784:\n1. The 1773 Act elevated the Governor of Bengal to Governor-General of Bengal.\n2. Pitt's India Act, 1784 created the Board of Control.\n3. Pitt's India Act, 1784 abolished the Supreme Court at Fort William.\nWhich of the statements given above is/are correct?",
+        te: "16. రెగ్యులేటింగ్ చట్టం, 1773 మరియు పిట్స్ ఇండియా చట్టం, 1784పై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. 1773 చట్టం బెంగాల్ గవర్నర్‌ను గవర్నర్ జనరల్ ఆఫ్ బెంగాల్‌గా మార్చింది.\n2. పిట్స్ ఇండియా చట్టం, 1784 బోర్డ్ ఆఫ్ కంట్రోల్‌ను సృష్టించింది.\n3. పిట్స్ ఇండియా చట్టం, 1784 ఫోర్ట్ విలియం సుప్రీంకోర్టును రద్దు చేసింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect; the Supreme Court at Calcutta was not abolished by Pitt's India Act, 1784.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు; 1784 చట్టం సుప్రీంకోర్టును రద్దు చేయలేదు."
+      },
+      {
+        q: "17. Consider the following statements regarding the Charter Act of 1833:\n1. It centralized British Indian administration under the Governor-General of India.\n2. It ended the East India Company's commercial trade monopoly completely.\n3. It removed the Law Member from the Governor-General's Council.\nWhich of the statements given above is/are correct?",
+        te: "17. చార్టర్ చట్టం, 1833కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. భారత గవర్నర్ జనరల్ కింద బ్రిటిష్ ఇండియా పరిపాలనను కేంద్రీకరించింది.\n2. ఈస్ట్ ఇండియా కంపెనీ వాణిజ్య గుత్తాధిపత్యాన్ని పూర్తిగా ముగించింది.\n3. గవర్నర్ జనరల్ కౌన్సిల్ నుండి లా మెంబర్‌ను తొలగించింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect because the 1833 Act introduced (not removed) the Law Member in the Council.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు; 1833 చట్టం లా మెంబర్ నియామకాన్ని ప్రవేశపెట్టింది."
+      },
+      {
+        q: "18. Consider the following statements regarding the Indian Councils Act, 1861:\n1. It introduced legislative councils at the provincial level.\n2. Under the portfolio system, members of the Viceroy's Council were assigned specific departments.\n3. Ordinances issued under this Act required prior approval of the legislative council.\nWhich of the statements given above is/are correct?",
+        te: "18. ఇండియన్ కౌన్సిల్స్ చట్టం, 1861కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ప్రావిన్షియల్ స్థాయిలో శాసన మండలులను ప్రవేశపెట్టింది.\n2. పోర్ట్‌ఫోలియో విధానంలో వైస్రాయ్ కౌన్సిల్ సభ్యులకు నిర్దిష్ట శాఖలు అప్పగించబడ్డాయి.\n3. ఈ చట్టం కింద ఆర్డినెన్సులకు శాసన మండలి ముందస్తు ఆమోదం తప్పనిసరి.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect because the Viceroy could issue ordinances without the concurrence of the legislative council.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు; మండలి ఆమోదం లేకుండానే ఆర్డినెన్సులు జారీ చేసే అధికారం ఉండేది."
+      },
+      {
+        q: "19. Consider the following statements regarding the Ilbert Bill, 1883:\n1. It was proposed during the viceroyalty of Lord Ripon.\n2. It aimed to bring Indians and Europeans on equal footing in penal jurisdiction.\n3. It sought to bar Indian magistrates from trying British offenders in their districts.\nWhich of the statements given above is/are correct?",
+        te: "19. ఇల్బర్ట్ బిల్లు, 1883కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. లార్డ్ రిపన్ వైస్రాయ్‌గా ఉన్నప్పుడు ప్రతిపాదించబడింది.\n2. శిక్షాధికార పరిధిలో భారతీయులు, యూరోపియన్లను సమాన స్థాయికి తీసుకురావడం దీని ఉద్దేశం.\n3. తమ జిల్లాలలో బ్రిటిష్ నేరస్థులను భారతీయ మేజిస్ట్రేట్లు విచారించకుండా నిరోధించింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect; the bill proposed enabling Indian judges and magistrates to try British offenders.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు; బ్రిటిష్ నేరస్థులను విచారించే వీలు కల్పించాలని ప్రతిపాదించింది."
+      },
+      {
+        q: "20. Consider the following statements regarding the Indian Councils Act, 1909:\n1. It is known as the Morley-Minto Reforms.\n2. It introduced separate electorates for the Muslim community.\n3. Satyendra Prasad Sinha was the first Indian to join the Viceroy's Executive Council as Law Member.\nWhich of the statements given above is/are correct?",
+        te: "20. ఇండియన్ కౌన్సిల్స్ యాక్ట్, 1909కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. దీనిని మోర్లే-మింటో సంస్కరణలు అంటారు.\n2. ముస్లిం సమాజానికి ప్రత్యేక నియోజకవర్గాలను ప్రవేశపెట్టింది.\n3. వైస్రాయ్ ఎగ్జిక్యూటివ్ కౌన్సిల్‌లో లా మెంబర్‌గా చేరిన మొదటి భారతీయుడు సత్యేంద్ర ప్రసాద్ సిన్హా.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 3,
+        expEn: "All three statements are correct under the Indian Councils Act, 1909.",
+        expTe: "1909 చట్టం ప్రకారం మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "21. Consider the following statements regarding Dyarchy under the 1919 Act:\n1. Provincial subjects were divided into Reserved and Transferred categories.\n2. Police, jail, justice, finance, and irrigation were Reserved subjects.\n3. Education, agriculture, and local self-government were Reserved subjects.\nWhich of the statements given above is/are correct?",
+        te: "21. 1919 చట్టం కింద ద్వంద్వ పాలనపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ప్రావిన్షియల్ అంశాలను రిజర్వ్డ్ మరియు ట్రాన్స్‌ఫర్డ్ వర్గాలుగా విభజించారు.\n2. పోలీసు, జైలు, న్యాయం, ఆర్థికం, నీటిపారుదల రిజర్వ్డ్ అంశాలు.\n3. విద్య, వ్యవసాయం, స్థానిక స్వపరిపాలన రిజర్వ్డ్ అంశాలు.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect because education, agriculture, and local self-government were Transferred subjects.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు; అవి ట్రాన్స్‌ఫర్డ్ అంశాలు."
+      },
+      {
+        q: "22. Consider the following statements regarding franchise and elections under the 1919 Act:\n1. Direct elections were introduced in provincial legislative councils for the first time.\n2. Women's voting eligibility in provinces was left to provincial councils based on property, income, or education.\n3. The Act granted universal adult franchise across British India.\nWhich of the statements given above is/are correct?",
+        te: "22. 1919 చట్టం కింద ఓటు హక్కు మరియు ఎన్నికలపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ప్రావిన్షియల్ శాసన మండలులలో మొదటిసారిగా ప్రత్యక్ష ఎన్నికలు ప్రవేశపెట్టబడ్డాయి.\n2. ఆస్తి, ఆదాయం లేదా విద్యా అర్హతల ఆధారంగా మహిళలకు ఓటు హక్కు నిర్ణయాన్ని ప్రావిన్షియల్ కౌన్సిళ్లకు వదిలివేసింది.\n3. ఈ చట్టం దేశవ్యాప్తంగా సార్వత్రిక వయోజన ఓటు హక్కును ఇచ్చింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect; universal adult franchise was not granted by the 1919 Act.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు; సార్వత్రిక వయోజన ఓటు హక్కు అప్పుడు ఇవ్వలేదు."
+      },
+      {
+        q: "23. Consider the following statements regarding the Government of India Act, 1935:\n1. It proposed an All-India Federation, which never came into effect.\n2. It established the Central Federal Bank, later called the Reserve Bank of India (RBI).\n3. It planned a written Constitution for independent India.\nWhich of the statements given above is/are correct?",
+        te: "23. గవర్నమెంట్ ఆఫ్ ఇండియా యాక్ట్, 1935కు సంబంధించి క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. అఖిల భారత సమాఖ్యను ప్రతిపాదించింది, కానీ అది అమలులోకి రాలేదు.\n2. సెంట్రల్ ఫెడరల్ బ్యాంక్ ఏర్పాటుకు దారితీసింది, దానినే తర్వాత RBI అన్నారు.\n3. దేశానికి లిఖిత రాజ్యాంగం రూపొందించే ప్రణాళిక ఇందులో ఉంది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect because the 1935 Act had no plan to draft a written Constitution.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు; 1935 చట్టంలో లిఖిత రాజ్యాంగ ప్రణాళిక లేదు."
+      },
+      {
+        q: "24. Consider the following statements regarding the 1937 provincial elections under the 1935 Act:\n1. Elections were held in 11 provinces of British India in 1936–37.\n2. The Congress party formed governments in 8 provinces after the 1937 elections.\n3. Madras and Bengal were among the 11 provinces.\nWhich of the statements given above is/are correct?",
+        te: "24. 1935 చట్టం ప్రకారం 1937 ప్రావిన్షియల్ ఎన్నికలపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. 1936–37లో బ్రిటిష్ ఇండియాలోని 11 ప్రావిన్సులలో ఎన్నికలు జరిగాయి.\n2. 1937 ఎన్నికల తర్వాత కాంగ్రెస్ పార్టీ 8 ప్రావిన్సులలో ప్రభుత్వాన్ని ఏర్పాటు చేసింది.\n3. మద్రాస్ మరియు బెంగాల్ 11 ప్రావిన్సులలో ఉన్నాయి.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 3,
+        expEn: "All three statements are correct according to the notes.",
+        expTe: "నోట్స్ ప్రకారం మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "25. Consider the following statements regarding the 1940 offer and Cripps Mission (1942):\n1. In 1940, the British government agreed in principle that Indians should frame a new Constitution.\n2. Sir Stafford Cripps came to India in 1942 with a draft proposal for constitution-making after WWII.\n3. The Cripps Mission proposed a Constituent Assembly elected by the people.\nWhich of the statements given above is/are correct?",
+        te: "25. 1940 ప్రతిపాదన మరియు క్రిప్స్ మిషన్ (1942)పై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. 1940లో భారతీయులే కొత్త రాజ్యాంగాన్ని రూపొందించుకోవాలని బ్రిటిష్ ప్రభుత్వం సూత్రప్రాయంగా అంగీకరించింది.\n2. 1942లో సర్ స్టాఫోర్డ్ క్రిప్స్ ముసాయిదా ప్రతిపాదనతో వచ్చారు.\n3. ప్రజలచే ఎన్నుకోబడిన రాజ్యాంగ సభ ద్వారా రాజ్యాంగ నిర్మాణ ప్రతిపాదన చేశారు.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 3,
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "26. Consider the following statements regarding the Objectives Resolution:\n1. It was moved by Jawaharlal Nehru on December 13, 1946.\n2. It was unanimously adopted on January 22, 1947.\n3. It influenced the Preamble and the framing of the Constitution.\nWhich of the statements given above is/are correct?",
+        te: "26. లక్ష్యాల తీర్మానంపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. 1946 డిసెంబర్ 13న జవహర్‌లాల్ నెహ్రూ ప్రవేశపెట్టారు.\n2. 1947 జనవరి 22న ఏకగ్రీవంగా ఆమోదించబడింది.\n3. ఇది రాజ్యాంగ ప్రవేశికను మరియు రాజ్యాంగ నిర్మాణాన్ని ప్రభావితం చేసింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 3,
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "27. Consider the following statements regarding the Drafting Committee members:\n1. N. Gopalaswami Ayyangar and Alladi Krishnaswamy Iyer were members.\n2. Dr. K.M. Munshi and Syed Mohammad Saadullah were members.\n3. B.N. Rau was the Chairman of the Drafting Committee.\nWhich of the statements given above is/are correct?",
+        te: "27. ముసాయిదా కమిటీ సభ్యులపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ఎన్. గోపాలస్వామి అయ్యంగార్, అల్లాడి కృష్ణస్వామి అయ్యర్ సభ్యులు.\n2. డా. కె.ఎం. మున్షీ, సయ్యద్ మహ్మద్ సాదుల్లా సభ్యులు.\n3. బి.ఎన్. రావు ముసాయిదా కమిటీ చైర్మన్.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect; Dr. B.R. Ambedkar was Chairman, while B.N. Rau was Constitutional Adviser.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు; చైర్మన్ డా. బి.ఆర్. అంబేద్కర్, బి.ఎన్. రావు రాజ్యాంగ సలహాదారు."
+      },
+      {
+        q: "28. Consider the following statements regarding Fundamental Rights and Remedies in the notes:\n1. Article 17 abolished untouchability as an offence.\n2. Article 24 prohibited employment of children below 14 in factories.\n3. High Courts issue writs under Article 226.\nWhich of the statements given above is/are correct?",
+        te: "28. నోట్స్‌లోని ప్రాథమిక హక్కులు మరియు రిట్‌లపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ఆర్టికల్ 17 అంటరానితనాన్ని నేరంగా ప్రకటించి రద్దు చేసింది.\n2. ఆర్టికల్ 24 ద్వారా 14 ఏళ్ల లోపు పిల్లలను కర్మాగారాల్లో పనిచేయించడాన్ని నిషేధించారు.\n3. హైకోర్టులు ఆర్టికల్ 226 కింద రిట్లను జారీ చేస్తాయి.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 3,
+        expEn: "All three statements are correct according to the notes.",
+        expTe: "నోట్స్ ప్రకారం మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "29. Consider the following statements regarding Parliamentary Government and DPSPs:\n1. Under Parliamentary government, the PM and Cabinet are accountable to the legislature.\n2. DPSPs are enforceable by courts.\n3. Judicial Review empowers courts to strike down unconstitutional laws.\nWhich of the statements given above is/are correct?",
+        te: "29. పార్లమెంటరీ ప్రభుత్వం మరియు DPSPలపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. పార్లమెంటరీ విధానంలో PM మరియు క్యాబినెట్ శాసనసభకు జవాబుదారీగా ఉంటారు.\n2. DPSPలు కోర్టుల ద్వారా అమలు చేయబడతాయి.\n3. రాజ్యాంగ విరుద్ధ చట్టాలను రద్దు చేసే శక్తి న్యాయ సమీక్షకు ఉంది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 1,
+        expEn: "Statements 1 and 3 are correct. Statement 2 is incorrect because DPSPs are not enforceable by courts.",
+        expTe: "1 మరియు 3 స్టేట్‌మెంట్లు సరైనవి. 2వ స్టేట్‌మెంట్ తప్పు; DPSPలు కోర్టుల ద్వారా అమలు కావు."
+      },
+      {
+        q: "30. Consider the following statements regarding the First Constitutional Amendment (1951):\n1. It added the Ninth Schedule to protect land reform laws.\n2. It facilitated reservations for backward classes.\n3. It removed the Preamble from the Constitution.\nWhich of the statements given above is/are correct?",
+        te: "30. మొదటి రాజ్యాంగ సవరణ (1951)పై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. భూసంస్కరణ చట్టాలను కాపాడటానికి తొమ్మిదవ షెడ్యూల్‌ను చేర్చింది.\n2. వెనుకబడిన తరగతులకు రిజర్వేషన్లకు వీలు కల్పించింది.\n3. ఇది రాజ్యాంగం నుండి ప్రవేశికను తొలగించింది.\nపైవాటిలో ఏది/ఏవి సరైనవి?",
+        opts: ["1 and 2 only / 1 మరియు 2 మాత్రమే", "2 and 3 only / 2 మరియు 3 మాత్రమే", "1 and 3 only / 1 మరియు 3 మాత్రమే", "1, 2 and 3 / 1, 2 మరియు 3"],
+        ans: 0,
+        expEn: "Statements 1 and 2 are correct. Statement 3 is incorrect; the First Amendment did not remove the Preamble.",
+        expTe: "1 మరియు 2 స్టేట్‌మెంట్లు సరైనవి. 3వ స్టేట్‌మెంట్ తప్పు; ప్రవేశికను తొలగించలేదు."
+      }
+    ];
+
+    const STORAGE_KEY = "rahul_academy_polity_l3_30_answers";
+    let qIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lang = "both";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const nightBtn = document.getElementById("nightBtn");
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIdx, answers }));
+      } catch (e) {}
+    }
+
+    function showExam() {
+      homeScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      homeBtn.style.display = "inline-block";
+      renderQ();
+    }
+
+    function goHome() {
+      examScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      homeScreen.classList.add("active");
+      homeBtn.style.display = "none";
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[qIdx];
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+
+      const qp = document.getElementById("qPrompt");
+      if (lang === "en") qp.textContent = q.q;
+      else if (lang === "te") qp.textContent = q.te;
+      else qp.innerHTML = `${q.q}<span class="te-sub">${q.te}</span>`;
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = q.opts.map((o, i) => `
+        <button class="opt-btn ${answers[qIdx] === i ? 'selected' : ''}" type="button" onclick="pickOpt(${i})">
+          ${String.fromCharCode(65 + i)}. ${o}
+        </button>
+      `).join("");
+
+      const pal = document.getElementById("paletteGrid");
+      pal.innerHTML = QUESTIONS.map((_, i) => `
+        <button class="pal-btn ${answers[i] !== null ? 'ans' : ''} ${i === qIdx ? 'cur' : ''}" type="button" onclick="goToQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    window.pickOpt = function(i) {
+      answers[qIdx] = i;
+      saveState();
+      renderQ();
+    };
+
+    window.goToQ = function(i) {
+      qIdx = i;
+      saveState();
+      renderQ();
+    };
+
+    function submitTest() {
+      let c = 0, w = 0, u = 0;
+      const reviewHTML = QUESTIONS.map((q, i) => {
+        const picked = answers[i];
+        let cls = "unattempted", status = "Unattempted";
+        if (picked === null) {
+          u++;
+        } else if (picked === q.ans) {
+          c++; cls = "correct"; status = "Correct";
+        } else {
+          w++; cls = "wrong"; status = "Wrong";
+        }
+        const qText = lang === "te" ? q.te : (lang === "en" ? q.q : `${q.q}\n${q.te}`);
+        let expBlock = "";
+        if (lang === "en") expBlock = `<div class="exp-line"><b>Explanation:</b> ${q.expEn}</div>`;
+        else if (lang === "te") expBlock = `<div class="exp-line"><b>వివరణ:</b> ${q.expTe}</div>`;
+        else expBlock = `
+          <div class="exp-line"><b>Explanation (EN):</b> ${q.expEn}</div>
+          <div class="exp-line"><b>వివరణ (TE):</b> ${q.expTe}</div>
+        `;
+        return `
+          <div class="review-card ${cls}">
+            <div style="font-weight:800; color:var(--primary); white-space:pre-line;">${qText} — [${status}]</div>
+            <div style="margin-top:6px;">
+              Correct: <b>${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</b> |
+              Your: <b>${picked === null ? '-' : String.fromCharCode(65 + picked)}</b>
+            </div>
+            <div class="exp-box">${expBlock}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = QUESTIONS.length;
+      const score = (c * 1) - (w * 0.25);
+      const attempted = c + w;
+      const accuracy = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      document.getElementById("resStats").innerHTML = `
+        <div class="stat-card"><div class="stat-val">${score.toFixed(2)} / ${total}</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success);">${c}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger);">${w}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${u}</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
+      `;
+      document.getElementById("reviewList").innerHTML = reviewHTML;
+
+      examScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("retakeBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; saveState(); renderQ(); } };
+    document.getElementById("clearBtn").onclick = () => { answers[qIdx] = null; saveState(); renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { if (qIdx < QUESTIONS.length - 1) { qIdx++; saveState(); renderQ(); } };
+    document.getElementById("submitBtn").onclick = submitTest;
+    homeBtn.onclick = goHome;
+
+    document.getElementById("langSelect").onchange = (e) => {
+      lang = e.target.value;
+      if (examScreen.classList.contains("active")) renderQ();
+      else if (resultScreen.classList.contains("active")) submitTest();
+    };
+
+    nightBtn.onclick = () => {
+      const on = document.body.classList.toggle("night-mode");
+      nightBtn.classList.toggle("active", on);
+      nightBtn.textContent = on ? "Night Mode: ON" : "Night Mode: OFF";
+    };
+
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.getElementById("fsBtn").onclick = toggleFs;
+    document.addEventListener("dblclick", (e) => {
+      if (!e.target.closest("button,select,input")) toggleFs();
+    });
+  </script>
+</body>
+</html>
+```[cite: 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]

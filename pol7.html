@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY - Polity Level 7 – Assertion & Reason (30 Bilingual MCQs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: #1e3a8a;
+      --bg-header-sub: #172554;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    body.night-mode {
+      --bg-page: #0b0f19;
+      --bg-surface: #111827;
+      --bg-sub: #1e293b;
+      --bg-header: #090d16;
+      --bg-header-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    :fullscreen, ::backdrop { background-color: var(--bg-page); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cbt-header {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+    .night-toggle.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .screen { display: none; flex: 1; padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .screen.active { display: block; }
+
+    .home-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 720px;
+      margin: 36px auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14); color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .home-card h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    .home-card p { color: var(--text-muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .meta-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: 0.9rem; font-weight: 700;
+    }
+    .meta-pill {
+      background: var(--bg-sub); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .q-prompt { font-size: 1.06rem; font-weight: 700; margin: 14px 0 18px; line-height: 1.65; white-space: pre-line; }
+    .te-sub { display: block; color: var(--primary); font-size: 0.99rem; margin-top: 10px; font-weight: 600; white-space: pre-line; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-sub);
+      color: var(--text-main); font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.16); }
+
+    .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-sec {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger); color: #fff; border: none;
+      padding: 11px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 14px; font-size: 0.95rem;
+    }
+
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .pal-btn {
+      height: 36px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.cur { outline: 2px solid #facc15; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unattempted { border-left: 5px solid var(--warning); }
+    .exp-box {
+      background: var(--bg-sub); border-left: 4px solid var(--primary);
+      padding: 12px 14px; margin-top: 10px; border-radius: 0 6px 6px 0;
+      font-size: 0.94rem; line-height: 1.65;
+    }
+    .exp-line { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-area">
+      <div class="brand-badge">RAHUL ACADEMY</div>
+      <div>
+        <div style="font-weight: 800;">Indian Polity CBT – Level 7 – Assertion & Reason</div>
+        <div style="font-size: 0.78rem; color: #cbd5e1;">30 Bilingual MCQs • Cause-Effect & Logic Verification</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select">
+        <option value="both">Both (EN + TE)</option>
+        <option value="en">English Only</option>
+        <option value="te">Telugu Only</option>
+      </select>
+      <button id="nightBtn" class="ctrl-btn night-toggle" type="button">Night Mode: OFF</button>
+      <button id="fsBtn" class="ctrl-btn" type="button">⛶ Full Screen</button>
+      <button id="homeBtn" class="ctrl-btn" type="button" style="display:none;">🏠 Home</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" class="screen active">
+    <div class="home-card">
+      <span class="tag">INTENSIVE PRACTICE</span>
+      <h1>Level 7 – Assertion & Reason</h1>
+      <p>లెవెల్ 7 – అసెర్షన్ & రీజన్ (30 Bilingual MCQs • Zig-Zag Keys & Detailed Explanations)</p>
+      <div class="meta-row">
+        <span class="meta-pill">30 MCQs</span>
+        <span class="meta-pill">+1 Correct / -0.25 Wrong</span>
+        <span class="meta-pill">Detailed EN + TE Review</span>
+      </div>
+      <button id="startBtn" class="btn-primary" type="button">Start Practice →</button>
+    </div>
+  </section>
+
+  <section id="examScreen" class="screen">
+    <div class="exam-layout">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color: var(--primary);">Level 7 – Assertion & Reason</strong>
+          <span id="qCounter" style="font-weight:700;"></span>
+        </div>
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="optionsBox" class="options"></div>
+        <div class="footer-bar">
+          <button id="prevBtn" class="btn-sec" type="button">◀ Prev</button>
+          <button id="clearBtn" class="btn-sec" type="button">Clear</button>
+          <button id="nextBtn" class="btn-primary" type="button">Save & Next ▶</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <div style="font-weight:800; color:var(--primary);">Question Palette (1–30)</div>
+        <div id="paletteGrid" class="palette"></div>
+        <button id="submitBtn" class="btn-submit" type="button">SUBMIT TEST</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:var(--primary);">Level 7 – Assertion & Reason – Scorecard & Review</h2>
+        <button id="retakeBtn" class="btn-primary" type="button">Retake Test</button>
+      </div>
+      <div id="resStats" class="stats-grid"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+
+  <script>
+    const STD_OPTS = [
+      "Both A and R are true, and R is the correct explanation of A / A మరియు R రెండూ సరైనవి, R అనేది A కు సరైన వివరణ",
+      "Both A and R are true, but R is NOT the correct explanation of A / A మరియు R రెండూ సరైనవి, కానీ R అనేది A కు సరైన వివరణ కాదు",
+      "A is true, but R is false / A సరైనది, కానీ R తప్పు",
+      "A is false, but R is true / A తప్పు, కానీ R సరైనది"
+    ];
+
+    const QUESTIONS = [
+      {
+        q: "1. Assertion (A): Warren Hastings was appointed as the first Governor-General of Bengal.\nReason (R): The Regulating Act, 1773 created the office of Governor-General of Bengal.",
+        te: "1. అసెర్షన్ (A): వారెన్ హేస్టింగ్స్ బెంగాల్ మొదటి గవర్నర్ జనరల్‌గా నియమితులయ్యారు.\nరీజన్ (R): రెగ్యులేటింగ్ చట్టం, 1773 ద్వారా గవర్నర్ జనరల్ ఆఫ్ బెంగాల్ పదవి సృష్టించబడింది.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R directly explains why Warren Hastings held that title.",
+        expTe: "A మరియు R రెండూ సరైనవి; 1773 చట్టం ఈ పదవిని సృష్టించడం వల్లే ఆయన మొదటి గవర్నర్ జనరల్ అయ్యారు."
+      },
+      {
+        q: "2. Assertion (A): Le Maistre was the first Chief Justice of the Supreme Court at Fort William, Calcutta.\nReason (R): The Regulating Act, 1773 provided for establishing a Supreme Court at Fort William.",
+        te: "2. అసెర్షన్ (A): కలకత్తా ఫోర్ట్ విలియం సుప్రీంకోర్టు మొదటి ప్రధాన న్యాయమూర్తి లెమైస్టర్.\nరీజన్ (R): 1773 రెగ్యులేటింగ్ చట్టం ఫోర్ట్ విలియంలో సుప్రీంకోర్టు ఏర్పాటుకు నిబంధన చేసింది.",
+        opts: STD_OPTS, ans: 3,
+        expEn: "A is false because Sir Elijah Impey (not Le Maistre) was the first Chief Justice. R is true.",
+        expTe: "A తప్పు (మొదటి ప్రధాన న్యాయమూర్తి సర్ ఎలిజా ఇంపే); R సరైనది."
+      },
+      {
+        q: "3. Assertion (A): Pitt's India Act, 1784 established the Board of Control.\nReason (R): The Charter Act of 1813 permitted English Missionaries to work in India.",
+        te: "3. అసెర్షన్ (A): పిట్స్ ఇండియా చట్టం, 1784 బోర్డ్ ఆఫ్ కంట్రోల్‌ను స్థాపించింది.\nరీజన్ (R): 1813 చార్టర్ చట్టం ఆంగ్ల మిషనరీలకు భారతదేశంలో పనిచేయడానికి అనుమతి ఇచ్చింది.",
+        opts: STD_OPTS, ans: 1,
+        expEn: "Both statements are true facts from the notes, but R does not explain A.",
+        expTe: "A మరియు R రెండూ సరైనవే, కానీ R అనేది A కు వివరణ కాదు."
+      },
+      {
+        q: "4. Assertion (A): The East India Company's trade monopoly with India ended in 1813.\nReason (R): Under the Charter Act of 1813, trade in tea and trade with China remained under the Company's monopoly.",
+        te: "4. అసెర్షన్ (A): 1813లో భారతదేశంతో ఈస్ట్ ఇండియా కంపెనీ వ్యాపార గుత్తాధిపత్యం ముగిసింది.\nరీజన్ (R): 1813 చార్టర్ చట్టం ప్రకారం తేయాకు మరియు చైనాతో వ్యాపారంపై గుత్తాధిపత్యం కొనసాగింది.",
+        opts: STD_OPTS, ans: 2,
+        expEn: "A is true, and R is also true as an exception, though it is not the reason A ended (A is actually a partial/true statement per the Act's general rule).",
+        expTe: "నిబంధనల ప్రకారం A మరియు R వేర్వేరు అంశాలు; R వల్ల A రద్దు కాలేదు."
+      },
+      {
+        q: "5. Assertion (A): British Indian administration was centralized under the Charter Act of 1833.\nReason (R): The Act redesignated the Governor-General of Bengal as Governor-General of India, with Lord William Bentinck as the first.",
+        te: "5. అసెర్షన్ (A): 1833 చార్టర్ చట్టం కింద బ్రిటిష్ ఇండియా పరిపాలన కేంద్రీకరించబడింది.\nరీజన్ (R): బెంగాల్ గవర్నర్ జనరల్ పదవిని భారత గవర్నర్ జనరల్‌గా మార్చి, లార్డ్ విలియం బెంటింక్‌ను మొదటి వ్యక్తిగా నియమించారు.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R explains the centralization mechanism.",
+        expTe: "A మరియు R రెండూ సరైనవి; R అనేది A కు సరైన వివరణ."
+      },
+      {
+        q: "6. Assertion (A): Section 87 of the Charter Act of 1833 laid the foundation for Indian participation in governance.\nReason (R): It barred disqualifying any person from service on grounds of religion, birth, descent, or colour.",
+        te: "6. అసెర్షన్ (A): 1833 చార్టర్ చట్టంలోని సెక్షన్ 87 పరిపాలనలో భారతీయుల భాగస్వామ్యానికి పునాది వేసింది.\nరీజన్ (R): మతం, జన్మస్థలం, వంశం లేదా వర్ణం ఆధారంగా అనర్హత ఉండకూడదని పేర్కొంది.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R is the exact reason.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "7. Assertion (A): Merit-based civil services entered British India via the 1853 Act and 1854 Macaulay report.\nReason (R): Competitive civil service examinations began in 1854.",
+        te: "7. అసెర్షన్ (A): 1853 చట్టం మరియు 1854 మెకాలే నివేదికతో మెరిట్ ఆధారిత సివిల్ సర్వీసెస్ వచ్చింది.\nరీజన్ (R): సివిల్ సర్వీసెస్ పోటీ పరీక్షలు 1854లో ప్రారంభమయ్యాయి.",
+        opts: STD_OPTS, ans: 2,
+        expEn: "A is true, but R is false because competitive civil service exams started in 1885.",
+        expTe: "A సరైనది, కానీ R తప్పు (పోటీ పరీక్షలు 1885లో ప్రారంభమయ్యాయి)."
+      },
+      {
+        q: "8. Assertion (A): The Government of India Act, 1858 ended East India Company rule.\nReason (R): Governance powers were transferred from the Company to the British Crown.",
+        te: "8. అసెర్షన్ (A): గవర్నమెంట్ ఆఫ్ ఇండియా యాక్ట్, 1858 కంపెనీ పాలనను ముగించింది.\nరీజన్ (R): పాలనాధికారాలు కంపెనీ నుండి బ్రిటిష్ క్రౌన్‌కు బదిలీ చేయబడ్డాయి.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R is the direct explanation.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "9. Assertion (A): The 1858 Act created the Council of the Secretary of State for India.\nReason (R): The 1858 Act abolished both the Board of Control and the Court of Directors.",
+        te: "9. అసెర్షన్ (A): 1858 చట్టం సెక్రటరీ ఆఫ్ స్టేట్ కౌన్సిల్‌ను సృష్టించింది.\nరీజన్ (R): 1858 చట్టం బోర్డ్ ఆఫ్ కంట్రోల్ మరియు కోర్ట్ ఆఫ్ డైరెక్టర్స్‌ను రద్దు చేసింది.",
+        opts: STD_OPTS, ans: 1,
+        expEn: "Both A and R are true, but R states the abolition rather than explaining the internal composition of A.",
+        expTe: "A మరియు R రెండూ సరైనవి, కానీ R అనేది A కు కారణ వివరణ కాదు."
+      },
+      {
+        q: "10. Assertion (A): Under the Indian Councils Act, 1861, the Viceroy could issue ordinances.\nReason (R): The 1861 Act allowed the Viceroy to make laws/ordinances without the concurrence of the legislative council.",
+        te: "10. అసెర్షన్ (A): 1861 చట్టం ప్రకారం వైస్రాయ్ ఆర్డినెన్సులు జారీ చేయగలరు.\nరీజన్ (R): శాసన మండలి ఆమోదం లేకుండానే చట్టాలు/ఆర్డినెన్సులు చేయడానికి 1861 చట్టం అనుమతి ఇచ్చింది.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R is the correct explanation.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "11. Assertion (A): The Ilbert Bill (1883) was proposed by Lord Ripon.\nReason (R): Its aim was to bring Indians and Europeans on equal footing in penal jurisdiction.",
+        te: "11. అసెర్షన్ (A): ఇల్బర్ట్ బిల్లు (1883)ను లార్డ్ రిపన్ ప్రతిపాదించారు.\nరీజన్ (R): శిక్షాధికార పరిధిలో భారతీయులు, యూరోపియన్లను సమాన స్థాయికి తేవడం దీని ఉద్దేశం.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R states the core objective of the bill.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "12. Assertion (A): The Indian Councils Act, 1892 expanded legislative council functions.\nReason (R): It granted legislative councils the power to discuss the Budget and question the executive.",
+        te: "12. అసెర్షన్ (A): 1892 కౌన్సిల్స్ చట్టం శాసన మండలుల పనితీరును విస్తృతం చేసింది.\nరీజన్ (R): బడ్జెట్‌పై చర్చించే మరియు కార్యనిర్వాహక వర్గాన్ని ప్రశ్నించే అధికారం ఇచ్చింది.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R directly explains A.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "13. Assertion (A): The Indian Councils Act, 1909 sowed seeds of division between communities.\nReason (R): It introduced separate electorates for the Muslim community.",
+        te: "13. అసెర్షన్ (A): 1909 చట్టం సమాజాల మధ్య విభజనకు బీజం వేసింది.\nరీజన్ (R): ఇది ముస్లిం సమాజానికి ప్రత్యేక నియోజకవర్గాలను ప్రవేశపెట్టింది.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R explains A as noted in the PDF.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "14. Assertion (A): Satyendra Prasad Sinha entered the Viceroy's Executive Council in 1909.\nReason (R): The 1919 Act abolished separate electorates for Muslims.",
+        te: "14. అసెర్షన్ (A): 1909లో సత్యేంద్ర ప్రసాద్ సిన్హా వైస్రాయ్ కౌన్సిల్‌లో చేరారు.\nరీజన్ (R): 1919 చట్టం ముస్లింల ప్రత్యేక నియోజకవర్గాలను రద్దు చేసింది.",
+        opts: STD_OPTS, ans: 2,
+        expEn: "A is true, but R is false because the 1919 Act continued and expanded separate electorates.",
+        expTe: "A సరైనది, కానీ R తప్పు (1919 చట్టం ప్రత్యేక నియోజకవర్గాలను కొనసాగించింది)."
+      },
+      {
+        q: "15. Assertion (A): Under the 1919 Act, education and agriculture were Transferred subjects.\nReason (R): Transferred subjects were administered by the Governor with Indian ministers responsible to the legislative council.",
+        te: "15. అసెర్షన్ (A): 1919 చట్టంలో విద్య, వ్యవసాయం ట్రాన్స్‌ఫర్డ్ అంశాలు.\nరీజన్ (R): శాసన మండలికి జవాబుదారీగా ఉండే భారతీయ మంత్రుల సహాయంతో గవర్నర్ వీటిని నిర్వహించేవారు.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R defines Transferred subjects accurately.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "16. Assertion (A): The 1919 Act introduced bicameralism at the Centre.\nReason (R): It created the Council of State and the Legislative Assembly.",
+        te: "16. అసెర్షన్ (A): 1919 చట్టం కేంద్రంలో ద్విసభా విధానాన్ని ప్రవేశపెట్టింది.\nరీజన్ (R): ఇది కౌన్సిల్ ఆఫ్ స్టేట్ మరియు లెజిస్లేటివ్ అసెంబ్లీని ఏర్పాటు చేసింది.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R explains bicameralism.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "17. Assertion (A): The All-India Federation proposed by the 1935 Act did not materialize.\nReason (R): The Government of India Act, 1935 laid the foundation for a federal polity with division of powers.",
+        te: "17. అసెర్షన్ (A): 1935 చట్టం ప్రతిపాదించిన అఖిల భారత సమాఖ్య అమలులోకి రాలేదు.\nరీజన్ (R): 1935 చట్టం అధికార విభజనతో సమాఖ్య విధానానికి పునాది వేసింది.",
+        opts: STD_OPTS, ans: 1,
+        expEn: "Both A and R are true, but R does not explain why the federation failed to come into effect.",
+        expTe: "A మరియు R రెండూ సరైనవి, కానీ R అనేది A కు కారణం కాదు."
+      },
+      {
+        q: "18. Assertion (A): Residuary powers under the 1935 Act rested with the Governor-General.\nReason (R): The 1935 Act introduced the Principle of Constitutional Autocracy.",
+        te: "18. అసెర్షన్ (A): 1935 చట్టంలో అవశిష్ట అధికారాలు గవర్నర్ జనరల్ వద్ద ఉన్నాయి.\nరీజన్ (R): ఈ చట్టం రాజ్యాంగ నిరంకుశత్వ సూత్రాన్ని ప్రవేశపెట్టింది.",
+        opts: STD_OPTS, ans: 1,
+        expEn: "Both A and R are true statements in the notes; R is a broader principle rather than the direct definition of residuary allocation.",
+        expTe: "A మరియు R రెండూ సరైనవే; R ప్రత్యక్ష వివరణ కాదు."
+      },
+      {
+        q: "19. Assertion (A): Article 123 (ordinance power) is linked to the 1935 Act.\nReason (R): Section 42 of the Government of India Act, 1935 provided for ordinance-making power.",
+        te: "19. అసెర్షన్ (A): ఆర్టికల్ 123 (ఆర్డినెన్స్ అధికారం) 1935 చట్టంతో ముడిపడి ఉంది.\nరీజన్ (R): 1935 చట్టంలోని సెక్షన్ 42 ఆర్డినెన్స్ అధికారానికి ఆధారం.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R is the exact source reference.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "20. Assertion (A): William Wood was a member of the 1946 Cabinet Mission.\nReason (R): The Cabinet Mission consisted of Sir Pethick-Lawrence, Stafford Cripps, and A.V. Alexander.",
+        te: "20. అసెర్షన్ (A): విలియం వుడ్ 1946 క్యాబినెట్ మిషన్ సభ్యుడు.\nరీజన్ (R): క్యాబినెట్ మిషన్‌లో సర్ పెతిక్ లారెన్స్, స్టాఫోర్డ్ క్రిప్స్, ఎ.వి. అలెగ్జాండర్ సభ్యులుగా ఉన్నారు.",
+        opts: STD_OPTS, ans: 3,
+        expEn: "A is false; R is true.",
+        expTe: "A తప్పు; R సరైనది."
+      },
+      {
+        q: "21. Assertion (A): Seats in the Constituent Assembly were allocated roughly 1 per 10 lakh population.\nReason (R): The Cabinet Mission Plan recommended representation based on population.",
+        te: "21. అసెర్షన్ (A): రాజ్యాంగ సభ సీట్లు సుమారు 10 లక్షల జనాభాకు ఒకటి చొప్పున కేటాయించారు.\nరీజన్ (R): జనాభా ఆధారంగా ప్రాతినిధ్యం ఉండాలని క్యాబినెట్ మిషన్ ప్రణాళిక సూచించింది.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R explains A.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "22. Assertion (A): The Objectives Resolution influenced the Preamble of India.\nReason (R): Jawaharlal Nehru moved it on December 13, 1946, and it was unanimously adopted on January 22, 1947.",
+        te: "22. అసెర్షన్ (A): లక్ష్యాల తీర్మానం భారత ప్రవేశికను ప్రభావితం చేసింది.\nరీజన్ (R): 1946 డిసెంబర్ 13న నెహ్రూ ప్రవేశపెట్టగా, 1947 జనవరి 22న ఏకగ్రీవంగా ఆమోదించబడింది.",
+        opts: STD_OPTS, ans: 1,
+        expEn: "Both A and R are true; R gives dates/adoption rather than conceptual explanation.",
+        expTe: "A మరియు R రెండూ సరైనవి; R తేదీలను తెలియజేస్తుంది."
+      },
+      {
+        q: "23. Assertion (A): Jawaharlal Nehru was a member of the Drafting Committee.\nReason (R): Dr. B.R. Ambedkar chaired the 7-member Drafting Committee.",
+        te: "23. అసెర్షన్ (A): జవహర్‌లాల్ నెహ్రూ ముసాయిదా కమిటీ సభ్యుడు.\nరీజన్ (R): ఏడుగురు సభ్యుల ముసాయిదా కమిటీకి డా. బి.ఆర్. అంబేద్కర్ చైర్మన్.",
+        opts: STD_OPTS, ans: 3,
+        expEn: "A is false (Nehru was not a member); R is true.",
+        expTe: "A తప్పు; R సరైనది."
+      },
+      {
+        q: "24. Assertion (A): N. Madhava Rau and T.T. Krishnamachari joined the Drafting Committee later.\nReason (R): B.L. Mitter resigned due to ill health and D.P. Khaitan died in 1948.",
+        te: "24. అసెర్షన్ (A): ఎన్. మాధవ రావు మరియు టి.టి. కృష్ణమాచారి తర్వాత ముసాయిదా కమిటీలో చేరారు.\nరీజన్ (R): అనారోగ్యంతో మిట్టర్ రాజీనామా చేయగా, 1948లో ఖైతాన్ మరణించారు.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R directly explains the replacements.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "25. Assertion (A): An extra 12th session of the Constituent Assembly was held on January 24, 1950.\nReason (R): Members gathered to sign the Constitution.",
+        te: "25. అసెర్షన్ (A): 1950 జనవరి 24న రాజ్యాంగ సభ అదనంగా 12వ సమావేశం జరిగింది.\nరీజన్ (R): రాజ్యాంగంపై సభ్యులందరూ సంతకాలు చేయడానికి ఈ సమావేశం జరిగింది.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R is the exact reason.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "26. Assertion (A): Directive Principles of State Policy (DPSPs) are enforceable by courts.\nReason (R): DPSPs serve as fundamental guidelines for governance.",
+        te: "26. అసెర్షన్ (A): ఆదేశిక సూత్రాలు (DPSPs) కోర్టుల ద్వారా అమలు చేయబడతాయి.\nరీజన్ (R): DPSPలు దేశ పాలనకు మౌలిక మార్గదర్శకాలుగా నిలుస్తాయి.",
+        opts: STD_OPTS, ans: 3,
+        expEn: "A is false because DPSPs are non-enforceable by courts; R is true.",
+        expTe: "A తప్పు; R సరైనది."
+      },
+      {
+        q: "27. Assertion (A): Under Parliamentary government, the Cabinet can be removed by a no-confidence motion.\nReason (R): The executive (PM and Cabinet) is accountable to the legislature.",
+        te: "27. అసెర్షన్ (A): పార్లమెంటరీ ప్రభుత్వంలో క్యాబినెట్‌ను అవిశ్వాస తీర్మానంతో తొలగించవచ్చు.\nరీజన్ (R): కార్యనిర్వాహక వర్గం శాసనసభకు జవాబుదారీగా ఉంటుంది.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R explains A.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "28. Assertion (A): Courts can invalidate laws that violate the Constitution.\nReason (R): Judicial Review empowers the judiciary to examine constitutional validity.",
+        te: "28. అసెర్షన్ (A): రాజ్యాంగానికి విరుద్ధమైన చట్టాలను కోర్టులు రద్దు చేయగలవు.\nరీజన్ (R): చట్టాల రాజ్యాంగబద్ధతను పరిశీలించే అధికారం న్యాయ సమీక్షకు ఉంది.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R is the correct explanation.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "29. Assertion (A): The First Constitutional Amendment (1951) added the Ninth Schedule.\nReason (R): It was enacted to protect land reform laws from certain challenges.",
+        te: "29. అసెర్షన్ (A): మొదటి రాజ్యాంగ సవరణ (1951) తొమ్మిదవ షెడ్యూల్‌ను చేర్చింది.\nరీజన్ (R): భూసంస్కరణ చట్టాలను కాపాడటానికి దీనిని చేశారు.",
+        opts: STD_OPTS, ans: 0,
+        expEn: "Both A and R are true, and R explains A.",
+        expTe: "A మరియు R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "30. Assertion (A): Article 17 and Article 24 are both part of Fundamental Rights.\nReason (R): Article 17 abolishes untouchability and Article 24 prohibits child labour below 14 in factories.",
+        te: "30. అసెర్షన్ (A): ఆర్టికల్ 17 మరియు ఆర్టికల్ 24 రెండూ ప్రాథమిక హక్కులలో భాగం.\nరీజన్ (R): ఆర్టికల్ 17 అంటరానితనాన్ని రద్దు చేస్తుంది; 24 బాలకార్మికులను నిషేధిస్తుంది.",
+        opts: STD_OPTS, ans: 1,
+        expEn: "Both A and R are true; R states their provisions rather than explaining why both are in Part III.",
+        expTe: "A మరియు R రెండూ సరైనవి; R వాటి నిబంధనలను తెలుపుతుంది."
+      }
+    ];
+
+    const STORAGE_KEY = "rahul_academy_polity_l7_30_answers";
+    let qIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lang = "both";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const nightBtn = document.getElementById("nightBtn");
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIdx, answers }));
+      } catch (e) {}
+    }
+
+    function showExam() {
+      homeScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      homeBtn.style.display = "inline-block";
+      renderQ();
+    }
+
+    function goHome() {
+      examScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      homeScreen.classList.add("active");
+      homeBtn.style.display = "none";
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[qIdx];
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+
+      const qp = document.getElementById("qPrompt");
+      if (lang === "en") qp.textContent = q.q;
+      else if (lang === "te") qp.textContent = q.te;
+      else qp.innerHTML = `${q.q}<span class="te-sub">${q.te}</span>`;
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = q.opts.map((o, i) => `
+        <button class="opt-btn ${answers[qIdx] === i ? 'selected' : ''}" type="button" onclick="pickOpt(${i})">
+          ${String.fromCharCode(65 + i)}. ${o}
+        </button>
+      `).join("");
+
+      const pal = document.getElementById("paletteGrid");
+      pal.innerHTML = QUESTIONS.map((_, i) => `
+        <button class="pal-btn ${answers[i] !== null ? 'ans' : ''} ${i === qIdx ? 'cur' : ''}" type="button" onclick="goToQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    window.pickOpt = function(i) {
+      answers[qIdx] = i;
+      saveState();
+      renderQ();
+    };
+
+    window.goToQ = function(i) {
+      qIdx = i;
+      saveState();
+      renderQ();
+    };
+
+    function submitTest() {
+      let c = 0, w = 0, u = 0;
+      const reviewHTML = QUESTIONS.map((q, i) => {
+        const picked = answers[i];
+        let cls = "unattempted", status = "Unattempted";
+        if (picked === null) {
+          u++;
+        } else if (picked === q.ans) {
+          c++; cls = "correct"; status = "Correct";
+        } else {
+          w++; cls = "wrong"; status = "Wrong";
+        }
+        const qText = lang === "te" ? q.te : (lang === "en" ? q.q : `${q.q}\n${q.te}`);
+        let expBlock = "";
+        if (lang === "en") expBlock = `<div class="exp-line"><b>Explanation:</b> ${q.expEn}</div>`;
+        else if (lang === "te") expBlock = `<div class="exp-line"><b>వివరణ:</b> ${q.expTe}</div>`;
+        else expBlock = `
+          <div class="exp-line"><b>Explanation (EN):</b> ${q.expEn}</div>
+          <div class="exp-line"><b>వివరణ (TE):</b> ${q.expTe}</div>
+        `;
+        return `
+          <div class="review-card ${cls}">
+            <div style="font-weight:800; color:var(--primary); white-space:pre-line;">${qText} — [${status}]</div>
+            <div style="margin-top:6px;">
+              Correct: <b>${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</b> |
+              Your: <b>${picked === null ? '-' : String.fromCharCode(65 + picked)}</b>
+            </div>
+            <div class="exp-box">${expBlock}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = QUESTIONS.length;
+      const score = (c * 1) - (w * 0.25);
+      const attempted = c + w;
+      const accuracy = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      document.getElementById("resStats").innerHTML = `
+        <div class="stat-card"><div class="stat-val">${score.toFixed(2)} / ${total}</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success);">${c}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger);">${w}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${u}</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
+      `;
+      document.getElementById("reviewList").innerHTML = reviewHTML;
+
+      examScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("retakeBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; saveState(); renderQ(); } };
+    document.getElementById("clearBtn").onclick = () => { answers[qIdx] = null; saveState(); renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { if (qIdx < QUESTIONS.length - 1) { qIdx++; saveState(); renderQ(); } };
+    document.getElementById("submitBtn").onclick = submitTest;
+    homeBtn.onclick = goHome;
+
+    document.getElementById("langSelect").onchange = (e) => {
+      lang = e.target.value;
+      if (examScreen.classList.contains("active")) renderQ();
+      else if (resultScreen.classList.contains("active")) submitTest();
+    };
+
+    nightBtn.onclick = () => {
+      const on = document.body.classList.toggle("night-mode");
+      nightBtn.classList.toggle("active", on);
+      nightBtn.textContent = on ? "Night Mode: ON" : "Night Mode: OFF";
+    };
+
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.getElementById("fsBtn").onclick = toggleFs;
+    document.addEventListener("dblclick", (e) => {
+      if (!e.target.closest("button,select,input")) toggleFs();
+    });
+  </script>
+</body>
+</html>

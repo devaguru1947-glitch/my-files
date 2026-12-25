@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY - Polity Level 1 Foundation (30 Bilingual MCQs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: #1e3a8a;
+      --bg-header-sub: #172554;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    body.night-mode {
+      --bg-page: #0b0f19;
+      --bg-surface: #111827;
+      --bg-sub: #1e293b;
+      --bg-header: #090d16;
+      --bg-header-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    :fullscreen, ::backdrop { background-color: var(--bg-page); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cbt-header {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+    .night-toggle.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .screen { display: none; flex: 1; padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .screen.active { display: block; }
+
+    .home-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 700px;
+      margin: 36px auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14); color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .home-card h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    .home-card p { color: var(--text-muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .meta-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: 0.9rem; font-weight: 700;
+    }
+    .meta-pill {
+      background: var(--bg-sub); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .q-prompt { font-size: 1.12rem; font-weight: 700; margin: 14px 0 18px; line-height: 1.62; white-space: pre-line; }
+    .te-sub { display: block; color: var(--primary); font-size: 1.04rem; margin-top: 8px; font-weight: 600; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-sub);
+      color: var(--text-main); font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.16); }
+
+    .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-sec {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger); color: #fff; border: none;
+      padding: 11px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 14px; font-size: 0.95rem;
+    }
+
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .pal-btn {
+      height: 36px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.cur { outline: 2px solid #facc15; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unattempted { border-left: 5px solid var(--warning); }
+    .exp-box {
+      background: var(--bg-sub); border-left: 4px solid var(--primary);
+      padding: 12px 14px; margin-top: 10px; border-radius: 0 6px 6px 0;
+      font-size: 0.94rem; line-height: 1.65;
+    }
+    .exp-line { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-area">
+      <div class="brand-badge">RAHUL ACADEMY</div>
+      <div>
+        <div style="font-weight: 800;">Indian Polity CBT – Level 1 – Foundation</div>
+        <div style="font-size: 0.78rem; color: #cbd5e1;">30 Bilingual MCQs • Detailed EN & TE Explanations</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select">
+        <option value="both">Both (EN + TE)</option>
+        <option value="en">English Only</option>
+        <option value="te">Telugu Only</option>
+      </select>
+      <button id="nightBtn" class="ctrl-btn night-toggle" type="button">Night Mode: OFF</button>
+      <button id="fsBtn" class="ctrl-btn" type="button">⛶ Full Screen</button>
+      <button id="homeBtn" class="ctrl-btn" type="button" style="display:none;">🏠 Home</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" class="screen active">
+    <div class="home-card">
+      <span class="tag">FOUNDATION</span>
+      <h1>Level 1 – Foundation</h1>
+      <p>లెవెల్ 1 – ఫౌండేషన్ (1773 రెగ్యులేటింగ్ చట్టం నుండి రాజ్యాంగ నిర్మాణం వరకు 30 ప్రశ్నలు)</p>
+      <div class="meta-row">
+        <span class="meta-pill">30 MCQs</span>
+        <span class="meta-pill">+1 Correct / -0.25 Wrong</span>
+        <span class="meta-pill">Detailed EN + TE Review</span>
+      </div>
+      <button id="startBtn" class="btn-primary" type="button">Start Practice →</button>
+    </div>
+  </section>
+
+  <section id="examScreen" class="screen">
+    <div class="exam-layout">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color: var(--primary);">Level 1 – Foundation</strong>
+          <span id="qCounter" style="font-weight:700;"></span>
+        </div>
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="optionsBox" class="options"></div>
+        <div class="footer-bar">
+          <button id="prevBtn" class="btn-sec" type="button">◀ Prev</button>
+          <button id="clearBtn" class="btn-sec" type="button">Clear</button>
+          <button id="nextBtn" class="btn-primary" type="button">Save & Next ▶</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <div style="font-weight:800; color:var(--primary);">Question Palette (1–30)</div>
+        <div id="paletteGrid" class="palette"></div>
+        <button id="submitBtn" class="btn-submit" type="button">SUBMIT TEST</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:var(--primary);">Level 1 – Foundation – Scorecard & Review</h2>
+        <button id="retakeBtn" class="btn-primary" type="button">Retake Test</button>
+      </div>
+      <div id="resStats" class="stats-grid"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+
+  <script>
+    const QUESTIONS = [
+      {
+        q: "1. Who was appointed as the first Governor-General of Bengal under the Regulating Act, 1773?",
+        te: "రెగ్యులేటింగ్ చట్టం, 1773 ప్రకారం బెంగాల్ మొదటి గవర్నర్ జనరల్‌గా ఎవరు నియమితులయ్యారు?",
+        opts: ["Lord William Bentinck / లార్డ్ విలియం బెంటింక్", "Warren Hastings / వారెన్ హేస్టింగ్స్", "Lord Ripon / లార్డ్ రిపన్", "Lord Cornwallis / లార్డ్ కారన్‌వాలిస్"],
+        ans: 1,
+        expEn: "The Regulating Act of 1773 created the office of the Governor-General of Bengal, and Warren Hastings was appointed as the first Governor-General of Bengal.",
+        expTe: "1773 రెగ్యులేటింగ్ చట్టం ద్వారా 'గవర్నర్ జనరల్ ఆఫ్ బెంగాల్' పదవి సృష్టించబడింది; దానికి తొలి గవర్నర్ జనరల్‌గా వారెన్ హేస్టింగ్స్ నియమితులయ్యారు."
+      },
+      {
+        q: "2. Who was the first Chief Justice of the Supreme Court established at Fort William, Calcutta?",
+        te: "కలకత్తాలోని ఫోర్ట్ విలియంలో ఏర్పాటు చేసిన సుప్రీంకోర్టు మొదటి ప్రధాన న్యాయమూర్తి ఎవరు?",
+        opts: ["Le Maistre / లెమైస్టర్", "Sir Maurice Gwyer / సర్ మారిస్ గ్వైర్", "Sir Elijah Impey / సర్ ఎలిజా ఇంపే", "Lord Macaulay / లార్డ్ మెకాలే"],
+        ans: 2,
+        expEn: "The 1773 Act provided for setting up a Supreme Court at Fort William, Calcutta, with Sir Elijah Impey as its first Chief Justice (not Le Maistre).",
+        expTe: "1773 చట్టం ప్రకారం కలకత్తా ఫోర్ట్ విలియంలో సుప్రీంకోర్టు ఏర్పాటుకు నిబంధన చేశారు; తొలి ప్రధాన న్యాయమూర్తిగా సర్ ఎలిజా ఇంపే నియమితులయ్యారు (లెమైస్టర్ కాదు)."
+      },
+      {
+        q: "3. Which Act created the 'Board of Control'?",
+        te: "ఏ చట్టం ద్వారా 'బోర్డ్ ఆఫ్ కంట్రోల్' సృష్టించబడింది?",
+        opts: ["Regulating Act, 1773", "Pitt's India Act, 1784", "Charter Act, 1813", "Charter Act, 1853"],
+        ans: 1,
+        expEn: "Pitt's India Act of 1784 established the Board of Control to oversee political and administrative matters of the Company.",
+        expTe: "పిట్స్ ఇండియా చట్టం, 1784 ద్వారా బోర్డ్ ఆఫ్ కంట్రోల్ ఏర్పాటు చేయబడింది."
+      },
+      {
+        q: "4. Under the Charter Act of 1813, the East India Company's trade monopoly continued over which of the following?",
+        te: "చార్టర్ చట్టం, 1813 ప్రకారం ఈస్ట్ ఇండియా కంపెనీ వ్యాపార గుత్తాధిపత్యం వేటిపై కొనసాగింది?",
+        opts: ["Cotton and Silk / పత్తి మరియు పట్టు", "Trade with China and Tea / చైనాతో వ్యాపారం మరియు తేయాకు", "Opium and Salt / నల్లమందు మరియు ఉప్పు", "Indigo and Spices / నీలిమందు మరియు మసాలాలు"],
+        ans: 1,
+        expEn: "While ending the Company's general trade monopoly with India, the Charter Act of 1813 retained its monopoly over trade with China and trade in tea.",
+        expTe: "1813 చార్టర్ చట్టం భారత్‌తో వ్యాపార గుత్తాధిపత్యాన్ని ముగించినా, చైనాతో వ్యాపారం మరియు తేయాకు వ్యాపారంపై గుత్తాధిపత్యం కొనసాగింది."
+      },
+      {
+        q: "5. Which Act permitted English Missionaries to work in India?",
+        te: "భారతదేశంలో పనిచేయడానికి ఆంగ్ల మిషనరీలకు ఏ చట్టం అనుమతి ఇచ్చింది?",
+        opts: ["Regulating Act, 1773", "Pitt's India Act, 1784", "Charter Act, 1813", "Indian Councils Act, 1861"],
+        ans: 2,
+        expEn: "The Charter Act of 1813 allowed English missionaries to operate in India.",
+        expTe: "చార్టర్ చట్టం, 1813 ద్వారా ఆంగ్ల మిషనరీలకు భారతదేశంలో పనిచేయడానికి అనుమతి లభించింది."
+      },
+      {
+        q: "6. By which alternate name is the Charter Act of 1833 known?",
+        te: "చార్టర్ చట్టం, 1833 ను మరో ఏ పేరుతో పిలుస్తారు?",
+        opts: ["Morley-Minto Act / మోర్లే-మింటో చట్టం", "Saint Helena Act / సెయింట్ హెలెనా యాక్ట్", "Ilbert Act / ఇల్బర్ట్ చట్టం", "Crown Act / క్రౌన్ యాక్ట్"],
+        ans: 1,
+        expEn: "The Charter Act of 1833 is also called the Government of India Act, 1833 or the Saint Helena Act.",
+        expTe: "చార్టర్ చట్టం, 1833ను 'గవర్నమెంట్ ఆఫ్ ఇండియా యాక్ట్, 1833' లేదా 'సెయింట్ హెలెనా యాక్ట్' అని పిలుస్తారు."
+      },
+      {
+        q: "7. Who became the first Governor-General of India under the Charter Act of 1833?",
+        te: "చార్టర్ చట్టం, 1833 ప్రకారం భారతదేశ మొదటి గవర్నర్ జనరల్ ఎవరు?",
+        opts: ["Warren Hastings / వారెన్ హేస్టింగ్స్", "Lord Canning / లార్డ్ కానింగ్", "Lord William Bentinck / లార్డ్ విలియం బెంటింక్", "Lord Ripon / లార్డ్ రిపన్"],
+        ans: 2,
+        expEn: "The 1833 Act redesignated Governor-General of Bengal as Governor-General of India, centralizing British Indian administration under Lord William Bentinck.",
+        expTe: "1833 చట్టం ద్వారా గవర్నర్ జనరల్ ఆఫ్ బెంగాల్ పదవిని గవర్నర్ జనరల్ ఆఫ్ ఇండియాగా మార్చగా, లార్డ్ విలియం బెంటింక్ తొలి గవర్నర్ జనరల్ అయ్యారు."
+      },
+      {
+        q: "8. Which Act turned the East India Company purely into a political and administrative body?",
+        te: "ఈస్ట్ ఇండియా కంపెనీని పూర్తిగా రాజకీయ మరియు పరిపాలనా సంస్థగా మార్చిన చట్టం ఏది?",
+        opts: ["Charter Act, 1813", "Charter Act, 1833", "Charter Act, 1853", "Government of India Act, 1858"],
+        ans: 1,
+        expEn: "The Charter Act of 1833 ended the Company's commercial monopoly and converted it wholly into a political and administrative body.",
+        expTe: "1833 చార్టర్ చట్టం కంపెనీ వాణిజ్య గుత్తాధిపత్యాన్ని ముగించి, దానిని పూర్తిగా రాజకీయ మరియు పరిపాలనా సంస్థగా మార్చింది."
+      },
+      {
+        q: "9. Which section of the Charter Act of 1833 barred disqualification from service on grounds of religion, birth, descent, or colour?",
+        te: "మతం, జన్మస్థలం, వంశం లేదా వర్ణం ఆధారంగా సేవ నుండి అనర్హత ఉండకూడదని 1833 చట్టంలోని ఏ సెక్షన్ పేర్కొంది?",
+        opts: ["Section 42", "Section 58", "Section 87", "Section 109"],
+        ans: 2,
+        expEn: "Section 87 of the Charter Act of 1833 laid the foundation for Indian participation in administration by prohibiting discrimination in employment on those grounds.",
+        expTe: "1833 చట్టంలోని సెక్షన్ 87 ప్రకారం మతం, జన్మస్థలం, వంశం లేదా వర్ణం ఆధారంగా ఎవరినీ అనర్హులుగా చేయకూడదు; ఇది భారతీయుల భాగస్వామ్యానికి పునాది వేసింది."
+      },
+      {
+        q: "10. Which Act added a Law Member to the Governor-General's Council?",
+        te: "గవర్నర్ జనరల్ కౌన్సిల్‌లో లా మెంబర్ నియామకాన్ని ఏ చట్టం ద్వారా చేశారు?",
+        opts: ["Pitt's India Act, 1784", "Charter Act, 1833", "Indian Councils Act, 1892", "Government of India Act, 1919"],
+        ans: 1,
+        expEn: "Appointment of a Law Member to the Governor-General's Council was introduced via the Charter Act of 1833.",
+        expTe: "గవర్నర్ జనరల్ కౌన్సిల్‌లో లా మెంబర్ నియామకం చార్టర్ చట్టం, 1833 ద్వారా జరిగింది."
+      },
+      {
+        q: "11. Which Act introduced an open competition system for civil servants?",
+        te: "సివిల్ సర్వెంట్ల నియామకానికి బహిరంగ పోటీ విధానాన్ని ఏ చట్టం ప్రవేశపెట్టింది?",
+        opts: ["Charter Act, 1833", "Charter Act, 1853", "Government of India Act, 1858", "Indian Councils Act, 1861"],
+        ans: 1,
+        expEn: "The Charter Act of 1853 introduced open competition for civil service recruitment.",
+        expTe: "చార్టర్ చట్టం, 1853 సివిల్ సర్వెంట్ల నియామకం కోసం బహిరంగ పోటీ విధానాన్ని ప్రవేశపెట్టింది."
+      },
+      {
+        q: "12. Lord Macaulay's Select Committee report on merit-based civil services is associated with which year?",
+        te: "మెరిట్ ఆధారిత సివిల్ సర్వీసెస్‌పై లార్డ్ మెకాలే సెలెక్ట్ కమిటీ నివేదిక ఏ సంవత్సరానికి చెందింది?",
+        opts: ["1833", "1853", "1854", "1885"],
+        ans: 2,
+        expEn: "Following the 1853 Act, Lord Macaulay's Select Committee report of 1854 introduced the merit-based civil services concept, with competitive exams starting in 1885.",
+        expTe: "లార్డ్ మెకాలే సెలెక్ట్ కమిటీ నివేదిక 1854లో వచ్చింది; సివిల్ సర్వీసెస్ పోటీ పరీక్షలు 1885లో ప్రారంభమయ్యాయి."
+      },
+      {
+        q: "13. Which Act ended East India Company rule and transferred power to the British Crown?",
+        te: "ఈస్ట్ ఇండియా కంపెనీ పాలనను ముగించి అధికారాలను బ్రిటిష్ క్రౌన్‌కు బదిలీ చేసిన చట్టం ఏది?",
+        opts: ["Charter Act, 1853", "Government of India Act, 1858", "Indian Councils Act, 1861", "Government of India Act, 1935"],
+        ans: 1,
+        expEn: "The Government of India Act, 1858 terminated Company rule and transferred governance powers to the British Crown.",
+        expTe: "గవర్నమెంట్ ఆఫ్ ఇండియా యాక్ట్, 1858 ద్వారా కంపెనీ పాలన ముగిసి, పాలనాధికారాలు బ్రిటిష్ క్రౌన్‌కు బదిలీ అయ్యాయి."
+      },
+      {
+        q: "14. Which two bodies were abolished by the Government of India Act, 1858?",
+        te: "1858 గవర్నమెంట్ ఆఫ్ ఇండియా చట్టం ద్వారా ఏ రెండు సంస్థలు రద్దు చేయబడ్డాయి?",
+        opts: ["Supreme Court and Federal Court", "Board of Control and Court of Directors", "Council of State and Legislative Assembly", "High Commissioner and Secretary of State"],
+        ans: 1,
+        expEn: "The 1858 Act abolished both the Board of Control and the Court of Directors, creating the Council of the Secretary of State for India.",
+        expTe: "1858 చట్టం 'బోర్డ్ ఆఫ్ కంట్రోల్' మరియు 'కోర్ట్ ఆఫ్ డైరెక్టర్స్' లను రద్దు చేసి, సెక్రటరీ ఆఫ్ స్టేట్ కౌన్సిల్‌ను సృష్టించింది."
+      },
+      {
+        q: "15. Which Act introduced provincial legislative councils and recognized the portfolio system?",
+        te: "ప్రాంతీయ శాసన మండలులను ప్రవేశపెట్టి, పోర్ట్‌ఫోలియో విధానాన్ని గుర్తించిన చట్టం ఏది?",
+        opts: ["Act of 1858", "Indian Councils Act, 1861", "Indian Councils Act, 1892", "Act of 1909"],
+        ans: 1,
+        expEn: "The Indian Councils Act, 1861 introduced provincial legislative councils, recognized the portfolio system, and allowed ordinances without prior council approval.",
+        expTe: "1861 ఇండియన్ కౌన్సిల్స్ చట్టం ప్రాంతీయ శాసన మండలులను ప్రవేశపెట్టింది, పోర్ట్‌ఫోలియో విధానాన్ని గుర్తించింది, ఆర్డినెన్సుల అధికారం ఇచ్చింది."
+      },
+      {
+        q: "16. Who proposed the Ilbert Bill in 1883?",
+        te: "1883లో ఇల్బర్ట్ బిల్లును ప్రతిపాదించినవారు ఎవరు?",
+        opts: ["Lord Curzon / లార్డ్ కర్జన్", "Lord Ripon / లార్డ్ రిపన్", "Lord Chelmsford / లార్డ్ చెమ్స్‌ఫోర్డ్", "Warren Hastings / వారెన్ హేస్టింగ్స్"],
+        ans: 1,
+        expEn: "Viceroy Lord Ripon proposed the Ilbert Bill in 1883 to bring Indians and Europeans on equal footing in penal jurisdiction.",
+        expTe: "1883లో వైస్రాయ్ లార్డ్ రిపన్ ఇల్బర్ట్ బిల్లును ప్రతిపాదించారు; శిక్షాధికార పరిధిలో భారతీయులు, యూరోపియన్లను సమాన స్థాయికి తేవడం దీని ఉద్దేశం."
+      },
+      {
+        q: "17. Under which Act did legislative councils gain power to discuss the Budget?",
+        te: "ఏ చట్టం ద్వారా శాసన మండలులకు బడ్జెట్‌పై చర్చించే అధికారం లభించింది?",
+        opts: ["Indian Councils Act, 1861", "Indian Councils Act, 1892", "Act of 1909", "Act of 1919"],
+        ans: 1,
+        expEn: "The Indian Councils Act, 1892 expanded legislative councils' powers to discuss the budget and question the executive.",
+        expTe: "1892 ఇండియన్ కౌన్సిల్స్ చట్టం ద్వారా శాసన మండలులకు బడ్జెట్‌పై చర్చించే మరియు కార్యనిర్వాహక వర్గాన్ని ప్రశ్నించే అధికారం లభించింది."
+      },
+      {
+        q: "18. The Indian Councils Act, 1909 is commonly known as:",
+        te: "ఇండియన్ కౌన్సిల్స్ చట్టం, 1909 ను సాధారణంగా ఏమని పిలుస్తారు?",
+        opts: ["Montagu-Chelmsford Reforms / మాంటెగ్-చెమ్స్‌ఫోర్డ్ సంస్కరణలు", "Morley-Minto Reforms / మోర్లే-మింటో సంస్కరణలు", "Simon Reforms / సైమన్ సంస్కరణలు", "Wavell Plan / వేవెల్ ప్రణాళిక"],
+        ans: 1,
+        expEn: "The 1909 Act is known as the Morley-Minto Reforms and introduced separate electorates for Muslims.",
+        expTe: "1909 చట్టాన్ని మోర్లే-మింటో సంస్కరణలు అంటారు; ఇది ముస్లింలకు ప్రత్యేక నియోజకవర్గాలను ప్రవేశపెట్టింది."
+      },
+      {
+        q: "19. Who was the first Indian to join the Viceroy's Executive Council as Law Member?",
+        te: "వైస్రాయ్ ఎగ్జిక్యూటివ్ కౌన్సిల్‌లో లా మెంబర్‌గా చేరిన మొదటి భారతీయుడు ఎవరు?",
+        opts: ["B.N. Rau / బి.ఎన్. రావు", "Satyendra Prasad Sinha / సత్యేంద్ర ప్రసాద్ సిన్హా", "K.M. Munshi / కె.ఎం. మున్షీ", "Alladi Krishnaswamy Iyer / అల్లాడి కృష్ణస్వామి అయ్యర్"],
+        ans: 1,
+        expEn: "Satyendra Prasad Sinha was the first Indian to enter the Viceroy's Executive Council, serving as Law Member.",
+        expTe: "వైస్రాయ్ ఎగ్జిక్యూటివ్ కౌన్సిల్‌లో లా మెంబర్‌గా చేరిన మొదటి భారతీయుడు సత్యేంద్ర ప్రసాద్ సిన్హా."
+      },
+      {
+        q: "20. Which Act introduced Dyarchy in the provinces and bicameralism at the Centre?",
+        te: "ప్రావిన్సులలో ద్వంద్వ పాలన (Dyarchy) మరియు కేంద్రంలో ద్విసభా విధానాన్ని ఏ చట్టం ప్రవేశపెట్టింది?",
+        opts: ["Act of 1909", "Government of India Act, 1919", "Government of India Act, 1935", "Independence Act, 1947"],
+        ans: 1,
+        expEn: "The Government of India Act, 1919 (Montagu-Chelmsford Reforms) divided provincial subjects into Reserved and Transferred (Dyarchy) and introduced a bicameral legislature at the Centre.",
+        expTe: "1919 చట్టం ప్రావిన్సులలో రిజర్వ్డ్, ట్రాన్స్‌ఫర్డ్ అంశాలతో ద్వంద్వ పాలనను మరియు కేంద్రంలో ద్విసభా శాసనసభను ప్రవేశపెట్టింది."
+      },
+      {
+        q: "21. In the 1919 Act, which subjects were handled by the Governor with ministers responsible to the legislative council?",
+        te: "1919 చట్టంలో శాసన మండలికి జవాబుదారీగా ఉండే మంత్రుల సహాయంతో గవర్నర్ నిర్వహించే అంశాలు ఏవి?",
+        opts: ["Reserved subjects / రిజర్వ్డ్ అంశాలు", "Transferred subjects / ట్రాన్స్‌ఫర్డ్ అంశాలు", "Residuary subjects / అవశిష్ట అంశాలు", "Crown subjects / క్రౌన్ అంశాలు"],
+        ans: 1,
+        expEn: "Transferred subjects (such as education, agriculture, local self-government) were administered with Indian ministers accountable to the council, unlike Reserved subjects.",
+        expTe: "విద్య, వ్యవసాయం, స్థానిక స్వపరిపాలన వంటి ట్రాన్స్‌ఫర్డ్ అంశాలను శాసన మండలికి జవాబుదారీగా ఉండే మంత్రుల సహాయంతో గవర్నర్ నిర్వహించేవారు."
+      },
+      {
+        q: "22. Under the Government of India Act, 1935, residuary powers were vested in:",
+        te: "1935 గవర్నమెంట్ ఆఫ్ ఇండియా చట్టం ప్రకారం అవశిష్ట అధికారాలు ఎవరికి ఇవ్వబడ్డాయి?",
+        opts: ["Provincial Legislatures / ప్రావిన్షియల్ శాసనసభలు", "Federal Legislature / ఫెడరల్ శాసనసభ", "Governor-General / గవర్నర్ జనరల్", "Secretary of State / సెక్రటరీ ఆఫ్ స్టేట్"],
+        ans: 2,
+        expEn: "Under the 1935 Act, residuary powers were assigned to the Governor-General.",
+        expTe: "1935 చట్టంలో అవశిష్ట అధికారాలు గవర్నర్ జనరల్‌కు ఇవ్వబడ్డాయి."
+      },
+      {
+        q: "23. When was Burma separated from India under the Government of India Act, 1935?",
+        te: "1935 చట్టం ప్రకారం బర్మా భారతదేశం నుండి ఎప్పుడు వేరు చేయబడింది?",
+        opts: ["January 1935", "April 1937", "October 1937", "August 1947"],
+        ans: 1,
+        expEn: "Burma was separated from India effective April 1937 under the Government of India Act, 1935.",
+        expTe: "1935 చట్టం ప్రకారం ఏప్రిల్ 1937 నుండి బర్మా భారతదేశం నుండి వేరు చేయబడింది."
+      },
+      {
+        q: "24. Who was the first Chief Justice of the Federal Court established on October 1, 1937?",
+        te: "అక్టోబర్ 1, 1937న ప్రారంభమైన ఫెడరల్ కోర్టు మొదటి ప్రధాన న్యాయమూర్తి ఎవరు?",
+        opts: ["Sir Elijah Impey / సర్ ఎలిజా ఇంపే", "Sir Maurice Gwyer / సర్ మారిస్ గ్వైర్", "B.N. Rau / బి.ఎన్. రావు", "M.K. Gandhi / ఎం.కె. గాంధీ"],
+        ans: 1,
+        expEn: "The Federal Court set up under the 1935 Act commenced on October 1, 1937, with Sir Maurice Gwyer as its first Chief Justice.",
+        expTe: "1935 చట్టం ద్వారా ఏర్పడిన ఫెడరల్ కోర్టు అక్టోబర్ 1, 1937న ప్రారంభమైంది; దాని మొదటి ప్రధాన న్యాయమూర్తి సర్ మారిస్ గ్వైర్."
+      },
+      {
+        q: "25. The President's ordinance-making power (Article 123) traces back to which section of the 1935 Act?",
+        te: "రాష్ట్రపతి ఆర్డినెన్స్ అధికారం (ఆర్టికల్ 123) 1935 చట్టంలోని ఏ సెక్షన్ నుండి తీసుకోబడింది?",
+        opts: ["Section 87", "Section 42", "Section 19", "Section 61"],
+        ans: 1,
+        expEn: "Article 123 of the Constitution draws on Section 42 of the Government of India Act, 1935.",
+        expTe: "ప్రస్తుత రాజ్యాంగంలోని ఆర్టికల్ 123 ఆర్డినెన్స్ అధికారం 1935 చట్టంలోని సెక్షన్ 42 నుండి తీసుకోబడింది."
+      },
+      {
+        q: "26. Which of the following was NOT a member of the 1946 Cabinet Mission?",
+        te: "క్రింది వారిలో 1946 క్యాబినెట్ మిషన్‌లో సభ్యుడు కాని వారు ఎవరు?",
+        opts: ["Sir Pethick-Lawrence / సర్ పెతిక్ లారెన్స్", "Stafford Cripps / స్టాఫోర్డ్ క్రిప్స్", "A.V. Alexander / ఎ.వి. అలెగ్జాండర్", "William Wood / విలియం వుడ్"],
+        ans: 3,
+        expEn: "The 1946 Cabinet Mission included Sir Pethick-Lawrence, Stafford Cripps, and A.V. Alexander; William Wood was not a member.",
+        expTe: "1946 క్యాబినెట్ మిషన్‌లో సర్ పెతిక్ లారెన్స్, స్టాఫోర్డ్ క్రిప్స్, ఎ.వి. అలెగ్జాండర్ సభ్యులు; విలియం వుడ్ సభ్యుడు కాదు."
+      },
+      {
+        q: "27. Who served as Vice-President of the Executive Council in the 1946 Interim Government?",
+        te: "1946 తాత్కాలిక ప్రభుత్వంలో ఎగ్జిక్యూటివ్ కౌన్సిల్ ఉపాధ్యక్షుడిగా ఎవరు వ్యవహరించారు?",
+        opts: ["Dr. Rajendra Prasad / డా. రాజేంద్ర ప్రసాద్", "Jawaharlal Nehru / జవహర్‌లాల్ నెహ్రూ", "Dr. B.R. Ambedkar / డా. బి.ఆర్. అంబేద్కర్", "C. Rajagopalachari / సి. రాజగోపాలాచారి"],
+        ans: 1,
+        expEn: "Jawaharlal Nehru served as Vice-President of the Executive Council in the Interim Government formed in 1946.",
+        expTe: "1946లో ఏర్పడిన తాత్కాలిక ప్రభుత్వంలో ఎగ్జిక్యూటివ్ కౌన్సిల్ ఉపాధ్యక్షుడిగా జవహర్‌లాల్ నెహ్రూ వ్యవహరించారు."
+      },
+      {
+        q: "28. When was the Objectives Resolution moved and unanimously adopted?",
+        te: "లక్ష్యాల తీర్మానం ఎప్పుడు ప్రవేశపెట్టబడింది మరియు ఏకగ్రీవంగా ఆమోదించబడింది?",
+        opts: ["Dec 9, 1946 & Jan 26, 1950", "Dec 13, 1946 & Jan 22, 1947", "July 22, 1947 & Nov 26, 1949", "Aug 29, 1947 & Jan 24, 1950"],
+        ans: 1,
+        expEn: "Jawaharlal Nehru moved the Objectives Resolution on December 13, 1946, and it was unanimously adopted on January 22, 1947.",
+        expTe: "1946 డిసెంబర్ 13న నెహ్రూ లక్ష్యాల తీర్మానాన్ని ప్రవేశపెట్టగా, 1947 జనవరి 22న అది ఏకగ్రీవంగా ఆమోదించబడింది."
+      },
+      {
+        q: "29. Which of the following was NOT a member of the Drafting Committee?",
+        te: "క్రింది వారిలో ముసాయిదా కమిటీ (Drafting Committee) సభ్యుడు కాని వారు ఎవరు?",
+        opts: ["N. Gopalaswami Ayyangar / ఎన్. గోపాలస్వామి అయ్యంగార్", "K.M. Munshi / కె.ఎం. మున్షీ", "Jawaharlal Nehru / జవహర్‌లాల్ నెహ్రూ", "Syed Mohammad Saadullah / సయ్యద్ మహ్మద్ సాదుల్లా"],
+        ans: 2,
+        expEn: "Dr. B.R. Ambedkar chaired the 7-member Drafting Committee; Jawaharlal Nehru was not a member.",
+        expTe: "ముసాయిదా కమిటీలో 7గురు సభ్యులు ఉన్నారు (చైర్మన్ డా. బి.ఆర్. అంబేద్కర్); జవహర్‌లాల్ నెహ్రూ అందులో సభ్యుడు కాదు."
+      },
+      {
+        q: "30. How many Articles and Schedules were in B.N. Rau's first draft, and how long did the Assembly take?",
+        te: "బి.ఎన్. రావు తొలి ముసాయిదాలో ఎన్ని ఆర్టికల్స్, షెడ్యూల్స్ ఉన్నాయి; రాజ్యాంగ నిర్మాణానికి ఎంత సమయం పట్టింది?",
+        opts: ["395 Articles, 8 Schedules; 3 years", "243 Articles, 13 Schedules; 2 years, 11 months, 18 days", "243 Articles, 12 Schedules; 2 years, 10 months, 18 days", "300 Articles, 10 Schedules; 2 years, 11 months, 24 days"],
+        ans: 1,
+        expEn: "Constitutional Adviser B.N. Rau drafted the first text with 243 Articles and 13 Schedules, and the Constituent Assembly took 2 years, 11 months, and 18 days.",
+        expTe: "రాజ్యాంగ సలహాదారు బి.ఎన్. రావు రూపొందించిన తొలి ముసాయిదాలో 243 ఆర్టికల్స్, 13 షెడ్యూల్స్ ఉన్నాయి; రాజ్యాంగాన్ని రూపొందించడానికి 2 సంవత్సరాల, 11 నెలల, 18 రోజులు పట్టింది."
+      }
+    ];
+
+    const STORAGE_KEY = "rahul_academy_polity_l1_30_answers";
+    let qIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lang = "both";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const nightBtn = document.getElementById("nightBtn");
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIdx, answers }));
+      } catch (e) {}
+    }
+
+    function showExam() {
+      homeScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      homeBtn.style.display = "inline-block";
+      renderQ();
+    }
+
+    function goHome() {
+      examScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      homeScreen.classList.add("active");
+      homeBtn.style.display = "none";
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[qIdx];
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+
+      const qp = document.getElementById("qPrompt");
+      if (lang === "en") qp.textContent = q.q;
+      else if (lang === "te") qp.textContent = q.te;
+      else qp.innerHTML = `${q.q}<span class="te-sub">${q.te}</span>`;
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = q.opts.map((o, i) => `
+        <button class="opt-btn ${answers[qIdx] === i ? 'selected' : ''}" type="button" onclick="pickOpt(${i})">
+          ${String.fromCharCode(65 + i)}. ${o}
+        </button>
+      `).join("");
+
+      const pal = document.getElementById("paletteGrid");
+      pal.innerHTML = QUESTIONS.map((_, i) => `
+        <button class="pal-btn ${answers[i] !== null ? 'ans' : ''} ${i === qIdx ? 'cur' : ''}" type="button" onclick="goToQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    window.pickOpt = function(i) {
+      answers[qIdx] = i;
+      saveState();
+      renderQ();
+    };
+
+    window.goToQ = function(i) {
+      qIdx = i;
+      saveState();
+      renderQ();
+    };
+
+    function submitTest() {
+      let c = 0, w = 0, u = 0;
+      const reviewHTML = QUESTIONS.map((q, i) => {
+        const picked = answers[i];
+        let cls = "unattempted", status = "Unattempted";
+        if (picked === null) {
+          u++;
+        } else if (picked === q.ans) {
+          c++; cls = "correct"; status = "Correct";
+        } else {
+          w++; cls = "wrong"; status = "Wrong";
+        }
+        const qText = lang === "te" ? q.te : (lang === "en" ? q.q : `${q.q} — ${q.te}`);
+        let expBlock = "";
+        if (lang === "en") expBlock = `<div class="exp-line"><b>Explanation:</b> ${q.expEn}</div>`;
+        else if (lang === "te") expBlock = `<div class="exp-line"><b>వివరణ:</b> ${q.expTe}</div>`;
+        else expBlock = `
+          <div class="exp-line"><b>Explanation (EN):</b> ${q.expEn}</div>
+          <div class="exp-line"><b>వివరణ (TE):</b> ${q.expTe}</div>
+        `;
+        return `
+          <div class="review-card ${cls}">
+            <div style="font-weight:800; color:var(--primary);">${qText} — [${status}]</div>
+            <div style="margin-top:6px;">
+              Correct: <b>${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</b> |
+              Your: <b>${picked === null ? '-' : String.fromCharCode(65 + picked)}</b>
+            </div>
+            <div class="exp-box">${expBlock}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = QUESTIONS.length;
+      const score = (c * 1) - (w * 0.25);
+      const attempted = c + w;
+      const accuracy = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      document.getElementById("resStats").innerHTML = `
+        <div class="stat-card"><div class="stat-val">${score.toFixed(2)} / ${total}</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success);">${c}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger);">${w}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${u}</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
+      `;
+      document.getElementById("reviewList").innerHTML = reviewHTML;
+
+      examScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("retakeBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; saveState(); renderQ(); } };
+    document.getElementById("clearBtn").onclick = () => { answers[qIdx] = null; saveState(); renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { if (qIdx < QUESTIONS.length - 1) { qIdx++; saveState(); renderQ(); } };
+    document.getElementById("submitBtn").onclick = submitTest;
+    homeBtn.onclick = goHome;
+
+    document.getElementById("langSelect").onchange = (e) => {
+      lang = e.target.value;
+      if (examScreen.classList.contains("active")) renderQ();
+      else if (resultScreen.classList.contains("active")) submitTest();
+    };
+
+    nightBtn.onclick = () => {
+      const on = document.body.classList.toggle("night-mode");
+      nightBtn.classList.toggle("active", on);
+      nightBtn.textContent = on ? "Night Mode: ON" : "Night Mode: OFF";
+    };
+
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.getElementById("fsBtn").onclick = toggleFs;
+    document.addEventListener("dblclick", (e) => {
+      if (!e.target.closest("button,select,input")) toggleFs();
+    });
+  </script>
+</body>
+</html>

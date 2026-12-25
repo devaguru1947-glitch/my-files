@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY - Polity Level 8 – Incorrect / Reverse (30 Bilingual MCQs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: #1e3a8a;
+      --bg-header-sub: #172554;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    body.night-mode {
+      --bg-page: #0b0f19;
+      --bg-surface: #111827;
+      --bg-sub: #1e293b;
+      --bg-header: #090d16;
+      --bg-header-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    :fullscreen, ::backdrop { background-color: var(--bg-page); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cbt-header {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+    .night-toggle.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .screen { display: none; flex: 1; padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .screen.active { display: block; }
+
+    .home-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 720px;
+      margin: 36px auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14); color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .home-card h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    .home-card p { color: var(--text-muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .meta-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: 0.9rem; font-weight: 700;
+    }
+    .meta-pill {
+      background: var(--bg-sub); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .q-prompt { font-size: 1.06rem; font-weight: 700; margin: 14px 0 18px; line-height: 1.65; white-space: pre-line; }
+    .te-sub { display: block; color: var(--primary); font-size: 0.99rem; margin-top: 10px; font-weight: 600; white-space: pre-line; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-sub);
+      color: var(--text-main); font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.16); }
+
+    .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-sec {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger); color: #fff; border: none;
+      padding: 11px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 14px; font-size: 0.95rem;
+    }
+
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .pal-btn {
+      height: 36px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.cur { outline: 2px solid #facc15; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unattempted { border-left: 5px solid var(--warning); }
+    .exp-box {
+      background: var(--bg-sub); border-left: 4px solid var(--primary);
+      padding: 12px 14px; margin-top: 10px; border-radius: 0 6px 6px 0;
+      font-size: 0.94rem; line-height: 1.65;
+    }
+    .exp-line { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-area">
+      <div class="brand-badge">RAHUL ACADEMY</div>
+      <div>
+        <div style="font-weight: 800;">Indian Polity CBT – Level 8 – Incorrect / Reverse</div>
+        <div style="font-size: 0.78rem; color: #cbd5e1;">30 Bilingual MCQs • Not-Correct & Elimination Traps</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select">
+        <option value="both">Both (EN + TE)</option>
+        <option value="en">English Only</option>
+        <option value="te">Telugu Only</option>
+      </select>
+      <button id="nightBtn" class="ctrl-btn night-toggle" type="button">Night Mode: OFF</button>
+      <button id="fsBtn" class="ctrl-btn" type="button">⛶ Full Screen</button>
+      <button id="homeBtn" class="ctrl-btn" type="button" style="display:none;">🏠 Home</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" class="screen active">
+    <div class="home-card">
+      <span class="tag">INTENSIVE PRACTICE</span>
+      <h1>Level 8 – Incorrect / Reverse</h1>
+      <p>లెవెల్ 8 – తప్పు / రివర్స్ సెట్ (30 Bilingual MCQs • NOT-Correct & Elimination Drills)</p>
+      <div class="meta-row">
+        <span class="meta-pill">30 MCQs</span>
+        <span class="meta-pill">+1 Correct / -0.25 Wrong</span>
+        <span class="meta-pill">Detailed EN + TE Review</span>
+      </div>
+      <button id="startBtn" class="btn-primary" type="button">Start Practice →</button>
+    </div>
+  </section>
+
+  <section id="examScreen" class="screen">
+    <div class="exam-layout">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color: var(--primary);">Level 8 – Incorrect / Reverse</strong>
+          <span id="qCounter" style="font-weight:700;"></span>
+        </div>
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="optionsBox" class="options"></div>
+        <div class="footer-bar">
+          <button id="prevBtn" class="btn-sec" type="button">◀ Prev</button>
+          <button id="clearBtn" class="btn-sec" type="button">Clear</button>
+          <button id="nextBtn" class="btn-primary" type="button">Save & Next ▶</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <div style="font-weight:800; color:var(--primary);">Question Palette (1–30)</div>
+        <div id="paletteGrid" class="palette"></div>
+        <button id="submitBtn" class="btn-submit" type="button">SUBMIT TEST</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:var(--primary);">Level 8 – Incorrect / Reverse – Scorecard & Review</h2>
+        <button id="retakeBtn" class="btn-primary" type="button">Retake Test</button>
+      </div>
+      <div id="resStats" class="stats-grid"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+
+  <script>
+    const QUESTIONS = [
+      {
+        q: "1. Which of the following statements about the Regulating Act, 1773 is NOT correct?",
+        te: "1. రెగ్యులేటింగ్ చట్టం, 1773 గురించి క్రింది వాటిలో ఏది సరికాదు?",
+        opts: [
+          "It created the office of Governor-General of Bengal.",
+          "Warren Hastings was appointed as the first Governor-General of Bengal.",
+          "Le Maistre was appointed as the first Chief Justice of Calcutta Supreme Court.",
+          "It provided for a Supreme Court at Fort William, Calcutta."
+        ],
+        ans: 2,
+        expEn: "Sir Elijah Impey (not Le Maistre) was the first Chief Justice of the Supreme Court at Calcutta.",
+        expTe: "కలకత్తా సుప్రీంకోర్టు మొదటి ప్రధాన న్యాయమూర్తి సర్ ఎలిజా ఇంపే (లెమైస్టర్ కాదు)."
+      },
+      {
+        q: "2. Which of the following is an INCORRECT statement regarding the Charter Act of 1813?",
+        te: "2. చార్టర్ చట్టం, 1813 గురించి క్రింది వాటిలో తప్పు స్టేట్‌మెంట్ ఏది?",
+        opts: [
+          "It ended the Company's general trade monopoly with India.",
+          "It abolished trade monopoly over tea and trade with China.",
+          "It permitted English Missionaries to work in India.",
+          "It is earlier than the Charter Act of 1833."
+        ],
+        ans: 1,
+        expEn: "Under the Charter Act of 1813, trade monopoly over tea and trade with China continued.",
+        expTe: "1813 చార్టర్ చట్టంలో తేయాకు మరియు చైనాతో వ్యాపారంపై గుత్తాధిపత్యం కొనసాగింది."
+      },
+      {
+        q: "3. Which of the following pairs is INCORRECTLY matched?",
+        te: "3. క్రింది జతలలో తప్పుగా జతపరచబడినది ఏది?",
+        opts: [
+          "Charter Act, 1833 — Saint Helena Act",
+          "Lord William Bentinck — First Governor-General of India",
+          "Charter Act, 1853 — Open competition for civil services",
+          "Pitt's India Act, 1784 — Abolition of Board of Control"
+        ],
+        ans: 3,
+        expEn: "Pitt's India Act, 1784 created the Board of Control; it was abolished later by the 1858 Act.",
+        expTe: "1784 చట్టం బోర్డ్ ఆఫ్ కంట్రోల్‌ను సృష్టించింది; 1858 చట్టం దానిని రద్దు చేసింది."
+      },
+      {
+        q: "4. Which ground is NOT among those mentioned in Section 87 of the Charter Act of 1833?",
+        te: "4. 1833 చార్టర్ చట్టంలోని సెక్షన్ 87లో పేర్కొనని అంశం ఏది?",
+        opts: ["Religion / మతం", "Place of birth / జన్మస్థలం", "Property tax / ఆస్తి పన్ను", "Colour / వర్ణం"],
+        ans: 2,
+        expEn: "Section 87 barred disqualification on grounds of religion, place of birth, descent, or colour.",
+        expTe: "సెక్షన్ 87 మతం, జన్మస్థలం, వంశం లేదా వర్ణం ఆధారంగా అనర్హతను నిషేధించింది."
+      },
+      {
+        q: "5. Which of the following statements about Civil Services in British India is NOT correct?",
+        te: "5. బ్రిటిష్ ఇండియా సివిల్ సర్వీసెస్ గురించి క్రింది వాటిలో సరికానిది ఏది?",
+        opts: [
+          "Charter Act of 1853 introduced open competition.",
+          "Macaulay Select Committee report was submitted in 1854.",
+          "Competitive civil service exams began in 1854.",
+          "By 1941, Indians outnumbered Europeans in the ICS."
+        ],
+        ans: 2,
+        expEn: "Competitive civil service examinations began in 1885, not 1854.",
+        expTe: "సివిల్ సర్వీసెస్ పోటీ పరీక్షలు 1885లో ప్రారంభమయ్యాయి."
+      },
+      {
+        q: "6. Which of the following was NOT abolished by the Government of India Act, 1858?",
+        te: "6. 1858 గవర్నమెంట్ ఆఫ్ ఇండియా చట్టం ద్వారా రద్దు కానిది ఏది?",
+        opts: [
+          "Board of Control",
+          "Court of Directors",
+          "East India Company rule",
+          "Council of the Secretary of State for India"
+        ],
+        ans: 3,
+        expEn: "The 1858 Act created the Council of the Secretary of State for India; it was abolished by the 1935 Act.",
+        expTe: "సెక్రటరీ ఆఫ్ స్టేట్ కౌన్సిల్‌ను 1858లో సృష్టించి, 1935 చట్టం ద్వారా రద్దు చేశారు."
+      },
+      {
+        q: "7. Which statement regarding the Indian Councils Act, 1861 is INCORRECT?",
+        te: "7. ఇండియన్ కౌన్సిల్స్ యాక్ట్, 1861 గురించి తప్పు స్టేట్‌మెంట్ ఏది?",
+        opts: [
+          "It introduced provincial legislative councils.",
+          "It recognized the portfolio system.",
+          "Ordinances required prior approval of the legislative council.",
+          "Viceroy could issue ordinances without council concurrence."
+        ],
+        ans: 2,
+        expEn: "Under the 1861 Act, the Viceroy could issue ordinances without the concurrence of the legislative council.",
+        expTe: "శాసన మండలి ఆమోదం లేకుండానే ఆర్డినెన్సులు జారీ చేసే అధికారం ఉండేది."
+      },
+      {
+        q: "8. Which of the following statements about the Ilbert Bill (1883) is NOT correct?",
+        te: "8. ఇల్బర్ట్ బిల్లు (1883) గురించి సరికాని స్టేట్‌మెంట్ ఏది?",
+        opts: [
+          "It was proposed by Viceroy Lord Ripon.",
+          "It sought equality in penal jurisdiction.",
+          "It proposed allowing Indian judges to try British offenders in districts.",
+          "It abolished separate electorates for Muslims."
+        ],
+        ans: 3,
+        expEn: "The Ilbert Bill concerned penal jurisdiction parity, not Muslim separate electorates.",
+        expTe: "ఇల్బర్ట్ బిల్లు న్యాయ సమానత్వానికి సంబంధించినది."
+      },
+      {
+        q: "9. Which power was NOT introduced for the first time by the Indian Councils Act, 1892?",
+        te: "9. 1892 ఇండియన్ కౌన్సిల్స్ చట్టం ద్వారా మొదటిసారిగా రాని అంశం ఏది?",
+        opts: [
+          "Discussing the Budget",
+          "Asking questions to the executive",
+          "Expanding legislative council functions",
+          "Separate electorates for Muslims"
+        ],
+        ans: 3,
+        expEn: "Separate electorates for Muslims were introduced by the Indian Councils Act, 1909.",
+        expTe: "ముస్లింలకు ప్రత్యేక నియోజకవర్గాలు 1909 చట్టంలో వచ్చాయి."
+      },
+      {
+        q: "10. Which pair regarding the Indian Councils Act, 1909 is INCORRECT?",
+        te: "10. 1909 చట్టానికి సంబంధించి తప్పు జత ఏది?",
+        opts: [
+          "Common name — Morley-Minto Reforms",
+          "First Indian in Executive Council — Satyendra Prasad Sinha",
+          "Office held by S.P. Sinha — Law Member",
+          "Separate electorates — Sikhs and Anglo-Indians"
+        ],
+        ans: 3,
+        expEn: "1909 introduced separate electorates for Muslims; Sikhs and Anglo-Indians were added under the 1919 Act.",
+        expTe: "1909లో ముస్లింలకు; సిక్కులు, ఆంగ్లో-ఇండియన్లకు 1919లో విస్తరించారు."
+      },
+      {
+        q: "11. Under the Government of India Act, 1919, which of the following is a Reserved subject (NOT Transferred)?",
+        te: "11. 1919 చట్టంలో ట్రాన్స్‌ఫర్డ్ కాకుండా రిజర్వ్డ్ అంశం ఏది?",
+        opts: ["Education / విద్య", "Agriculture / వ్యవసాయం", "Police / పోలీసు", "Local self-government / స్థానిక స్వపరిపాలన"],
+        ans: 2,
+        expEn: "Police, jail, justice, finance, and irrigation were Reserved subjects.",
+        expTe: "పోలీసు, జైలు, న్యాయం, ఆర్థికం, నీటిపారుదల రిజర్వ్డ్ అంశాలు."
+      },
+      {
+        q: "12. Which statement regarding the 1919 Act Legislature is INCORRECT?",
+        te: "12. 1919 చట్ట శాసనసభ గురించి తప్పు స్టేట్‌మెంట్ ఏది?",
+        opts: [
+          "Upper House was Council of State (60 members).",
+          "Lower House was Legislative Assembly (initially 140 members).",
+          "One member from Berar was elected to each house.",
+          "It abolished bicameralism at the Centre."
+        ],
+        ans: 3,
+        expEn: "The 1919 Act introduced (not abolished) bicameralism at the Centre.",
+        expTe: "1919 చట్టం కేంద్రంలో ద్విసభా విధానాన్ని ప్రవేశపెట్టింది."
+      },
+      {
+        q: "13. Which of the following statements about women's voting rights under the 1919 Act is NOT correct?",
+        te: "13. 1919 చట్టంలో మహిళల ఓటు హక్కు గురించి సరికానిది ఏది?",
+        opts: [
+          "Montagu-Chelmsford Reforms ignored the All India Women's Deputation plea.",
+          "Provincial councils could grant voting rights to women with property/income/education.",
+          "The 1918 limited vote in Britain automatically applied to all British colonies.",
+          "Sarojini Naidu was associated with the deputation."
+        ],
+        ans: 2,
+        expEn: "The 1918 limited vote in Britain did not automatically apply to other parts of the Empire.",
+        expTe: "1918 బ్రిటన్ పరిమిత ఓటు హక్కు ఇతర ప్రాంతాలకు వర్తించలేదు."
+      },
+      {
+        q: "14. Which of the following statements about the Government of India Act, 1935 is INCORRECT?",
+        te: "14. 1935 చట్టం గురించి తప్పు స్టేట్‌మెంట్ ఏది?",
+        opts: [
+          "It abolished Dyarchy in provinces and introduced it at the Centre.",
+          "The proposed All-India Federation came into full effect in 1937.",
+          "Residuary powers were given to the Governor-General.",
+          "It abolished the Council of the Secretary of State for India."
+        ],
+        ans: 1,
+        expEn: "The All-India Federation proposed under the 1935 Act never came into effect.",
+        expTe: "1935 చట్టం ప్రతిపాదించిన ఆల్-ఇండియా ఫెడరేషన్ ఎన్నడూ అమలులోకి రాలేదు."
+      },
+      {
+        q: "15. Which of the following was NOT a feature of the Government of India Act, 1935?",
+        te: "15. 1935 చట్ట లక్షణం కానిది ఏది?",
+        opts: [
+          "Principle of Constitutional Autocracy",
+          "Separation of Burma from April 1937",
+          "Plan to draft a written Constitution for India",
+          "Federal Court inaugurated on October 1, 1937"
+        ],
+        ans: 2,
+        expEn: "The 1935 Act had no plan to frame a written Constitution.",
+        expTe: "1935 చట్టంలో లిఖిత రాజ్యాంగం రూపొందించే ప్రణాళిక లేదు."
+      },
+      {
+        q: "16. Which of the following statements about the 1937 provincial elections is NOT correct?",
+        te: "16. 1937 ప్రావిన్షియల్ ఎన్నికల గురించి సరికానిది ఏది?",
+        opts: [
+          "Elections were held in 11 British Indian provinces in 1936–37.",
+          "Congress formed governments in 8 provinces.",
+          "Madras, Bihar, and Punjab were among the 11 provinces.",
+          "Congress formed governments in all 11 provinces."
+        ],
+        ans: 3,
+        expEn: "Congress formed governments in 8 out of 11 provinces.",
+        expTe: "కాంగ్రెస్ పార్టీ 11లో 8 ప్రావిన్సులలో ప్రభుత్వాన్ని ఏర్పాటు చేసింది."
+      },
+      {
+        q: "17. Who among the following was NOT a member of the 1946 Cabinet Mission?",
+        te: "17. 1946 క్యాబినెట్ మిషన్‌లో సభ్యుడు కాని వారు ఎవరు?",
+        opts: ["Sir Pethick-Lawrence", "Stafford Cripps", "A.V. Alexander", "William Wood"],
+        ans: 3,
+        expEn: "William Wood was not a member of the Cabinet Mission.",
+        expTe: "విలియం వుడ్ క్యాబినెట్ మిషన్ సభ్యుడు కాదు."
+      },
+      {
+        q: "18. Which statement about the Constituent Assembly elections (1946) is INCORRECT?",
+        te: "18. 1946 రాజ్యాంగ సభ ఎన్నికల గురించి తప్పు స్టేట్‌మెంట్ ఏది?",
+        opts: [
+          "Seats were allocated roughly one per 10 lakh population.",
+          "Provincial members were elected by Provincial Legislative Assemblies.",
+          "It used direct universal adult franchise across India.",
+          "Jawaharlal Nehru was Vice-President of the Interim Government."
+        ],
+        ans: 2,
+        expEn: "Members were elected indirectly by Provincial Legislative Assemblies, not by direct universal adult franchise.",
+        expTe: "సభ్యులు పరోక్ష ఎన్నికల ద్వారా ఎన్నుకోబడ్డారు."
+      },
+      {
+        q: "19. Which date is INCORRECTLY paired with a Constituent Assembly milestone?",
+        te: "19. రాజ్యాంగ సభ మైలురాయితో తప్పుగా జతపరచబడిన తేదీ ఏది?",
+        opts: [
+          "December 9, 1946 — First meeting",
+          "December 13, 1946 — Objectives Resolution moved",
+          "January 22, 1947 — Objectives Resolution adopted",
+          "August 15, 1947 — National Flag adopted"
+        ],
+        ans: 3,
+        expEn: "The National Flag was officially adopted on July 22, 1947.",
+        expTe: "జాతీయ జెండాను 1947 జూలై 22న ఆమోదించారు."
+      },
+      {
+        q: "20. Who among the following was NOT a member of the Drafting Committee?",
+        te: "20. ముసాయిదా కమిటీలో సభ్యుడు కాని వారు ఎవరు?",
+        opts: ["N. Gopalaswami Ayyangar", "Dr. K.M. Munshi", "Jawaharlal Nehru", "Syed Mohammad Saadullah"],
+        ans: 2,
+        expEn: "Jawaharlal Nehru was not a member of the Drafting Committee.",
+        expTe: "జవహర్‌లాల్ నెహ్రూ ముసాయిదా కమిటీ సభ్యుడు కాదు."
+      },
+      {
+        q: "21. Which replacement in the Drafting Committee is INCORRECT?",
+        te: "21. ముసాయిదా కమిటీ మార్పులలో తప్పు ఏది?",
+        opts: [
+          "B.L. Mitter replaced by N. Madhava Rau",
+          "D.P. Khaitan replaced by T.T. Krishnamachari",
+          "Chairman — Dr. B.R. Ambedkar",
+          "Constitutional Adviser — Dr. Rajendra Prasad"
+        ],
+        ans: 3,
+        expEn: "B.N. Rau (not Dr. Rajendra Prasad) was the Constitutional Adviser.",
+        expTe: "రాజ్యాంగ సలహాదారు బి.ఎన్. రావు."
+      },
+      {
+        q: "22. Which figure regarding B.N. Rau's first draft and the Assembly is INCORRECT?",
+        te: "22. బి.ఎన్. రావు తొలి ముసాయిదా మరియు సభకు సంబంధించి తప్పు వివరం ఏది?",
+        opts: [
+          "First draft had 243 Articles and 13 Schedules.",
+          "Framing took 2 years, 11 months, and 18 days.",
+          "Total working days were 165 across 11 sessions.",
+          "Extra 12th session for signing was held on January 26, 1950."
+        ],
+        ans: 3,
+        expEn: "The extra 12th session for signing was held on January 24, 1950.",
+        expTe: "సంతకాల కోసం 12వ సమావేశం 1950 జనవరి 24న జరిగింది."
+      },
+      {
+        q: "23. Which statement about Fundamental Rights and DPSPs in the notes is NOT correct?",
+        te: "23. నోట్స్‌లోని ప్రాథమిక హక్కులు, DPSPలపై సరికానిది ఏది?",
+        opts: [
+          "Article 17 abolished untouchability as an offence.",
+          "Article 24 prohibited child labour below 14 in factories.",
+          "High Courts issue writs under Article 226.",
+          "DPSPs are enforceable by courts."
+        ],
+        ans: 3,
+        expEn: "DPSPs are not enforceable by courts.",
+        expTe: "DPSPs కోర్టుల ద్వారా అమలు కావు."
+      },
+      {
+        q: "24. Which statement about Parliamentary vs. Presidential government is INCORRECT?",
+        te: "24. పార్లమెంటరీ vs అధ్యక్ష ప్రభుత్వంపై తప్పు స్టేట్‌మెంట్ ఏది?",
+        opts: [
+          "PM and Cabinet are accountable to the legislature in Parliamentary systems.",
+          "No-confidence motion can remove the Cabinet in Parliamentary systems.",
+          "Presidential systems have a fixed term.",
+          "Parliamentary executives have a constitutionally fixed tenure."
+        ],
+        ans: 3,
+        expEn: "In Parliamentary systems, the Cabinet stays in office as long as it enjoys legislature confidence.",
+        expTe: "పార్లమెంటరీ విధానంలో క్యాబినెట్‌కు స్థిర పదవీకాలం ఉండదు."
+      },
+      {
+        q: "25. Which of the following is NOT true about Judicial Review?",
+        te: "25. న్యాయ సమీక్ష గురించి క్రింది వాటిలో నిజం కానిది ఏది?",
+        opts: [
+          "It safeguards constitutional ideals.",
+          "Courts can invalidate unconstitutional laws.",
+          "It bars courts from examining legislation.",
+          "It is part of the constitutional framework noted."
+        ],
+        ans: 2,
+        expEn: "Judicial Review empowers courts to examine and strike down unconstitutional laws.",
+        expTe: "రాజ్యాంగ విరుద్ధ చట్టాలను రద్దు చేసే శక్తి న్యాయ సమీక్షకు ఉంది."
+      },
+      {
+        q: "26. Which statement regarding the First Constitutional Amendment (1951) is INCORRECT?",
+        te: "26. మొదటి రాజ్యాంగ సవరణ (1951) గురించి తప్పు స్టేట్‌మెంట్ ఏది?",
+        opts: [
+          "It added the Ninth Schedule.",
+          "It aimed to protect land reform laws.",
+          "It facilitated reservations for backward classes.",
+          "It abolished the Supreme Court of India."
+        ],
+        ans: 3,
+        expEn: "The First Amendment did not abolish the Supreme Court.",
+        expTe: "మొదటి సవరణ సుప్రీంకోర్టును రద్దు చేయలేదు."
+      },
+      {
+        q: "27. Which of the following is an INCORRECT match of Chief Justices?",
+        te: "27. ప్రధాన న్యాయమూర్తుల జతలలో తప్పు ఏది?",
+        opts: [
+          "Calcutta Supreme Court (1773 Act) — Sir Elijah Impey",
+          "Federal Court (1935 Act) — Sir Maurice Gwyer",
+          "Calcutta Supreme Court — Le Maistre",
+          "Federal Court inauguration — October 1, 1937"
+        ],
+        ans: 2,
+        expEn: "Sir Elijah Impey was the first Chief Justice of Calcutta Supreme Court, not Le Maistre.",
+        expTe: "కలకత్తా సుప్రీంకోర్టు మొదటి ప్రధాన న్యాయమూర్తి సర్ ఎలిజా ఇంపే."
+      },
+      {
+        q: "28. Which of the following statements about the 1935 Act's residuary powers is NOT correct?",
+        te: "28. 1935 చట్టం అవశిష్ట అధికారాల గురించి సరికానిది ఏది?",
+        opts: [
+          "Residuary powers were given to the Governor-General.",
+          "British Parliament supremacy remained intact.",
+          "Provincial autonomy replaced dyarchy in provinces.",
+          "Residuary powers were vested in the Supreme Court."
+        ],
+        ans: 3,
+        expEn: "Residuary powers under the 1935 Act were given to the Governor-General.",
+        expTe: "1935 చట్టంలో అవశిష్ట అధికారాలు గవర్నర్ జనరల్‌కు ఇవ్వబడ్డాయి."
+      },
+      {
+        q: "29. Which statement regarding the Central Federal Bank under the 1935 Act is INCORRECT?",
+        te: "29. 1935 చట్టం కింద సెంట్రల్ ఫెడరల్ బ్యాంక్ గురించి తప్పు ఏది?",
+        opts: [
+          "It was provided for under the 1935 Act.",
+          "It later came to be called the Reserve Bank of India (RBI).",
+          "It was created to regulate financial matters.",
+          "It was abolished by the 1858 Act."
+        ],
+        ans: 3,
+        expEn: "The Central Federal Bank (RBI) was associated with the 1935 Act, not abolished in 1858.",
+        expTe: "సెంట్రల్ ఫెడరల్ బ్యాంక్ (RBI) 1935 చట్టానికి సంబంధించినది."
+      },
+      {
+        q: "30. Which of the following statements about the 1940–1946 constitutional steps is NOT correct?",
+        te: "30. 1940–1946 రాజ్యాంగ పరిణామాల గురించి సరికానిది ఏది?",
+        opts: [
+          "1940 saw in-principle acceptance for Indians framing a Constitution.",
+          "1942 Cripps Mission proposed an elected Constituent Assembly.",
+          "1946 Cabinet Mission laid out the plan for the Constituent Assembly.",
+          "The Interim Government was formed in 1937."
+        ],
+        ans: 3,
+        expEn: "The Interim Government was formed in 1946, not 1937.",
+        expTe: "తాత్కాలిక ప్రభుత్వం 1946లో ఏర్పడింది."
+      }
+    ];
+
+    const STORAGE_KEY = "rahul_academy_polity_l8_30_answers";
+    let qIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lang = "both";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const nightBtn = document.getElementById("nightBtn");
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIdx, answers }));
+      } catch (e) {}
+    }
+
+    function showExam() {
+      homeScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      homeBtn.style.display = "inline-block";
+      renderQ();
+    }
+
+    function goHome() {
+      examScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      homeScreen.classList.add("active");
+      homeBtn.style.display = "none";
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[qIdx];
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+
+      const qp = document.getElementById("qPrompt");
+      if (lang === "en") qp.textContent = q.q;
+      else if (lang === "te") qp.textContent = q.te;
+      else qp.innerHTML = `${q.q}<span class="te-sub">${q.te}</span>`;
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = q.opts.map((o, i) => `
+        <button class="opt-btn ${answers[qIdx] === i ? 'selected' : ''}" type="button" onclick="pickOpt(${i})">
+          ${String.fromCharCode(65 + i)}. ${o}
+        </button>
+      `).join("");
+
+      const pal = document.getElementById("paletteGrid");
+      pal.innerHTML = QUESTIONS.map((_, i) => `
+        <button class="pal-btn ${answers[i] !== null ? 'ans' : ''} ${i === qIdx ? 'cur' : ''}" type="button" onclick="goToQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    window.pickOpt = function(i) {
+      answers[qIdx] = i;
+      saveState();
+      renderQ();
+    };
+
+    window.goToQ = function(i) {
+      qIdx = i;
+      saveState();
+      renderQ();
+    };
+
+    function submitTest() {
+      let c = 0, w = 0, u = 0;
+      const reviewHTML = QUESTIONS.map((q, i) => {
+        const picked = answers[i];
+        let cls = "unattempted", status = "Unattempted";
+        if (picked === null) {
+          u++;
+        } else if (picked === q.ans) {
+          c++; cls = "correct"; status = "Correct";
+        } else {
+          w++; cls = "wrong"; status = "Wrong";
+        }
+        const qText = lang === "te" ? q.te : (lang === "en" ? q.q : `${q.q}\n${q.te}`);
+        let expBlock = "";
+        if (lang === "en") expBlock = `<div class="exp-line"><b>Explanation:</b> ${q.expEn}</div>`;
+        else if (lang === "te") expBlock = `<div class="exp-line"><b>వివరణ:</b> ${q.expTe}</div>`;
+        else expBlock = `
+          <div class="exp-line"><b>Explanation (EN):</b> ${q.expEn}</div>
+          <div class="exp-line"><b>వివరణ (TE):</b> ${q.expTe}</div>
+        `;
+        return `
+          <div class="review-card ${cls}">
+            <div style="font-weight:800; color:var(--primary); white-space:pre-line;">${qText} — [${status}]</div>
+            <div style="margin-top:6px;">
+              Correct: <b>${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</b> |
+              Your: <b>${picked === null ? '-' : String.fromCharCode(65 + picked)}</b>
+            </div>
+            <div class="exp-box">${expBlock}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = QUESTIONS.length;
+      const score = (c * 1) - (w * 0.25);
+      const attempted = c + w;
+      const accuracy = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      document.getElementById("resStats").innerHTML = `
+        <div class="stat-card"><div class="stat-val">${score.toFixed(2)} / ${total}</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success);">${c}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger);">${w}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${u}</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
+      `;
+      document.getElementById("reviewList").innerHTML = reviewHTML;
+
+      examScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("retakeBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; saveState(); renderQ(); } };
+    document.getElementById("clearBtn").onclick = () => { answers[qIdx] = null; saveState(); renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { if (qIdx < QUESTIONS.length - 1) { qIdx++; saveState(); renderQ(); } };
+    document.getElementById("submitBtn").onclick = submitTest;
+    homeBtn.onclick = goHome;
+
+    document.getElementById("langSelect").onchange = (e) => {
+      lang = e.target.value;
+      if (examScreen.classList.contains("active")) renderQ();
+      else if (resultScreen.classList.contains("active")) submitTest();
+    };
+
+    nightBtn.onclick = () => {
+      const on = document.body.classList.toggle("night-mode");
+      nightBtn.classList.toggle("active", on);
+      nightBtn.textContent = on ? "Night Mode: ON" : "Night Mode: OFF";
+    };
+
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.getElementById("fsBtn").onclick = toggleFs;
+    document.addEventListener("dblclick", (e) => {
+      if (!e.target.closest("button,select,input")) toggleFs();
+    });
+  </script>
+</body>
+</html>

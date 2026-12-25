@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY - Polity Level 9 – Chronology & Order (Zig-Zag Options)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: #1e3a8a;
+      --bg-header-sub: #172554;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    body.night-mode {
+      --bg-page: #0b0f19;
+      --bg-surface: #111827;
+      --bg-sub: #1e293b;
+      --bg-header: #090d16;
+      --bg-header-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    :fullscreen, ::backdrop { background-color: var(--bg-page); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cbt-header {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+    .night-toggle.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .screen { display: none; flex: 1; padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .screen.active { display: block; }
+
+    .home-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 720px;
+      margin: 36px auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14); color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .home-card h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    .home-card p { color: var(--text-muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .meta-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: 0.9rem; font-weight: 700;
+    }
+    .meta-pill {
+      background: var(--bg-sub); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .q-prompt { font-size: 1.06rem; font-weight: 700; margin: 14px 0 18px; line-height: 1.65; white-space: pre-line; }
+    .te-sub { display: block; color: var(--primary); font-size: 0.99rem; margin-top: 10px; font-weight: 600; white-space: pre-line; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-sub);
+      color: var(--text-main); font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.16); }
+
+    .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-sec {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger); color: #fff; border: none;
+      padding: 11px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 14px; font-size: 0.95rem;
+    }
+
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .pal-btn {
+      height: 36px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.cur { outline: 2px solid #facc15; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unattempted { border-left: 5px solid var(--warning); }
+    .exp-box {
+      background: var(--bg-sub); border-left: 4px solid var(--primary);
+      padding: 12px 14px; margin-top: 10px; border-radius: 0 6px 6px 0;
+      font-size: 0.94rem; line-height: 1.65;
+    }
+    .exp-line { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-area">
+      <div class="brand-badge">RAHUL ACADEMY</div>
+      <div>
+        <div style="font-weight: 800;">Indian Polity CBT – Level 9 – Chronology & Order</div>
+        <div style="font-size: 0.78rem; color: #cbd5e1;">30 Bilingual MCQs • Zig-Zag Answer Key (A, B, D, C...)</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select">
+        <option value="both">Both (EN + TE)</option>
+        <option value="en">English Only</option>
+        <option value="te">Telugu Only</option>
+      </select>
+      <button id="nightBtn" class="ctrl-btn night-toggle" type="button">Night Mode: OFF</button>
+      <button id="fsBtn" class="ctrl-btn" type="button">⛶ Full Screen</button>
+      <button id="homeBtn" class="ctrl-btn" type="button" style="display:none;">🏠 Home</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" class="screen active">
+    <div class="home-card">
+      <span class="tag">INTENSIVE PRACTICE</span>
+      <h1>Level 9 – Chronology & Order</h1>
+      <p>లెవెల్ 9 – కాలక్రమం & ఆర్డర్ (30 Bilingual MCQs • Balanced Zig-Zag Options & Explanations)</p>
+      <div class="meta-row">
+        <span class="meta-pill">30 MCQs</span>
+        <span class="meta-pill">+1 Correct / -0.25 Wrong</span>
+        <span class="meta-pill">Detailed EN + TE Review</span>
+      </div>
+      <button id="startBtn" class="btn-primary" type="button">Start Practice →</button>
+    </div>
+  </section>
+
+  <section id="examScreen" class="screen">
+    <div class="exam-layout">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color: var(--primary);">Level 9 – Chronology & Order</strong>
+          <span id="qCounter" style="font-weight:700;"></span>
+        </div>
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="optionsBox" class="options"></div>
+        <div class="footer-bar">
+          <button id="prevBtn" class="btn-sec" type="button">◀ Prev</button>
+          <button id="clearBtn" class="btn-sec" type="button">Clear</button>
+          <button id="nextBtn" class="btn-primary" type="button">Save & Next ▶</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <div style="font-weight:800; color:var(--primary);">Question Palette (1–30)</div>
+        <div id="paletteGrid" class="palette"></div>
+        <button id="submitBtn" class="btn-submit" type="button">SUBMIT TEST</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:var(--primary);">Level 9 – Chronology & Order – Scorecard & Review</h2>
+        <button id="retakeBtn" class="btn-primary" type="button">Retake Test</button>
+      </div>
+      <div id="resStats" class="stats-grid"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+
+  <script>
+    // Balanced Zig-Zag pattern across 30 MCQs:
+    // A, B, D, C, A, B, D, C, B, A, C, D, B, A, C, D, A, C, B, D, A, C, D, B, C, A, D, B, C, A
+    const ZIG_ZAG_ANS = [
+      0, 1, 3, 2, 0, 1, 3, 2, 1, 0,
+      2, 3, 1, 0, 2, 3, 0, 2, 1, 3,
+      0, 2, 3, 1, 2, 0, 3, 1, 2, 0
+    ];
+
+    const RAW_QUESTIONS = [
+      {
+        q: "1. Arrange the following British acts in chronological order:\n1. Regulating Act\n2. Pitt's India Act\n3. Charter Act of 1813\n4. Charter Act of 1833",
+        te: "1. క్రింది బ్రిటిష్ చట్టాలను కాలక్రమంలో అమర్చండి:\n1. రెగ్యులేటింగ్ చట్టం\n2. పిట్స్ ఇండియా చట్టం\n3. చార్టర్ చట్టం, 1813\n4. చార్టర్ చట్టం, 1833",
+        correctText: "1 - 2 - 3 - 4",
+        distractors: ["2 - 1 - 3 - 4", "1 - 3 - 2 - 4", "1 - 2 - 4 - 3"],
+        expEn: "1773 (Regulating) → 1784 (Pitt's India) → 1813 (Charter) → 1833 (Charter).",
+        expTe: "1773 → 1784 → 1813 → 1833."
+      },
+      {
+        q: "2. Arrange the following 19th-century constitutional landmarks in ascending order:\n1. Charter Act of 1853\n2. Government of India Act, 1858\n3. Ilbert Bill\n4. Indian Councils Act, 1892",
+        te: "2. క్రింది 19వ శతాబ్దపు పరిణామాలను ఆరోహణ క్రమంలో అమర్చండి:\n1. చార్టర్ చట్టం, 1853\n2. గవర్నమెంట్ ఆఫ్ ఇండియా యాక్ట్, 1858\n3. ఇల్బర్ట్ బిల్లు\n4. ఇండియన్ కౌన్సిల్స్ యాక్ట్, 1892",
+        correctText: "1 - 2 - 3 - 4",
+        distractors: ["2 - 1 - 3 - 4", "1 - 3 - 2 - 4", "3 - 1 - 2 - 4"],
+        expEn: "1853 → 1858 → 1883 (Ilbert Bill) → 1892.",
+        expTe: "1853 → 1858 → 1883 → 1892."
+      },
+      {
+        q: "3. Arrange the following reforms and acts chronologically:\n1. Morley-Minto Reforms\n2. Montagu-Chelmsford Reforms\n3. Government of India Act, 1935\n4. Indian Councils Act, 1861",
+        te: "3. క్రింది సంస్కరణలు/చట్టాలను కాలక్రమంలో అమర్చండి:\n1. మోర్లే-మింటో సంస్కరణలు\n2. మాంటెగ్-చెమ్స్‌ఫోర్డ్ సంస్కరణలు\n3. గవర్నమెంట్ ఆఫ్ ఇండియా యాక్ట్, 1935\n4. ఇండియన్ కౌన్సిల్స్ యాక్ట్, 1861",
+        correctText: "4 - 1 - 2 - 3",
+        distractors: ["1 - 4 - 2 - 3", "4 - 2 - 1 - 3", "2 - 1 - 4 - 3"],
+        expEn: "1861 → 1909 → 1919 → 1935.",
+        expTe: "1861 → 1909 → 1919 → 1935."
+      },
+      {
+        q: "4. Arrange the following civil service milestones in chronological order:\n1. Macaulay Committee Report\n2. Competitive Civil Service Exams begin\n3. Indian majority in ICS\n4. Charter Act introducing open competition",
+        te: "4. సివిల్ సర్వీసెస్ మైలురాళ్ళను కాలక్రమంలో అమర్చండి:\n1. మెకాలే కమిటీ నివేదిక\n2. పోటీ పరీక్షల ప్రారంభం\n3. ICSలో భారతీయుల ఆధిక్యం\n4. బహిరంగ పోటీ చార్టర్ చట్టం",
+        correctText: "4 - 1 - 2 - 3",
+        distractors: ["1 - 4 - 2 - 3", "4 - 2 - 1 - 3", "2 - 4 - 1 - 3"],
+        expEn: "1853 (Charter Act) → 1854 (Macaulay) → 1885 (Exams) → 1941 (ICS).",
+        expTe: "1853 → 1854 → 1885 → 1941."
+      },
+      {
+        q: "5. Arrange the following 1937-era events in chronological order:\n1. Separation of Burma from India\n2. Inauguration of the Federal Court\n3. Provincial elections under the 1935 Act\n4. Congress ministries formed in 8 provinces",
+        te: "5. 1937 నాటి సంఘటనలను కాలక్రమంలో అమర్చండి:\n1. బర్మా విభజన\n2. ఫెడరల్ కోర్టు ప్రారంభం\n3. 1935 చట్టం కింద ఎన్నికలు\n4. 8 ప్రావిన్సులలో కాంగ్రెస్ ప్రభుత్వాలు",
+        correctText: "3 - 4 - 1 - 2",
+        distractors: ["1 - 3 - 2 - 4", "3 - 1 - 4 - 2", "4 - 3 - 1 - 2"],
+        expEn: "1936–37 elections → Congress ministries → April 1937 (Burma) → Oct 1, 1937 (Federal Court).",
+        expTe: "1936–37 ఎన్నికలు → ప్రభుత్వాలు → ఏప్రిల్ 1937 (బర్మా) → అక్టోబర్ 1, 1937 (ఫెడరల్ కోర్టు)."
+      },
+      {
+        q: "6. Arrange the following British missions/offers in order:\n1. August Offer\n2. Cripps Mission\n3. Wavell Plan\n4. Cabinet Mission",
+        te: "6. బ్రిటిష్ మిషన్లు/ప్రణాళికలను క్రమంలో అమర్చండి:\n1. ఆగస్టు ప్రతిపాదన\n2. క్రిప్స్ మిషన్\n3. వేవెల్ ప్లాన్\n4. క్యాబినెట్ మిషన్",
+        correctText: "1 - 2 - 3 - 4",
+        distractors: ["2 - 1 - 3 - 4", "1 - 3 - 2 - 4", "1 - 2 - 4 - 3"],
+        expEn: "1940 → 1942 → 1945 → 1946.",
+        expTe: "1940 → 1942 → 1945 → 1946."
+      },
+      {
+        q: "7. Arrange the following Constituent Assembly events in 1946–47:\n1. First meeting\n2. Objectives Resolution moved\n3. Objectives Resolution adopted\n4. National Flag adopted",
+        te: "7. 1946–47 రాజ్యాంగ సభ సంఘటనలను క్రమంలో అమర్చండి:\n1. తొలి సమావేశం\n2. లక్ష్యాల తీర్మానం ప్రవేశపెట్టడం\n3. లక్ష్యాల తీర్మానం ఆమోదం\n4. జాతీయ జెండా ఆమోదం",
+        correctText: "1 - 2 - 3 - 4",
+        distractors: ["2 - 1 - 3 - 4", "1 - 3 - 2 - 4", "1 - 2 - 4 - 3"],
+        expEn: "Dec 9, 1946 → Dec 13, 1946 → Jan 22, 1947 → July 22, 1947.",
+        expTe: "డిసెంబర్ 9, 1946 → డిసెంబర్ 13, 1946 → జనవరి 22, 1947 → జూలై 22, 1947."
+      },
+      {
+        q: "8. Arrange the following Constitution-making milestones chronologically:\n1. Drafting Committee constituted\n2. Constitution adopted\n3. Extra 12th signing session\n4. Constitution came into force",
+        te: "8. రాజ్యాంగ నిర్మాణ మైలురాళ్ళను కాలక్రమంలో అమర్చండి:\n1. ముసాయిదా కమిటీ ఏర్పాటు\n2. రాజ్యాంగ ఆమోదం\n3. 12వ సంతకాల సమావేశం\n4. రాజ్యాంగ అమలు",
+        correctText: "1 - 2 - 3 - 4",
+        distractors: ["1 - 3 - 2 - 4", "2 - 1 - 3 - 4", "1 - 2 - 4 - 3"],
+        expEn: "Aug 29, 1947 → Nov 26, 1949 → Jan 24, 1950 → Jan 26, 1950.",
+        expTe: "ఆగస్టు 29, 1947 → నవంబర్ 26, 1949 → జనవరి 24, 1950 → జనవరి 26, 1950."
+      },
+      {
+        q: "9. Arrange the following office designations in chronological creation order:\n1. Governor-General of Bengal\n2. Governor-General of India\n3. High Commissioner for India (London)\n4. Council of Secretary of State for India",
+        te: "9. పదవుల ఏర్పాటును కాలక్రమంలో అమర్చండి:\n1. బెంగాల్ గవర్నర్ జనరల్\n2. భారత గవర్నర్ జనరల్\n3. హై కమిషనర్ (లండన్)\n4. సెక్రటరీ ఆఫ్ స్టేట్ కౌన్సిల్",
+        correctText: "1 - 2 - 4 - 3",
+        distractors: ["1 - 4 - 2 - 3", "2 - 1 - 4 - 3", "1 - 2 - 3 - 4"],
+        expEn: "1773 (GG Bengal) → 1833 (GG India) → 1858 (SoS Council) → 1919 (High Commissioner).",
+        expTe: "1773 → 1833 → 1858 → 1919."
+      },
+      {
+        q: "10. Arrange the following events from earliest to latest:\n1. First Constitutional Amendment (Ninth Schedule)\n2. Cabinet Mission Plan\n3. Government of India Act, 1935\n4. Regulating Act, 1773",
+        te: "10. క్రింది వాటిని పురాతనం నుండి ఆధునిక క్రమంలో అమర్చండి:\n1. మొదటి సవరణ\n2. క్యాబినెట్ మిషన్\n3. 1935 చట్టం\n4. 1773 రెగ్యులేటింగ్ చట్టం",
+        correctText: "4 - 3 - 2 - 1",
+        distractors: ["3 - 4 - 2 - 1", "4 - 2 - 3 - 1", "1 - 2 - 3 - 4"],
+        expEn: "1773 → 1935 → 1946 → 1951.",
+        expTe: "1773 → 1935 → 1946 → 1951."
+      },
+      {
+        q: "11. Arrange the following in ascending year order:\n1. Swaraj Party Ranchi resolution (notes)\n2. Interim Government formed\n3. Indian Councils Act, 1909\n4. Charter Act of 1813",
+        te: "11. సంవత్సరాల వారీగా ఆరోహణ క్రమంలో అమర్చండి:\n1. రాంచీ సమావేశం (1934)\n2. తాత్కాలిక ప్రభుత్వం (1946)\n3. 1909 చట్టం\n4. 1813 చార్టర్ చట్టం",
+        correctText: "4 - 3 - 1 - 2",
+        distractors: ["4 - 1 - 3 - 2", "3 - 4 - 1 - 2", "1 - 3 - 4 - 2"],
+        expEn: "1813 → 1909 → 1934 → 1946.",
+        expTe: "1813 → 1909 → 1934 → 1946."
+      },
+      {
+        q: "12. Arrange the following in chronological order:\n1. Replacement of D.P. Khaitan by T.T. Krishnamachari\n2. Adoption of National Flag\n3. First meeting of Constituent Assembly\n4. Republic Day",
+        te: "12. క్రింది సంఘటనలను కాలక్రమంలో అమర్చండి:\n1. ఖైతాన్ స్థానంలో కృష్ణమాచారి\n2. జాతీయ జెండా ఆమోదం\n3. తొలి సమావేశం\n4. గణతంత్ర దినోత్సవం",
+        correctText: "3 - 2 - 1 - 4",
+        distractors: ["2 - 3 - 1 - 4", "3 - 1 - 2 - 4", "1 - 2 - 3 - 4"],
+        expEn: "Dec 1946 → July 1947 → 1948 → Jan 26, 1950.",
+        expTe: "డిసెంబర్ 1946 → జూలై 1947 → 1948 → జనవరి 26, 1950."
+      },
+      {
+        q: "13. Arrange the following acts chronologically:\n1. Government of India Act, 1858\n2. Pitt's India Act, 1784\n3. Government of India Act, 1919\n4. Government of India Act, 1935",
+        te: "13. చట్టాలను కాలక్రమంలో అమర్చండి:\n1. 1858 చట్టం\n2. 1784 చట్టం\n3. 1919 చట్టం\n4. 1935 చట్టం",
+        correctText: "2 - 1 - 3 - 4",
+        distractors: ["1 - 2 - 3 - 4", "2 - 3 - 1 - 4", "4 - 3 - 1 - 2"],
+        expEn: "1784 → 1858 → 1919 → 1935.",
+        expTe: "1784 → 1858 → 1919 → 1935."
+      },
+      {
+        q: "14. Arrange the following in order of occurrence:\n1. Ilbert Bill proposed\n2. Budget discussion in councils introduced\n3. Separate electorates for Muslims introduced\n4. Dyarchy in provinces introduced",
+        te: "14. జరిగిన క్రమంలో అమర్చండి:\n1. ఇల్బర్ట్ బిల్లు\n2. బడ్జెట్ చర్చ\n3. ముస్లిం ప్రత్యేక నియోజకవర్గాలు\n4. ప్రావిన్సులలో ద్వంద్వ పాలన",
+        correctText: "1 - 2 - 3 - 4",
+        distractors: ["2 - 1 - 3 - 4", "1 - 3 - 2 - 4", "3 - 1 - 2 - 4"],
+        expEn: "1883 → 1892 → 1909 → 1919.",
+        expTe: "1883 → 1892 → 1909 → 1919."
+      },
+      {
+        q: "15. Arrange the following in chronological order:\n1. Charter Act of 1833\n2. Charter Act of 1853\n3. Indian Councils Act, 1861\n4. Regulating Act, 1773",
+        te: "15. కాలక్రమంలో అమర్చండి:\n1. 1833\n2. 1853\n3. 1861\n4. 1773",
+        correctText: "4 - 1 - 2 - 3",
+        distractors: ["4 - 2 - 1 - 3", "1 - 4 - 2 - 3", "2 - 4 - 1 - 3"],
+        expEn: "1773 → 1833 → 1853 → 1861.",
+        expTe: "1773 → 1833 → 1853 → 1861."
+      },
+      {
+        q: "16. Arrange the following in chronological order:\n1. Simla/Wavell Plan June 1945\n2. Cripps Mission 1942\n3. Cabinet Mission 1946\n4. August Offer 1940",
+        te: "16. కాలక్రమంలో అమర్చండి:\n1. వేవెల్ ప్లాన్ (జూన్ 1945)\n2. క్రిప్స్ మిషన్ (1942)\n3. క్యాబినెట్ మిషన్ (1946)\n4. ఆగస్టు ప్రతిపాదన (1940)",
+        correctText: "4 - 2 - 1 - 3",
+        distractors: ["2 - 4 - 1 - 3", "4 - 1 - 2 - 3", "1 - 2 - 3 - 4"],
+        expEn: "1940 → 1942 → 1945 → 1946.",
+        expTe: "1940 → 1942 → 1945 → 1946."
+      },
+      {
+        q: "17. Arrange the following in chronological order:\n1. Abolition of Council of Secretary of State\n2. Creation of Council of Secretary of State\n3. Creation of Board of Control\n4. Abolition of Board of Control",
+        te: "17. కాలక్రమంలో అమర్చండి:\n1. సెక్రటరీ ఆఫ్ స్టేట్ కౌన్సిల్ రద్దు\n2. కౌన్సిల్ ఏర్పాటు\n3. బోర్డ్ ఆఫ్ కంట్రోల్ ఏర్పాటు\n4. బోర్డ్ రద్దు",
+        correctText: "3 - 4 - 2 - 1",
+        distractors: ["3 - 2 - 4 - 1", "2 - 3 - 1 - 4", "4 - 3 - 1 - 2"],
+        expEn: "1784 (Board created) → 1858 (Board abolished & Council created) → 1935 (Council abolished).",
+        expTe: "1784 → 1858 → 1935."
+      },
+      {
+        q: "18. Arrange the following in chronological order:\n1. First meeting of Constituent Assembly\n2. Dr. Rajendra Prasad elected permanent President\n3. Objectives Resolution moved\n4. Objectives Resolution adopted",
+        te: "18. కాలక్రమంలో అమర్చండి:\n1. తొలి సమావేశం\n2. రాజేంద్ర ప్రసాద్ శాశ్వత అధ్యక్షుడు\n3. లక్ష్యాల తీర్మానం ప్రవేశపెట్టడం\n4. లక్ష్యాల తీర్మానం ఆమోదం",
+        correctText: "1 - 2 - 3 - 4",
+        distractors: ["1 - 3 - 2 - 4", "3 - 1 - 2 - 4", "1 - 2 - 4 - 3"],
+        expEn: "Dec 9 → Dec 11 → Dec 13, 1946 → Jan 22, 1947.",
+        expTe: "డిసెంబర్ 9 → డిసెంబర్ 11 → డిసెంబర్ 13, 1946 → జనవరి 22, 1947."
+      },
+      {
+        q: "19. Arrange the following in chronological order:\n1. Constitution Day (Adoption)\n2. Drafting Committee setup\n3. First Amendment (9th Schedule)\n4. Republic Day",
+        te: "19. కాలక్రమంలో అమర్చండి:\n1. రాజ్యాంగ ఆమోదం\n2. ముసాయిదా కమిటీ ఏర్పాటు\n3. మొదటి సవరణ\n4. గణతంత్ర దినోత్సవం",
+        correctText: "2 - 1 - 4 - 3",
+        distractors: ["1 - 2 - 4 - 3", "2 - 4 - 1 - 3", "4 - 2 - 1 - 3"],
+        expEn: "Aug 1947 → Nov 1949 → Jan 1950 → 1951.",
+        expTe: "ఆగస్టు 1947 → నవంబర్ 1949 → జనవరి 1950 → 1951."
+      },
+      {
+        q: "20. Arrange the following in chronological order:\n1. Warren Hastings as GG of Bengal\n2. Lord William Bentinck as GG of India\n3. S.P. Sinha in Executive Council\n4. Federal Court starts",
+        te: "20. కాలక్రమంలో అమర్చండి:\n1. వారెన్ హేస్టింగ్స్\n2. విలియం బెంటింక్\n3. ఎస్.పి. సిన్హా\n4. ఫెడరల్ కోర్టు",
+        correctText: "1 - 2 - 3 - 4",
+        distractors: ["2 - 1 - 3 - 4", "1 - 3 - 2 - 4", "3 - 1 - 2 - 4"],
+        expEn: "1773/74 → 1833 → 1909 → 1937.",
+        expTe: "1773/74 → 1833 → 1909 → 1937."
+      },
+      {
+        q: "21. Arrange the following in chronological order:\n1. Separation of Burma\n2. Charter Act of 1813\n3. Government of India Act, 1919\n4. Indian Councils Act, 1861",
+        te: "21. కాలక్రమంలో అమర్చండి:\n1. బర్మా విభజన\n2. 1813 చట్టం\n3. 1919 చట్టం\n4. 1861 చట్టం",
+        correctText: "2 - 4 - 3 - 1",
+        distractors: ["4 - 2 - 3 - 1", "2 - 3 - 4 - 1", "1 - 2 - 3 - 4"],
+        expEn: "1813 → 1861 → 1919 → 1937.",
+        expTe: "1813 → 1861 → 1919 → 1937."
+      },
+      {
+        q: "22. Arrange the following legislative stages chronologically:\n1. Portfolio system recognized\n2. Bicameral legislature introduced\n3. Budget discussion permitted\n4. Provincial autonomy introduced",
+        te: "22. శాసన పరిణామాలను కాలక్రమంలో అమర్చండి:\n1. పోర్ట్‌ఫోలియో\n2. ద్విసభ\n3. బడ్జెట్ చర్చ\n4. ప్రావిన్షియల్ స్వయంప్రతిపత్తి",
+        correctText: "1 - 3 - 2 - 4",
+        distractors: ["3 - 1 - 2 - 4", "1 - 2 - 3 - 4", "4 - 3 - 2 - 1"],
+        expEn: "1861 → 1892 → 1919 → 1935.",
+        expTe: "1861 → 1892 → 1919 → 1935."
+      },
+      {
+        q: "23. Arrange the following in chronological order:\n1. Macaulay report\n2. Ilbert Bill\n3. Morley-Minto Reforms\n4. Cabinet Mission",
+        te: "23. కాలక్రమంలో అమర్చండి:\n1. మెకాలే నివేదిక\n2. ఇల్బర్ట్ బిల్లు\n3. మోర్లే-మింటో\n4. క్యాబినెట్ మిషన్",
+        correctText: "1 - 2 - 3 - 4",
+        distractors: ["2 - 1 - 3 - 4", "3 - 1 - 2 - 4", "1 - 3 - 2 - 4"],
+        expEn: "1854 → 1883 → 1909 → 1946.",
+        expTe: "1854 → 1883 → 1909 → 1946."
+      },
+      {
+        q: "24. Arrange the following in chronological order:\n1. Cripps Mission\n2. Interim Government\n3. Objectives Resolution\n4. First Amendment",
+        te: "24. కాలక్రమంలో అమర్చండి:\n1. క్రిప్స్ మిషన్\n2. తాత్కాలిక ప్రభుత్వం\n3. లక్ష్యాల తీర్మానం\n4. మొదటి సవరణ",
+        correctText: "1 - 2 - 3 - 4",
+        distractors: ["2 - 1 - 3 - 4", "1 - 3 - 2 - 4", "3 - 1 - 2 - 4"],
+        expEn: "1942 → 1946 (Interim Govt) → Dec 1946 (Objectives Resolution) → 1951.",
+        expTe: "1942 → 1946 → డిసెంబర్ 1946 → 1951."
+      },
+      {
+        q: "25. Arrange the following acts chronologically:\n1. Charter Act, 1833\n2. Regulating Act, 1773\n3. Government of India Act, 1858\n4. Government of India Act, 1935",
+        te: "25. కాలక్రమంలో అమర్చండి:\n1. 1833\n2. 1773\n3. 1858\n4. 1935",
+        correctText: "2 - 1 - 3 - 4",
+        distractors: ["1 - 2 - 3 - 4", "2 - 3 - 1 - 4", "4 - 2 - 1 - 3"],
+        expEn: "1773 → 1833 → 1858 → 1935.",
+        expTe: "1773 → 1833 → 1858 → 1935."
+      },
+      {
+        q: "26. Arrange the following in chronological order:\n1. Federal Court starts (Oct 1937)\n2. Civil service exams begin (1885)\n3. Charter Act (1813)\n4. Constitution comes into force (Jan 1950)",
+        te: "26. కాలక్రమంలో అమర్చండి:\n1. ఫెడరల్ కోర్టు\n2. పోటీ పరీక్షలు\n3. 1813 చార్టర్\n4. రాజ్యాంగ అమలు",
+        correctText: "3 - 2 - 1 - 4",
+        distractors: ["2 - 3 - 1 - 4", "3 - 1 - 2 - 4", "1 - 2 - 3 - 4"],
+        expEn: "1813 → 1885 → 1937 → 1950.",
+        expTe: "1813 → 1885 → 1937 → 1950."
+      },
+      {
+        q: "27. Arrange the following in chronological order:\n1. Drafting Committee appointed\n2. National Flag adopted\n3. Third reading concludes (Nov 26, 1949)\n4. Signing session (Jan 24, 1950)",
+        te: "27. కాలక్రమంలో అమర్చండి:\n1. ముసాయిదా కమిటీ\n2. జాతీయ జెండా\n3. తుది ఆమోదం\n4. సంతకాల సమావేశం",
+        correctText: "2 - 1 - 3 - 4",
+        distractors: ["1 - 2 - 3 - 4", "1 - 3 - 2 - 4", "3 - 1 - 2 - 4"],
+        expEn: "Flag (July 22, 1947) → Drafting Committee (Aug 29, 1947) → Adoption (Nov 26, 1949) → Signing (Jan 24, 1950).",
+        expTe: "జెండా (జూలై 22, 1947) → ముసాయిదా కమిటీ (ఆగస్టు 29, 1947) → ఆమోదం (నవంబర్ 26, 1949) → సంతకాలు (జనవరి 24, 1950)."
+      },
+      {
+        q: "28. Arrange the following British acts chronologically:\n1. Indian Councils Act, 1892\n2. Indian Councils Act, 1861\n3. Charter Act, 1853\n4. Pitt's India Act, 1784",
+        te: "28. కాలక్రమంలో అమర్చండి:\n1. 1892\n2. 1861\n3. 1853\n4. 1784",
+        correctText: "4 - 3 - 2 - 1",
+        distractors: ["3 - 4 - 2 - 1", "4 - 2 - 3 - 1", "1 - 2 - 3 - 4"],
+        expEn: "1784 → 1853 → 1861 → 1892.",
+        expTe: "1784 → 1853 → 1861 → 1892."
+      },
+      {
+        q: "29. Arrange the following in chronological order:\n1. August Offer\n2. Cabinet Mission\n3. Constitution Enforced\n4. First Amendment",
+        te: "29. కాలక్రమంలో అమర్చండి:\n1. ఆగస్టు ప్రతిపాదన\n2. క్యాబినెట్ మిషన్\n3. రాజ్యాంగ అమలు\n4. మొదటి సవరణ",
+        correctText: "1 - 2 - 3 - 4",
+        distractors: ["2 - 1 - 3 - 4", "1 - 3 - 2 - 4", "3 - 1 - 2 - 4"],
+        expEn: "1940 → 1946 → 1950 → 1951.",
+        expTe: "1940 → 1946 → 1950 → 1951."
+      },
+      {
+        q: "30. Arrange the following in chronological order:\n1. Section 87 non-discrimination clause\n2. Dyarchy in provinces\n3. Federal Court inaugurated\n4. Objectives Resolution adopted",
+        te: "30. కాలక్రమంలో అమర్చండి:\n1. సెక్షన్ 87\n2. ద్వంద్వ పాలన\n3. ఫెడరల్ కోర్టు\n4. లక్ష్యాల తీర్మానం ఆమోదం",
+        correctText: "1 - 2 - 3 - 4",
+        distractors: ["2 - 1 - 3 - 4", "1 - 3 - 2 - 4", "3 - 1 - 2 - 4"],
+        expEn: "1833 → 1919 → 1937 → 1947.",
+        expTe: "1833 → 1919 → 1937 → 1947."
+      }
+    ];
+
+    const QUESTIONS = RAW_QUESTIONS.map((rq, idx) => {
+      const targetAns = ZIG_ZAG_ANS[idx];
+      const opts = [...rq.distractors];
+      opts.splice(targetAns, 0, rq.correctText);
+      return { ...rq, opts, ans: targetAns };
+    });
+
+    const STORAGE_KEY = "rahul_academy_polity_l9_zigzag_answers";
+    let qIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lang = "both";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const nightBtn = document.getElementById("nightBtn");
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIdx, answers }));
+      } catch (e) {}
+    }
+
+    function showExam() {
+      homeScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      homeBtn.style.display = "inline-block";
+      renderQ();
+    }
+
+    function goHome() {
+      examScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      homeScreen.classList.add("active");
+      homeBtn.style.display = "none";
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[qIdx];
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+
+      const qp = document.getElementById("qPrompt");
+      if (lang === "en") qp.textContent = q.q;
+      else if (lang === "te") qp.textContent = q.te;
+      else qp.innerHTML = `${q.q}<span class="te-sub">${q.te}</span>`;
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = q.opts.map((o, i) => `
+        <button class="opt-btn ${answers[qIdx] === i ? 'selected' : ''}" type="button" onclick="pickOpt(${i})">
+          ${String.fromCharCode(65 + i)}. ${o}
+        </button>
+      `).join("");
+
+      const pal = document.getElementById("paletteGrid");
+      pal.innerHTML = QUESTIONS.map((_, i) => `
+        <button class="pal-btn ${answers[i] !== null ? 'ans' : ''} ${i === qIdx ? 'cur' : ''}" type="button" onclick="goToQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    window.pickOpt = function(i) {
+      answers[qIdx] = i;
+      saveState();
+      renderQ();
+    };
+
+    window.goToQ = function(i) {
+      qIdx = i;
+      saveState();
+      renderQ();
+    };
+
+    function submitTest() {
+      let c = 0, w = 0, u = 0;
+      const reviewHTML = QUESTIONS.map((q, i) => {
+        const picked = answers[i];
+        let cls = "unattempted", status = "Unattempted";
+        if (picked === null) {
+          u++;
+        } else if (picked === q.ans) {
+          c++; cls = "correct"; status = "Correct";
+        } else {
+          w++; cls = "wrong"; status = "Wrong";
+        }
+        const qText = lang === "te" ? q.te : (lang === "en" ? q.q : `${q.q}\n${q.te}`);
+        let expBlock = "";
+        if (lang === "en") expBlock = `<div class="exp-line"><b>Explanation:</b> ${q.expEn}</div>`;
+        else if (lang === "te") expBlock = `<div class="exp-line"><b>వివరణ:</b> ${q.expTe}</div>`;
+        else expBlock = `
+          <div class="exp-line"><b>Explanation (EN):</b> ${q.expEn}</div>
+          <div class="exp-line"><b>వివరణ (TE):</b> ${q.expTe}</div>
+        `;
+        return `
+          <div class="review-card ${cls}">
+            <div style="font-weight:800; color:var(--primary); white-space:pre-line;">${qText} — [${status}]</div>
+            <div style="margin-top:6px;">
+              Correct: <b>${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</b> |
+              Your: <b>${picked === null ? '-' : String.fromCharCode(65 + picked)}</b>
+            </div>
+            <div class="exp-box">${expBlock}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = QUESTIONS.length;
+      const score = (c * 1) - (w * 0.25);
+      const attempted = c + w;
+      const accuracy = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      document.getElementById("resStats").innerHTML = `
+        <div class="stat-card"><div class="stat-val">${score.toFixed(2)} / ${total}</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success);">${c}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger);">${w}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${u}</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
+      `;
+      document.getElementById("reviewList").innerHTML = reviewHTML;
+
+      examScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("retakeBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; saveState(); renderQ(); } };
+    document.getElementById("clearBtn").onclick = () => { answers[qIdx] = null; saveState(); renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { if (qIdx < QUESTIONS.length - 1) { qIdx++; saveState(); renderQ(); } };
+    document.getElementById("submitBtn").onclick = submitTest;
+    homeBtn.onclick = goHome;
+
+    document.getElementById("langSelect").onchange = (e) => {
+      lang = e.target.value;
+      if (examScreen.classList.contains("active")) renderQ();
+      else if (resultScreen.classList.contains("active")) submitTest();
+    };
+
+    nightBtn.onclick = () => {
+      const on = document.body.classList.toggle("night-mode");
+      nightBtn.classList.toggle("active", on);
+      nightBtn.textContent = on ? "Night Mode: ON" : "Night Mode: OFF";
+    };
+
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.getElementById("fsBtn").onclick = toggleFs;
+    document.addEventListener("dblclick", (e) => {
+      if (!e.target.closest("button,select,input")) toggleFs();
+    });
+  </script>
+</body>
+</html>

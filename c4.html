@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY - Polity Level 4 – Four-Statement (Constituent Assembly 30 MCQs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: #1e3a8a;
+      --bg-header-sub: #172554;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    body.night-mode {
+      --bg-page: #0b0f19;
+      --bg-surface: #111827;
+      --bg-sub: #1e293b;
+      --bg-header: #090d16;
+      --bg-header-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    :fullscreen, ::backdrop { background-color: var(--bg-page); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cbt-header {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+    .night-toggle.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .screen { display: none; flex: 1; padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .screen.active { display: block; }
+
+    .home-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 740px;
+      margin: 36px auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14); color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .home-card h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    .home-card p { color: var(--text-muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .meta-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: 0.9rem; font-weight: 700;
+    }
+    .meta-pill {
+      background: var(--bg-sub); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .q-prompt { font-size: 1.04rem; font-weight: 700; margin: 14px 0 18px; line-height: 1.65; white-space: pre-line; }
+    .te-sub { display: block; color: var(--primary); font-size: 0.97rem; margin-top: 10px; font-weight: 600; white-space: pre-line; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-sub);
+      color: var(--text-main); font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.16); }
+
+    .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-sec {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger); color: #fff; border: none;
+      padding: 11px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 14px; font-size: 0.95rem;
+    }
+
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .pal-btn {
+      height: 36px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.cur { outline: 2px solid #facc15; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unattempted { border-left: 5px solid var(--warning); }
+    .exp-box {
+      background: var(--bg-sub); border-left: 4px solid var(--primary);
+      padding: 12px 14px; margin-top: 10px; border-radius: 0 6px 6px 0;
+      font-size: 0.94rem; line-height: 1.65;
+    }
+    .exp-line { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-area">
+      <div class="brand-badge">RAHUL ACADEMY</div>
+      <div>
+        <div style="font-weight: 800;">Indian Polity CBT – Level 4 – Four-Statement</div>
+        <div style="font-size: 0.78rem; color: #cbd5e1;">Constituent Assembly & Making of the Constitution • 30 MCQs</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select">
+        <option value="both">Both (EN + TE)</option>
+        <option value="en">English Only</option>
+        <option value="te">Telugu Only</option>
+      </select>
+      <button id="nightBtn" class="ctrl-btn night-toggle" type="button">Night Mode: OFF</button>
+      <button id="fsBtn" class="ctrl-btn" type="button">⛶ Full Screen</button>
+      <button id="homeBtn" class="ctrl-btn" type="button" style="display:none;">🏠 Home</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" class="screen active">
+    <div class="home-card">
+      <span class="tag">BUILD SPEED</span>
+      <h1>Level 4 – Four-Statement MCQs</h1>
+      <p>లెవెల్ 4 – నాలుగు స్టేట్‌మెంట్లు (Constituent Assembly, Committees, Borrowed Features, Founding Mothers & Pre-1950 Acts)</p>
+      <div class="meta-row">
+        <span class="meta-pill">30 MCQs</span>
+        <span class="meta-pill">+1 Correct / -0.25 Wrong</span>
+        <span class="meta-pill">Zig-Zag Keys + EN/TE Review</span>
+      </div>
+      <button id="startBtn" class="btn-primary" type="button">Start Practice →</button>
+    </div>
+  </section>
+
+  <section id="examScreen" class="screen">
+    <div class="exam-layout">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color: var(--primary);">Level 4 – Four-Statement</strong>
+          <span id="qCounter" style="font-weight:700;"></span>
+        </div>
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="optionsBox" class="options"></div>
+        <div class="footer-bar">
+          <button id="prevBtn" class="btn-sec" type="button">◀ Prev</button>
+          <button id="clearBtn" class="btn-sec" type="button">Clear</button>
+          <button id="nextBtn" class="btn-primary" type="button">Save & Next ▶</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <div style="font-weight:800; color:var(--primary);">Question Palette (1–30)</div>
+        <div id="paletteGrid" class="palette"></div>
+        <button id="submitBtn" class="btn-submit" type="button">SUBMIT TEST</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:var(--primary);">Level 4 – Four-Statement – Scorecard & Review</h2>
+        <button id="retakeBtn" class="btn-primary" type="button">Retake Test</button>
+      </div>
+      <div id="resStats" class="stats-grid"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+
+  <script>
+    const ZIG_ZAG_ANS = [
+      0, 1, 3, 2, 0, 1, 3, 2, 1, 0,
+      2, 3, 1, 0, 2, 3, 0, 2, 1, 3,
+      0, 2, 3, 1, 2, 0, 3, 1, 2, 0
+    ];
+
+    const STD_OPTS = [
+      "1, 2 and 3 only / 1, 2 మరియు 3 మాత్రమే",
+      "2, 3 and 4 only / 2, 3 మరియు 4 మాత్రమే",
+      "1 and 4 only / 1 మరియు 4 మాత్రమే",
+      "1, 2, 3 and 4 / 1, 2, 3 మరియు 4"
+    ];
+
+    const RAW_QUESTIONS = [
+      {
+        q: "1. Consider the following regarding Cabinet Mission & Constituent Assembly:\n1. Cabinet Mission arrived in 1946 with Pethick-Lawrence, Cripps, and A.V. Alexander.\n2. Total strength of the Assembly was 389.\n3. Seats were allotted ~1 per 10 lakh population.\n4. William Wood was a member of the Mission.",
+        te: "1. క్యాబినెట్ మిషన్ & రాజ్యాంగ సభపై పరిశీలించండి:\n1. 1946లో పెతిక్ లారెన్స్, క్రిప్స్, అలెగ్జాండర్.\n2. మొత్తం సభ్యులు 389.\n3. 10 లక్షలకు 1 సీటు.\n4. విలియం వుడ్ సభ్యుడు.",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "William Wood was not a member of the Cabinet Mission.",
+        expTe: "విలియం వుడ్ సభ్యుడు కాదు."
+      },
+      {
+        q: "2. Consider the following regarding Assembly sessions & Flag:\n1. First meeting was Dec 9, 1946 in Central Hall.\n2. Dr. Rajendra Prasad became permanent Chairman on Dec 11, 1946.\n3. National Flag was adopted on July 22, 1947 (ratio 2:3, 24 spokes).\n4. 1931 Flag Committee was chaired by J.B. Kripalani.",
+        te: "2. సమావేశాలు & జెండాపై పరిశీలించండి:\n1. డిసెంబర్ 9, 1946 తొలి సమావేశం.\n2. డిసెంబర్ 11న రాజేంద్ర ప్రసాద్.\n3. జూలై 22, 1947న జెండా (2:3, 24).\n4. 1931 కమిటీకి కృపలానీ అధ్యక్షుడు.",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "The April 2, 1931 Karachi Flag Committee was chaired by Sardar Vallabhbhai Patel.",
+        expTe: "1931 కరాచీ కమిటీకి సర్దార్ పటేల్ అధ్యక్షత వహించారు."
+      },
+      {
+        q: "3. Consider the following regarding Drafting Committee:\n1. Formed Aug 29, 1947 with 7 members.\n2. Chaired by Dr. B.R. Ambedkar.\n3. N. Madhava Rau replaced B.L. Mitter.\n4. T.T. Krishnamachari replaced D.P. Khaitan (1948).",
+        te: "3. ముసాయిదా కమిటీపై పరిశీలించండి:\n1. ఆగస్టు 29, 1947న 7 సభ్యులు.\n2. చైర్మన్ అంబేద్కర్.\n3. మిట్టర్ స్థానంలో మాధవ రావు.\n4. ఖైతాన్ స్థానంలో కృష్ణమాచారి.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "4. Consider the following regarding borrowed features:\n1. Canada — Federal system & Union of States.\n2. USA — Fundamental Rights, Vice-President, Judicial Independence.\n3. Great Britain — Parliamentary system.\n4. Germany — Concurrent List.",
+        te: "4. అరువు తెచ్చుకున్న అంశాలపై పరిశీలించండి:\n1. కెనడా — సమాఖ్య.\n2. అమెరికా — ప్రాథమిక హక్కులు, VP.\n3. బ్రిటన్ — పార్లమెంటరీ.\n4. జర్మనీ — ఉమ్మడి జాబితా.",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Concurrent List came from Australia; Germany gave Emergency provisions.",
+        expTe: "ఉమ్మడి జాబితా ఆస్ట్రేలియా నుండి; జర్మనీ నుండి అత్యవసర నిబంధనలు."
+      },
+      {
+        q: "5. Consider the following regarding Founding Mothers:\n1. Achyut Chetan wrote Founding Mothers (2023).\n2. Women used written submissions & letters.\n3. Amrit Kaur contributed for Hansa Mehta.\n4. Dakshayani Velayudhan opposed night shifts.",
+        te: "5. మహిళా సభ్యులపై పరిశీలించండి:\n1. అచ్యుత్ చేతన్ (2023).\n2. లిఖిత సమర్పణలు & లేఖలు.\n3. హన్సా మెహతా తరపున అమృత్ కౌర్.\n4. దక్షాయణి రాత్రి షిఫ్ట్‌ల వ్యతిరేకత.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "6. Consider the following regarding Pre-1950 Acts:\n1. 1773 Act — Fort William Supreme Court (Sir Elijah Impey).\n2. 1784 Act — Board of Control.\n3. 1813 Act — China trade & tea monopoly retained.\n4. 1833 Act — Abolished RBI.",
+        te: "6. 1950 పూర్వ చట్టాలపై పరిశీలించండి:\n1. 1773 సుప్రీంకోర్టు.\n2. 1784 బోర్డ్ ఆఫ్ కంట్రోల్.\n3. 1813 చైనా/తేయాకు.\n4. 1833 RBI రద్దు.",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "RBI provision is linked to the 1935 Act.",
+        expTe: "RBI నిబంధన 1935 చట్టానికి చెందినది."
+      },
+      {
+        q: "7. Consider the following regarding committees:\n1. Union Constitution Committee — Nehru.\n2. Provincial Constitution Committee — Patel.\n3. Rules of Procedure — Rajendra Prasad.\n4. Constitutional Advisor — B.N. Rau.",
+        te: "7. కమిటీలపై పరిశీలించండి:\n1. యూనియన్ — నెహ్రూ.\n2. ప్రావిన్షియల్ — పటేల్.\n3. నియమాలు — రాజేంద్ర ప్రసాద్.\n4. సలహాదారు — బి.ఎన్. రావు.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "8. Consider the following regarding 1919 Act:\n1. Dyarchy in provinces (reserved & transferred).\n2. Central legislature became bicameral.\n3. High Commissioner office created in London.\n4. Granted universal adult franchise.",
+        te: "8. 1919 చట్టంపై పరిశీలించండి:\n1. ద్వంద్వ పాలన.\n2. ద్విసభా శాసనసభ.\n3. హై కమిషనర్.\n4. సార్వత్రిక వయోజన ఓటు హక్కు.",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Universal adult franchise was not granted under the 1919 Act.",
+        expTe: "1919 చట్టంలో సార్వత్రిక ఓటు హక్కు లేదు."
+      },
+      {
+        q: "9. Consider the following regarding 1935 Act:\n1. Proposed All-India Federation never materialized.\n2. Abolished provincial dyarchy, introduced central dyarchy.\n3. Residuary powers vested in Governor-General.\n4. Federal Court started Oct 1, 1937 (Sir Maurice Gwyer).",
+        te: "9. 1935 చట్టంపై పరిశీలించండి:\n1. సమాఖ్య అమలు కాలేదు.\n2. కేంద్రంలో ద్వంద్వ పాలన.\n3. అవశిష్ట అధికారాలు GG కి.\n4. ఫెడరల్ కోర్టు ప్రారంభం.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "10. Consider the following regarding rights & articles:\n1. Article 15(3) empowers special provisions for women.\n2. Articles 21 and 22 reflect procedural fairness.\n3. B.N. Rau's draft had 243 Articles & 13 Schedules.\n4. Constitution originally had 395 Articles.",
+        te: "10. హక్కులు & ఆర్టికల్స్‌పై పరిశీలించండి:\n1. 15(3).\n2. 21, 22.\n3. 243/13 ముసాయిదా.\n4. 395 ఆర్టికల్స్.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "11. Consider the following regarding 1858 Act:\n1. Ended East India Company rule.\n2. Transferred power to the Crown.\n3. Abolished Board of Control & Court of Directors.\n4. Created the Council of the Secretary of State.",
+        te: "11. 1858 చట్టంపై పరిశీలించండి:\n1. కంపెనీ పాలన ముగింపు.\n2. క్రౌన్‌కు బదిలీ.\n3. బోర్డ్, కోర్ట్ రద్దు.\n4. కౌన్సిల్ ఏర్పాటు.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "12. Consider the following regarding sub-committees:\n1. Fundamental Rights Sub-Committee — J.B. Kripalani.\n2. Minority Sub-Committee — H.C. Mukherjee.\n3. K.M. Munshi was originally the only Congress member on Drafting Committee.\n4. Jawaharlal Nehru chaired Drafting Committee.",
+        te: "12. ఉప-కమిటీలపై పరిశీలించండి:\n1. కృపలానీ.\n2. ముఖర్జీ.\n3. మున్షీ.\n4. నెహ్రూ ముసాయిదా చైర్మన్.",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Dr. B.R. Ambedkar chaired the Drafting Committee.",
+        expTe: "ముసాయిదా కమిటీ చైర్మన్ డా. బి.ఆర్. అంబేద్కర్."
+      },
+      {
+        q: "13. Consider the following regarding dates:\n1. Dec 9, 1946 — First meeting.\n2. Dec 13, 1946 — Objectives Resolution moved.\n3. Jan 22, 1947 — Objectives Resolution adopted.\n4. Jan 24, 1950 — Constitution enforced.",
+        te: "13. తేదీలపై పరిశీలించండి:\n1. డిసెంబర్ 9, 1946.\n2. డిసెంబర్ 13, 1946.\n3. జనవరి 22, 1947.\n4. జనవరి 24, 1950 అమలు.",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Enforcement (Republic Day) was January 26, 1950; January 24 was signing.",
+        expTe: "అమలు జనవరి 26, 1950; సంతకాలు జనవరి 24."
+      },
+      {
+        q: "14. Consider the following regarding 1833 & 1853 Acts:\n1. 1833 added Law Member to GG's Council.\n2. 1833 Section 87 barred discrimination in service.\n3. 1853 introduced open competition.\n4. Macaulay Committee was appointed in 1854.",
+        te: "14. 1833, 1853 చట్టాలపై పరిశీలించండి:\n1. లా మెంబర్.\n2. సెక్షన్ 87.\n3. బహిరంగ పోటీ.\n4. 1854 మెకాలే కమిటీ.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "15. Consider the following regarding 1861, 1892, 1909 Acts:\n1. 1861 — Portfolio system.\n2. 1892 — Budget discussion & questioning executive.\n3. 1909 — Separate electorates for Muslims.\n4. 1909 — S.P. Sinha first Indian Law Member.",
+        te: "15. 1861, 1892, 1909 చట్టాలపై పరిశీలించండి:\n1. పోర్ట్‌ఫోలియో.\n2. బడ్జెట్ చర్చ.\n3. ముస్లిం నియోజకవర్గాలు.\n4. ఎస్.పి. సిన్హా.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "16. Consider the following regarding archives & structure:\n1. Modern editions have 25 Parts and 12 Schedules.\n2. 167 days of plenary debates are archived.\n3. Nov 26, 1949 is Constitution Day.\n4. Simon Commission drafted the 1950 Constitution.",
+        te: "16. ఆర్కైవ్స్ & నిర్మాణంపై పరిశీలించండి:\n1. 25 భాగాలు, 12 షెడ్యూల్స్.\n2. 167 రోజుల చర్చలు.\n3. నవంబర్ 26 రాజ్యాంగ దినోత్సవం.\n4. సైమన్ కమిషన్ ముసాయిదా.",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Simon Commission reviewed the 1919 Act, not drafted the 1950 Constitution.",
+        expTe: "సైమన్ కమిషన్ 1919 చట్టాన్ని సమీక్షించింది."
+      },
+      {
+        q: "17. Consider the following regarding Ilbert Bill (1883):\n1. Proposed by Viceroy Lord Ripon.\n2. Sought parity in court penal jurisdiction.\n3. Proposed allowing Indian judges/magistrates to try British criminals.\n4. Enacted as the 1946 Cabinet Mission Plan.",
+        te: "17. ఇల్బర్ట్ బిల్లు (1883) పై పరిశీలించండి:\n1. లార్డ్ రిపన్.\n2. సమానత్వం.\n3. బ్రిటిష్ నేరస్థుల విచారణ.\n4. 1946 క్యాబినెట్ మిషన్.",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "4 is incorrect.",
+        expTe: "4వ స్టేట్‌మెంట్ తప్పు."
+      },
+      {
+        q: "18. Consider the following regarding Interim Govt & Assembly:\n1. Nehru was VP of Executive Council (1946).\n2. Multi-party composition (Congress, Muslim League, independents).\n3. V.T. Krishnamachari represented Rajasthan Princely State.\n4. H.C. Mukherjee was Provisional President.",
+        te: "18. తాత్కాలిక ప్రభుత్వం & సభపై పరిశీలించండి:\n1. నెహ్రూ VP.\n2. బహుళ-పార్టీ.\n3. వి.టి. కృష్ణమాచారి.\n4. ముఖర్జీ తాత్కాలిక అధ్యక్షుడు.",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Dr. Sachchidananda Sinha was Provisional President; H.C. Mukherjee was First Vice-President.",
+        expTe: "తాత్కాలిక అధ్యక్షుడు సిన్హా; మొదటి VP ముఖర్జీ."
+      },
+      {
+        q: "19. Consider the following regarding DPSPs & Concurrent List:\n1. DPSPs came from Ireland.\n2. Concurrent List came from Australia.\n3. Federal system came from Canada.\n4. Fundamental Rights came from USA.",
+        te: "19. DPSPs & ఉమ్మడి జాబితాపై పరిశీలించండి:\n1. ఐర్లాండ్.\n2. ఆస్ట్రేలియా.\n3. కెనడా.\n4. అమెరికా.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four pairings are correct.",
+        expTe: "నాలుగు జతలు సరైనవే."
+      },
+      {
+        q: "20. Consider the following regarding Drafting Committee non-members:\n1. Jawaharlal Nehru was not a member.\n2. Sardar Patel was not a member.\n3. B.N. Rau was Constitutional Advisor.\n4. Dr. B.R. Ambedkar was Chairman.",
+        te: "20. ముసాయిదా కమిటీపై పరిశీలించండి:\n1. నెహ్రూ సభ్యుడు కాదు.\n2. పటేల్ సభ్యుడు కాదు.\n3. రావు సలహాదారు.\n4. అంబేద్కర్ చైర్మన్.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "21. Consider the following regarding 1935 Act:\n1. Federal Court started Oct 1, 1937.\n2. Sir Maurice Gwyer was first Chief Justice.\n3. RBI establishment provided.\n4. Abolished the 1773 Act's prior existence.",
+        te: "21. 1935 చట్టంపై పరిశీలించండి:\n1. ఫెడరల్ కోర్టు.\n2. మారిస్ గ్వైర్.\n3. RBI.\n4. 1773 ఉనికి రద్దు.",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "1, 2, 3 are correct; 4 is incorrect.",
+        expTe: "1, 2, 3 సరైనవి; 4 తప్పు."
+      },
+      {
+        q: "22. Consider the following regarding women framers:\n1. Achyut Chetan (2023).\n2. Pragmatic incrementalism.\n3. Article 15(3).\n4. Articles 21 & 22.",
+        te: "22. మహిళా సభ్యులపై పరిశీలించండి:\n1. 2023.\n2. దశలవారీ విధానం.\n3. 15(3).\n4. 21, 22.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four points are correct.",
+        expTe: "నాలుగు అంశాలు సరైనవే."
+      },
+      {
+        q: "23. Consider the following regarding 1813 Act:\n1. Ended Company trade monopoly in India.\n2. Retained tea trade monopoly.\n3. Retained China trade monopoly.\n4. Permitted Christian missionaries.",
+        te: "23. 1813 చట్టంపై పరిశీలించండి:\n1. గుత్తాధిపత్యం ముగింపు.\n2. తేయాకు.\n3. చైనా.\n4. మిషనరీలు.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "24. Consider the following regarding 1833 Act:\n1. Added Law Member.\n2. Section 87 barred discrimination.\n3. First Governor-General of India was Bentinck.\n4. Abolished Parliament in London.",
+        te: "24. 1833 చట్టంపై పరిశీలించండి:\n1. లా మెంబర్.\n2. సెక్షన్ 87.\n3. బెంటింక్.\n4. లండన్ పార్లమెంట్ రద్దు.",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "1, 2, 3 are correct; 4 is incorrect.",
+        expTe: "1, 2, 3 సరైనవి; 4 తప్పు."
+      },
+      {
+        q: "25. Consider the following regarding 1919 Act:\n1. Dyarchy in provinces.\n2. Bicameral central legislature.\n3. Council of State & Legislative Assembly.\n4. High Commissioner in London.",
+        te: "25. 1919 చట్టంపై పరిశీలించండి:\n1. ద్వంద్వ పాలన.\n2. ద్విసభ.\n3. రెండు సభలు.\n4. హై కమిషనర్.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "26. Consider the following regarding Assembly duration:\n1. 2 years, 11 months, 18 days.\n2. Adopted Nov 26, 1949.\n3. Signed Jan 24, 1950.\n4. Enforced Jan 26, 1950.",
+        te: "26. సభ కాలంపై పరిశీలించండి:\n1. 2 సం. 11 నె. 18 రో.\n2. నవంబర్ 26, 1949.\n3. జనవరి 24, 1950.\n4. జనవరి 26, 1950.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "27. Consider the following regarding Preamble & Objectives Resolution:\n1. Moved Dec 13, 1946.\n2. Unanimously approved Jan 22, 1947.\n3. Basis for Preamble.\n4. Proposed before Drafting Committee by Nehru.",
+        te: "27. ప్రవేశిక & తీర్మానంపై పరిశీలించండి:\n1. డిసెంబర్ 13, 1946.\n2. జనవరి 22, 1947.\n3. ప్రవేశిక ఆధారం.\n4. నెహ్రూ ప్రతిపాదన.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "28. Consider the following regarding 1861 & 1892 Acts:\n1. 1861 recognized portfolio system.\n2. 1892 granted Budget discussion.\n3. 1892 allowed executive questioning.\n4. 1892 created RBI.",
+        te: "28. 1861, 1892 చట్టాలపై పరిశీలించండి:\n1. పోర్ట్‌ఫోలియో.\n2. బడ్జెట్ చర్చ.\n3. ప్రశ్నించే హక్కు.\n4. RBI ఏర్పాటు.",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "RBI was under 1935 Act, not 1892.",
+        expTe: "RBI 1935 చట్టానికి చెందినది."
+      },
+      {
+        q: "29. Consider the following regarding Drafting Committee replacements:\n1. B.L. Mitter resigned due to ill health.\n2. N. Madhava Rau replaced B.L. Mitter.\n3. D.P. Khaitan died in 1948.\n4. T.T. Krishnamachari replaced D.P. Khaitan.",
+        te: "29. ముసాయిదా కమిటీ మార్పులపై పరిశీలించండి:\n1. మిట్టర్ రాజీనామా.\n2. మాధవ రావు.\n3. ఖైతాన్ మరణం.\n4. కృష్ణమాచారి.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "30. Consider the following regarding 1935 Act powers:\n1. Federal polity with division of powers.\n2. Residuary powers in Governor-General.\n3. Abolished provincial dyarchy.\n4. Introduced central dyarchy.",
+        te: "30. 1935 అధికారాలపై పరిశీలించండి:\n1. సమాఖ్య విధానం.\n2. అవశిష్ట అధికారాలు.\n3. ప్రావిన్షియల్ రద్దు.\n4. కేంద్రంలో ద్వంద్వ పాలన.",
+        correctText: STD_OPTS[3],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[2]],
+        expEn: "All four statements are correct.",
+        expTe: "నాలుగు స్టేట్‌మెంట్లు సరైనవే."
+      }
+    ];
+
+    const QUESTIONS = RAW_QUESTIONS.map((rq, idx) => {
+      const targetAns = ZIG_ZAG_ANS[idx];
+      const opts = [...rq.distractors];
+      opts.splice(targetAns, 0, rq.correctText);
+      return { ...rq, opts, ans: targetAns };
+    });
+
+    const STORAGE_KEY = "rahul_academy_polity_ca_l4_answers";
+    let qIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lang = "both";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const nightBtn = document.getElementById("nightBtn");
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIdx, answers }));
+      } catch (e) {}
+    }
+
+    function showExam() {
+      homeScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      homeBtn.style.display = "inline-block";
+      renderQ();
+    }
+
+    function goHome() {
+      examScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      homeScreen.classList.add("active");
+      homeBtn.style.display = "none";
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[qIdx];
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+
+      const qp = document.getElementById("qPrompt");
+      if (lang === "en") qp.textContent = q.q;
+      else if (lang === "te") qp.textContent = q.te;
+      else qp.innerHTML = `${q.q}<span class="te-sub">${q.te}</span>`;
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = q.opts.map((o, i) => `
+        <button class="opt-btn ${answers[qIdx] === i ? 'selected' : ''}" type="button" onclick="pickOpt(${i})">
+          ${String.fromCharCode(65 + i)}. ${o}
+        </button>
+      `).join("");
+
+      const pal = document.getElementById("paletteGrid");
+      pal.innerHTML = QUESTIONS.map((_, i) => `
+        <button class="pal-btn ${answers[i] !== null ? 'ans' : ''} ${i === qIdx ? 'cur' : ''}" type="button" onclick="goToQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    window.pickOpt = function(i) {
+      answers[qIdx] = i;
+      saveState();
+      renderQ();
+    };
+
+    window.goToQ = function(i) {
+      qIdx = i;
+      saveState();
+      renderQ();
+    };
+
+    function submitTest() {
+      let c = 0, w = 0, u = 0;
+      const reviewHTML = QUESTIONS.map((q, i) => {
+        const picked = answers[i];
+        let cls = "unattempted", status = "Unattempted";
+        if (picked === null) {
+          u++;
+        } else if (picked === q.ans) {
+          c++; cls = "correct"; status = "Correct";
+        } else {
+          w++; cls = "wrong"; status = "Wrong";
+        }
+        const qText = lang === "te" ? q.te : (lang === "en" ? q.q : `${q.q}\n${q.te}`);
+        let expBlock = "";
+        if (lang === "en") expBlock = `<div class="exp-line"><b>Explanation:</b> ${q.expEn}</div>`;
+        else if (lang === "te") expBlock = `<div class="exp-line"><b>వివరణ:</b> ${q.expTe}</div>`;
+        else expBlock = `
+          <div class="exp-line"><b>Explanation (EN):</b> ${q.expEn}</div>
+          <div class="exp-line"><b>వివరణ (TE):</b> ${q.expTe}</div>
+        `;
+        return `
+          <div class="review-card ${cls}">
+            <div style="font-weight:800; color:var(--primary); white-space:pre-line;">${qText} — [${status}]</div>
+            <div style="margin-top:6px;">
+              Correct: <b>${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</b> |
+              Your: <b>${picked === null ? '-' : String.fromCharCode(65 + picked)}</b>
+            </div>
+            <div class="exp-box">${expBlock}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = QUESTIONS.length;
+      const score = (c * 1) - (w * 0.25);
+      const attempted = c + w;
+      const accuracy = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      document.getElementById("resStats").innerHTML = `
+        <div class="stat-card"><div class="stat-val">${score.toFixed(2)} / ${total}</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success);">${c}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger);">${w}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${u}</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
+      `;
+      document.getElementById("reviewList").innerHTML = reviewHTML;
+
+      examScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("retakeBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; saveState(); renderQ(); } };
+    document.getElementById("clearBtn").onclick = () => { answers[qIdx] = null; saveState(); renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { if (qIdx < QUESTIONS.length - 1) { qIdx++; saveState(); renderQ(); } };
+    document.getElementById("submitBtn").onclick = submitTest;
+    homeBtn.onclick = goHome;
+
+    document.getElementById("langSelect").onchange = (e) => {
+      lang = e.target.value;
+      if (examScreen.classList.contains("active")) renderQ();
+      else if (resultScreen.classList.contains("active")) submitTest();
+    };
+
+    nightBtn.onclick = () => {
+      const on = document.body.classList.toggle("night-mode");
+      nightBtn.classList.toggle("active", on);
+      nightBtn.textContent = on ? "Night Mode: ON" : "Night Mode: OFF";
+    };
+
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.getElementById("fsBtn").onclick = toggleFs;
+    document.addEventListener("dblclick", (e) => {
+      if (!e.target.closest("button,select,input")) toggleFs();
+    });
+  </script>
+</body>
+</html>

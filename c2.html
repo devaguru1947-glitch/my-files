@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY - Polity Level 2 – Two-Statement (Constituent Assembly 30 MCQs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: #1e3a8a;
+      --bg-header-sub: #172554;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    body.night-mode {
+      --bg-page: #0b0f19;
+      --bg-surface: #111827;
+      --bg-sub: #1e293b;
+      --bg-header: #090d16;
+      --bg-header-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    :fullscreen, ::backdrop { background-color: var(--bg-page); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cbt-header {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+    .night-toggle.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .screen { display: none; flex: 1; padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .screen.active { display: block; }
+
+    .home-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 740px;
+      margin: 36px auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14); color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .home-card h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    .home-card p { color: var(--text-muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .meta-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: 0.9rem; font-weight: 700;
+    }
+    .meta-pill {
+      background: var(--bg-sub); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .q-prompt { font-size: 1.07rem; font-weight: 700; margin: 14px 0 18px; line-height: 1.65; white-space: pre-line; }
+    .te-sub { display: block; color: var(--primary); font-size: 1.0rem; margin-top: 10px; font-weight: 600; white-space: pre-line; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-sub);
+      color: var(--text-main); font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.16); }
+
+    .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-sec {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger); color: #fff; border: none;
+      padding: 11px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 14px; font-size: 0.95rem;
+    }
+
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .pal-btn {
+      height: 36px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.cur { outline: 2px solid #facc15; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unattempted { border-left: 5px solid var(--warning); }
+    .exp-box {
+      background: var(--bg-sub); border-left: 4px solid var(--primary);
+      padding: 12px 14px; margin-top: 10px; border-radius: 0 6px 6px 0;
+      font-size: 0.94rem; line-height: 1.65;
+    }
+    .exp-line { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-area">
+      <div class="brand-badge">RAHUL ACADEMY</div>
+      <div>
+        <div style="font-weight: 800;">Indian Polity CBT – Level 2 – Two-Statement</div>
+        <div style="font-size: 0.78rem; color: #cbd5e1;">Constituent Assembly & Making of the Constitution • 30 MCQs</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select">
+        <option value="both">Both (EN + TE)</option>
+        <option value="en">English Only</option>
+        <option value="te">Telugu Only</option>
+      </select>
+      <button id="nightBtn" class="ctrl-btn night-toggle" type="button">Night Mode: OFF</button>
+      <button id="fsBtn" class="ctrl-btn" type="button">⛶ Full Screen</button>
+      <button id="homeBtn" class="ctrl-btn" type="button" style="display:none;">🏠 Home</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" class="screen active">
+    <div class="home-card">
+      <span class="tag">FOUNDATION</span>
+      <h1>Level 2 – Two-Statement MCQs</h1>
+      <p>లెవెల్ 2 – రెండు స్టేట్‌మెంట్లు (Constituent Assembly, Committees, Borrowed Features, Founding Mothers & Pre-1950 Acts)</p>
+      <div class="meta-row">
+        <span class="meta-pill">30 MCQs</span>
+        <span class="meta-pill">+1 Correct / -0.25 Wrong</span>
+        <span class="meta-pill">Zig-Zag Keys + EN/TE Review</span>
+      </div>
+      <button id="startBtn" class="btn-primary" type="button">Start Practice →</button>
+    </div>
+  </section>
+
+  <section id="examScreen" class="screen">
+    <div class="exam-layout">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color: var(--primary);">Level 2 – Two-Statement</strong>
+          <span id="qCounter" style="font-weight:700;"></span>
+        </div>
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="optionsBox" class="options"></div>
+        <div class="footer-bar">
+          <button id="prevBtn" class="btn-sec" type="button">◀ Prev</button>
+          <button id="clearBtn" class="btn-sec" type="button">Clear</button>
+          <button id="nextBtn" class="btn-primary" type="button">Save & Next ▶</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <div style="font-weight:800; color:var(--primary);">Question Palette (1–30)</div>
+        <div id="paletteGrid" class="palette"></div>
+        <button id="submitBtn" class="btn-submit" type="button">SUBMIT TEST</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:var(--primary);">Level 2 – Two-Statement – Scorecard & Review</h2>
+        <button id="retakeBtn" class="btn-primary" type="button">Retake Test</button>
+      </div>
+      <div id="resStats" class="stats-grid"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+
+  <script>
+    const ZIG_ZAG_ANS = [
+      0, 1, 3, 2, 0, 1, 3, 2, 1, 0,
+      2, 3, 1, 0, 2, 3, 0, 2, 1, 3,
+      0, 2, 3, 1, 2, 0, 3, 1, 2, 0
+    ];
+
+    const STD_OPTS = [
+      "1 only / 1 మాత్రమే",
+      "2 only / 2 మాత్రమే",
+      "Both 1 and 2 / 1 మరియు 2 రెండూ",
+      "Neither 1 nor 2 / 1 లేదా 2 ఏదీ కాదు"
+    ];
+
+    const RAW_QUESTIONS = [
+      {
+        q: "1. Consider the following statements regarding the Cabinet Mission (1946):\n1. It consisted of Sir Pethick-Lawrence, Stafford Cripps, and A.V. Alexander.\n2. William Wood was a member of the Mission.\nWhich of the statements given above is/are correct?",
+        te: "1. క్యాబినెట్ మిషన్ (1946) పై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ఇందులో సర్ పెతిక్ లారెన్స్, స్టాఫోర్డ్ క్రిప్స్, ఎ.వి. అలెగ్జాండర్ సభ్యులు.\n2. విలియం వుడ్ ఈ మిషన్‌లో సభ్యుడు.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Statement 1 is correct; William Wood was not a member.",
+        expTe: "1వ స్టేట్‌మెంట్ సరైనది; విలియం వుడ్ సభ్యుడు కాదు."
+      },
+      {
+        q: "2. Consider the following statements regarding the Constituent Assembly's election:\n1. Members from provinces were elected indirectly by Provincial Legislative Assemblies.\n2. It was elected on the basis of universal adult franchise.\nWhich of the statements given above is/are correct?",
+        te: "2. రాజ్యాంగ సభ ఎన్నికలపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ప్రావిన్సుల సభ్యులు ప్రావిన్షియల్ శాసనసభలచే పరోక్షంగా ఎన్నుకోబడ్డారు.\n2. ఇది సార్వత్రిక వయోజన ఓటు హక్కుపై ఆధారపడింది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Statement 1 is correct; Statement 2 is incorrect.",
+        expTe: "1వ స్టేట్‌మెంట్ సరైనది; 2వ స్టేట్‌మెంట్ తప్పు."
+      },
+      {
+        q: "3. Consider the following statements regarding Assembly leadership:\n1. Dr. Sachchidananda Sinha was the permanent President from December 9, 1946.\n2. Dr. Rajendra Prasad was elected permanent Chairman on December 11, 1946, proposed by J.B. Kripalani.\nWhich of the statements given above is/are correct?",
+        te: "3. సభ నాయకత్వంపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. డిసెంబర్ 9, 1946 నుండి సచ్చిదానంద సిన్హా శాశ్వత అధ్యక్షుడు.\n2. డిసెంబర్ 11, 1946న జె.బి. కృపలానీ ప్రతిపాదనతో రాజేంద్ర ప్రసాద్ శాశ్వత చైర్మన్ అయ్యారు.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[1],
+        distractors: [STD_OPTS[0], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Sinha was Provisional President; Rajendra Prasad became permanent Chairman on Dec 11, 1946.",
+        expTe: "సిన్హా తాత్కాలిక అధ్యక్షుడు; రాజేంద్ర ప్రసాద్ శాశ్వత చైర్మన్."
+      },
+      {
+        q: "4. Consider the following statements regarding the National Flag:\n1. Adopted during the 4th meeting on July 22, 1947 with ratio 2:3 and 24 spokes.\n2. J.B. Kripalani chaired the June 23, 1947 Ad-hoc Committee on the National Flag.\nWhich of the statements given above is/are correct?",
+        te: "4. జాతీయ జెండాపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. జూలై 22, 1947న 2:3 నిష్పత్తి, 24 ఆకులతో ఆమోదించారు.\n2. జూన్ 23, 1947 అడ్-హాక్ కమిటీకి జె.బి. కృపలానీ అధ్యక్షత వహించారు.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Dr. Rajendra Prasad (not Kripalani) chaired the June 23, 1947 Ad-hoc Committee.",
+        expTe: "జూన్ 23, 1947 అడ్-హాక్ కమిటీకి డా. రాజేంద్ర ప్రసాద్ అధ్యక్షత వహించారు."
+      },
+      {
+        q: "5. Consider the following statements regarding the 1931 Flag Committee:\n1. It was constituted on April 2, 1931 at the Karachi Session.\n2. It was chaired by Sardar Vallabhbhai Patel.\nWhich of the statements given above is/are correct?",
+        te: "5. 1931 జెండా కమిటీపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ఏప్రిల్ 2, 1931న కరాచీ సమావేశంలో ఏర్పాటైంది.\n2. సర్దార్ వల్లభ్‌భాయ్ పటేల్ అధ్యక్షత వహించారు.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "6. Consider the following statements regarding B.N. Rau:\n1. He served as Constitutional Advisor during the making of the Constitution.\n2. His original draft contained 243 Articles and 13 Schedules.\nWhich of the statements given above is/are correct?",
+        te: "6. బి.ఎన్. రావుపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. రాజ్యాంగ నిర్మాణంలో రాజ్యాంగ సలహాదారుగా పనిచేశారు.\n2. తొలి ముసాయిదాలో 243 ఆర్టికల్స్, 13 షెడ్యూల్స్ ఉన్నాయి.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "7. Consider the following statements regarding the Drafting Committee:\n1. It was formed on August 29, 1947 with 7 members.\n2. Both Jawaharlal Nehru and Sardar Patel were members of the Drafting Committee.\nWhich of the statements given above is/are correct?",
+        te: "7. ముసాయిదా కమిటీపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ఆగస్టు 29, 1947న 7 సభ్యులతో ఏర్పాటైంది.\n2. నెహ్రూ మరియు పటేల్ ఇద్దరూ ఇందులో సభ్యులు.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Neither Nehru nor Patel was on the Drafting Committee.",
+        expTe: "నెహ్రూ, పటేల్ ఇద్దరూ సభ్యులు కారు."
+      },
+      {
+        q: "8. Consider the following statements regarding Drafting Committee replacements:\n1. N. Madhava Rau replaced B.L. Mitter after his resignation due to ill health.\n2. T.T. Krishnamachari replaced D.P. Khaitan after his death in 1948.\nWhich of the statements given above is/are correct?",
+        te: "8. ముసాయిదా కమిటీ మార్పులపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. మిట్టర్ స్థానంలో ఎన్. మాధవ రావు వచ్చారు.\n2. 1948లో ఖైతాన్ మరణానంతరం టి.టి. కృష్ణమాచారి వచ్చారు.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "9. Consider the following statements regarding Assembly Committees:\n1. Jawaharlal Nehru chaired Union Constitution, Union Powers, and States Committees.\n2. Sardar Patel chaired Provincial Constitution and Advisory Committees.\nWhich of the statements given above is/are correct?",
+        te: "9. సభ కమిటీలపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. నెహ్రూ యూనియన్ రాజ్యాంగ, అధికార, స్టేట్స్ కమిటీలకు అధ్యక్షత వహించారు.\n2. పటేల్ ప్రావిన్షియల్, సలహా కమిటీలకు అధ్యక్షత వహించారు.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "10. Consider the following statements regarding Sub-Committees:\n1. Fundamental Rights Sub-Committee was led by J.B. Kripalani.\n2. Minority Sub-Committee was led by H.C. Mukherjee.\nWhich of the statements given above is/are correct?",
+        te: "10. ఉప-కమిటీలపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. ప్రాథమిక హక్కుల ఉప-కమిటీకి కృపలానీ నేతృత్వం వహించారు.\n2. మైనారిటీ ఉప-కమిటీకి ముఖర్జీ నేతృత్వం వహించారు.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "11. Consider the following statements regarding borrowed features:\n1. Federal system and 'Union of States' concept draw on Canada.\n2. Concurrent List was borrowed from Ireland.\nWhich of the statements given above is/are correct?",
+        te: "11. అరువు తెచ్చుకున్న అంశాలపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. సమాఖ్య వ్యవస్థ, 'యూనియన్ ఆఫ్ స్టేట్స్' కెనడా నుండి వచ్చాయి.\n2. ఉమ్మడి జాబితా ఐర్లాండ్ నుండి వచ్చింది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Concurrent List was borrowed from Australia; DPSPs came from Ireland.",
+        expTe: "ఉమ్మడి జాబితా ఆస్ట్రేలియా నుండి; DPSPs ఐర్లాండ్ నుండి."
+      },
+      {
+        q: "12. Consider the following statements regarding borrowed features:\n1. Emergency provisions draw on Germany's Weimar Constitution.\n2. Parliamentary system was borrowed from Great Britain.\nWhich of the statements given above is/are correct?",
+        te: "12. క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. అత్యవసర నిబంధనలు జర్మనీ వీమార్ రాజ్యాంగం నుండి వచ్చాయి.\n2. పార్లమెంటరీ వ్యవస్థ బ్రిటన్ నుండి వచ్చింది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "13. Consider the following statements regarding U.S. borrowings:\n1. Fundamental Rights (Part III, Articles 12–35) draw on the U.S.\n2. Post of Vice-President and Independence of Judiciary draw on the U.S.\nWhich of the statements given above is/are correct?",
+        te: "13. అమెరికా నుండి తీసుకున్న అంశాలపై పరిశీలించండి:\n1. ప్రాథమిక హక్కులు (పార్ట్ III) అమెరికా నుండి వచ్చాయి.\n2. ఉపరాష్ట్రపతి పదవి, న్యాయవ్యవస్థ స్వాతంత్ర్యం అమెరికా నుండి వచ్చాయి.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "14. Consider the following statements regarding women members ('Founding Mothers'):\n1. Achyut Chetan authored Founding Mothers of the Indian Republic (2023).\n2. Amrit Kaur contributed on behalf of Hansa Mehta when Mehta was absent on UN work.\nWhich of the statements given above is/are correct?",
+        te: "14. మహిళా సభ్యులపై క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. 2023 గ్రంథ రచయిత అచ్యుత్ చేతన్.\n2. UN పని కారణంగా హన్సా మెహతా లేనప్పుడు అమృత్ కౌర్ సహకరించారు.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "15. Consider the following statements regarding women framers' contributions:\n1. Dakshayani Velayudhan opposed night shifts for women to prevent harassment/indirect discrimination.\n2. Article 15(3) reflects substantive equality addressing women's social disabilities.\nWhich of the statements given above is/are correct?",
+        te: "15. క్రింది స్టేట్‌మెంట్లను పరిశీలించండి:\n1. దక్షాయణి వేలాయుధన్ మహిళల రాత్రి షిఫ్ట్‌లను వ్యతిరేకించారు.\n2. ఆర్టికల్ 15(3) మహిళల సామాజిక అసమానతలను గుర్తిస్తుంది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "16. Consider the following statements regarding the Regulating Act, 1773:\n1. It provided for the Supreme Court at Fort William, Calcutta.\n2. Sir Elijah Impey was its first Chief Justice.\nWhich of the statements given above is/are correct?",
+        te: "16. రెగ్యులేటింగ్ చట్టం, 1773పై పరిశీలించండి:\n1. కలకత్తా ఫోర్ట్ విలియంలో సుప్రీంకోర్టు ఏర్పాటుకు నిబంధన చేసింది.\n2. సర్ ఎలిజా ఇంపే మొదటి ప్రధాన న్యాయమూర్తి.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "17. Consider the following statements regarding the Charter Act of 1813:\n1. It ended Company trade monopoly except China trade and tea trade.\n2. It barred Christian missionaries from India.\nWhich of the statements given above is/are correct?",
+        te: "17. చార్టర్ చట్టం, 1813పై పరిశీలించండి:\n1. చైనా, తేయాకు మినహా వాణిజ్య గుత్తాధిపత్యం ముగిసింది.\n2. క్రైస్తవ మిషనరీలను నిషేధించింది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "1813 Act permitted Christian missionaries.",
+        expTe: "1813 చట్టం మిషనరీలకు అనుమతి ఇచ్చింది."
+      },
+      {
+        q: "18. Consider the following statements regarding the Charter Act of 1833:\n1. It added a Law Member to the Governor-General's Council.\n2. Section 87 barred disqualification based on religion, birthplace, descent, or colour.\nWhich of the statements given above is/are correct?",
+        te: "18. చార్టర్ చట్టం, 1833పై పరిశీలించండి:\n1. కౌన్సిల్‌లో లా మెంబర్ నియామకం జరిగింది.\n2. సెక్షన్ 87 వివక్ష ఆధారంగా అనర్హతను నిషేధించింది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "19. Consider the following statements regarding Civil Services:\n1. Charter Act of 1853 introduced open competition.\n2. The Macaulay Committee was appointed in 1854.\nWhich of the statements given above is/are correct?",
+        te: "19. సివిల్ సర్వీసెస్‌పై పరిశీలించండి:\n1. 1853 చట్టం బహిరంగ పోటీని ప్రవేశపెట్టింది.\n2. 1854లో మెకాలే కమిటీ నియమించబడింది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "20. Consider the following statements regarding the Government of India Act, 1858:\n1. It ended East India Company rule and transferred power to the Crown.\n2. It retained the Board of Control and Court of Directors.\nWhich of the statements given above is/are correct?",
+        te: "20. 1858 చట్టంపై పరిశీలించండి:\n1. కంపెనీ పాలన ముగిసి క్రౌన్‌కు అధికారం బదిలీ అయింది.\n2. బోర్డ్ ఆఫ్ కంట్రోల్, కోర్ట్ ఆఫ్ డైరెక్టర్స్ కొనసాగాయి.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Both bodies were abolished by the 1858 Act.",
+        expTe: "రెండు సంస్థలను 1858 చట్టం రద్దు చేసింది."
+      },
+      {
+        q: "21. Consider the following statements regarding the 1861 and 1892 Acts:\n1. 1861 Act recognized the portfolio system.\n2. 1892 Act enabled discussing the Budget and questioning the executive.\nWhich of the statements given above is/are correct?",
+        te: "21. 1861, 1892 చట్టాలపై పరిశీలించండి:\n1. 1861 పోర్ట్‌ఫోలియో విధానాన్ని గుర్తించింది.\n2. 1892 బడ్జెట్ చర్చ, ప్రశ్నించే హక్కు ఇచ్చింది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "22. Consider the following statements regarding the 1909 Act:\n1. It is known as Morley-Minto Reforms.\n2. It introduced separate electorates for Muslims.\nWhich of the statements given above is/are correct?",
+        te: "22. 1909 చట్టంపై పరిశీలించండి:\n1. మోర్లే-మింటో సంస్కరణలు అంటారు.\n2. ముస్లింలకు ప్రత్యేక నియోజకవర్గాలు వచ్చాయి.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "23. Consider the following statements regarding the 1919 Act:\n1. It introduced Dyarchy in provinces (reserved & transferred).\n2. It made the central legislature bicameral for the first time.\nWhich of the statements given above is/are correct?",
+        te: "23. 1919 చట్టంపై పరిశీలించండి:\n1. ప్రావిన్సులలో ద్వంద్వ పాలన వచ్చింది.\n2. కేంద్ర శాసనసభను ద్విసభాగా మార్చింది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "24. Consider the following statements regarding the Simon Commission:\n1. It reviewed conditions under the 1919 Act.\n2. It was created to draft the final 1950 Constitution.\nWhich of the statements given above is/are correct?",
+        te: "24. సైమన్ కమిషన్‌పై పరిశీలించండి:\n1. 1919 చట్టం కింద పరిస్థితులను సమీక్షించింది.\n2. 1950 రాజ్యాంగాన్ని రూపొందించడానికి ఏర్పాటైంది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[0],
+        distractors: [STD_OPTS[1], STD_OPTS[2], STD_OPTS[3]],
+        expEn: "Statement 1 is correct; Statement 2 is incorrect.",
+        expTe: "1వ స్టేట్‌మెంట్ సరైనది; 2వ స్టేట్‌మెంట్ తప్పు."
+      },
+      {
+        q: "25. Consider the following statements regarding the 1935 Act:\n1. All-India Federation of British Provinces and Princely States never happened.\n2. It abolished provincial dyarchy and introduced dyarchy at the Centre.\nWhich of the statements given above is/are correct?",
+        te: "25. 1935 చట్టంపై పరిశీలించండి:\n1. అఖిల భారత సమాఖ్య ఎన్నడూ జరగలేదు.\n2. ప్రావిన్షియల్ ద్వంద్వ పాలన రద్దయి కేంద్రంలో వచ్చింది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "26. Consider the following statements regarding the 1935 Act institutions:\n1. Federal Court started on October 1, 1937 with Sir Maurice Gwyer as Chief Justice.\n2. It provided for the Reserve Bank of India.\nWhich of the statements given above is/are correct?",
+        te: "26. 1935 చట్ట సంస్థలపై పరిశీలించండి:\n1. అక్టోబర్ 1, 1937న మారిస్ గ్వైర్ నేతృత్వంలో ఫెడరల్ కోర్టు ప్రారంభమైంది.\n2. RBI ఏర్పాటుకు నిబంధన చేసింది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "27. Consider the following statements regarding the Ilbert Bill (1883):\n1. Proposed by Viceroy Lord Ripon.\n2. Aimed to allow Indian judges/magistrates to try British criminals.\nWhich of the statements given above is/are correct?",
+        te: "27. ఇల్బర్ట్ బిల్లు (1883) పై పరిశీలించండి:\n1. లార్డ్ రిపన్ ప్రతిపాదించారు.\n2. బ్రిటిష్ నేరస్థులను విచారించే వీలు కల్పించాలనుకుంది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "28. Consider the following statements regarding Interim Government (1946):\n1. Jawaharlal Nehru served as Vice President of the Executive Council.\n2. The Constituent Assembly was a multi-party body.\nWhich of the statements given above is/are correct?",
+        te: "28. తాత్కాలిక ప్రభుత్వం (1946) పై పరిశీలించండి:\n1. నెహ్రూ ఉపాధ్యక్షుడిగా పనిచేశారు.\n2. రాజ్యాంగ సభ బహుళ-పార్టీ సంస్థ.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "29. Consider the following statements regarding Objectives Resolution:\n1. Moved on December 13, 1946 and unanimously adopted on January 22, 1947.\n2. It became the basis for the Preamble.\nWhich of the statements given above is/are correct?",
+        te: "29. లక్ష్యాల తీర్మానంపై పరిశీలించండి:\n1. డిసెంబర్ 13, 1946న ప్రవేశపెట్టి జనవరి 22, 1947న ఆమోదించారు.\n2. ప్రవేశికకు ఆధారమైంది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "30. Consider the following statements regarding Constitution Day & Republic Day:\n1. Adopted on November 26, 1949 (Constitution Day).\n2. Came into force on January 26, 1950 (Republic Day).\nWhich of the statements given above is/are correct?",
+        te: "30. రాజ్యాంగ దినోత్సవం, గణతంత్ర దినోత్సవంపై పరిశీలించండి:\n1. నవంబర్ 26, 1949న ఆమోదించారు.\n2. జనవరి 26, 1950న అమలులోకి వచ్చింది.\nఏది/ఏవి సరైనవి?",
+        correctText: STD_OPTS[2],
+        distractors: [STD_OPTS[0], STD_OPTS[1], STD_OPTS[3]],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      }
+    ];
+
+    const QUESTIONS = RAW_QUESTIONS.map((rq, idx) => {
+      const targetAns = ZIG_ZAG_ANS[idx];
+      const opts = [...rq.distractors];
+      opts.splice(targetAns, 0, rq.correctText);
+      return { ...rq, opts, ans: targetAns };
+    });
+
+    const STORAGE_KEY = "rahul_academy_polity_ca_l2_answers";
+    let qIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lang = "both";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const nightBtn = document.getElementById("nightBtn");
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIdx, answers }));
+      } catch (e) {}
+    }
+
+    function showExam() {
+      homeScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      homeBtn.style.display = "inline-block";
+      renderQ();
+    }
+
+    function goHome() {
+      examScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      homeScreen.classList.add("active");
+      homeBtn.style.display = "none";
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[qIdx];
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+
+      const qp = document.getElementById("qPrompt");
+      if (lang === "en") qp.textContent = q.q;
+      else if (lang === "te") qp.textContent = q.te;
+      else qp.innerHTML = `${q.q}<span class="te-sub">${q.te}</span>`;
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = q.opts.map((o, i) => `
+        <button class="opt-btn ${answers[qIdx] === i ? 'selected' : ''}" type="button" onclick="pickOpt(${i})">
+          ${String.fromCharCode(65 + i)}. ${o}
+        </button>
+      `).join("");
+
+      const pal = document.getElementById("paletteGrid");
+      pal.innerHTML = QUESTIONS.map((_, i) => `
+        <button class="pal-btn ${answers[i] !== null ? 'ans' : ''} ${i === qIdx ? 'cur' : ''}" type="button" onclick="goToQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    window.pickOpt = function(i) {
+      answers[qIdx] = i;
+      saveState();
+      renderQ();
+    };
+
+    window.goToQ = function(i) {
+      qIdx = i;
+      saveState();
+      renderQ();
+    };
+
+    function submitTest() {
+      let c = 0, w = 0, u = 0;
+      const reviewHTML = QUESTIONS.map((q, i) => {
+        const picked = answers[i];
+        let cls = "unattempted", status = "Unattempted";
+        if (picked === null) {
+          u++;
+        } else if (picked === q.ans) {
+          c++; cls = "correct"; status = "Correct";
+        } else {
+          w++; cls = "wrong"; status = "Wrong";
+        }
+        const qText = lang === "te" ? q.te : (lang === "en" ? q.q : `${q.q}\n${q.te}`);
+        let expBlock = "";
+        if (lang === "en") expBlock = `<div class="exp-line"><b>Explanation:</b> ${q.expEn}</div>`;
+        else if (lang === "te") expBlock = `<div class="exp-line"><b>వివరణ:</b> ${q.expTe}</div>`;
+        else expBlock = `
+          <div class="exp-line"><b>Explanation (EN):</b> ${q.expEn}</div>
+          <div class="exp-line"><b>వివరణ (TE):</b> ${q.expTe}</div>
+        `;
+        return `
+          <div class="review-card ${cls}">
+            <div style="font-weight:800; color:var(--primary); white-space:pre-line;">${qText} — [${status}]</div>
+            <div style="margin-top:6px;">
+              Correct: <b>${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</b> |
+              Your: <b>${picked === null ? '-' : String.fromCharCode(65 + picked)}</b>
+            </div>
+            <div class="exp-box">${expBlock}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = QUESTIONS.length;
+      const score = (c * 1) - (w * 0.25);
+      const attempted = c + w;
+      const accuracy = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      document.getElementById("resStats").innerHTML = `
+        <div class="stat-card"><div class="stat-val">${score.toFixed(2)} / ${total}</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success);">${c}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger);">${w}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${u}</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
+      `;
+      document.getElementById("reviewList").innerHTML = reviewHTML;
+
+      examScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("retakeBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; saveState(); renderQ(); } };
+    document.getElementById("clearBtn").onclick = () => { answers[qIdx] = null; saveState(); renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { if (qIdx < QUESTIONS.length - 1) { qIdx++; saveState(); renderQ(); } };
+    document.getElementById("submitBtn").onclick = submitTest;
+    homeBtn.onclick = goHome;
+
+    document.getElementById("langSelect").onchange = (e) => {
+      lang = e.target.value;
+      if (examScreen.classList.contains("active")) renderQ();
+      else if (resultScreen.classList.contains("active")) submitTest();
+    };
+
+    nightBtn.onclick = () => {
+      const on = document.body.classList.toggle("night-mode");
+      nightBtn.classList.toggle("active", on);
+      nightBtn.textContent = on ? "Night Mode: ON" : "Night Mode: OFF";
+    };
+
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.getElementById("fsBtn").onclick = toggleFs;
+    document.addEventListener("dblclick", (e) => {
+      if (!e.target.closest("button,select,input")) toggleFs();
+    });
+  </script>
+</body>
+</html>

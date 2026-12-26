@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY - Polity Level 1 – Foundation (Constituent Assembly 30 MCQs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: #1e3a8a;
+      --bg-header-sub: #172554;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    body.night-mode {
+      --bg-page: #0b0f19;
+      --bg-surface: #111827;
+      --bg-sub: #1e293b;
+      --bg-header: #090d16;
+      --bg-header-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    :fullscreen, ::backdrop { background-color: var(--bg-page); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cbt-header {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+    .night-toggle.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .screen { display: none; flex: 1; padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .screen.active { display: block; }
+
+    .home-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 740px;
+      margin: 36px auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14); color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .home-card h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    .home-card p { color: var(--text-muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .meta-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: 0.9rem; font-weight: 700;
+    }
+    .meta-pill {
+      background: var(--bg-sub); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .q-prompt { font-size: 1.08rem; font-weight: 700; margin: 14px 0 18px; line-height: 1.62; white-space: pre-line; }
+    .te-sub { display: block; color: var(--primary); font-size: 1.01rem; margin-top: 8px; font-weight: 600; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-sub);
+      color: var(--text-main); font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.16); }
+
+    .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-sec {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger); color: #fff; border: none;
+      padding: 11px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 14px; font-size: 0.95rem;
+    }
+
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .pal-btn {
+      height: 36px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.cur { outline: 2px solid #facc15; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unattempted { border-left: 5px solid var(--warning); }
+    .exp-box {
+      background: var(--bg-sub); border-left: 4px solid var(--primary);
+      padding: 12px 14px; margin-top: 10px; border-radius: 0 6px 6px 0;
+      font-size: 0.94rem; line-height: 1.65;
+    }
+    .exp-line { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-area">
+      <div class="brand-badge">RAHUL ACADEMY</div>
+      <div>
+        <div style="font-weight: 800;">Indian Polity CBT – Level 1 – Foundation</div>
+        <div style="font-size: 0.78rem; color: #cbd5e1;">Constituent Assembly & Making of the Constitution • 30 MCQs</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select">
+        <option value="both">Both (EN + TE)</option>
+        <option value="en">English Only</option>
+        <option value="te">Telugu Only</option>
+      </select>
+      <button id="nightBtn" class="ctrl-btn night-toggle" type="button">Night Mode: OFF</button>
+      <button id="fsBtn" class="ctrl-btn" type="button">⛶ Full Screen</button>
+      <button id="homeBtn" class="ctrl-btn" type="button" style="display:none;">🏠 Home</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" class="screen active">
+    <div class="home-card">
+      <span class="tag">FOUNDATION</span>
+      <h1>Level 1 – Foundation</h1>
+      <p>లెవెల్ 1 – ఫౌండేషన్ (Constituent Assembly, Committees, Borrowed Features, Founding Mothers & Pre-1950 Acts)</p>
+      <div class="meta-row">
+        <span class="meta-pill">30 MCQs</span>
+        <span class="meta-pill">+1 Correct / -0.25 Wrong</span>
+        <span class="meta-pill">Zig-Zag Keys + EN/TE Review</span>
+      </div>
+      <button id="startBtn" class="btn-primary" type="button">Start Practice →</button>
+    </div>
+  </section>
+
+  <section id="examScreen" class="screen">
+    <div class="exam-layout">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color: var(--primary);">Level 1 – Foundation</strong>
+          <span id="qCounter" style="font-weight:700;"></span>
+        </div>
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="optionsBox" class="options"></div>
+        <div class="footer-bar">
+          <button id="prevBtn" class="btn-sec" type="button">◀ Prev</button>
+          <button id="clearBtn" class="btn-sec" type="button">Clear</button>
+          <button id="nextBtn" class="btn-primary" type="button">Save & Next ▶</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <div style="font-weight:800; color:var(--primary);">Question Palette (1–30)</div>
+        <div id="paletteGrid" class="palette"></div>
+        <button id="submitBtn" class="btn-submit" type="button">SUBMIT TEST</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:var(--primary);">Level 1 – Foundation – Scorecard & Review</h2>
+        <button id="retakeBtn" class="btn-primary" type="button">Retake Test</button>
+      </div>
+      <div id="resStats" class="stats-grid"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+
+  <script>
+    const ZIG_ZAG_ANS = [
+      0, 1, 3, 2, 0, 1, 3, 2, 1, 0,
+      2, 3, 1, 0, 2, 3, 0, 2, 1, 3,
+      0, 2, 3, 1, 2, 0, 3, 1, 2, 0
+    ];
+
+    const RAW_QUESTIONS = [
+      {
+        q: "1. What was the total strength of the Constituent Assembly established under the Cabinet Mission Plan (1946)?",
+        te: "1. క్యాబినెట్ మిషన్ ప్రణాళిక (1946) కింద ఏర్పడిన రాజ్యాంగ సభ మొత్తం సభ్యుల సంఖ్య ఎంత?",
+        correctText: "389",
+        distractors: ["296", "324", "395"],
+        expEn: "The Constituent Assembly was a 389-member body formed under the 1946 Cabinet Mission Plan.",
+        expTe: "1946 క్యాబినెట్ మిషన్ ప్రణాళిక ప్రకారం రాజ్యాంగ సభ మొత్తం సభ్యుల సంఖ్య 389."
+      },
+      {
+        q: "2. Roughly what population ratio was used to allot seats in the Constituent Assembly?",
+        te: "2. రాజ్యాంగ సభలో సీట్ల కేటాయింపుకు సుమారు ఏ జనాభా నిష్పత్తిని పాటించారు?",
+        correctText: "1 representative per 10 lakh people / 10 లక్షల జనాభాకు ఒక ప్రతినిధి",
+        distractors: ["1 per 5 lakh people", "1 per 25 lakh people", "1 per 1 lakh people"],
+        expEn: "Seats were allotted to each province based on population at roughly one representative per 10 lakh people.",
+        expTe: "జనాభా ఆధారంగా సుమారు ప్రతి 10 లక్షల మందికి ఒక ప్రతినిధి చొప్పున సీట్లు కేటాయించారు."
+      },
+      {
+        q: "3. Who represented Rajasthan's Princely State as a member of the Constituent Assembly?",
+        te: "3. రాజ్యాంగ సభలో రాజస్థాన్ సంస్థానానికి ప్రాతినిధ్యం వహించిన సభ్యుడు ఎవరు?",
+        correctText: "V.T. Krishnamachari / వి.టి. కృష్ణమాచారి",
+        distractors: ["B.L. Mitter", "D.P. Khaitan", "Sir Maurice Gwyer"],
+        expEn: "V.T. Krishnamachari served as a member of the Constituent Assembly representing Rajasthan's Princely State.",
+        expTe: "రాజస్థాన్ సంస్థానం తరపున వి.టి. కృష్ణమాచారి రాజ్యాంగ సభ సభ్యుడిగా పనిచేశారు."
+      },
+      {
+        q: "4. Who served as the First Vice-President of the Constituent Assembly?",
+        te: "4. రాజ్యాంగ సభ మొదటి ఉపాధ్యక్షుడిగా ఎవరు పనిచేశారు?",
+        correctText: "H.C. Mukherjee / హెచ్.సి. ముఖర్జీ",
+        distractors: ["J.B. Kripalani", "Dr. Sachchidananda Sinha", "B.N. Rau"],
+        expEn: "H.C. Mukherjee served as the First Vice-President of the Constituent Assembly.",
+        expTe: "రాజ్యాంగ సభ మొదటి ఉపాధ్యక్షుడు హెచ్.సి. ముఖర్జీ."
+      },
+      {
+        q: "5. Who proposed Dr. Rajendra Prasad's name for permanent Chairman of the Constituent Assembly?",
+        te: "5. రాజ్యాంగ సభ శాశ్వత అధ్యక్షుడిగా డా. రాజేంద్ర ప్రసాద్ పేరును ఎవరు ప్రతిపాదించారు?",
+        correctText: "J.B. Kripalani / జె.బి. కృపలానీ",
+        distractors: ["Sardar Vallabhbhai Patel", "K.M. Munshi", "H.C. Mukherjee"],
+        expEn: "J.B. Kripalani suggested Dr. Rajendra Prasad's name on December 11, 1946.",
+        expTe: "1946 డిసెంబర్ 11న డా. రాజేంద్ర ప్రసాద్ పేరును జె.బి. కృపలానీ ప్రతిపాదించారు."
+      },
+      {
+        q: "6. On which date did the Constituent Assembly adopt the official National Flag design?",
+        te: "6. రాజ్యాంగ సభ అధికారిక జాతీయ జెండా డిజైన్‌ను ఏ తేదీన ఆమోదించింది?",
+        correctText: "July 22, 1947",
+        distractors: ["June 23, 1947", "August 15, 1947", "January 24, 1950"],
+        expEn: "Adopted during the 4th meeting on July 22, 1947; ratio is 2:3 and wheel has 24 spokes.",
+        expTe: "1947 జూలై 22న 4వ సమావేశంలో ఆమోదించారు; నిష్పత్తి 2:3, ఆకులు 24."
+      },
+      {
+        q: "7. Who chaired the earlier 1931 Flag Committee constituted at the Karachi Session (April 2, 1931)?",
+        te: "7. 1931 కరాచీ సమావేశంలో (ఏప్రిల్ 2, 1931) ఏర్పాటైన జెండా కమిటీకి ఎవరు అధ్యక్షత వహించారు?",
+        correctText: "Sardar Vallabhbhai Patel / సర్దార్ వల్లభ్‌భాయ్ పటేల్",
+        distractors: ["J.B. Kripalani", "Dr. Rajendra Prasad", "Hansa Mehta"],
+        expEn: "The April 2, 1931 Flag Committee at Karachi was chaired by Sardar Vallabhbhai Patel.",
+        expTe: "1931 కరాచీ జెండా కమిటీకి సర్దార్ వల్లభ్‌భాయ్ పటేల్ అధ్యక్షత వహించారు."
+      },
+      {
+        q: "8. How many days of plenary assembly debates (Dec 9, 1946 to Jan 24, 1950) are archived?",
+        te: "8. డిసెంబర్ 9, 1946 నుండి జనవరి 24, 1950 వరకు ఎన్ని రోజుల సభా చర్చలు ఆర్కైవ్ చేయబడ్డాయి?",
+        correctText: "167 days",
+        distractors: ["118 days", "145 days", "195 days"],
+        expEn: "167 days of plenary assembly debates are archived.",
+        expTe: "167 రోజుల సభా చర్చలు ఆర్కైవ్ చేయబడ్డాయి."
+      },
+      {
+        q: "9. Which committee was originally chaired by Dr. K.M. Munshi in the exam matching reference?",
+        te: "9. పరీక్ష జతపరచు సూచనలో కె.ఎం. మున్షీ పేరు ఏ కమిటీతో కనిపిస్తుంది?",
+        correctText: "Steering Committee (in exam matching reference)",
+        distractors: ["Union Powers Committee", "Provincial Constitution Committee", "Minority Sub-Committee"],
+        expEn: "Rajendra Prasad chaired Steering Committee, though one exam matching table lists K.M. Munshi for Steering.",
+        expTe: "సాధారణంగా రాజేంద్ర ప్రసాద్ చైర్మన్ అయినా, ఒక పరీక్ష పట్టికలో స్టీరింగ్ కమిటీకి కె.ఎం. మున్షీ పేరు ఉంది."
+      },
+      {
+        q: "10. Who led the Fundamental Rights Sub-Committee under Patel's Advisory Committee?",
+        te: "10. పటేల్ సలహా కమిటీ కింద ప్రాథమిక హక్కుల ఉప-కమిటీకి ఎవరు నేతృత్వం వహించారు?",
+        correctText: "J.B. Kripalani / జె.బి. కృపలానీ",
+        distractors: ["H.C. Mukherjee", "B.N. Rau", "Alladi Krishnaswamy Ayyar"],
+        expEn: "J.B. Kripalani led the Fundamental Rights Sub-Committee; H.C. Mukherjee led the Minority Sub-Committee.",
+        expTe: "ప్రాథమిక హక్కుల ఉప-కమిటీకి జె.బి. కృపలానీ నేతృత్వం వహించారు."
+      },
+      {
+        q: "11. Who was originally the only Congress member on the Drafting Committee?",
+        te: "11. ముసాయిదా కమిటీలో తొలుత ఏకైక కాంగ్రెస్ సభ్యుడు ఎవరు?",
+        correctText: "Dr. K.M. Munshi / డా. కె.ఎం. మున్షీ",
+        distractors: ["N. Gopalaswami Ayyangar", "Syed Mohammad Saadullah", "B.L. Mitter"],
+        expEn: "Dr. K.M. Munshi served on the Drafting Committee and was originally its only Congress member.",
+        expTe: "ముసాయిదా కమిటీలో తొలుత ఏకైక కాంగ్రెస్ సభ్యుడు డా. కె.ఎం. మున్షీ."
+      },
+      {
+        q: "12. Which two major leaders were NOT members of the Drafting Committee?",
+        te: "12. ముసాయిదా కమిటీలో సభ్యులు కాని ఇద్దరు ప్రముఖ నేతలు ఎవరు?",
+        correctText: "Jawaharlal Nehru and Sardar Patel",
+        distractors: ["Ambedkar and Munshi", "Ayyangar and Ayyar", "Mitter and Khaitan"],
+        expEn: "Neither Jawaharlal Nehru nor Sardar Patel was a member of the Drafting Committee.",
+        expTe: "జవహర్‌లాల్ నెహ్రూ, సర్దార్ పటేల్ ఇద్దరూ ముసాయిదా కమిటీ సభ్యులు కారు."
+      },
+      {
+        q: "13. Which constitutional feature was borrowed from Canada?",
+        te: "13. కెనడా రాజ్యాంగం నుండి తీసుకున్న అంశం ఏది?",
+        correctText: "Federal system & 'Union of States' concept",
+        distractors: ["Concurrent List", "DPSPs", "Post of Vice-President"],
+        expEn: "India's federal system with a strong 'Union of States' resembles the Constitution of Canada.",
+        expTe: "సమాఖ్య వ్యవస్థ మరియు 'యూనియన్ ఆఫ్ స్టేట్స్' భావన కెనడా నుండి వచ్చాయి."
+      },
+      {
+        q: "14. From which country was the Concurrent List borrowed?",
+        te: "14. ఉమ్మడి జాబితా (Concurrent List) ఏ దేశం నుండి తీసుకోబడింది?",
+        correctText: "Australia / ఆస్ట్రేలియా",
+        distractors: ["Ireland", "Germany (Weimar)", "Canada"],
+        expEn: "The Concurrent List for Union-State relations was borrowed from Australia.",
+        expTe: "ఉమ్మడి జాబితా ఆస్ట్రేలియా నుండి తీసుకోబడింది."
+      },
+      {
+        q: "15. Directive Principles of State Policy (DPSPs) were borrowed from:",
+        te: "15. ఆదేశిక సూత్రాలు (DPSPs) ఏ దేశ రాజ్యాంగం నుండి తీసుకోబడ్డాయి?",
+        correctText: "Ireland / ఐర్లాండ్",
+        distractors: ["United States", "Great Britain", "Australia"],
+        expEn: "DPSPs were borrowed from the Constitution of Ireland.",
+        expTe: "DPSPs ఐర్లాండ్ రాజ్యాంగం నుండి తీసుకోబడ్డాయి."
+      },
+      {
+        q: "16. Emergency Provisions in the Indian Constitution draw upon:",
+        te: "16. అత్యవసర నిబంధనలు ఏ రాజ్యాంగం నుండి తీసుకోబడ్డాయి?",
+        correctText: "Germany (Weimar Constitution)",
+        distractors: ["Canada", "Ireland", "Australia"],
+        expEn: "Emergency provisions were borrowed from Germany's Weimar Constitution.",
+        expTe: "అత్యవసర నిబంధనలు జర్మనీ వీమార్ రాజ్యాంగం నుండి వచ్చాయి."
+      },
+      {
+        q: "17. Who authored 'Founding Mothers of the Indian Republic: Gender Politics of the Framing of the Constitution' (2023)?",
+        te: "17. 'Founding Mothers of the Indian Republic' (2023) పుస్తక రచయిత ఎవరు?",
+        correctText: "Achyut Chetan",
+        distractors: ["Hansa Mehta", "Dakshayani Velayudhan", "Amrit Kaur"],
+        expEn: "Achyut Chetan authored the 2023 work examining women members' contributions.",
+        expTe: "2023 గ్రంథ రచయిత అచ్యుత్ చేతన్."
+      },
+      {
+        q: "18. Who spoke/contributed on behalf of Hansa Mehta when she was absent due to UN work?",
+        te: "18. UN పని కారణంగా హన్సా మెహతా లేనప్పుడు ఆమె తరపున ఎవరు జోక్యం చేసుకున్నారు?",
+        correctText: "Amrit Kaur / అమృత్ కౌర్",
+        distractors: ["Dakshayani Velayudhan", "Sarojini Naidu", "Sucheta Kripalani"],
+        expEn: "Amrit Kaur stood in and contributed for Hansa Mehta during her absence.",
+        expTe: "హన్సా మెహతా తరపున అమృత్ కౌర్ మాట్లాడారు."
+      },
+      {
+        q: "19. Which woman member opposed night shifts for women while supporting their right to work?",
+        te: "19. పని హక్కుకు మద్దతు ఇస్తూనే మహిళలకు రాత్రి షిఫ్ట్‌లను వ్యతిరేకించిన సభ్యురాలు ఎవరు?",
+        correctText: "Dakshayani Velayudhan",
+        distractors: ["Hansa Mehta", "Amrit Kaur", "Achyut Chetan"],
+        expEn: "Dakshayani Velayudhan opposed night shifts to guard against harassment and indirect discrimination.",
+        expTe: "దక్షాయణి వేలాయుధన్ మహిళల రాత్రి షిఫ్ట్‌లను వ్యతిరేకించారు."
+      },
+      {
+        q: "20. Which constitutional article reflects women framers' substantive equality framing for women?",
+        te: "20. మహిళల సామాజిక అసమానతలను గుర్తించే ఆర్టికల్ ఏది?",
+        correctText: "Article 15(3)",
+        distractors: ["Article 17", "Article 123", "Article 226"],
+        expEn: "Article 15(3) empowers the State to make special provisions for women.",
+        expTe: "ఆర్టికల్ 15(3) మహిళల కోసం ప్రత్యేక నిబంధనలకు అధికారం ఇస్తుంది."
+      },
+      {
+        q: "21. How did women members primarily prefer to advance proposals alongside plenary debates?",
+        te: "21. సభా చర్చలతో పాటు మహిళా సభ్యులు ప్రతిపాదనలను ఎలా ముందుకు తీసుకెళ్లారు?",
+        correctText: "Written submissions & letters to influential male members",
+        distractors: ["Boycotting all committees", "Refusing compromise", "Only oral floor votes"],
+        expEn: "Drawing on AIWC experience, they used written submissions, incrementalism, and letters.",
+        expTe: "లిఖిత సమర్పణలు, లేఖల ద్వారా ప్రతిపాదనలు చేశారు."
+      },
+      {
+        q: "22. Procedural fairness protections in the Constitution are notably reflected in:",
+        te: "22. ప్రక్రియ న్యాయం (Procedural fairness) రక్షణలు ఏ ఆర్టికల్స్‌లో కనిపిస్తాయి?",
+        correctText: "Articles 21 and 22",
+        distractors: ["Articles 12 and 13", "Articles 352 and 356", "Articles 123 and 226"],
+        expEn: "Women drafters' substantive equality approach also shaped Articles 21 and 22.",
+        expTe: "ఆర్టికల్స్ 21 మరియు 22లో ప్రక్రియ న్యాయ రక్షణలు ఉన్నాయి."
+      },
+      {
+        q: "23. Which Act created the office of High Commissioner for India in London?",
+        te: "23. లండన్‌లో హై కమిషనర్ ఫర్ ఇండియా పదవిని ఏ చట్టం సృష్టించింది?",
+        correctText: "Government of India Act, 1919",
+        distractors: ["Charter Act, 1833", "Act of 1858", "Act of 1935"],
+        expEn: "The 1919 Act created the High Commissioner office in London.",
+        expTe: "1919 చట్టం లండన్‌లో హై కమిషనర్ పదవిని సృష్టించింది."
+      },
+      {
+        q: "24. What was the purpose of appointing the Simon Commission?",
+        te: "24. సైమన్ కమిషన్ నియామక ఉద్దేశం ఏమిటి?",
+        correctText: "Review 1919 Act working & suggest further reforms",
+        distractors: ["Draft the 1950 Preamble", "Abolish RBI", "Conduct 1931 Karachi session"],
+        expEn: "Simon Commission reviewed conditions under the 1919 Act and recommended further reforms.",
+        expTe: "1919 చట్టం పరిస్థితులను సమీక్షించి తదుపరి సంస్కరణలు సూచించడానికి."
+      },
+      {
+        q: "25. Under the 1935 Act, where was Dyarchy introduced and where was it abolished?",
+        te: "25. 1935 చట్టంలో ద్వంద్వ పాలన ఎక్కడ రద్దయింది, ఎక్కడ ప్రవేశపెట్టబడింది?",
+        correctText: "Abolished in provinces; introduced at the Centre",
+        distractors: ["Introduced in provinces; abolished at Centre", "Abolished everywhere", "Introduced only in princely states"],
+        expEn: "1935 Act abolished dyarchy in provinces and introduced it at the Centre.",
+        expTe: "ప్రావిన్సులలో రద్దు చేసి, కేంద్రంలో ప్రవేశపెట్టింది."
+      },
+      {
+        q: "26. In modern editions, how is the Constitution of India (originally 395 Articles) organized?",
+        te: "26. ఆధునిక ఎడిషన్లలో భారత రాజ్యాంగం (తొలుత 395 ఆర్టికల్స్) ఎలా విభజించబడింది?",
+        correctText: "25 Parts and 12 Schedules",
+        distractors: ["22 Parts and 8 Schedules", "20 Parts and 13 Schedules", "24 Parts and 10 Schedules"],
+        expEn: "Modern editions organize the Constitution into 25 Parts and 12 Schedules.",
+        expTe: "ఆధునిక ఎడిషన్లలో 25 భాగాలు మరియు 12 షెడ్యూల్స్ ఉన్నాయి."
+      },
+      {
+        q: "27. Which Act established the Reserve Bank of India (RBI) provision?",
+        te: "27. RBI ఏర్పాటుకు ఏ చట్టంలో నిబంధన ఉంది?",
+        correctText: "Government of India Act, 1935",
+        distractors: ["Charter Act, 1813", "Indian Councils Act, 1892", "Act of 1909"],
+        expEn: "The Government of India Act, 1935 provided for establishing the RBI.",
+        expTe: "1935 గవర్నమెంట్ ఆఫ్ ఇండియా చట్టం RBI ఏర్పాటుకు నిబంధన చేసింది."
+      },
+      {
+        q: "28. Who chaired the Union Constitution Committee, Union Powers Committee, and States Committee?",
+        te: "28. యూనియన్ రాజ్యాంగ కమిటీ, యూనియన్ పవర్స్ కమిటీ, స్టేట్స్ కమిటీలకు ఎవరు అధ్యక్షత వహించారు?",
+        correctText: "Jawaharlal Nehru / జవహర్‌లాల్ నెహ్రూ",
+        distractors: ["Sardar Patel", "Dr. Rajendra Prasad", "Dr. B.R. Ambedkar"],
+        expEn: "Jawaharlal Nehru chaired all three committees.",
+        expTe: "ఈ మూడు కమిటీలకు జవహర్‌లాల్ నెహ్రూ అధ్యక్షత వహించారు."
+      },
+      {
+        q: "29. Post of Vice-President and Independence of Judiciary were borrowed from:",
+        te: "29. ఉపరాష్ట్రపతి పదవి మరియు న్యాయవ్యవస్థ స్వాతంత్ర్యం ఏ దేశం నుండి వచ్చాయి?",
+        correctText: "United States of America",
+        distractors: ["Great Britain", "Canada", "Ireland"],
+        expEn: "Both Fundamental Rights, Vice-President post, and judicial independence draw on the U.S. Constitution.",
+        expTe: "అమెరికా రాజ్యాంగం నుండి తీసుకోబడ్డాయి."
+      },
+      {
+        q: "30. Which Act brought Indian judges/magistrates into the debate on trying British criminals via the Ilbert Bill (1883)?",
+        te: "30. 1883 ఇల్బర్ట్ బిల్లు ఏ వైస్రాయ్ కాలంలో ప్రతిపాదించబడింది?",
+        correctText: "Lord Ripon / లార్డ్ రిపన్",
+        distractors: ["Warren Hastings", "Lord William Bentinck", "Lord Mountbatten"],
+        expEn: "Viceroy Lord Ripon proposed the 1883 Ilbert Bill for penal jurisdiction equality.",
+        expTe: "1883 ఇల్బర్ట్ బిల్లును వైస్రాయ్ లార్డ్ రిపన్ ప్రతిపాదించారు."
+      }
+    ];
+
+    const QUESTIONS = RAW_QUESTIONS.map((rq, idx) => {
+      const targetAns = ZIG_ZAG_ANS[idx];
+      const opts = [...rq.distractors];
+      opts.splice(targetAns, 0, rq.correctText);
+      return { ...rq, opts, ans: targetAns };
+    });
+
+    const STORAGE_KEY = "rahul_academy_polity_ca_l1_answers";
+    let qIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lang = "both";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const nightBtn = document.getElementById("nightBtn");
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIdx, answers }));
+      } catch (e) {}
+    }
+
+    function showExam() {
+      homeScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      homeBtn.style.display = "inline-block";
+      renderQ();
+    }
+
+    function goHome() {
+      examScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      homeScreen.classList.add("active");
+      homeBtn.style.display = "none";
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[qIdx];
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+
+      const qp = document.getElementById("qPrompt");
+      if (lang === "en") qp.textContent = q.q;
+      else if (lang === "te") qp.textContent = q.te;
+      else qp.innerHTML = `${q.q}<span class="te-sub">${q.te}</span>`;
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = q.opts.map((o, i) => `
+        <button class="opt-btn ${answers[qIdx] === i ? 'selected' : ''}" type="button" onclick="pickOpt(${i})">
+          ${String.fromCharCode(65 + i)}. ${o}
+        </button>
+      `).join("");
+
+      const pal = document.getElementById("paletteGrid");
+      pal.innerHTML = QUESTIONS.map((_, i) => `
+        <button class="pal-btn ${answers[i] !== null ? 'ans' : ''} ${i === qIdx ? 'cur' : ''}" type="button" onclick="goToQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    window.pickOpt = function(i) {
+      answers[qIdx] = i;
+      saveState();
+      renderQ();
+    };
+
+    window.goToQ = function(i) {
+      qIdx = i;
+      saveState();
+      renderQ();
+    };
+
+    function submitTest() {
+      let c = 0, w = 0, u = 0;
+      const reviewHTML = QUESTIONS.map((q, i) => {
+        const picked = answers[i];
+        let cls = "unattempted", status = "Unattempted";
+        if (picked === null) {
+          u++;
+        } else if (picked === q.ans) {
+          c++; cls = "correct"; status = "Correct";
+        } else {
+          w++; cls = "wrong"; status = "Wrong";
+        }
+        const qText = lang === "te" ? q.te : (lang === "en" ? q.q : `${q.q}\n${q.te}`);
+        let expBlock = "";
+        if (lang === "en") expBlock = `<div class="exp-line"><b>Explanation:</b> ${q.expEn}</div>`;
+        else if (lang === "te") expBlock = `<div class="exp-line"><b>వివరణ:</b> ${q.expTe}</div>`;
+        else expBlock = `
+          <div class="exp-line"><b>Explanation (EN):</b> ${q.expEn}</div>
+          <div class="exp-line"><b>వివరణ (TE):</b> ${q.expTe}</div>
+        `;
+        return `
+          <div class="review-card ${cls}">
+            <div style="font-weight:800; color:var(--primary); white-space:pre-line;">${qText} — [${status}]</div>
+            <div style="margin-top:6px;">
+              Correct: <b>${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</b> |
+              Your: <b>${picked === null ? '-' : String.fromCharCode(65 + picked)}</b>
+            </div>
+            <div class="exp-box">${expBlock}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = QUESTIONS.length;
+      const score = (c * 1) - (w * 0.25);
+      const attempted = c + w;
+      const accuracy = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      document.getElementById("resStats").innerHTML = `
+        <div class="stat-card"><div class="stat-val">${score.toFixed(2)} / ${total}</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success);">${c}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger);">${w}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${u}</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
+      `;
+      document.getElementById("reviewList").innerHTML = reviewHTML;
+
+      examScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("retakeBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; saveState(); renderQ(); } };
+    document.getElementById("clearBtn").onclick = () => { answers[qIdx] = null; saveState(); renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { if (qIdx < QUESTIONS.length - 1) { qIdx++; saveState(); renderQ(); } };
+    document.getElementById("submitBtn").onclick = submitTest;
+    homeBtn.onclick = goHome;
+
+    document.getElementById("langSelect").onchange = (e) => {
+      lang = e.target.value;
+      if (examScreen.classList.contains("active")) renderQ();
+      else if (resultScreen.classList.contains("active")) submitTest();
+    };
+
+    nightBtn.onclick = () => {
+      const on = document.body.classList.toggle("night-mode");
+      nightBtn.classList.toggle("active", on);
+      nightBtn.textContent = on ? "Night Mode: ON" : "Night Mode: OFF";
+    };
+
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.getElementById("fsBtn").onclick = toggleFs;
+    document.addEventListener("dblclick", (e) => {
+      if (!e.target.closest("button,select,input")) toggleFs();
+    });
+  </script>
+</body>
+</html>

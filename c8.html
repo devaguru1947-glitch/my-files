@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY - Polity Level 8 – Incorrect / Reverse (Constituent Assembly 30 MCQs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: #1e3a8a;
+      --bg-header-sub: #172554;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    body.night-mode {
+      --bg-page: #0b0f19;
+      --bg-surface: #111827;
+      --bg-sub: #1e293b;
+      --bg-header: #090d16;
+      --bg-header-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    :fullscreen, ::backdrop { background-color: var(--bg-page); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cbt-header {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+    .night-toggle.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .screen { display: none; flex: 1; padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .screen.active { display: block; }
+
+    .home-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 740px;
+      margin: 36px auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14); color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .home-card h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    .home-card p { color: var(--text-muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .meta-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: 0.9rem; font-weight: 700;
+    }
+    .meta-pill {
+      background: var(--bg-sub); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .q-prompt { font-size: 1.06rem; font-weight: 700; margin: 14px 0 18px; line-height: 1.65; white-space: pre-line; }
+    .te-sub { display: block; color: var(--primary); font-size: 0.99rem; margin-top: 10px; font-weight: 600; white-space: pre-line; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-sub);
+      color: var(--text-main); font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.16); }
+
+    .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-sec {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger); color: #fff; border: none;
+      padding: 11px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 14px; font-size: 0.95rem;
+    }
+
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .pal-btn {
+      height: 36px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.cur { outline: 2px solid #facc15; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unattempted { border-left: 5px solid var(--warning); }
+    .exp-box {
+      background: var(--bg-sub); border-left: 4px solid var(--primary);
+      padding: 12px 14px; margin-top: 10px; border-radius: 0 6px 6px 0;
+      font-size: 0.94rem; line-height: 1.65;
+    }
+    .exp-line { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-area">
+      <div class="brand-badge">RAHUL ACADEMY</div>
+      <div>
+        <div style="font-weight: 800;">Indian Polity CBT – Level 8 – Incorrect / Reverse</div>
+        <div style="font-size: 0.78rem; color: #cbd5e1;">Constituent Assembly & Making of the Constitution • 30 MCQs</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select">
+        <option value="both">Both (EN + TE)</option>
+        <option value="en">English Only</option>
+        <option value="te">Telugu Only</option>
+      </select>
+      <button id="nightBtn" class="ctrl-btn night-toggle" type="button">Night Mode: OFF</button>
+      <button id="fsBtn" class="ctrl-btn" type="button">⛶ Full Screen</button>
+      <button id="homeBtn" class="ctrl-btn" type="button" style="display:none;">🏠 Home</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" class="screen active">
+    <div class="home-card">
+      <span class="tag">INTENSIVE PRACTICE</span>
+      <h1>Level 8 – Incorrect / Reverse</h1>
+      <p>లెవెల్ 8 – తప్పు / రివర్స్ సెట్ (Constituent Assembly, Committees, Borrowed Features, Founding Mothers & Pre-1950 Acts)</p>
+      <div class="meta-row">
+        <span class="meta-pill">30 MCQs</span>
+        <span class="meta-pill">+1 Correct / -0.25 Wrong</span>
+        <span class="meta-pill">EN + TE Review</span>
+      </div>
+      <button id="startBtn" class="btn-primary" type="button">Start Practice →</button>
+    </div>
+  </section>
+
+  <section id="examScreen" class="screen">
+    <div class="exam-layout">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color: var(--primary);">Level 8 – Incorrect / Reverse</strong>
+          <span id="qCounter" style="font-weight:700;"></span>
+        </div>
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="optionsBox" class="options"></div>
+        <div class="footer-bar">
+          <button id="prevBtn" class="btn-sec" type="button">◀ Prev</button>
+          <button id="clearBtn" class="btn-sec" type="button">Clear</button>
+          <button id="nextBtn" class="btn-primary" type="button">Save & Next ▶</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <div style="font-weight:800; color:var(--primary);">Question Palette (1–30)</div>
+        <div id="paletteGrid" class="palette"></div>
+        <button id="submitBtn" class="btn-submit" type="button">SUBMIT TEST</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:var(--primary);">Level 8 – Incorrect / Reverse – Scorecard & Review</h2>
+        <button id="retakeBtn" class="btn-primary" type="button">Retake Test</button>
+      </div>
+      <div id="resStats" class="stats-grid"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+
+  <script>
+    const KEY_DISTRIBUTION = [
+      0, 1, 3, 2, 0, 1, 3, 2, 1, 0,
+      2, 3, 1, 0, 2, 3, 0, 2, 1, 3,
+      0, 2, 3, 1, 2, 0, 3, 1, 2, 0
+    ];
+
+    const RAW_QUESTIONS = [
+      {
+        q: "1. Which statement about the Cabinet Mission (1946) is NOT correct?",
+        te: "1. క్యాబినెట్ మిషన్ (1946) గురించి సరికాని స్టేట్‌మెంట్ ఏది?",
+        correctText: "William Wood was a member of the Cabinet Mission.",
+        distractors: [
+          "It arrived in India in 1946 to propose a Constituent Assembly.",
+          "Sir Pethick-Lawrence, Stafford Cripps, and A.V. Alexander were members.",
+          "It formed the basis for establishing the Constituent Assembly."
+        ],
+        expEn: "William Wood was not a member of the Cabinet Mission.",
+        expTe: "విలియం వుడ్ క్యాబినెట్ మిషన్ సభ్యుడు కాదు."
+      },
+      {
+        q: "2. Which statement regarding the Constituent Assembly's composition is INCORRECT?",
+        te: "2. రాజ్యాంగ సభ కూర్పు గురించి తప్పు స్టేట్‌మెంట్ ఏది?",
+        correctText: "It was elected directly by universal adult franchise.",
+        distractors: [
+          "Total strength was 389 members.",
+          "Provincial members were elected indirectly by Provincial Legislative Assemblies.",
+          "V.T. Krishnamachari represented Rajasthan's Princely State."
+        ],
+        expEn: "The Constituent Assembly was not based on universal adult franchise.",
+        expTe: "రాజ్యాంగ సభ సార్వత్రిక వయోజన ఓటు హక్కుపై ఆధారపడలేదు."
+      },
+      {
+        q: "3. Which statement about Assembly leadership is NOT correct?",
+        te: "3. సభ నాయకత్వం గురించి సరికాని స్టేట్‌మెంట్ ఏది?",
+        correctText: "J.B. Kripalani served as the First Vice-President.",
+        distractors: [
+          "Dr. Sachchidananda Sinha was Provisional President on Dec 9, 1946.",
+          "Dr. Rajendra Prasad was elected permanent Chairman on Dec 11, 1946.",
+          "H.C. Mukherjee served as the First Vice-President."
+        ],
+        expEn: "H.C. Mukherjee (not J.B. Kripalani) was the First Vice-President.",
+        expTe: "మొదటి ఉపాధ్యక్షుడు హెచ్.సి. ముఖర్జీ."
+      },
+      {
+        q: "4. Which statement about the National Flag is INCORRECT?",
+        te: "4. జాతీయ జెండా గురించి తప్పు స్టేట్‌మెంట్ ఏది?",
+        correctText: "J.B. Kripalani chaired the June 23, 1947 Ad-hoc Committee on the National Flag.",
+        distractors: [
+          "Adopted during the 4th meeting on July 22, 1947.",
+          "Width-to-length ratio is 2:3 with 24 spokes.",
+          "1931 Karachi Flag Committee (April 2, 1931) was chaired by Sardar Patel."
+        ],
+        expEn: "Dr. Rajendra Prasad chaired the June 23, 1947 Ad-hoc Committee.",
+        expTe: "జూన్ 23, 1947 అడ్-హాక్ కమిటీకి డా. రాజేంద్ర ప్రసాద్ అధ్యక్షత వహించారు."
+      },
+      {
+        q: "5. Which statement regarding B.N. Rau's draft is NOT correct?",
+        te: "5. బి.ఎన్. రావు ముసాయిదా గురించి సరికానిది ఏది?",
+        correctText: "His original draft contained 395 Articles and 25 Parts.",
+        distractors: [
+          "Sir B.N. Rau served as Constitutional Advisor.",
+          "His original draft contained 243 Articles and 13 Schedules.",
+          "It was submitted to the Drafting Committee for discussion."
+        ],
+        expEn: "B.N. Rau's original draft contained 243 Articles and 13 Schedules.",
+        expTe: "తొలి ముసాయిదాలో 243 ఆర్టికల్స్, 13 షెడ్యూల్స్ ఉన్నాయి."
+      },
+      {
+        q: "6. Who among the following was NOT a member of the Drafting Committee?",
+        te: "6. ముసాయిదా కమిటీలో సభ్యుడు కాని వారు ఎవరు?",
+        correctText: "Jawaharlal Nehru / జవహర్‌లాల్ నెహ్రూ",
+        distractors: [
+          "Dr. B.R. Ambedkar",
+          "Dr. K.M. Munshi",
+          "Syed Mohammad Saadullah"
+        ],
+        expEn: "Neither Jawaharlal Nehru nor Sardar Patel was a member of the Drafting Committee.",
+        expTe: "నెహ్రూ, పటేల్ ఇద్దరూ ముసాయిదా కమిటీ సభ్యులు కారు."
+      },
+      {
+        q: "7. Which replacement on the Drafting Committee is INCORRECT?",
+        te: "7. ముసాయిదా కమిటీ మార్పులలో తప్పు ఏది?",
+        correctText: "D.P. Khaitan was replaced by B.L. Mitter.",
+        distractors: [
+          "N. Madhava Rau replaced B.L. Mitter.",
+          "T.T. Krishnamachari replaced D.P. Khaitan (1948).",
+          "Dr. K.M. Munshi was originally the only Congress member."
+        ],
+        expEn: "N. Madhava Rau replaced B.L. Mitter; T.T. Krishnamachari replaced D.P. Khaitan.",
+        expTe: "మిట్టర్ స్థానంలో మాధవ రావు; ఖైతాన్ స్థానంలో కృష్ణమాచారి."
+      },
+      {
+        q: "8. Which committee pairing is NOT correct?",
+        te: "8. కమిటీల జతలలో సరికానిది ఏది?",
+        correctText: "Provincial Constitution Committee — Jawaharlal Nehru",
+        distractors: [
+          "Union Constitution Committee — Jawaharlal Nehru",
+          "Union Powers Committee — Jawaharlal Nehru",
+          "Advisory Committee on Fundamental Rights & Minorities — Sardar Patel"
+        ],
+        expEn: "Provincial Constitution Committee was chaired by Sardar Vallabhbhai Patel.",
+        expTe: "ప్రావిన్షియల్ రాజ్యాంగ కమిటీకి సర్దార్ పటేల్ అధ్యక్షత వహించారు."
+      },
+      {
+        q: "9. Which borrowed feature is INCORRECTLY matched with its source country?",
+        te: "9. అరువు తెచ్చుకున్న అంశాలలో తప్పుగా జతపరచబడినది ఏది?",
+        correctText: "Concurrent List — Ireland",
+        distractors: [
+          "Federal system & Union of States — Canada",
+          "Directive Principles of State Policy — Ireland",
+          "Emergency Provisions — Germany (Weimar Constitution)"
+        ],
+        expEn: "Concurrent List was borrowed from Australia.",
+        expTe: "ఉమ్మడి జాబితా ఆస్ట్రేలియా నుండి తీసుకోబడింది."
+      },
+      {
+        q: "10. Which statement about Founding Mothers (women members) is NOT correct?",
+        te: "10. మహిళా సభ్యుల గురించి సరికాని స్టేట్‌మెంట్ ఏది?",
+        correctText: "Dakshayani Velayudhan campaigned in favor of mandatory night shifts for women.",
+        distractors: [
+          "Achyut Chetan authored Founding Mothers of the Indian Republic (2023).",
+          "Amrit Kaur contributed for Hansa Mehta during her UN absence.",
+          "Article 15(3) empowers the State to address women's social disabilities."
+        ],
+        expEn: "Dakshayani Velayudhan opposed night shifts for women.",
+        expTe: "దక్షాయణి వేలాయుధన్ మహిళల రాత్రి షిఫ్ట్‌లను వ్యతిరేకించారు."
+      },
+      {
+        q: "11. Which statement about the Regulating Act, 1773 is INCORRECT?",
+        te: "11. 1773 రెగ్యులేటింగ్ చట్టం గురించి తప్పు ఏది?",
+        correctText: "Sir Maurice Gwyer was the first Chief Justice of Calcutta Supreme Court.",
+        distractors: [
+          "Provided for establishing the Supreme Court at Fort William, Calcutta.",
+          "Sir Elijah Impey was its first Chief Justice.",
+          "Preceded the 1950 Constitution."
+        ],
+        expEn: "Sir Elijah Impey was the first Chief Justice of Calcutta Supreme Court.",
+        expTe: "కలకత్తా సుప్రీంకోర్టు మొదటి ప్రధాన న్యాయమూర్తి సర్ ఎలిజా ఇంపే."
+      },
+      {
+        q: "12. Which statement about the Charter Act of 1813 is NOT correct?",
+        te: "12. 1813 చార్టర్ చట్టం గురించి సరికానిది ఏది?",
+        correctText: "It banned Christian missionaries from operating in India.",
+        distractors: [
+          "Ended East India Company's general trade monopoly with India.",
+          "Retained monopoly over China trade and tea trade.",
+          "Permitted Christian missionaries."
+        ],
+        expEn: "The 1813 Charter Act permitted Christian missionaries.",
+        expTe: "1813 చట్టం క్రైస్తవ మిషనరీలకు అనుమతి ఇచ్చింది."
+      },
+      {
+        q: "13. Which statement about the Charter Act of 1833 is INCORRECT?",
+        te: "13. 1833 చార్టర్ చట్టం గురించి తప్పు ఏది?",
+        correctText: "It abolished the Law Member position from the Council.",
+        distractors: [
+          "Appointed a Law Member to the Governor-General's Council.",
+          "Section 87 barred disqualification based on religion, birthplace, descent, or colour.",
+          "It preceded the Charter Act of 1853."
+        ],
+        expEn: "The 1833 Act added (not abolished) a Law Member.",
+        expTe: "1833 చట్టం లా మెంబర్ నియామకాన్ని చేసింది."
+      },
+      {
+        q: "14. Which statement about Civil Services is NOT correct?",
+        te: "14. సివిల్ సర్వీసెస్ గురించి సరికానిది ఏది?",
+        correctText: "The Macaulay Committee was appointed in 1833.",
+        distractors: [
+          "Charter Act of 1853 introduced open competition.",
+          "The Macaulay Committee was appointed in 1854.",
+          "It enforced merit-based recruitment."
+        ],
+        expEn: "The Macaulay Committee was appointed in 1854.",
+        expTe: "మెకాలే కమిటీ 1854లో నియమించబడింది."
+      },
+      {
+        q: "15. Which body was NOT abolished by the Government of India Act, 1858?",
+        te: "15. 1858 చట్టం ద్వారా రద్దు కాని సంస్థ ఏది?",
+        correctText: "Council of the Secretary of State for India",
+        distractors: [
+          "Board of Control",
+          "Court of Directors",
+          "East India Company rule (power transferred to Crown)"
+        ],
+        expEn: "The Council of the Secretary of State was created in 1858 and abolished by the 1935 Act.",
+        expTe: "సెక్రటరీ ఆఫ్ స్టేట్ కౌన్సిల్ 1935 చట్టంలో రద్దయింది."
+      },
+      {
+        q: "16. Which statement about the Indian Councils Act, 1861 is INCORRECT?",
+        te: "16. 1861 చట్టం గురించి తప్పు ఏది?",
+        correctText: "It introduced separate electorates for Muslims.",
+        distractors: [
+          "Recognized the portfolio system.",
+          "Placed Viceroy's council members in charge of departments.",
+          "Preceded the 1892 Act."
+        ],
+        expEn: "Separate electorates for Muslims were introduced by the 1909 Act.",
+        expTe: "ముస్లింలకు ప్రత్యేక నియోజకవర్గాలు 1909లో వచ్చాయి."
+      },
+      {
+        q: "17. Which statement about the Indian Councils Act, 1892 is NOT correct?",
+        te: "17. 1892 చట్టం గురించి సరికానిది ఏది?",
+        correctText: "It introduced bicameralism at the Centre.",
+        distractors: [
+          "Expanded Legislative Councils' functions.",
+          "Granted power to discuss the Budget.",
+          "Allowed addressing questions to the executive."
+        ],
+        expEn: "Central bicameralism was introduced by the 1919 Act.",
+        expTe: "కేంద్రంలో ద్విసభా విధానం 1919 చట్టంలో వచ్చింది."
+      },
+      {
+        q: "18. Which statement about Satyendra Prasad Sinha is INCORRECT?",
+        te: "18. సత్యేంద్ర ప్రసాద్ సిన్హా గురించి తప్పు ఏది?",
+        correctText: "He served as Provisional President of the Constituent Assembly.",
+        distractors: [
+          "First Indian to join Viceroy's Executive Council.",
+          "Joined as Law Member.",
+          "Associated with the 1909 era."
+        ],
+        expEn: "Dr. Sachchidananda Sinha was Provisional President.",
+        expTe: "తాత్కాలిక అధ్యక్షుడు డా. సచ్చిదానంద సిన్హా."
+      },
+      {
+        q: "19. Which statement about the 1919 Act is NOT correct?",
+        te: "19. 1919 చట్టం గురించి సరికానిది ఏది?",
+        correctText: "It abolished the office of High Commissioner in London.",
+        distractors: [
+          "Introduced Dyarchy in provinces (reserved & transferred).",
+          "Made central legislature bicameral (Council of State & Legislative Assembly).",
+          "Created the High Commissioner for India in London."
+        ],
+        expEn: "The 1919 Act created the High Commissioner office in London.",
+        expTe: "1919 చట్టం లండన్‌లో హై కమిషనర్ పదవిని సృష్టించింది."
+      },
+      {
+        q: "20. Which statement about the Simon Commission is INCORRECT?",
+        te: "20. సైమన్ కమిషన్ గురించి తప్పు ఏది?",
+        correctText: "It finalized the 1950 Preamble text.",
+        distractors: [
+          "Appointed to report on India's condition under the 1919 Act.",
+          "Tasked with suggesting further reforms.",
+          "Part of pre-1950 constitutional history."
+        ],
+        expEn: "Simon Commission reviewed the 1919 Act.",
+        expTe: "సైమన్ కమిషన్ 1919 చట్టాన్ని సమీక్షించింది."
+      },
+      {
+        q: "21. Which statement about the 1935 Act is NOT correct?",
+        te: "21. 1935 చట్టం గురించి సరికానిది ఏది?",
+        correctText: "The proposed All-India Federation was fully implemented in 1937.",
+        distractors: [
+          "Abolished provincial dyarchy and introduced dyarchy at the Centre.",
+          "Vested residuary powers in the Governor-General.",
+          "Provided for RBI and the Federal Court."
+        ],
+        expEn: "The All-India Federation proposed under the 1935 Act never happened.",
+        expTe: "1935 సమాఖ్య ఎన్నడూ అమలులోకి రాలేదు."
+      },
+      {
+        q: "22. Which statement about the Ilbert Bill (1883) is INCORRECT?",
+        te: "22. ఇల్బర్ట్ బిల్లు (1883) గురించి తప్పు ఏది?",
+        correctText: "It was proposed by Lord Mountbatten.",
+        distractors: [
+          "Proposed by Viceroy Lord Ripon.",
+          "Aimed at equal penal jurisdiction status.",
+          "Proposed allowing Indian judges/magistrates to try British criminals."
+        ],
+        expEn: "The Ilbert Bill (1883) was proposed by Viceroy Lord Ripon.",
+        expTe: "ఇల్బర్ట్ బిల్లును వైస్రాయ్ లార్డ్ రిపన్ ప్రతిపాదించారు."
+      },
+      {
+        q: "23. Which statement about the Interim Government (1946) is NOT correct?",
+        te: "23. తాత్కాలిక ప్రభుత్వం (1946) గురించి సరికానిది ఏది?",
+        correctText: "Jawaharlal Nehru served as Governor-General of Bengal.",
+        distractors: [
+          "Formed in 1946.",
+          "Jawaharlal Nehru served as Vice President of the Executive Council.",
+          "Operated alongside a multi-party Constituent Assembly."
+        ],
+        expEn: "Nehru served as Vice President of the Executive Council.",
+        expTe: "నెహ్రూ ఎగ్జిక్యూటివ్ కౌన్సిల్ ఉపాధ్యక్షుడిగా పనిచేశారు."
+      },
+      {
+        q: "24. Which date pairing is INCORRECT?",
+        te: "24. తేదీల జతలలో తప్పు ఏది?",
+        correctText: "January 26, 1950 — Constitution Day (Adoption)",
+        distractors: [
+          "December 9, 1946 — First meeting",
+          "November 26, 1949 — Constitution Day (Adoption)",
+          "January 26, 1950 — Republic Day (Enforcement)"
+        ],
+        expEn: "November 26, 1949 is Constitution Day; January 26, 1950 is Republic Day.",
+        expTe: "నవంబర్ 26 రాజ్యాంగ దినోత్సవం; జనవరి 26 గణతంత్ర దినోత్సవం."
+      },
+      {
+        q: "25. Which statement about the Constitution's text is NOT correct?",
+        te: "25. రాజ్యాంగ పాఠ్యం గురించి సరికానిది ఏది?",
+        correctText: "It originally contained 243 Articles and 25 Parts.",
+        distractors: [
+          "Originally had 395 Articles.",
+          "Modern editions organize it into 25 Parts and 12 Schedules.",
+          "Includes 167 days of archived plenary debates."
+        ],
+        expEn: "The Constitution originally had 395 Articles; B.N. Rau's draft had 243 Articles and 13 Schedules.",
+        expTe: "తొలుత 395 ఆర్టికల్స్; రావు ముసాయిదాలో 243/13."
+      },
+      {
+        q: "26. Which statement about the Preamble is INCORRECT?",
+        te: "26. ప్రవేశిక గురించి తప్పు ఏది?",
+        correctText: "It was borrowed verbatim from Germany's Weimar Constitution.",
+        distractors: [
+          "Objectives Resolution became the basis for the Preamble.",
+          "Objectives Resolution was unanimously approved on Jan 22, 1947.",
+          "Jawaharlal Nehru proposed the Preamble before the Drafting Committee."
+        ],
+        expEn: "The Preamble draws on the Objectives Resolution.",
+        expTe: "ప్రవేశికకు లక్ష్యాల తీర్మానం ఆధారం."
+      },
+      {
+        q: "27. Which statement about the 1937 Federal Court is NOT correct?",
+        te: "27. 1937 ఫెడరల్ కోర్టు గురించి సరికానిది ఏది?",
+        correctText: "It began functioning on August 15, 1947.",
+        distractors: [
+          "Established under the Government of India Act, 1935.",
+          "Began functioning on October 1, 1937.",
+          "Sir Maurice Gwyer was its first Chief Justice."
+        ],
+        expEn: "The Federal Court began functioning on October 1, 1937.",
+        expTe: "ఫెడరల్ కోర్టు అక్టోబర్ 1, 1937న ప్రారంభమైంది."
+      },
+      {
+        q: "28. Which statement about women framers' collaboration is INCORRECT?",
+        te: "28. మహిళా సభ్యుల సహకారం గురించి తప్పు ఏది?",
+        correctText: "Scholars evaluate them solely by final floor votes without committee context.",
+        distractors: [
+          "Used written submissions drawing on AIWC experience.",
+          "Practiced pragmatic incrementalism.",
+          "Wrote letters to influential male members."
+        ],
+        expEn: "Scholars emphasize evaluating dissent, committees, and institutional engagement too.",
+        expTe: "కమిటీలు, భిన్నాభిప్రాయాలను కూడా పరిగణనలోకి తీసుకోవాలి."
+      },
+      {
+        q: "29. Which statement about U.S. constitutional borrowings is NOT correct?",
+        te: "29. అమెరికా నుండి తీసుకున్న అంశాలలో సరికానిది ఏది?",
+        correctText: "Parliamentary system was borrowed from the United States.",
+        distractors: [
+          "Fundamental Rights (Part III, Articles 12–35) draw on the U.S.",
+          "Post of Vice-President was borrowed from the U.S.",
+          "Independence of Judiciary was borrowed from the U.S."
+        ],
+        expEn: "Parliamentary system was borrowed from Great Britain.",
+        expTe: "పార్లమెంటరీ వ్యవస్థ బ్రిటన్ నుండి వచ్చింది."
+      },
+      {
+        q: "30. Which statement about the Drafting Committee's total size is INCORRECT?",
+        te: "30. ముసాయిదా కమిటీ సభ్యుల సంఖ్య గురించి తప్పు ఏది?",
+        correctText: "It had 12 members under Dr. B.R. Ambedkar.",
+        distractors: [
+          "Set up on August 29, 1947.",
+          "Had 7 members in total (Ambedkar plus 6 others).",
+          "Tasked with structuring and drafting the new Constitution."
+        ],
+        expEn: "The Drafting Committee had 7 members in total.",
+        expTe: "ముసాయిదా కమిటీలో మొత్తం 7గురు సభ్యులు ఉన్నారు."
+      }
+    ];
+
+    const QUESTIONS = RAW_QUESTIONS.map((rq, idx) => {
+      const targetAns = KEY_DISTRIBUTION[idx];
+      const opts = [...rq.distractors];
+      opts.splice(targetAns, 0, rq.correctText);
+      return { ...rq, opts, ans: targetAns };
+    });
+
+    const STORAGE_KEY = "rahul_academy_polity_ca_l8_answers";
+    let qIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lang = "both";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const nightBtn = document.getElementById("nightBtn");
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIdx, answers }));
+      } catch (e) {}
+    }
+
+    function showExam() {
+      homeScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      homeBtn.style.display = "inline-block";
+      renderQ();
+    }
+
+    function goHome() {
+      examScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      homeScreen.classList.add("active");
+      homeBtn.style.display = "none";
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[qIdx];
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+
+      const qp = document.getElementById("qPrompt");
+      if (lang === "en") qp.textContent = q.q;
+      else if (lang === "te") qp.textContent = q.te;
+      else qp.innerHTML = `${q.q}<span class="te-sub">${q.te}</span>`;
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = q.opts.map((o, i) => `
+        <button class="opt-btn ${answers[qIdx] === i ? 'selected' : ''}" type="button" onclick="pickOpt(${i})">
+          ${String.fromCharCode(65 + i)}. ${o}
+        </button>
+      `).join("");
+
+      const pal = document.getElementById("paletteGrid");
+      pal.innerHTML = QUESTIONS.map((_, i) => `
+        <button class="pal-btn ${answers[i] !== null ? 'ans' : ''} ${i === qIdx ? 'cur' : ''}" type="button" onclick="goToQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    window.pickOpt = function(i) {
+      answers[qIdx] = i;
+      saveState();
+      renderQ();
+    };
+
+    window.goToQ = function(i) {
+      qIdx = i;
+      saveState();
+      renderQ();
+    };
+
+    function submitTest() {
+      let c = 0, w = 0, u = 0;
+      const reviewHTML = QUESTIONS.map((q, i) => {
+        const picked = answers[i];
+        let cls = "unattempted", status = "Unattempted";
+        if (picked === null) {
+          u++;
+        } else if (picked === q.ans) {
+          c++; cls = "correct"; status = "Correct";
+        } else {
+          w++; cls = "wrong"; status = "Wrong";
+        }
+        const qText = lang === "te" ? q.te : (lang === "en" ? q.q : `${q.q}\n${q.te}`);
+        let expBlock = "";
+        if (lang === "en") expBlock = `<div class="exp-line"><b>Explanation:</b> ${q.expEn}</div>`;
+        else if (lang === "te") expBlock = `<div class="exp-line"><b>వివరణ:</b> ${q.expTe}</div>`;
+        else expBlock = `
+          <div class="exp-line"><b>Explanation (EN):</b> ${q.expEn}</div>
+          <div class="exp-line"><b>వివరణ (TE):</b> ${q.expTe}</div>
+        `;
+        return `
+          <div class="review-card ${cls}">
+            <div style="font-weight:800; color:var(--primary); white-space:pre-line;">${qText} — [${status}]</div>
+            <div style="margin-top:6px;">
+              Correct: <b>${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</b> |
+              Your: <b>${picked === null ? '-' : String.fromCharCode(65 + picked)}</b>
+            </div>
+            <div class="exp-box">${expBlock}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = QUESTIONS.length;
+      const score = (c * 1) - (w * 0.25);
+      const attempted = c + w;
+      const accuracy = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      document.getElementById("resStats").innerHTML = `
+        <div class="stat-card"><div class="stat-val">${score.toFixed(2)} / ${total}</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success);">${c}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger);">${w}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${u}</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
+      `;
+      document.getElementById("reviewList").innerHTML = reviewHTML;
+
+      examScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("retakeBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; saveState(); renderQ(); } };
+    document.getElementById("clearBtn").onclick = () => { answers[qIdx] = null; saveState(); renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { if (qIdx < QUESTIONS.length - 1) { qIdx++; saveState(); renderQ(); } };
+    document.getElementById("submitBtn").onclick = submitTest;
+    homeBtn.onclick = goHome;
+
+    document.getElementById("langSelect").onchange = (e) => {
+      lang = e.target.value;
+      if (examScreen.classList.contains("active")) renderQ();
+      else if (resultScreen.classList.contains("active")) submitTest();
+    };
+
+    nightBtn.onclick = () => {
+      const on = document.body.classList.toggle("night-mode");
+      nightBtn.classList.toggle("active", on);
+      nightBtn.textContent = on ? "Night Mode: ON" : "Night Mode: OFF";
+    };
+
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.getElementById("fsBtn").onclick = toggleFs;
+    document.addEventListener("dblclick", (e) => {
+      if (!e.target.closest("button,select,input")) toggleFs();
+    });
+  </script>
+</body>
+</html>

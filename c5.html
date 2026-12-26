@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY - Polity Level 5 – Matching (4:4) (Constituent Assembly 30 MCQs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: #1e3a8a;
+      --bg-header-sub: #172554;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    body.night-mode {
+      --bg-page: #0b0f19;
+      --bg-surface: #111827;
+      --bg-sub: #1e293b;
+      --bg-header: #090d16;
+      --bg-header-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    :fullscreen, ::backdrop { background-color: var(--bg-page); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cbt-header {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+    .night-toggle.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .screen { display: none; flex: 1; padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .screen.active { display: block; }
+
+    .home-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 740px;
+      margin: 36px auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14); color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .home-card h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    .home-card p { color: var(--text-muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .meta-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: 0.9rem; font-weight: 700;
+    }
+    .meta-pill {
+      background: var(--bg-sub); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .q-title { font-size: 1.06rem; font-weight: 800; margin: 14px 0 10px; line-height: 1.55; }
+    .te-sub { display: block; color: var(--primary); font-size: 0.98rem; margin-top: 4px; font-weight: 600; }
+
+    .match-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 0.95rem;
+    }
+    .match-table th, .match-table td {
+      border: 1px solid var(--border-color);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .match-table th {
+      background: var(--bg-sub);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-sub);
+      color: var(--text-main); font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.16); }
+
+    .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-sec {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger); color: #fff; border: none;
+      padding: 11px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 14px; font-size: 0.95rem;
+    }
+
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .pal-btn {
+      height: 36px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.cur { outline: 2px solid #facc15; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unattempted { border-left: 5px solid var(--warning); }
+    .exp-box {
+      background: var(--bg-sub); border-left: 4px solid var(--primary);
+      padding: 12px 14px; margin-top: 10px; border-radius: 0 6px 6px 0;
+      font-size: 0.94rem; line-height: 1.65;
+    }
+    .exp-line { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-area">
+      <div class="brand-badge">RAHUL ACADEMY</div>
+      <div>
+        <div style="font-weight: 800;">Indian Polity CBT – Level 5 – Matching (4:4)</div>
+        <div style="font-size: 0.78rem; color: #cbd5e1;">Constituent Assembly & Making of the Constitution • 30 MCQs</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select">
+        <option value="both">Both (EN + TE)</option>
+        <option value="en">English Only</option>
+        <option value="te">Telugu Only</option>
+      </select>
+      <button id="nightBtn" class="ctrl-btn night-toggle" type="button">Night Mode: OFF</button>
+      <button id="fsBtn" class="ctrl-btn" type="button">⛶ Full Screen</button>
+      <button id="homeBtn" class="ctrl-btn" type="button" style="display:none;">🏠 Home</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" class="screen active">
+    <div class="home-card">
+      <span class="tag">BUILD SPEED</span>
+      <h1>Level 5 – Matching (4:4)</h1>
+      <p>లెవెల్ 5 – మ్యాచింగ్ (4:4) (Constituent Assembly, Committees, Borrowed Features, Founding Mothers & Pre-1950 Acts)</p>
+      <div class="meta-row">
+        <span class="meta-pill">30 MCQs</span>
+        <span class="meta-pill">+1 Correct / -0.25 Wrong</span>
+        <span class="meta-pill">Zig-Zag Keys + EN/TE Review</span>
+      </div>
+      <button id="startBtn" class="btn-primary" type="button">Start Practice →</button>
+    </div>
+  </section>
+
+  <section id="examScreen" class="screen">
+    <div class="exam-layout">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color: var(--primary);">Level 5 – Matching (4:4)</strong>
+          <span id="qCounter" style="font-weight:700;"></span>
+        </div>
+        <div id="qTitle" class="q-title"></div>
+        <div id="matchTableWrap"></div>
+        <div id="optionsBox" class="options"></div>
+        <div class="footer-bar">
+          <button id="prevBtn" class="btn-sec" type="button">◀ Prev</button>
+          <button id="clearBtn" class="btn-sec" type="button">Clear</button>
+          <button id="nextBtn" class="btn-primary" type="button">Save & Next ▶</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <div style="font-weight:800; color:var(--primary);">Question Palette (1–30)</div>
+        <div id="paletteGrid" class="palette"></div>
+        <button id="submitBtn" class="btn-submit" type="button">SUBMIT TEST</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:var(--primary);">Level 5 – Matching (4:4) – Scorecard & Review</h2>
+        <button id="retakeBtn" class="btn-primary" type="button">Retake Test</button>
+      </div>
+      <div id="resStats" class="stats-grid"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+
+  <script>
+    const ZIG_ZAG_ANS = [
+      0, 1, 3, 2, 0, 1, 3, 2, 1, 0,
+      2, 3, 1, 0, 2, 3, 0, 2, 1, 3,
+      0, 2, 3, 1, 2, 0, 3, 1, 2, 0
+    ];
+
+    const RAW_QUESTIONS = [
+      {
+        q: "1. Match List-I (Assembly Leaders) with List-II (Roles):",
+        te: "1. జాబితా-I (సభ నాయకులు) ను జాబితా-II (పాత్రలు) తో జతపరచండి:",
+        left: ["A. Dr. Sachchidananda Sinha", "B. Dr. Rajendra Prasad", "C. H.C. Mukherjee", "D. J.B. Kripalani"],
+        right: ["1. Permanent Chairman (Dec 11, 1946)", "2. Proposed Rajendra Prasad's name", "3. Provisional President (Dec 9, 1946)", "4. First Vice-President"],
+        correctText: "A-3, B-1, C-4, D-2",
+        distractors: ["A-1, B-3, C-2, D-4", "A-4, B-2, C-1, D-3", "A-2, B-4, C-3, D-1"],
+        expEn: "Sinha (Provisional), Rajendra Prasad (Permanent), Mukherjee (First VP), Kripalani (Proposer).",
+        expTe: "సిన్హా (తాత్కాలిక), రాజేంద్ర ప్రసాద్ (శాశ్వత), ముఖర్జీ (మొదటి VP), కృపలానీ (ప్రతిపాదకుడు)."
+      },
+      {
+        q: "2. Match List-I (Flag Milestones) with List-II (Details):",
+        te: "2. జాబితా-I (జెండా మైలురాళ్ళు) ను జాబితా-II (వివరాలు) తో జతపరచండి:",
+        left: ["A. 1931 Karachi Flag Committee", "B. June 23, 1947 Ad-hoc Committee", "C. July 22, 1947 Adoption", "D. National Flag Specs"],
+        right: ["1. Ratio 2:3 & 24 spokes", "2. Chaired by Sardar Patel", "3. Chaired by Dr. Rajendra Prasad", "4. 4th meeting of Constituent Assembly"],
+        correctText: "A-2, B-3, C-4, D-1",
+        distractors: ["A-3, B-2, C-1, D-4", "A-1, B-4, C-2, D-3", "A-4, B-1, C-3, D-2"],
+        expEn: "1931 (Patel), June 23, 1947 (Rajendra Prasad), July 22 (4th meeting), Specs (2:3, 24 spokes).",
+        expTe: "1931 (పటేల్), జూన్ 23, 1947 (రాజేంద్ర ప్రసాద్), జూలై 22 (4వ సమావేశం), 2:3 & 24 ఆకులు."
+      },
+      {
+        q: "3. Match List-I (Drafting Figures) with List-II (Roles / Replacements):",
+        te: "3. జాబితా-I (ముసాయిదా వ్యక్తులు) ను జాబితా-II (పాత్రలు/మార్పులు) తో జతపరచండి:",
+        left: ["A. B.N. Rau", "B. Dr. K.M. Munshi", "C. N. Madhava Rau", "D. T.T. Krishnamachari"],
+        right: ["1. Replaced B.L. Mitter", "2. Replaced D.P. Khaitan (1948)", "3. Constitutional Advisor (243/13)", "4. Originally only Congress member on Drafting"],
+        correctText: "A-3, B-4, C-1, D-2",
+        distractors: ["A-1, B-2, C-3, D-4", "A-4, B-3, C-2, D-1", "A-2, B-1, C-4, D-3"],
+        expEn: "Rau (Advisor), Munshi (Congress member), Madhava Rau (Mitter), Krishnamachari (Khaitan).",
+        expTe: "రావు (సలహాదారు), మున్షీ (కాంగ్రెస్ సభ్యుడు), మాధవ రావు (మిట్టర్), కృష్ణమాచారి (ఖైతాన్)."
+      },
+      {
+        q: "4. Match List-I (Committees) with List-II (Chairpersons):",
+        te: "4. జాబితా-I (కమిటీలు) ను జాబితా-II (అధ్యక్షులు) తో జతపరచండి:",
+        left: ["A. Union Powers Committee", "B. Provincial Constitution Committee", "C. Rules of Procedure Committee", "D. Fundamental Rights Sub-Committee"],
+        right: ["1. Sardar Vallabhbhai Patel", "2. Dr. Rajendra Prasad", "3. J.B. Kripalani", "4. Jawaharlal Nehru"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "Union Powers (Nehru), Provincial (Patel), Rules (Rajendra Prasad), FR Sub-Committee (Kripalani).",
+        expTe: "యూనియన్ (నెహ్రూ), ప్రావిన్షియల్ (పటేల్), నియమాలు (రాజేంద్ర ప్రసాద్), FR ఉప-కమిటీ (కృపలానీ)."
+      },
+      {
+        q: "5. Match List-I (Countries) with List-II (Borrowed Features):",
+        te: "5. జాబితా-I (దేశాలు) ను జాబితా-II (అరువు తెచ్చుకున్న అంశాలు) తో జతపరచండి:",
+        left: ["A. Canada", "B. USA", "C. Ireland", "D. Australia"],
+        right: ["1. Fundamental Rights & Independence of Judiciary", "2. DPSPs", "3. Concurrent List", "4. Federal system & Union of States"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-1, D-4", "A-3, B-2, C-4, D-1"],
+        expEn: "Canada (Federal/Union), USA (FR & Judiciary), Ireland (DPSPs), Australia (Concurrent List).",
+        expTe: "కెనడా (సమాఖ్య), అమెరికా (FR & న్యాయవ్యవస్థ), ఐర్లాండ్ (DPSPs), ఆస్ట్రేలియా (ఉమ్మడి జాబితా)."
+      },
+      {
+        q: "6. Match List-I (Women Framers / Works) with List-II (Contributions):",
+        te: "6. జాబితా-I (మహిళా సభ్యులు/రచనలు) ను జాబితా-II (అంశాలు) తో జతపరచండి:",
+        left: ["A. Achyut Chetan", "B. Amrit Kaur", "C. Dakshayani Velayudhan", "D. Article 15(3)"],
+        right: ["1. Contributed for Hansa Mehta", "2. Opposed night shifts for women", "3. Substantive equality for women", "4. Founding Mothers (2023)"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "Chetan (2023 book), Kaur (Hansa Mehta), Velayudhan (night shifts), Art. 15(3) (substantive equality).",
+        expTe: "చేతన్ (2023), కౌర్ (హన్సా మెహతా), దక్షాయణి (రాత్రి షిఫ్ట్‌లు), 15(3) (సమానత్వం)."
+      },
+      {
+        q: "7. Match List-I (Charter Acts) with List-II (Provisions):",
+        te: "7. జాబితా-I (చార్టర్ చట్టాలు) ను జాబితా-II (నిబంధనలు) తో జతపరచండి:",
+        left: ["A. 1813", "B. 1833 (Council)", "C. 1833 (Section 87)", "D. 1853"],
+        right: ["1. Barred discrimination in service", "2. Open competition for civil servants", "3. China & tea monopoly retained", "4. Law Member appointed"],
+        correctText: "A-3, B-4, C-1, D-2",
+        distractors: ["A-4, B-3, C-2, D-1", "A-1, B-2, C-3, D-4", "A-2, B-1, C-4, D-3"],
+        expEn: "1813 (China/tea), 1833 (Law Member), Sec. 87 (non-discrimination), 1853 (open competition).",
+        expTe: "1813 (చైనా/తేయాకు), 1833 (లా మెంబర్), 87 (వివక్ష నిషేధం), 1853 (బహిరంగ పోటీ)."
+      },
+      {
+        q: "8. Match List-I (Acts) with List-II (Governance Shifts):",
+        te: "8. జాబితా-I (చట్టాలు) ను జాబితా-II (మార్పులు) తో జతపరచండి:",
+        left: ["A. 1773 Act", "B. 1784 Act", "C. 1858 Act", "D. 1935 Act"],
+        right: ["1. Board of Control established", "2. Crown rule; Board & Court abolished", "3. Federal Court & RBI provisions", "4. Calcutta Supreme Court (Elijah Impey)"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "1773 (SC), 1784 (Board of Control), 1858 (Crown rule), 1935 (Federal Court & RBI).",
+        expTe: "1773 (SC), 1784 (బోర్డ్), 1858 (క్రౌన్), 1935 (ఫెడరల్ కోర్టు & RBI)."
+      },
+      {
+        q: "9. Match List-I (Councils Acts) with List-II (Features):",
+        te: "9. జాబితా-I (కౌన్సిల్స్ చట్టాలు) ను జాబితా-II (లక్షణాలు) తో జతపరచండి:",
+        left: ["A. 1861 Act", "B. 1892 Act", "C. 1909 Act", "D. 1919 Act"],
+        right: ["1. Discuss Budget & question executive", "2. Muslim separate electorates", "3. Provincial dyarchy & bicameralism", "4. Portfolio system"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "1861 (portfolio), 1892 (Budget), 1909 (Muslim electorates), 1919 (dyarchy & bicameralism).",
+        expTe: "1861 (పోర్ట్‌ఫోలియో), 1892 (బడ్జెట్), 1909 (నియోజకవర్గాలు), 1919 (ద్వంద్వ పాలన)."
+      },
+      {
+        q: "10. Match List-I (Constitutional Dates) with List-II (Significance):",
+        te: "10. జాబితా-I (తేదీలు) ను జాబితా-II (ప్రాముఖ్యత) తో జతపరచండి:",
+        left: ["A. Dec 13, 1946", "B. Jan 22, 1947", "C. Nov 26, 1949", "D. Jan 26, 1950"],
+        right: ["1. Unanimous adoption of Objectives Resolution", "2. Constitution Day (Adoption)", "3. Republic Day (Enforcement)", "4. Objectives Resolution presented"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-1, D-4", "A-3, B-2, C-4, D-1"],
+        expEn: "Dec 13 (moved), Jan 22 (approved), Nov 26 (adopted), Jan 26 (enforced).",
+        expTe: "డిసెంబర్ 13 (ప్రవేశపెట్టడం), జనవరి 22 (ఆమోదం), నవంబర్ 26 (రాజ్యాంగ దినోత్సవం), జనవరి 26 (అమలు)."
+      },
+      {
+        q: "11. Match List-I (Assembly Figures) with List-II (Counts):",
+        te: "11. జాబితా-I (సభ అంశాలు) ను జాబితా-II (సంఖ్యలు) తో జతపరచండి:",
+        left: ["A. Cabinet Mission Strength", "B. Archived Debate Days", "C. Modern Schedules", "D. Modern Parts"],
+        right: ["1. 167", "2. 12", "3. 25", "4. 389"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "389 members, 167 debate days, 12 Schedules, 25 Parts.",
+        expTe: "389 సభ్యులు, 167 రోజులు, 12 షెడ్యూల్స్, 25 భాగాలు."
+      },
+      {
+        q: "12. Match List-I (Drafting Members) with List-II (Names):",
+        te: "12. జాబితా-I (ముసాయిదా సభ్యులు) ను జాబితా-II (పేర్లు) తో జతపరచండి:",
+        left: ["A. Member 1", "B. Member 2", "C. Member 3", "D. Member 4"],
+        right: ["1. Alladi Krishnaswamy Ayyar", "2. Dr. K.M. Munshi", "3. Syed Mohammad Saadullah", "4. N. Gopalaswami Ayyangar"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-2, C-3, D-4", "A-2, B-3, C-4, D-1", "A-3, B-4, C-1, D-2"],
+        expEn: "All four leaders served on the Drafting Committee.",
+        expTe: "నలుగురూ ముసాయిదా కమిటీ సభ్యులే."
+      },
+      {
+        q: "13. Match List-I (1935 Act Aspects) with List-II (Facts):",
+        te: "13. జాబితా-I (1935 అంశాలు) ను జాబితా-II (వివరాలు) తో జతపరచండి:",
+        left: ["A. Residuary powers", "B. Federal Court", "C. Central Dyarchy", "D. All-India Federation"],
+        right: ["1. Oct 1, 1937 (Sir Maurice Gwyer)", "2. Introduced at Centre", "3. Never happened", "4. Governor-General"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "Residuary (GG), Federal Court (Oct 1, 1937), Central Dyarchy (introduced), Federation (never happened).",
+        expTe: "అవశిష్ట (GG), ఫెడరల్ కోర్టు (1937), కేంద్ర ద్వంద్వ పాలన, సమాఖ్య (జరగలేదు)."
+      },
+      {
+        q: "14. Match List-I (Pre-1950 Issues) with List-II (Context):",
+        te: "14. జాబితా-I (1950 పూర్వ అంశాలు) ను జాబితా-II (సందర్భం) తో జతపరచండి:",
+        left: ["A. Simon Commission", "B. Ilbert Bill (1883)", "C. Interim Govt (1946)", "D. Signing Session"],
+        right: ["1. Penal jurisdiction parity (Lord Ripon)", "2. Nehru as VP of Executive Council", "3. January 24, 1950", "4. Review 1919 Act & reforms"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "Simon (1919 review), Ilbert (Ripon), Interim Govt (Nehru VP), Signing (Jan 24, 1950).",
+        expTe: "సైమన్ (1919 సమీక్ష), ఇల్బర్ట్ (రిపన్), తాత్కాలిక ప్రభుత్వం (నెహ్రూ), సంతకాలు (జనవరి 24, 1950)."
+      },
+      {
+        q: "15. Match List-I (Articles) with List-II (Themes):",
+        te: "15. జాబితా-I (ఆర్టికల్స్) ను జాబితా-II (అంశాలు) తో జతపరచండి:",
+        left: ["A. Articles 12–35", "B. Article 15(3)", "C. Articles 21 & 22", "D. B.N. Rau Draft"],
+        right: ["1. Women's substantive equality", "2. Procedural fairness protections", "3. 243 Articles & 13 Schedules", "4. Fundamental Rights (Part III)"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "12–35 (Part III FR), 15(3) (women), 21 & 22 (procedural fairness), Rau draft (243/13).",
+        expTe: "12–35 (FR), 15(3) (మహిళలు), 21 & 22 (ప్రక్రియ న్యాయం), రావు ముసాయిదా (243/13)."
+      },
+      {
+        q: "16. Match List-I (Sub-Committees) with List-II (Leaders):",
+        te: "16. జాబితా-I (ఉప-కమిటీలు) ను జాబితా-II (నాయకులు) తో జతపరచండి:",
+        left: ["A. Fundamental Rights Sub-Committee", "B. Minority Sub-Committee", "C. Advisory Committee", "D. States Committee"],
+        right: ["1. H.C. Mukherjee", "2. Sardar Vallabhbhai Patel", "3. Jawaharlal Nehru", "4. J.B. Kripalani"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "FR Sub-Committee (Kripalani), Minority (Mukherjee), Advisory (Patel), States (Nehru).",
+        expTe: "FR (కృపలానీ), మైనారిటీ (ముఖర్జీ), సలహా (పటేల్), స్టేట్స్ (నెహ్రూ)."
+      },
+      {
+        q: "17. Match List-I (Sources) with List-II (Borrowings):",
+        te: "17. జాబితా-I (మూలాలు) ను జాబితా-II (అంశాలు) తో జతపరచండి:",
+        left: ["A. Germany (Weimar)", "B. Great Britain", "C. Canada", "D. Ireland"],
+        right: ["1. Parliamentary system", "2. Union of States", "3. DPSPs", "4. Emergency provisions"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "Germany (Emergency), Britain (Parliamentary), Canada (Union of States), Ireland (DPSPs).",
+        expTe: "జర్మనీ (అత్యవసర), బ్రిటన్ (పార్లమెంటరీ), కెనడా (యూనియన్), ఐర్లాండ్ (DPSPs)."
+      },
+      {
+        q: "18. Match List-I (1919 Act Elements) with List-II (Details):",
+        te: "18. జాబితా-I (1919 అంశాలు) ను జాబితా-II (వివరాలు) తో జతపరచండి:",
+        left: ["A. Dyarchy", "B. Bicameralism", "C. High Commissioner", "D. Reforms Name"],
+        right: ["1. Council of State & Legislative Assembly", "2. London office", "3. Montagu-Chelmsford", "4. Reserved & Transferred subjects"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "Dyarchy (Reserved/Transferred), Bicameralism (2 houses), High Commissioner (London), Montagu-Chelmsford.",
+        expTe: "ద్వంద్వ పాలన, ద్విసభ, హై కమిషనర్, మాంటెగ్-చెమ్స్‌ఫోర్డ్."
+      },
+      {
+        q: "19. Match List-I (Drafting Duration) with List-II (Component):",
+        te: "19. జాబితా-I (రూపకల్పన కాలం) ను జాబితా-II (భాగం) తో జతపరచండి:",
+        left: ["A. Years", "B. Months", "C. Days", "D. Original Articles"],
+        right: ["1. 11", "2. 18", "3. 395", "4. 2"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "2 years, 11 months, 18 days; originally 395 Articles.",
+        expTe: "2 సంవత్సరాలు, 11 నెలలు, 18 రోజులు; తొలుత 395 ఆర్టికల్స్."
+      },
+      {
+        q: "20. Match List-I (Acts) with List-II (Primary Target):",
+        te: "20. జాబితా-I (చట్టాలు) ను జాబితా-II (ప్రధాన లక్ష్యం) తో జతపరచండి:",
+        left: ["A. 1773", "B. 1813", "C. 1858", "D. 1909"],
+        right: ["1. Tea & China trade monopoly", "2. End Company rule; Crown takes over", "3. Separate electorates for Muslims", "4. Fort William Supreme Court"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "1773 (SC), 1813 (tea/China), 1858 (Crown), 1909 (Muslim electorates).",
+        expTe: "1773 (SC), 1813 (తేయాకు/చైనా), 1858 (క్రౌన్), 1909 (నియోజకవర్గాలు)."
+      },
+      {
+        q: "21. Match List-I (Committees) with List-II (Scope):",
+        te: "21. జాబితా-I (కమిటీలు) ను జాబితా-II (పరిధి) తో జతపరచండి:",
+        left: ["A. 8 Major Committees", "B. Minor Committees", "C. Congress Assembly Party", "D. Committee Reports"],
+        right: ["1. Specialized narrower tasks", "2. Unofficial forum on sidelines", "3. Preliminary research & recommendations", "4. Core constitutional domains"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "Matches the committee structure documented in the notes.",
+        expTe: "నోట్స్‌లోని కమిటీ నిర్మాణానికి సరిపోతుంది."
+      },
+      {
+        q: "22. Match List-I (Women's Strategies) with List-II (Effect):",
+        te: "22. జాబితా-I (మహిళా వ్యూహాలు) ను జాబితా-II (ఫలితం) తో జతపరచండి:",
+        left: ["A. AIWC Experience", "B. Pragmatic Incrementalism", "C. Feminist Collaboration", "D. Strategic Letter-Writing"],
+        right: ["1. Accept expandable compromises", "2. Stand in for absent colleagues", "3. Gain weight with influential men", "4. Informed written submissions"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "Based on the Founding Mothers scholarship summary.",
+        expTe: "ఫౌండింగ్ మదర్స్ విశ్లేషణ ఆధారంగా."
+      },
+      {
+        q: "23. Match List-I (1935 Act Items) with List-II (Outcome):",
+        te: "23. జాబితా-I (1935 అంశాలు) ను జాబితా-II (ఫలితం) తో జతపరచండి:",
+        left: ["A. All-India Federation", "B. Provincial Dyarchy", "C. Federal Court", "D. RBI"],
+        right: ["1. Abolished", "2. Established Oct 1, 1937", "3. Central banking provision", "4. Never happened"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "Federation (never happened), Provincial dyarchy (abolished), Federal Court (1937), RBI (provided).",
+        expTe: "సమాఖ్య (జరగలేదు), ప్రావిన్షియల్ రద్దు, ఫెడరల్ కోర్టు (1937), RBI."
+      },
+      {
+        q: "24. Match List-I (Personnel) with List-II (Institution):",
+        te: "24. జాబితా-I (వ్యక్తులు) ను జాబితా-II (సంస్థ) తో జతపరచండి:",
+        left: ["A. Sir Elijah Impey", "B. Sir Maurice Gwyer", "C. Jawaharlal Nehru", "D. V.T. Krishnamachari"],
+        right: ["1. Federal Court (1937)", "2. Interim Govt Executive Council (VP)", "3. Constituent Assembly (Rajasthan State)", "4. Calcutta Supreme Court (1773)"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "Impey (Calcutta SC), Gwyer (Federal Court), Nehru (Interim VP), Krishnamachari (Rajasthan).",
+        expTe: "ఇంపే (కలకత్తా SC), గ్వైర్ (ఫెడరల్ కోర్టు), నెహ్రూ (VP), కృష్ణమాచారి (రాజస్థాన్)."
+      },
+      {
+        q: "25. Match List-I (Legislative Powers) with List-II (Act):",
+        te: "25. జాబితా-I (శాసన అధికారాలు) ను జాబితా-II (చట్టం) తో జతపరచండి:",
+        left: ["A. Portfolio System", "B. Budget Discussion", "C. Separate Electorates (Muslims)", "D. Bicameralism (Centre)"],
+        right: ["1. 1892 Act", "2. 1909 Act", "3. 1919 Act", "4. 1861 Act"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "1861 (portfolio), 1892 (Budget), 1909 (Muslim electorates), 1919 (bicameralism).",
+        expTe: "1861 (పోర్ట్‌ఫోలియో), 1892 (బడ్జెట్), 1909 (నియోజకవర్గాలు), 1919 (ద్విసభ)."
+      },
+      {
+        q: "26. Match List-I (Nehru's Roles) with List-II (Document/Body):",
+        te: "26. జాబితా-I (నెహ్రూ పాత్రలు) ను జాబితా-II (పత్రం/సంస్థ) తో జతపరచండి:",
+        left: ["A. Objectives Resolution", "B. Preamble Proposal", "C. States Committee", "D. Interim Govt"],
+        right: ["1. Before Drafting Committee", "2. Chaired by Nehru", "3. VP of Executive Council", "4. Moved Dec 13, 1946"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "All four pairings reflect Nehru's documented roles.",
+        expTe: "నాలుగు జతలు నెహ్రూ పాత్రలకు సరిపోతాయి."
+      },
+      {
+        q: "27. Match List-I (Civil Service Items) with List-II (Year/Fact):",
+        te: "27. జాబితా-I (సివిల్ సర్వీసెస్) ను జాబితా-II (సంవత్సరం/వివరం) తో జతపరచండి:",
+        left: ["A. Open Competition Act", "B. Macaulay Committee", "C. High Commissioner", "D. Pre-1950 Drafts"],
+        right: ["1. 1854", "2. 1919 Act (London)", "3. Preceded 1950 Constitution", "4. 1853"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "1853 (open competition), 1854 (Macaulay), 1919 (High Commissioner), pre-1950 drafts.",
+        expTe: "1853 (పోటీ), 1854 (మెకాలే), 1919 (హై కమిషనర్), 1950 పూర్వ ముసాయిదాలు."
+      },
+      {
+        q: "28. Match List-I (Constitutional Concepts) with List-II (Source):",
+        te: "28. జాబితా-I (భావనలు) ను జాబితా-II (మూలం) తో జతపరచండి:",
+        left: ["A. Union of States", "B. Fundamental Rights", "C. Parliamentary System", "D. Concurrent List"],
+        right: ["1. USA", "2. Great Britain", "3. Australia", "4. Canada"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "Canada (Union of States), USA (FR), Britain (Parliamentary), Australia (Concurrent List).",
+        expTe: "కెనడా, అమెరికా, బ్రిటన్, ఆస్ట్రేలియా."
+      },
+      {
+        q: "29. Match List-I (Archives) with List-II (Content):",
+        te: "29. జాబితా-I (ఆర్కైవ్స్) ను జాబితా-II (విషయం) తో జతపరచండి:",
+        left: ["A. Primary Archives", "B. Committee Reports", "C. Assembly Debates", "D. Modern Edition"],
+        right: ["1. Preliminary research", "2. 167 days (1946–1950)", "3. 25 Parts & 12 Schedules", "4. Petitions & primary materials"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "Matches the Final Constitutional Archive notes.",
+        expTe: "ఆర్కైవ్ నోట్స్‌కు సరిపోతుంది."
+      },
+      {
+        q: "30. Match List-I (Abolitions) with List-II (Act):",
+        te: "30. జాబితా-I (రద్దులు) ను జాబితా-II (చట్టం) తో జతపరచండి:",
+        left: ["A. Board of Control", "B. Court of Directors", "C. Provincial Dyarchy", "D. India Trade Monopoly (General)"],
+        right: ["1. 1858 Act", "2. 1935 Act", "3. 1813 Act (except tea/China)", "4. 1858 Act"],
+        correctText: "A-4, B-1, C-2, D-3",
+        distractors: ["A-1, B-4, C-3, D-2", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        expEn: "Board & Court (1858), Provincial dyarchy (1935), Trade monopoly (1813).",
+        expTe: "బోర్డ్ & కోర్ట్ (1858), ప్రావిన్షియల్ ద్వంద్వ పాలన (1935), గుత్తాధిపత్యం (1813)."
+      }
+    ];
+
+    const QUESTIONS = RAW_QUESTIONS.map((rq, idx) => {
+      const targetAns = ZIG_ZAG_ANS[idx];
+      const opts = [...rq.distractors];
+      opts.splice(targetAns, 0, rq.correctText);
+      return { ...rq, opts, ans: targetAns };
+    });
+
+    const STORAGE_KEY = "rahul_academy_polity_ca_l5_answers";
+    let qIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lang = "both";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const nightBtn = document.getElementById("nightBtn");
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIdx, answers }));
+      } catch (e) {}
+    }
+
+    function showExam() {
+      homeScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      homeBtn.style.display = "inline-block";
+      renderQ();
+    }
+
+    function goHome() {
+      examScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      homeScreen.classList.add("active");
+      homeBtn.style.display = "none";
+    }
+
+    function renderMatchTable(q) {
+      const rows = q.left.map((l, idx) => `
+        <tr>
+          <td>${l}</td>
+          <td>${q.right[idx]}</td>
+        </tr>
+      `).join("");
+      return `
+        <table class="match-table">
+          <thead>
+            <tr><th>List-I / జాబితా-I</th><th>List-II / జాబితా-II</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[qIdx];
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+
+      const qt = document.getElementById("qTitle");
+      if (lang === "en") qt.textContent = q.q;
+      else if (lang === "te") qt.textContent = q.te;
+      else qt.innerHTML = `${q.q}<span class="te-sub">${q.te}</span>`;
+
+      document.getElementById("matchTableWrap").innerHTML = renderMatchTable(q);
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = q.opts.map((o, i) => `
+        <button class="opt-btn ${answers[qIdx] === i ? 'selected' : ''}" type="button" onclick="pickOpt(${i})">
+          ${String.fromCharCode(65 + i)}. ${o}
+        </button>
+      `).join("");
+
+      const pal = document.getElementById("paletteGrid");
+      pal.innerHTML = QUESTIONS.map((_, i) => `
+        <button class="pal-btn ${answers[i] !== null ? 'ans' : ''} ${i === qIdx ? 'cur' : ''}" type="button" onclick="goToQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    window.pickOpt = function(i) {
+      answers[qIdx] = i;
+      saveState();
+      renderQ();
+    };
+
+    window.goToQ = function(i) {
+      qIdx = i;
+      saveState();
+      renderQ();
+    };
+
+    function submitTest() {
+      let c = 0, w = 0, u = 0;
+      const reviewHTML = QUESTIONS.map((q, i) => {
+        const picked = answers[i];
+        let cls = "unattempted", status = "Unattempted";
+        if (picked === null) {
+          u++;
+        } else if (picked === q.ans) {
+          c++; cls = "correct"; status = "Correct";
+        } else {
+          w++; cls = "wrong"; status = "Wrong";
+        }
+        const qText = lang === "te" ? q.te : (lang === "en" ? q.q : `${q.q} — ${q.te}`);
+        let expBlock = "";
+        if (lang === "en") expBlock = `<div class="exp-line"><b>Explanation:</b> ${q.expEn}</div>`;
+        else if (lang === "te") expBlock = `<div class="exp-line"><b>వివరణ:</b> ${q.expTe}</div>`;
+        else expBlock = `
+          <div class="exp-line"><b>Explanation (EN):</b> ${q.expEn}</div>
+          <div class="exp-line"><b>వివరణ (TE):</b> ${q.expTe}</div>
+        `;
+        return `
+          <div class="review-card ${cls}">
+            <div style="font-weight:800; color:var(--primary);">${qText} — [${status}]</div>
+            ${renderMatchTable(q)}
+            <div style="margin-top:6px;">
+              Correct: <b>${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</b> |
+              Your: <b>${picked === null ? '-' : String.fromCharCode(65 + picked)}</b>
+            </div>
+            <div class="exp-box">${expBlock}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = QUESTIONS.length;
+      const score = (c * 1) - (w * 0.25);
+      const attempted = c + w;
+      const accuracy = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      document.getElementById("resStats").innerHTML = `
+        <div class="stat-card"><div class="stat-val">${score.toFixed(2)} / ${total}</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success);">${c}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger);">${w}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${u}</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
+      `;
+      document.getElementById("reviewList").innerHTML = reviewHTML;
+
+      examScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("retakeBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; saveState(); renderQ(); } };
+    document.getElementById("clearBtn").onclick = () => { answers[qIdx] = null; saveState(); renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { if (qIdx < QUESTIONS.length - 1) { qIdx++; saveState(); renderQ(); } };
+    document.getElementById("submitBtn").onclick = submitTest;
+    homeBtn.onclick = goHome;
+
+    document.getElementById("langSelect").onchange = (e) => {
+      lang = e.target.value;
+      if (examScreen.classList.contains("active")) renderQ();
+      else if (resultScreen.classList.contains("active")) submitTest();
+    };
+
+    nightBtn.onclick = () => {
+      const on = document.body.classList.toggle("night-mode");
+      nightBtn.classList.toggle("active", on);
+      nightBtn.textContent = on ? "Night Mode: ON" : "Night Mode: OFF";
+    };
+
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.getElementById("fsBtn").onclick = toggleFs;
+    document.addEventListener("dblclick", (e) => {
+      if (!e.target.closest("button,select,input")) toggleFs();
+    });
+  </script>
+</body>
+</html>

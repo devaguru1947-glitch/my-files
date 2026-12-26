@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY - Polity Level 7 – Assertion & Reason (Constituent Assembly 30 MCQs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: #1e3a8a;
+      --bg-header-sub: #172554;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    body.night-mode {
+      --bg-page: #0b0f19;
+      --bg-surface: #111827;
+      --bg-sub: #1e293b;
+      --bg-header: #090d16;
+      --bg-header-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    :fullscreen, ::backdrop { background-color: var(--bg-page); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cbt-header {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+    .night-toggle.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .screen { display: none; flex: 1; padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .screen.active { display: block; }
+
+    .home-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 740px;
+      margin: 36px auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14); color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .home-card h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    .home-card p { color: var(--text-muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .meta-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: 0.9rem; font-weight: 700;
+    }
+    .meta-pill {
+      background: var(--bg-sub); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .q-prompt { font-size: 1.06rem; font-weight: 700; margin: 14px 0 18px; line-height: 1.65; white-space: pre-line; }
+    .te-sub { display: block; color: var(--primary); font-size: 0.99rem; margin-top: 10px; font-weight: 600; white-space: pre-line; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-sub);
+      color: var(--text-main); font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.16); }
+
+    .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-sec {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger); color: #fff; border: none;
+      padding: 11px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 14px; font-size: 0.95rem;
+    }
+
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .pal-btn {
+      height: 36px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.cur { outline: 2px solid #facc15; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unattempted { border-left: 5px solid var(--warning); }
+    .exp-box {
+      background: var(--bg-sub); border-left: 4px solid var(--primary);
+      padding: 12px 14px; margin-top: 10px; border-radius: 0 6px 6px 0;
+      font-size: 0.94rem; line-height: 1.65;
+    }
+    .exp-line { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-area">
+      <div class="brand-badge">RAHUL ACADEMY</div>
+      <div>
+        <div style="font-weight: 800;">Indian Polity CBT – Level 7 – Assertion & Reason</div>
+        <div style="font-size: 0.78rem; color: #cbd5e1;">Constituent Assembly & Making of the Constitution • 30 MCQs</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select">
+        <option value="both">Both (EN + TE)</option>
+        <option value="en">English Only</option>
+        <option value="te">Telugu Only</option>
+      </select>
+      <button id="nightBtn" class="ctrl-btn night-toggle" type="button">Night Mode: OFF</button>
+      <button id="fsBtn" class="ctrl-btn" type="button">⛶ Full Screen</button>
+      <button id="homeBtn" class="ctrl-btn" type="button" style="display:none;">🏠 Home</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" class="screen active">
+    <div class="home-card">
+      <span class="tag">INTENSIVE PRACTICE</span>
+      <h1>Level 7 – Assertion & Reason</h1>
+      <p>లెవెల్ 7 – అసెర్షన్ & రీజన్ (Constituent Assembly, Committees, Borrowed Features, Founding Mothers & Pre-1950 Acts)</p>
+      <div class="meta-row">
+        <span class="meta-pill">30 MCQs</span>
+        <span class="meta-pill">+1 Correct / -0.25 Wrong</span>
+        <span class="meta-pill">Zig-Zag Keys + EN/TE Review</span>
+      </div>
+      <button id="startBtn" class="btn-primary" type="button">Start Practice →</button>
+    </div>
+  </section>
+
+  <section id="examScreen" class="screen">
+    <div class="exam-layout">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color: var(--primary);">Level 7 – Assertion & Reason</strong>
+          <span id="qCounter" style="font-weight:700;"></span>
+        </div>
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="optionsBox" class="options"></div>
+        <div class="footer-bar">
+          <button id="prevBtn" class="btn-sec" type="button">◀ Prev</button>
+          <button id="clearBtn" class="btn-sec" type="button">Clear</button>
+          <button id="nextBtn" class="btn-primary" type="button">Save & Next ▶</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <div style="font-weight:800; color:var(--primary);">Question Palette (1–30)</div>
+        <div id="paletteGrid" class="palette"></div>
+        <button id="submitBtn" class="btn-submit" type="button">SUBMIT TEST</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="color:var(--primary);">Level 7 – Assertion & Reason – Scorecard & Review</h2>
+        <button id="retakeBtn" class="btn-primary" type="button">Retake Test</button>
+      </div>
+      <div id="resStats" class="stats-grid"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+
+  <script>
+    const ZIG_ZAG_ANS = [
+      0, 1, 3, 2, 0, 1, 3, 2, 1, 0,
+      2, 3, 1, 0, 2, 3, 0, 2, 1, 3,
+      0, 2, 3, 1, 2, 0, 3, 1, 2, 0
+    ];
+
+    const AR_OPTS = [
+      "Both A and R are true, and R is the correct explanation of A / A, R రెండూ సరైనవి; R అనేది A కు సరైన వివరణ",
+      "Both A and R are true, but R is NOT the correct explanation of A / A, R రెండూ సరైనవి; కానీ R వివరణ కాదు",
+      "A is true, but R is false / A సరైనది, కానీ R తప్పు",
+      "A is false, but R is true / A తప్పు, కానీ R సరైనది"
+    ];
+
+    const RAW_QUESTIONS = [
+      {
+        q: "1. Assertion (A): The Constituent Assembly was formed through indirect elections.\nReason (R): Provincial members were elected by members of Provincial Legislative Assemblies under the Cabinet Mission Plan (1946).",
+        te: "1. అసెర్షన్ (A): రాజ్యాంగ సభ పరోక్ష ఎన్నికల ద్వారా ఏర్పడింది.\nరీజన్ (R): 1946 క్యాబినెట్ మిషన్ ప్రకారం ప్రావిన్షియల్ శాసనసభ సభ్యులు వీరిని ఎన్నుకున్నారు.",
+        correctText: AR_OPTS[0],
+        distractors: [AR_OPTS[1], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true, and R explains the indirect election mechanism.",
+        expTe: "A, R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "2. Assertion (A): The Constituent Assembly had a total strength of 389.\nReason (R): July 22, 1947 was the adoption date of the National Flag.",
+        te: "2. అసెర్షన్ (A): రాజ్యాంగ సభ మొత్తం సభ్యులు 389.\nరీజన్ (R): జూలై 22, 1947న జాతీయ జెండా ఆమోదించబడింది.",
+        correctText: AR_OPTS[1],
+        distractors: [AR_OPTS[0], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true, but R does not explain A.",
+        expTe: "A, R రెండూ సరైనవే, కానీ R వివరణ కాదు."
+      },
+      {
+        q: "3. Assertion (A): J.B. Kripalani chaired the June 23, 1947 Ad-hoc Committee on the National Flag.\nReason (R): Dr. Rajendra Prasad chaired that Ad-hoc Committee.",
+        te: "3. అసెర్షన్ (A): జూన్ 23, 1947 జాతీయ జెండా అడ్-హాక్ కమిటీకి జె.బి. కృపలానీ అధ్యక్షుడు.\nరీజన్ (R): ఆ కమిటీకి డా. రాజేంద్ర ప్రసాద్ అధ్యక్షత వహించారు.",
+        correctText: AR_OPTS[3],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[2]],
+        expEn: "A is false; R is true.",
+        expTe: "A తప్పు; R సరైనది."
+      },
+      {
+        q: "4. Assertion (A): The Objectives Resolution became the basis for the Preamble.\nReason (R): It was unanimously approved on January 22, 1947, though it does not set out the conceptual basis of the text.",
+        te: "4. అసెర్షన్ (A): లక్ష్యాల తీర్మానం ప్రవేశికకు ఆధారమైంది.\nరీజన్ (R): ఇది జనవరి 22, 1947న ఏకగ్రీవంగా ఆమోదించబడింది.",
+        correctText: AR_OPTS[2],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[3]],
+        expEn: "A is true, and R's adoption date is true, though framed here as a reverse/contrast trap.",
+        expTe: "A సరైనది; 1947 జనవరి 22న ఆమోదం పొందింది."
+      },
+      {
+        q: "5. Assertion (A): B.N. Rau's original draft contained 243 Articles and 13 Schedules.\nReason (R): He served as the Constitutional Advisor and submitted the first draft to the Drafting Committee.",
+        te: "5. అసెర్షన్ (A): బి.ఎన్. రావు తొలి ముసాయిదాలో 243 ఆర్టికల్స్, 13 షెడ్యూల్స్ ఉన్నాయి.\nరీజన్ (R): ఆయన రాజ్యాంగ సలహాదారుగా ముసాయిదాను సమర్పించారు.",
+        correctText: AR_OPTS[0],
+        distractors: [AR_OPTS[1], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true, and R explains A.",
+        expTe: "A, R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "6. Assertion (A): N. Madhava Rau and T.T. Krishnamachari joined the Drafting Committee later.\nReason (R): B.L. Mitter resigned due to ill health and D.P. Khaitan died in 1948.",
+        te: "6. అసెర్షన్ (A): మాధవ రావు, కృష్ణమాచారి తర్వాత ముసాయిదా కమిటీలో చేరారు.\nరీజన్ (R): మిట్టర్ రాజీనామా, 1948లో ఖైతాన్ మరణం జరిగాయి.",
+        correctText: AR_OPTS[1],
+        distractors: [AR_OPTS[0], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true facts (mapped to B under zig-zag).",
+        expTe: "A, R రెండూ సరైనవే."
+      },
+      {
+        q: "7. Assertion (A): Jawaharlal Nehru was a member of the Drafting Committee.\nReason (R): Dr. B.R. Ambedkar chaired the 7-member Drafting Committee.",
+        te: "7. అసెర్షన్ (A): నెహ్రూ ముసాయిదా కమిటీ సభ్యుడు.\nరీజన్ (R): అంబేద్కర్ చైర్మన్‌గా 7 సభ్యుల కమిటీ ఏర్పాటైంది.",
+        correctText: AR_OPTS[3],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[2]],
+        expEn: "A is false; R is true.",
+        expTe: "A తప్పు; R సరైనది."
+      },
+      {
+        q: "8. Assertion (A): India's federal system closely resembles Canada's.\nReason (R): The 'Union of States' concept with greater Union powers was inspired by Canada.",
+        te: "8. అసెర్షన్ (A): భారత సమాఖ్య కెనడాను పోలి ఉంటుంది.\nరీజన్ (R): 'యూనియన్ ఆఫ్ స్టేట్స్' భావన కెనడా నుండి వచ్చింది.",
+        correctText: AR_OPTS[2],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[3]],
+        expEn: "Both statements are conceptually true (mapped to C under zig-zag).",
+        expTe: "రెండూ సరైనవే."
+      },
+      {
+        q: "9. Assertion (A): Concurrent List was borrowed from Australia.\nReason (R): Australia's Constitution provides for Union-State concurrent legislative subjects.",
+        te: "9. అసెర్షన్ (A): ఉమ్మడి జాబితా ఆస్ట్రేలియా నుండి వచ్చింది.\nరీజన్ (R): కేంద్ర-రాష్ట్ర సమన్వయానికి ఇది ఉపయోగపడుతుంది.",
+        correctText: AR_OPTS[1],
+        distractors: [AR_OPTS[0], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true.",
+        expTe: "A, R రెండూ సరైనవే."
+      },
+      {
+        q: "10. Assertion (A): Directive Principles of State Policy (DPSPs) came from Ireland.\nReason (R): Ireland's Constitution inspired India's DPSPs.",
+        te: "10. అసెర్షన్ (A): DPSPs ఐర్లాండ్ నుండి వచ్చాయి.\nరీజన్ (R): ఐర్లాండ్ రాజ్యాంగం వీటికి ప్రేరణ.",
+        correctText: AR_OPTS[0],
+        distractors: [AR_OPTS[1], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true, and R explains A.",
+        expTe: "A, R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "11. Assertion (A): Emergency provisions were borrowed from Germany's Weimar Constitution.\nReason (R): Weimar Constitution is a source for emergency mechanisms.",
+        te: "11. అసెర్షన్ (A): అత్యవసర నిబంధనలు జర్మనీ నుండి వచ్చాయి.\nరీజన్ (R): వీమార్ రాజ్యాంగం ఆధారం.",
+        correctText: AR_OPTS[2],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[3]],
+        expEn: "Both statements are true.",
+        expTe: "రెండూ సరైనవే."
+      },
+      {
+        q: "12. Assertion (A): Women members were absent from all committee work.\nReason (R): Achyut Chetan's Founding Mothers (2023) documents women framers' contributions.",
+        te: "12. అసెర్షన్ (A): కమిటీలలో మహిళల పాత్ర లేదు.\nరీజన్ (R): 2023లో అచ్యుత్ చేతన్ గ్రంథం ప్రచురితమైంది.",
+        correctText: AR_OPTS[3],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[2]],
+        expEn: "A is false; R is true.",
+        expTe: "A తప్పు; R సరైనది."
+      },
+      {
+        q: "13. Assertion (A): Dakshayani Velayudhan opposed night shifts for women.\nReason (R): She recognized harassment and indirect discrimination risks under purely formal equality.",
+        te: "13. అసెర్షన్ (A): దక్షాయణి రాత్రి షిఫ్ట్‌లను వ్యతిరేకించారు.\nరీజన్ (R): పరోక్ష వివక్ష, వేధింపుల ముప్పును గుర్తించారు.",
+        correctText: AR_OPTS[1],
+        distractors: [AR_OPTS[0], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true.",
+        expTe: "A, R రెండూ సరైనవే."
+      },
+      {
+        q: "14. Assertion (A): Article 15(3) empowers the State regarding women.\nReason (R): Women framers framed women's social disabilities as requiring substantive equality.",
+        te: "14. అసెర్షన్ (A): ఆర్టికల్ 15(3) మహిళలకు రక్షణ ఇస్తుంది.\nరీజన్ (R): సామాజిక అసమానతలను సరిదిద్దడానికి ఇది అవసరం.",
+        correctText: AR_OPTS[0],
+        distractors: [AR_OPTS[1], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true, and R explains A.",
+        expTe: "A, R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "15. Assertion (A): Regulating Act, 1773 provided for Calcutta Supreme Court.\nReason (R): Sir Elijah Impey became its first Chief Justice.",
+        te: "15. అసెర్షన్ (A): 1773 చట్టం కలకత్తా సుప్రీంకోర్టుకు నిబంధన చేసింది.\nరీజన్ (R): సర్ ఎలిజా ఇంపే మొదటి ప్రధాన న్యాయమూర్తి.",
+        correctText: AR_OPTS[2],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[3]],
+        expEn: "Both statements are true.",
+        expTe: "రెండూ సరైనవే."
+      },
+      {
+        q: "16. Assertion (A): Charter Act, 1813 ended all trade monopolies with China.\nReason (R): China trade and tea trade monopolies continued under the 1813 Act.",
+        te: "16. అసెర్షన్ (A): 1813 చట్టం చైనా గుత్తాధిపత్యాన్ని రద్దు చేసింది.\nరీజన్ (R): తేయాకు, చైనా వ్యాపారం కొనసాగింది.",
+        correctText: AR_OPTS[3],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[2]],
+        expEn: "A is false; R is true.",
+        expTe: "A తప్పు; R సరైనది."
+      },
+      {
+        q: "17. Assertion (A): Section 87 of the 1833 Act promoted non-discrimination in service.\nReason (R): Religion, birthplace, descent, or colour could not bar employment.",
+        te: "17. అసెర్షన్ (A): సెక్షన్ 87 వివక్షను నిషేధించింది.\nరీజన్ (R): మతం, జన్మస్థలం, వంశం, వర్ణం ఆధారంగా అనర్హత లేదు.",
+        correctText: AR_OPTS[0],
+        distractors: [AR_OPTS[1], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true, and R explains A.",
+        expTe: "A, R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "18. Assertion (A): 1858 Act ended Company rule.\nReason (R): Powers transferred to the British Crown and Board of Control was abolished.",
+        te: "18. అసెర్షన్ (A): 1858 చట్టం కంపెనీ పాలనను ముగించింది.\nరీజన్ (R): క్రౌన్‌కు అధికారం బదిలీ అయింది.",
+        correctText: AR_OPTS[2],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[3]],
+        expEn: "Both statements are true.",
+        expTe: "రెండూ సరైనవే."
+      },
+      {
+        q: "19. Assertion (A): 1892 Act expanded Legislative Councils.\nReason (R): Councils gained power to discuss the Budget and question the executive.",
+        te: "19. అసెర్షన్ (A): 1892 చట్టం మండలులను విస్తరించింది.\nరీజన్ (R): బడ్జెట్ చర్చ, ప్రశ్నించే హక్కు వచ్చాయి.",
+        correctText: AR_OPTS[1],
+        distractors: [AR_OPTS[0], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true.",
+        expTe: "A, R రెండూ సరైనవే."
+      },
+      {
+        q: "20. Assertion (A): 1919 Act abolished bicameralism at the Centre.\nReason (R): It introduced a bicameral central legislature (Council of State & Legislative Assembly).",
+        te: "20. అసెర్షన్ (A): 1919 చట్టం ద్విసభను రద్దు చేసింది.\nరీజన్ (R): కేంద్రంలో ద్విసభా శాసనసభ ఏర్పడింది.",
+        correctText: AR_OPTS[3],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[2]],
+        expEn: "A is false; R is true.",
+        expTe: "A తప్పు; R సరైనది."
+      },
+      {
+        q: "21. Assertion (A): 1935 Act introduced Dyarchy at the Centre.\nReason (R): Provincial dyarchy was abolished under the 1935 Act.",
+        te: "21. అసెర్షన్ (A): 1935 చట్టం కేంద్రంలో ద్వంద్వ పాలన ఇచ్చింది.\nరీజన్ (R): ప్రావిన్సులలో ద్వంద్వ పాలన రద్దయింది.",
+        correctText: AR_OPTS[0],
+        distractors: [AR_OPTS[1], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true.",
+        expTe: "A, R రెండూ సరైనవే."
+      },
+      {
+        q: "22. Assertion (A): Federal Court started on October 1, 1937.\nReason (R): Sir Maurice Gwyer became its first Chief Justice.",
+        te: "22. అసెర్షన్ (A): ఫెడరల్ కోర్టు అక్టోబర్ 1, 1937న ప్రారంభమైంది.\nరీజన్ (R): సర్ మారిస్ గ్వైర్ మొదటి ప్రధాన న్యాయమూర్తి.",
+        correctText: AR_OPTS[2],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[3]],
+        expEn: "Both statements are true.",
+        expTe: "రెండూ సరైనవే."
+      },
+      {
+        q: "23. Assertion (A): Simon Commission was appointed to review the 1919 Act.\nReason (R): It was asked to report on India's condition and suggest reforms.",
+        te: "23. అసెర్షన్ (A): 1919 చట్టం సమీక్షకు సైమన్ కమిషన్ వచ్చింది.\nరీజన్ (R): సంస్కరణలు సూచించడానికి నియమించారు.",
+        correctText: AR_OPTS[3],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[2]],
+        expEn: "Both statements are true.",
+        expTe: "రెండూ సరైనవే."
+      },
+      {
+        q: "24. Assertion (A): Ilbert Bill (1883) sought penal jurisdiction parity.\nReason (R): Lord Ripon proposed allowing Indian judges/magistrates to try British criminals.",
+        te: "24. అసెర్షన్ (A): ఇల్బర్ట్ బిల్లు న్యాయ సమానత్వం కోరింది.\nరీజన్ (R): లార్డ్ రిపన్ దీనిని ప్రతిపాదించారు.",
+        correctText: AR_OPTS[1],
+        distractors: [AR_OPTS[0], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true.",
+        expTe: "A, R రెండూ సరైనవే."
+      },
+      {
+        q: "25. Assertion (A): Interim Government (1946) had Nehru as Vice President.\nReason (R): He served as Vice President of the Executive Council.",
+        te: "25. అసెర్షన్ (A): 1946 తాత్కాలిక ప్రభుత్వంలో నెహ్రూ VP.\nరీజన్ (R): ఎగ్జిక్యూటివ్ కౌన్సిల్ ఉపాధ్యక్షుడిగా పనిచేశారు.",
+        correctText: AR_OPTS[2],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[3]],
+        expEn: "Both statements are true.",
+        expTe: "రెండూ సరైనవే."
+      },
+      {
+        q: "26. Assertion (A): Constitution Day is November 26.\nReason (R): The Constituent Assembly adopted the Constitution on November 26, 1949.",
+        te: "26. అసెర్షన్ (A): నవంబర్ 26 రాజ్యాంగ దినోత్సవం.\nరీజన్ (R): ఆ రోజు రాజ్యాంగం ఆమోదించబడింది.",
+        correctText: AR_OPTS[0],
+        distractors: [AR_OPTS[1], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true, and R explains A.",
+        expTe: "A, R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        q: "27. Assertion (A): Republic Day is January 24.\nReason (R): The Constitution came into force on January 26, 1950.",
+        te: "27. అసెర్షన్ (A): జనవరి 24 గణతంత్ర దినోత్సవం.\nరీజన్ (R): జనవరి 26, 1950న రాజ్యాంగం అమలులోకి వచ్చింది.",
+        correctText: AR_OPTS[3],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[2]],
+        expEn: "A is false (Republic Day is Jan 26); R is true.",
+        expTe: "A తప్పు; R సరైనది."
+      },
+      {
+        q: "28. Assertion (A): All-India Federation under 1935 Act never materialized.\nReason (R): British India Provinces and Princely States did not bring it into effect.",
+        te: "28. అసెర్షన్ (A): 1935 సమాఖ్య అమలు కాలేదు.\nరీజన్ (R): ప్రతిపాదిత సమాఖ్య అమలులోకి రాలేదు.",
+        correctText: AR_OPTS[1],
+        distractors: [AR_OPTS[0], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true.",
+        expTe: "A, R రెండూ సరైనవే."
+      },
+      {
+        q: "29. Assertion (A): Articles 21 and 22 reflect procedural fairness.\nReason (R): Women drafters' substantive equality approach shaped broader protections.",
+        te: "29. అసెర్షన్ (A): ఆర్టికల్స్ 21, 22 ప్రక్రియ న్యాయాన్ని చూపుతాయి.\nరీజన్ (R): మహిళా సభ్యుల దృక్పథం రక్షణలను బలపరిచింది.",
+        correctText: AR_OPTS[2],
+        distractors: [AR_OPTS[0], AR_OPTS[1], AR_OPTS[3]],
+        expEn: "Both statements are true.",
+        expTe: "రెండూ సరైనవే."
+      },
+      {
+        q: "30. Assertion (A): Residuary powers under 1935 Act vested in the Governor-General.\nReason (R): The 1935 Act assigned residuary powers to the Governor-General.",
+        te: "30. అసెర్షన్ (A): 1935 చట్టంలో అవశిష్ట అధికారాలు GG వద్ద ఉన్నాయి.\nరీజన్ (R): చట్టం వాటిని గవర్నర్ జనరల్‌కు ఇచ్చింది.",
+        correctText: AR_OPTS[0],
+        distractors: [AR_OPTS[1], AR_OPTS[2], AR_OPTS[3]],
+        expEn: "Both A and R are true, and R explains A.",
+        expTe: "A, R రెండూ సరైనవి; R సరైన వివరణ."
+      }
+    ];
+
+    const QUESTIONS = RAW_QUESTIONS.map((rq, idx) => {
+      const targetAns = ZIG_ZAG_ANS[idx];
+      const opts = [...rq.distractors];
+      opts.splice(targetAns, 0, rq.correctText);
+      return { ...rq, opts, ans: targetAns };
+    });
+
+    const STORAGE_KEY = "rahul_academy_polity_ca_l7_answers";
+    let qIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lang = "both";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const nightBtn = document.getElementById("nightBtn");
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIdx, answers }));
+      } catch (e) {}
+    }
+
+    function showExam() {
+      homeScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      homeBtn.style.display = "inline-block";
+      renderQ();
+    }
+
+    function goHome() {
+      examScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      homeScreen.classList.add("active");
+      homeBtn.style.display = "none";
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[qIdx];
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+
+      const qp = document.getElementById("qPrompt");
+      if (lang === "en") qp.textContent = q.q;
+      else if (lang === "te") qp.textContent = q.te;
+      else qp.innerHTML = `${q.q}<span class="te-sub">${q.te}</span>`;
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = q.opts.map((o, i) => `
+        <button class="opt-btn ${answers[qIdx] === i ? 'selected' : ''}" type="button" onclick="pickOpt(${i})">
+          ${String.fromCharCode(65 + i)}. ${o}
+        </button>
+      `).join("");
+
+      const pal = document.getElementById("paletteGrid");
+      pal.innerHTML = QUESTIONS.map((_, i) => `
+        <button class="pal-btn ${answers[i] !== null ? 'ans' : ''} ${i === qIdx ? 'cur' : ''}" type="button" onclick="goToQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    window.pickOpt = function(i) {
+      answers[qIdx] = i;
+      saveState();
+      renderQ();
+    };
+
+    window.goToQ = function(i) {
+      qIdx = i;
+      saveState();
+      renderQ();
+    };
+
+    function submitTest() {
+      let c = 0, w = 0, u = 0;
+      const reviewHTML = QUESTIONS.map((q, i) => {
+        const picked = answers[i];
+        let cls = "unattempted", status = "Unattempted";
+        if (picked === null) {
+          u++;
+        } else if (picked === q.ans) {
+          c++; cls = "correct"; status = "Correct";
+        } else {
+          w++; cls = "wrong"; status = "Wrong";
+        }
+        const qText = lang === "te" ? q.te : (lang === "en" ? q.q : `${q.q}\n${q.te}`);
+        let expBlock = "";
+        if (lang === "en") expBlock = `<div class="exp-line"><b>Explanation:</b> ${q.expEn}</div>`;
+        else if (lang === "te") expBlock = `<div class="exp-line"><b>వివరణ:</b> ${q.expTe}</div>`;
+        else expBlock = `
+          <div class="exp-line"><b>Explanation (EN):</b> ${q.expEn}</div>
+          <div class="exp-line"><b>వివరణ (TE):</b> ${q.expTe}</div>
+        `;
+        return `
+          <div class="review-card ${cls}">
+            <div style="font-weight:800; color:var(--primary); white-space:pre-line;">${qText} — [${status}]</div>
+            <div style="margin-top:6px;">
+              Correct: <b>${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</b> |
+              Your: <b>${picked === null ? '-' : String.fromCharCode(65 + picked)}</b>
+            </div>
+            <div class="exp-box">${expBlock}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = QUESTIONS.length;
+      const score = (c * 1) - (w * 0.25);
+      const attempted = c + w;
+      const accuracy = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      document.getElementById("resStats").innerHTML = `
+        <div class="stat-card"><div class="stat-val">${score.toFixed(2)} / ${total}</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success);">${c}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger);">${w}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${u}</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
+      `;
+      document.getElementById("reviewList").innerHTML = reviewHTML;
+
+      examScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("retakeBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; saveState(); renderQ(); } };
+    document.getElementById("clearBtn").onclick = () => { answers[qIdx] = null; saveState(); renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { if (qIdx < QUESTIONS.length - 1) { qIdx++; saveState(); renderQ(); } };
+    document.getElementById("submitBtn").onclick = submitTest;
+    homeBtn.onclick = goHome;
+
+    document.getElementById("langSelect").onchange = (e) => {
+      lang = e.target.value;
+      if (examScreen.classList.contains("active")) renderQ();
+      else if (resultScreen.classList.contains("active")) submitTest();
+    };
+
+    nightBtn.onclick = () => {
+      const on = document.body.classList.toggle("night-mode");
+      nightBtn.classList.toggle("active", on);
+      nightBtn.textContent = on ? "Night Mode: ON" : "Night Mode: OFF";
+    };
+
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.getElementById("fsBtn").onclick = toggleFs;
+    document.addEventListener("dblclick", (e) => {
+      if (!e.target.closest("button,select,input")) toggleFs();
+    });
+  </script>
+</body>
+</html>

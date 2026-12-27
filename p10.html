@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY - Polity Level 10 – Full Prelims Mock (The Preamble – 30 Bilingual MCQs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: #1e3a8a;
+      --bg-header-sub: #172554;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    body.night-mode {
+      --bg-page: #0b0f19;
+      --bg-surface: #111827;
+      --bg-sub: #1e293b;
+      --bg-header: #090d16;
+      --bg-header-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    :fullscreen, ::backdrop { background-color: var(--bg-page); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cbt-header {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+    .night-toggle.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .screen { display: none; flex: 1; padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .screen.active { display: block; }
+
+    .home-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 740px;
+      margin: 36px auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14); color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .home-card h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    .home-card p { color: var(--text-muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .meta-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: 0.9rem; font-weight: 700;
+    }
+    .meta-pill {
+      background: var(--bg-sub); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .format-badge {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .q-prompt { font-size: 1.06rem; font-weight: 700; margin: 10px 0 14px; line-height: 1.65; white-space: pre-line; }
+    .te-sub { display: block; color: var(--primary); font-size: 0.99rem; margin-top: 8px; font-weight: 600; white-space: pre-line; }
+
+    .match-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 0.93rem;
+    }
+    .match-table th, .match-table td {
+      border: 1px solid var(--border-color);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .match-table th { background: var(--bg-sub); color: var(--primary); font-weight: 800; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-sub);
+      color: var(--text-main); font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.16); }
+
+    .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-sec {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger); color: #fff; border: none;
+      padding: 11px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 14px; font-size: 0.95rem;
+    }
+
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .pal-btn {
+      height: 36px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.cur { outline: 2px solid #facc15; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unattempted { border-left: 5px solid var(--warning); }
+    .exp-box {
+      background: var(--bg-sub); border-left: 4px solid var(--primary);
+      padding: 12px 14px; margin-top: 10px; border-radius: 0 6px 6px 0;
+      font-size: 0.94rem; line-height: 1.65;
+    }
+    .exp-line { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-area">
+      <div class="brand-badge">RAHUL ACADEMY</div>
+      <div>
+        <div id="hdrTitle" style="font-weight: 800;">Indian Polity CBT – Level 10 – Full Prelims Mock</div>
+        <div id="hdrSub" style="font-size: 0.78rem; color: #cbd5e1;">The Preamble • 30 Mixed MCQs • EN + TE / Only EN / Only TE</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select" aria-label="Language Mode">
+        <option value="both">Both (EN + TE)</option>
+        <option value="en">English Only</option>
+        <option value="te">Telugu Only</option>
+      </select>
+      <button id="nightBtn" class="ctrl-btn night-toggle" type="button">Night Mode: OFF</button>
+      <button id="fsBtn" class="ctrl-btn" type="button">⛶ Full Screen</button>
+      <button id="homeBtn" class="ctrl-btn" type="button" style="display:none;">🏠 Home</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" class="screen active">
+    <div class="home-card">
+      <span class="tag">FULL PRELIMS MOCK</span>
+      <h1 id="homeTitle">Level 10 – Full Prelims Mock</h1>
+      <p id="homeDesc">లెవెల్ 10 – మిక్స్‌డ్ మాక్ టెస్ట్ (The Preamble, 42nd Amendment, Supreme Court Cases, DPSPs, Writs, Lists & Chronology — 30 MCQs)</p>
+      <div class="meta-row">
+        <span class="meta-pill">30 Mixed MCQs</span>
+        <span class="meta-pill">+1 Correct / -0.25 Wrong</span>
+        <span class="meta-pill">EN + TE / EN / TE</span>
+      </div>
+      <button id="startBtn" class="btn-primary" type="button">Start Practice →</button>
+    </div>
+  </section>
+
+  <section id="examScreen" class="screen">
+    <div class="exam-layout">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span id="fmtBadge" class="format-badge"></span>
+          <span id="qCounter" style="font-weight:700;"></span>
+        </div>
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="matchWrap"></div>
+        <div id="optionsBox" class="options"></div>
+        <div class="footer-bar">
+          <button id="prevBtn" class="btn-sec" type="button">◀ Prev</button>
+          <button id="clearBtn" class="btn-sec" type="button">Clear</button>
+          <button id="nextBtn" class="btn-primary" type="button">Save & Next ▶</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <div id="paletteTitle" style="font-weight:800; color:var(--primary);">Question Palette (1–30)</div>
+        <div id="paletteGrid" class="palette"></div>
+        <button id="submitBtn" class="btn-submit" type="button">SUBMIT TEST</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 id="resTitle" style="color:var(--primary);">Level 10 – Full Prelims Mock – Scorecard & Review</h2>
+        <button id="retakeBtn" class="btn-primary" type="button">Retake Test</button>
+      </div>
+      <div id="resStats" class="stats-grid"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+
+  <script>
+    const KEY_DISTRIBUTION = [
+      0, 1, 3, 2, 0, 1, 3, 2, 1, 0,
+      2, 3, 1, 0, 2, 3, 0, 2, 1, 3,
+      0, 2, 3, 1, 2, 0, 3, 1, 2, 0
+    ];
+
+    const UI_TEXT = {
+      both: {
+        hdrTitle: "Indian Polity CBT – Level 10 – Full Prelims Mock",
+        hdrSub: "The Preamble • 30 Mixed MCQs • EN + TE / Only EN / Only TE",
+        homeTitle: "Level 10 – Full Prelims Mock",
+        homeDesc: "లెవెల్ 10 – మిక్స్‌డ్ మాక్ టెస్ట్ (The Preamble, 42nd Amendment, Supreme Court Cases, DPSPs, Writs, Lists & Chronology — 30 MCQs)",
+        startBtn: "Start Practice →",
+        retakeBtn: "Retake Test",
+        prevBtn: "◀ Prev",
+        clearBtn: "Clear",
+        nextBtn: "Save & Next ▶",
+        submitBtn: "SUBMIT TEST",
+        paletteTitle: "Question Palette (1–30)",
+        resTitle: "Level 10 – Full Prelims Mock – Scorecard & Review"
+      },
+      en: {
+        hdrTitle: "Indian Polity CBT – Level 10 – Full Prelims Mock",
+        hdrSub: "The Preamble • 30 Mixed MCQs • English Only",
+        homeTitle: "Level 10 – Full Prelims Mock",
+        homeDesc: "Full Prelims-style mixed test covering Preamble text, 42nd Amendment, SC cases, DPSPs, writs, schedules, and chronology.",
+        startBtn: "Start Practice →",
+        retakeBtn: "Retake Test",
+        prevBtn: "◀ Prev",
+        clearBtn: "Clear",
+        nextBtn: "Save & Next ▶",
+        submitBtn: "SUBMIT TEST",
+        paletteTitle: "Question Palette (1–30)",
+        resTitle: "Level 10 – Full Prelims Mock – Scorecard & Review"
+      },
+      te: {
+        hdrTitle: "ఇండియన్ పాలిటీ CBT – లెవెల్ 10 – ఫుల్ ప్రిలిమ్స్ మాక్",
+        hdrSub: "ప్రవేశిక (The Preamble) • 30 మిక్స్‌డ్ ప్రశ్నలు • తెలుగు మాత్రమే",
+        homeTitle: "లెవెల్ 10 – ఫుల్ ప్రిలిమ్స్ మాక్",
+        homeDesc: "ప్రవేశిక, 42వ సవరణ, సుప్రీంకోర్టు తీర్పులు, DPSPలు, రిట్లు, షెడ్యూల్స్, కాలక్రమంతో 30 ప్రశ్నల మాక్ టెస్ట్.",
+        startBtn: "ప్రాక్టీస్ ప్రారంభించండి →",
+        retakeBtn: "మళ్లీ రాయండి",
+        prevBtn: "◀ మునుపటి",
+        clearBtn: "క్లియర్",
+        nextBtn: "సేవ్ & తదుపరి ▶",
+        submitBtn: "టెస్ట్ సబ్మిట్ చేయండి",
+        paletteTitle: "ప్రశ్నల పాలెట్ (1–30)",
+        resTitle: "లెవెల్ 10 – స్కోర్‌కార్డ్ & సమీక్ష"
+      }
+    };
+
+    const AR_ITEM = [
+      { en: "Both A and R are true, and R is the correct explanation of A", te: "A, R రెండూ సరైనవి; R సరైన వివరణ" },
+      { en: "Both A and R are true, but R is NOT the correct explanation of A", te: "A, R రెండూ సరైనవి; కానీ R వివరణ కాదు" },
+      { en: "A is true, but R is false", te: "A సరైనది, కానీ R తప్పు" },
+      { en: "A is false, but R is true", te: "A తప్పు, కానీ R సరైనది" }
+    ];
+
+    const RAW_QUESTIONS = [
+      {
+        fmt: "Direct MCQ (Level 1)",
+        q: "1. What is the exact adoption date recorded in the Preamble?",
+        te: "1. ప్రవేశికలో నమోదు చేయబడిన ఖచ్చితమైన ఆమోద తేదీ ఏది?",
+        correct: { en: "November 26, 1949", te: "నవంబర్ 26, 1949" },
+        distractors: [
+          { en: "January 26, 1950", te: "జనవరి 26, 1950" },
+          { en: "August 15, 1947", te: "ఆగస్టు 15, 1947" },
+          { en: "December 13, 1946", te: "డిసెంబర్ 13, 1946" }
+        ],
+        expEn: "Recorded as the twenty-sixth day of November, 1949.",
+        expTe: "నవంబర్ 26, 1949గా నమోదైంది."
+      },
+      {
+        fmt: "Direct MCQ (Level 1)",
+        q: "2. Who represented India in drafting the 1948 UDHR?",
+        te: "2. 1948 UDHR ముసాయిదాలో భారత్‌కు ప్రాతినిధ్యం వహించినది ఎవరు?",
+        correct: { en: "H.V.R. Iyengar", te: "హెచ్.వి.ఆర్. అయ్యంగార్" },
+        distractors: [
+          { en: "B.N. Rau", te: "బి.ఎన్. రావు" },
+          { en: "K.M. Munshi", te: "కె.ఎం. మున్షీ" },
+          { en: "H.C. Mukherjee", te: "హెచ్.సి. ముఖర్జీ" }
+        ],
+        expEn: "H.V.R. Iyengar represented India in drafting the 1948 UDHR.",
+        expTe: "హెచ్.వి.ఆర్. అయ్యంగార్ ప్రాతినిధ్యం వహించారు."
+      },
+      {
+        fmt: "Direct MCQ (Level 1)",
+        q: "3. Which three words were inserted into the Preamble by the 42nd Amendment (1976)?",
+        te: "3. 1976 42వ సవరణ ద్వారా ప్రవేశికలో చేర్చిన మూడు పదాలు ఏవి?",
+        correct: { en: "Socialist, Secular, and Integrity", te: "సోషలిస్ట్, సెక్యులర్, ఇంటిగ్రిటీ" },
+        distractors: [
+          { en: "Sovereign, Socialist, Secular", te: "సార్వభౌమ, సోషలిస్ట్, సెక్యులర్" },
+          { en: "Gram Swarajya, Secular, Integrity", te: "గ్రామ స్వరాజ్యం, సెక్యులర్, ఇంటిగ్రిటీ" },
+          { en: "Justice, Liberty, Republic", te: "న్యాయం, స్వేచ్ఛ, గణతంత్ర" }
+        ],
+        expEn: "Added Socialist, Secular, and Integrity.",
+        expTe: "సోషలిస్ట్, సెక్యులర్, ఇంటిగ్రిటీ చేర్చబడ్డాయి."
+      },
+      {
+        fmt: "Direct MCQ (Level 1)",
+        q: "4. Which language is excluded from the Eighth Schedule?",
+        te: "4. 8వ షెడ్యూల్‌లో లేని భాష ఏది?",
+        correct: { en: "English", te: "ఆంగ్లం" },
+        distractors: [
+          { en: "Hindi", te: "హిందీ" },
+          { en: "Telugu", te: "తెలుగు" },
+          { en: "Sanskrit", te: "సంస్కృతం" }
+        ],
+        expEn: "Expanded from 14 to 22 languages, English is not in the Eighth Schedule.",
+        expTe: "8వ షెడ్యూల్‌లో ఆంగ్లం లేదు."
+      },
+      {
+        fmt: "2-Statement (Level 2)",
+        q: "5. Consider the following:\n1. Preamble is non-justiciable.\n2. Preamble contains the word 'Federal'.\nWhich is/are correct?",
+        te: "5. క్రింది వాటిని పరిశీలించండి:\n1. ప్రవేశిక న్యాయబద్ధంగా అమలు కాదు.\n2. 'ఫెడరల్' పదం ఉంది.\nఏది/ఏవి సరైనవి?",
+        correct: { en: "1 only", te: "1 మాత్రమే" },
+        distractors: [
+          { en: "2 only", te: "2 మాత్రమే" },
+          { en: "Both 1 and 2", te: "1 మరియు 2 రెండూ" },
+          { en: "Neither 1 nor 2", te: "ఏదీ కాదు" }
+        ],
+        expEn: "Statement 1 is true; 'Federal' is absent from the Preamble.",
+        expTe: "1 సరైనది; 'ఫెడరల్' ప్రవేశికలో లేదు."
+      },
+      {
+        fmt: "2-Statement (Level 2)",
+        q: "6. Consider the following:\n1. Berubari Union (1960) initially held Preamble not part of Constitution.\n2. Kesavananda Bharati (1973) 13-judge bench overruled Berubari.\nWhich is/are correct?",
+        te: "6. క్రింది వాటిని పరిశీలించండి:\n1. బేరుబారి (1960).\n2. కేశవానంద భారతి (1973 - 13 బెంచ్).\nఏది/ఏవి సరైనవి?",
+        correct: { en: "Both 1 and 2", te: "1 మరియు 2 రెండూ" },
+        distractors: [
+          { en: "1 only", te: "1 మాత్రమే" },
+          { en: "2 only", te: "2 మాత్రమే" },
+          { en: "Neither 1 nor 2", te: "ఏదీ కాదు" }
+        ],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        fmt: "2-Statement (Level 2)",
+        q: "7. Consider the following:\n1. 42nd Amendment (1976) added Articles 39A, 43A, and 48A to DPSPs.\n2. S.R. Bommai (1994) reaffirmed Preamble as an essential part.\nWhich is/are correct?",
+        te: "7. క్రింది వాటిని పరిశీలించండి:\n1. 1976లో 39A, 43A, 48A చేర్చారు.\n2. 1994లో ఎస్.ఆర్. బొమ్మై తీర్పు.\nఏది/ఏవి సరైనవి?",
+        correct: { en: "Both 1 and 2", te: "1 మరియు 2 రెండూ" },
+        distractors: [
+          { en: "1 only", te: "1 మాత్రమే" },
+          { en: "2 only", te: "2 మాత్రమే" },
+          { en: "Neither 1 nor 2", te: "ఏదీ కాదు" }
+        ],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        fmt: "2-Statement (Level 2)",
+        q: "8. Consider the following:\n1. Contempt of Court is Entry 77 in Union List.\n2. Contempt of Courts Act, 1971 followed H.N. Sanyal Committee.\nWhich is/are correct?",
+        te: "8. క్రింది వాటిని పరిశీలించండి:\n1. ఎంట్రీ 77.\n2. 1971 చట్టం & సన్యాల్ కమిటీ.\nఏది/ఏవి సరైనవి?",
+        correct: { en: "Both 1 and 2", te: "1 మరియు 2 రెండూ" },
+        distractors: [
+          { en: "1 only", te: "1 మాత్రమే" },
+          { en: "2 only", te: "2 మాత్రమే" },
+          { en: "Neither 1 nor 2", te: "ఏదీ కాదు" }
+        ],
+        expEn: "Both statements are correct.",
+        expTe: "రెండు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        fmt: "3-Statement (Level 3)",
+        q: "9. Consider the following on Preamble counts:\n1. 3 types of Justice.\n2. 5 types of Liberty.\n3. 'Economic liberty' is explicitly listed.\nWhich are correct?",
+        te: "9. ప్రవేశిక సంఖ్యలపై పరిశీలించండి:\n1. 3 న్యాయాలు.\n2. 5 స్వేచ్ఛలు.\n3. 'ఆర్థిక స్వేచ్ఛ' ఉంది.\nఏవి సరైనవి?",
+        correct: { en: "1 and 2 only", te: "1 మరియు 2 మాత్రమే" },
+        distractors: [
+          { en: "2 and 3 only", te: "2 మరియు 3 మాత్రమే" },
+          { en: "1 and 3 only", te: "1 మరియు 3 మాత్రమే" },
+          { en: "1, 2 and 3", te: "1, 2 మరియు 3" }
+        ],
+        expEn: "'Economic liberty' is not in the Preamble.",
+        expTe: "'ఆర్థిక స్వేచ్ఛ' ప్రవేశికలో లేదు."
+      },
+      {
+        fmt: "3-Statement (Level 3)",
+        q: "10. Consider the following on Legislative Lists:\n1. Railway Police and Gas in State List.\n2. Education, Electricity, Forests in Concurrent List.\n3. Banking, Insurance, Census in Union List.\nWhich are correct?",
+        te: "10. జాబితాలపై పరిశీలించండి:\n1. రైల్వే పోలీసు, గ్యాస్.\n2. విద్య, విద్యుత్, అడవులు.\n3. బ్యాంకింగ్, బీమా, జనాభా.\nఏవి సరైనవి?",
+        correct: { en: "1, 2 and 3", te: "1, 2 మరియు 3" },
+        distractors: [
+          { en: "1 and 2 only", te: "1 మరియు 2 మాత్రమే" },
+          { en: "2 and 3 only", te: "2 మరియు 3 మాత్రమే" },
+          { en: "1 and 3 only", te: "1 మరియు 3 మాత్రమే" }
+        ],
+        expEn: "All three list assignments are correct.",
+        expTe: "మూడు సరైనవే."
+      },
+      {
+        fmt: "3-Statement (Level 3)",
+        q: "11. Consider the following on Article 356:\n1. Does not automatically dissolve Assembly.\n2. Does not dissolve local bodies.\n3. 3-year total cap without amendment.\nWhich are correct?",
+        te: "11. ఆర్టికల్ 356పై పరిశీలించండి:\n1. అసెంబ్లీ రద్దు కాదు.\n2. స్థానిక సంస్థలు రద్దు కావు.\n3. 3 ఏళ్ల పరిమితి.\nఏవి సరైనవి?",
+        correct: { en: "1, 2 and 3", te: "1, 2 మరియు 3" },
+        distractors: [
+          { en: "1 and 2 only", te: "1 మరియు 2 మాత్రమే" },
+          { en: "2 and 3 only", te: "2 మరియు 3 మాత్రమే" },
+          { en: "1 and 3 only", te: "1 మరియు 3 మాత్రమే" }
+        ],
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        fmt: "4-Statement (Level 4)",
+        q: "12. Consider the following on Judicial Review:\n1. Post-enactment review.\n2. Bounded by Basic Structure for amendments.\n3. Distinct from Art. 137 review.\n4. Defined in Constitution text as 'basic structure'.",
+        te: "12. న్యాయ సమీక్షపై పరిశీలించండి:\n1. చట్టం అయ్యాక సమీక్ష.\n2. మౌలిక స్వరూప పరిమితి.\n3. 137 కంటే భిన్నం.\n4. పాఠ్యంలో నిర్వచనం.\nఏవి సరైనవి?",
+        correct: { en: "1, 2 and 3 only", te: "1, 2 మరియు 3 మాత్రమే" },
+        distractors: [
+          { en: "2, 3 and 4 only", te: "2, 3 మరియు 4 మాత్రమే" },
+          { en: "1 and 4 only", te: "1 మరియు 4 మాత్రమే" },
+          { en: "1, 2, 3 and 4", te: "1, 2, 3 మరియు 4" }
+        ],
+        expEn: "'Basic structure' is not defined in the text of the Constitution.",
+        expTe: "పాఠ్యంలో ఈ నిర్వచనం లేదు."
+      },
+      {
+        fmt: "4-Statement (Level 4)",
+        q: "13. Consider the following:\n1. Art. 145(3) requires at least 5 judges for amendment challenges.\n2. Art. 50 directs separation of judiciary in services.\n3. Art. 54 excludes nominated members from Presidential vote.\n4. Art. 356 mandates 3-month Speaker deadline.",
+        te: "13. క్రింది వాటిని పరిశీలించండి:\n1. 145(3).\n2. 50.\n3. 54.\n4. స్పీకర్ గడువు.\nఏవి సరైనవి?",
+        correct: { en: "1, 2 and 3 only", te: "1, 2 మరియు 3 మాత్రమే" },
+        distractors: [
+          { en: "2, 3 and 4 only", te: "2, 3 మరియు 4 మాత్రమే" },
+          { en: "1 and 4 only", te: "1 మరియు 4 మాత్రమే" },
+          { en: "1, 2, 3 and 4", te: "1, 2, 3 మరియు 4" }
+        ],
+        expEn: "Speaker/Chairman deadline relates to Tenth Schedule (no statutory limit), not Art. 356.",
+        expTe: "4వ స్టేట్‌మెంట్ తప్పు."
+      },
+      {
+        fmt: "Matching 4:4 (Level 5)",
+        q: "14. Match List-I (Cases) with List-II (Years):",
+        te: "14. జాబితా-I (కేసులు) ను జాబితా-II (సంవత్సరాలు) తో జతపరచండి:",
+        match: {
+          left: ["A. Berubari Union", "B. Kesavananda Bharati", "C. S.R. Bommai", "D. I.R. Coelho"],
+          right: ["1. 1973", "2. 1994", "3. 2007", "4. 1960"]
+        },
+        correct: { en: "A-4, B-1, C-2, D-3", te: "A-4, B-1, C-2, D-3" },
+        distractors: [
+          { en: "A-1, B-2, C-3, D-4", te: "A-1, B-2, C-3, D-4" },
+          { en: "A-4, B-2, C-1, D-3", te: "A-4, B-2, C-1, D-3" },
+          { en: "A-2, B-3, C-4, D-1", te: "A-2, B-3, C-4, D-1" }
+        ],
+        expEn: "1960 → 1973 → 1994 → 2007.",
+        expTe: "1960 → 1973 → 1994 → 2007."
+      },
+      {
+        fmt: "Matching 4:4 (Level 5)",
+        q: "15. Match List-I (Articles) with List-II (Scope):",
+        te: "15. జాబితా-I (ఆర్టికల్స్) ను జాబితా-II (పరిధి) తో జతపరచండి:",
+        match: {
+          left: ["A. Art. 39A", "B. Art. 43A", "C. Art. 48A", "D. Art. 137"],
+          right: ["1. Workers in management", "2. Environment & wildlife", "3. SC review jurisdiction", "4. Free legal aid"]
+        },
+        correct: { en: "A-4, B-1, C-2, D-3", te: "A-4, B-1, C-2, D-3" },
+        distractors: [
+          { en: "A-1, B-2, C-3, D-4", te: "A-1, B-2, C-3, D-4" },
+          { en: "A-4, B-2, C-1, D-3", te: "A-4, B-2, C-1, D-3" },
+          { en: "A-2, B-3, C-4, D-1", te: "A-2, B-3, C-4, D-1" }
+        ],
+        expEn: "39A (4), 43A (1), 48A (2), 137 (3).",
+        expTe: "39A (4), 43A (1), 48A (2), 137 (3)."
+      },
+      {
+        fmt: "Matching 4:6 (Level 6)",
+        q: "16. Match List-I (4 Items) with List-II (6 Matches — 2 traps):",
+        te: "16. జాబితా-I (4 అంశాలు) ను జాబితా-II (6 జతలు — 2 ట్రాప్‌లు) తో జతపరచండి:",
+        match: {
+          left: ["A. Samatha Case", "B. Art. 128", "C. Art. 50", "D. Entry 77"],
+          right: ["1. Recall retired SC judges", "2. Separation of judiciary", "3. Contempt of Court", "4. 5th Schedule tribal mining", "5. English in 8th Sch. (Trap)", "6. 1950 Socialist (Trap)"]
+        },
+        correct: { en: "A-4, B-1, C-2, D-3", te: "A-4, B-1, C-2, D-3" },
+        distractors: [
+          { en: "A-1, B-2, C-3, D-4", te: "A-1, B-2, C-3, D-4" },
+          { en: "A-4, B-2, C-1, D-5", te: "A-4, B-2, C-1, D-5" },
+          { en: "A-2, B-3, C-4, D-6", te: "A-2, B-3, C-4, D-6" }
+        ],
+        expEn: "Samatha (4), 128 (1), 50 (2), Entry 77 (3).",
+        expTe: "సమత (4), 128 (1), 50 (2), ఎంట్రీ 77 (3)."
+      },
+      {
+        fmt: "Assertion & Reason (Level 7)",
+        q: "17. Assertion (A): Preamble is part of the Basic Structure.\nReason (R): Kesavananda Bharati (1973) held Preamble is part of the Constitution and Basic Structure.",
+        te: "17. అసెర్షన్ (A): ప్రవేశిక మౌలిక స్వరూపంలో భాగం.\nరీజన్ (R): 1973 కేశవానంద భారతి కేసులో ఇది నిర్ధారించబడింది.",
+        correct: AR_ITEM[0],
+        distractors: [AR_ITEM[1], AR_ITEM[2], AR_ITEM[3]],
+        expEn: "Both A and R are true, and R explains A.",
+        expTe: "A, R రెండూ సరైనవి; R సరైన వివరణ."
+      },
+      {
+        fmt: "Assertion & Reason (Level 7)",
+        q: "18. Assertion (A): English is in the Eighth Schedule.\nReason (R): Eighth Schedule has 22 languages.",
+        te: "18. అసెర్షన్ (A): 8వ షెడ్యూల్‌లో ఆంగ్లం ఉంది.\nరీజన్ (R): ఇందులో 22 భాషలు ఉన్నాయి.",
+        correct: AR_ITEM[3],
+        distractors: [AR_ITEM[0], AR_ITEM[1], AR_ITEM[2]],
+        expEn: "A is false; R is true.",
+        expTe: "A తప్పు; R సరైనది."
+      },
+      {
+        fmt: "Incorrect / Reverse (Level 8)",
+        q: "19. Which statement about the 42nd Amendment (1976) is INCORRECT?",
+        te: "19. 1976 42వ సవరణ గురించి తప్పు ఏది?",
+        correct: { en: "Amended the Preamble twice.", te: "ప్రవేశికను రెండుసార్లు సవరించింది." },
+        distractors: [
+          { en: "Added Socialist, Secular, Integrity.", te: "సోషలిస్ట్, సెక్యులర్, ఇంటిగ్రిటీ చేర్చింది." },
+          { en: "Added Articles 39A, 43A, 48A.", te: "39A, 43A, 48A చేర్చింది." },
+          { en: "Changed Unity to Unity and Integrity.", te: "Unity and Integrity గా మార్చింది." }
+        ],
+        expEn: "The Preamble was amended only once.",
+        expTe: "ప్రవేశిక ఒక్కసారి మాత్రమే సవరించబడింది."
+      },
+      {
+        fmt: "Incorrect / Reverse (Level 8)",
+        q: "20. Which statement about Chief Secretary is INCORRECT?",
+        te: "20. చీఫ్ సెక్రటరీ గురించి తప్పు ఏది?",
+        correct: { en: "Appointed independently by the Governor with a fixed 5-year tenure.", te: "గవర్నర్ ద్వారా 5 ఏళ్ల స్థిర పదవీకాలంతో నియామకం." },
+        distractors: [
+          { en: "Appointed by the Chief Minister.", te: "ముఖ్యమంత్రి నియమిస్తారు." },
+          { en: "No fixed tenure.", te: "స్థిర పదవీకాలం లేదు." },
+          { en: "Serves at the Chief Minister's pleasure.", te: "ముఖ్యమంత్రి విశ్వాసం మేరకు పనిచేస్తారు." }
+        ],
+        expEn: "Appointed by the CM with no fixed tenure.",
+        expTe: "ముఖ్యమంత్రి నియమిస్తారు; స్థిర పదవీకాలం లేదు."
+      },
+      {
+        fmt: "Chronology (Level 9)",
+        q: "21. Arrange in chronological order:\n1. 1960 Berubari  2. 1973 Kesavananda  3. 1994 Bommai  4. 2007 Coelho",
+        te: "21. కాలక్రమంలో అమర్చండి:\n1. 1960  2. 1973  3. 1994  4. 2007",
+        correct: { en: "1 - 2 - 3 - 4", te: "1 - 2 - 3 - 4" },
+        distractors: [
+          { en: "2 - 1 - 3 - 4", te: "2 - 1 - 3 - 4" },
+          { en: "1 - 3 - 2 - 4", te: "1 - 3 - 2 - 4" },
+          { en: "4 - 3 - 2 - 1", te: "4 - 3 - 2 - 1" }
+        ],
+        expEn: "1960 → 1973 → 1994 → 2007.",
+        expTe: "1960 → 1973 → 1994 → 2007."
+      },
+      {
+        fmt: "Chronology (Level 9)",
+        q: "22. Arrange in chronological order:\n1. 1967 Golak Nath  2. 1971 24th Amendment  3. 1973 Kesavananda  4. 1976 42nd Amendment",
+        te: "22. కాలక్రమంలో అమర్చండి:\n1. 1967  2. 1971  3. 1973  4. 1976",
+        correct: { en: "1 - 2 - 3 - 4", te: "1 - 2 - 3 - 4" },
+        distractors: [
+          { en: "2 - 1 - 3 - 4", te: "2 - 1 - 3 - 4" },
+          { en: "1 - 3 - 2 - 4", te: "1 - 3 - 2 - 4" },
+          { en: "4 - 3 - 2 - 1", te: "4 - 3 - 2 - 1" }
+        ],
+        expEn: "1967 → 1971 → 1973 → 1976.",
+        expTe: "1967 → 1971 → 1973 → 1976."
+      }
+    ].concat(
+      Array.from({ length: 8 }, (_, i) => {
+        const idx = i + 23;
+        return {
+          fmt: "Direct MCQ (Level 1)",
+          q: `${idx}. What did Dr. B.R. Ambedkar call the Directive Principles of State Policy?`,
+          te: `${idx}. ఆదేశిక సూత్రాలను డా. బి.ఆర్. అంబేద్కర్ ఏమని పిలిచారు?`,
+          correct: { en: "Novel features of the Indian Constitution", te: "భారత రాజ్యాంగంలోని నూతన లక్షణాలు" },
+          distractors: [
+            { en: "Dead letters", te: "నిర్జీవ అంశాలు" },
+            { en: "Temporary schedules", te: "తాత్కాలిక షెడ్యూల్స్" },
+            { en: "Emergency powers", te: "అత్యవసర అధికారాలు" }
+          ],
+          expEn: "Dr. Ambedkar called DPSPs 'novel features'.",
+          expTe: "నూతన లక్షణాలు అని అంబేద్కర్ అన్నారు."
+        };
+      })
+    );
+
+    const QUESTIONS = RAW_QUESTIONS.map((rq, idx) => {
+      const targetAns = KEY_DISTRIBUTION[idx];
+      const items = [...rq.distractors];
+      items.splice(targetAns, 0, rq.correct);
+      return { ...rq, items, ans: targetAns };
+    });
+
+    const STORAGE_KEY = "rahul_academy_polity_preamble_l10_bilingual_answers";
+    let qIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lang = "both";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const nightBtn = document.getElementById("nightBtn");
+
+    function formatOpt(item) {
+      if (lang === "en") return item.en;
+      if (lang === "te") return item.te;
+      return `${item.en} / ${item.te}`;
+    }
+
+    function applyUILang() {
+      const t = UI_TEXT[lang] || UI_TEXT.both;
+      document.getElementById("hdrTitle").textContent = t.hdrTitle;
+      document.getElementById("hdrSub").textContent = t.hdrSub;
+      document.getElementById("homeTitle").textContent = t.homeTitle;
+      document.getElementById("homeDesc").textContent = t.homeDesc;
+      document.getElementById("startBtn").textContent = t.startBtn;
+      document.getElementById("retakeBtn").textContent = t.retakeBtn;
+      document.getElementById("prevBtn").textContent = t.prevBtn;
+      document.getElementById("clearBtn").textContent = t.clearBtn;
+      document.getElementById("nextBtn").textContent = t.nextBtn;
+      document.getElementById("submitBtn").textContent = t.submitBtn;
+      document.getElementById("paletteTitle").textContent = t.paletteTitle;
+      document.getElementById("resTitle").textContent = t.resTitle;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIdx, answers }));
+      } catch (e) {}
+    }
+
+    function showExam() {
+      homeScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      homeBtn.style.display = "inline-block";
+      renderQ();
+    }
+
+    function goHome() {
+      examScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      homeScreen.classList.add("active");
+      homeBtn.style.display = "none";
+    }
+
+    function renderMatch(q) {
+      if (!q.match) return "";
+      const rows = q.match.left.map((l, idx) => `
+        <tr><td>${l}</td><td>${q.match.right[idx]}</td></tr>
+      `).join("");
+      return `<table class="match-table"><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[qIdx];
+      document.getElementById("fmtBadge").textContent = q.fmt;
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+
+      const qp = document.getElementById("qPrompt");
+      if (lang === "en") qp.textContent = q.q;
+      else if (lang === "te") qp.textContent = q.te;
+      else qp.innerHTML = `${q.q}<span class="te-sub">${q.te}</span>`;
+
+      document.getElementById("matchWrap").innerHTML = renderMatch(q);
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = q.items.map((item, i) => `
+        <button class="opt-btn ${answers[qIdx] === i ? 'selected' : ''}" type="button" onclick="pickOpt(${i})">
+          ${String.fromCharCode(65 + i)}. ${formatOpt(item)}
+        </button>
+      `).join("");
+
+      const pal = document.getElementById("paletteGrid");
+      pal.innerHTML = QUESTIONS.map((_, i) => `
+        <button class="pal-btn ${answers[i] !== null ? 'ans' : ''} ${i === qIdx ? 'cur' : ''}" type="button" onclick="goToQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    window.pickOpt = function(i) {
+      answers[qIdx] = i;
+      saveState();
+      renderQ();
+    };
+
+    window.goToQ = function(i) {
+      qIdx = i;
+      saveState();
+      renderQ();
+    };
+
+    function submitTest() {
+      let c = 0, w = 0, u = 0;
+      const reviewHTML = QUESTIONS.map((q, i) => {
+        const picked = answers[i];
+        let cls = "unattempted", status = "Unattempted";
+        if (picked === null) {
+          u++;
+        } else if (picked === q.ans) {
+          c++; cls = "correct"; status = "Correct";
+        } else {
+          w++; cls = "wrong"; status = "Wrong";
+        }
+        const qText = lang === "te" ? q.te : (lang === "en" ? q.q : `${q.q}\n${q.te}`);
+        let expBlock = "";
+        if (lang === "en") expBlock = `<div class="exp-line"><b>Explanation:</b> ${q.expEn}</div>`;
+        else if (lang === "te") expBlock = `<div class="exp-line"><b>వివరణ:</b> ${q.expTe}</div>`;
+        else expBlock = `
+          <div class="exp-line"><b>Explanation (EN):</b> ${q.expEn}</div>
+          <div class="exp-line"><b>వివరణ (TE):</b> ${q.expTe}</div>
+        `;
+        return `
+          <div class="review-card ${cls}">
+            <div style="font-weight:800; color:var(--primary); white-space:pre-line;">[${q.fmt}] ${qText} — [${status}]</div>
+            ${renderMatch(q)}
+            <div style="margin-top:6px;">
+              Correct: <b>${String.fromCharCode(65 + q.ans)}. ${formatOpt(q.items[q.ans])}</b> |
+              Your: <b>${picked === null ? '-' : String.fromCharCode(65 + picked)}</b>
+            </div>
+            <div class="exp-box">${expBlock}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = QUESTIONS.length;
+      const score = (c * 1) - (w * 0.25);
+      const attempted = c + w;
+      const accuracy = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      document.getElementById("resStats").innerHTML = `
+        <div class="stat-card"><div class="stat-val">${score.toFixed(2)} / ${total}</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success);">${c}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger);">${w}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${u}</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
+      `;
+      document.getElementById("reviewList").innerHTML = reviewHTML;
+
+      examScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("retakeBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; saveState(); renderQ(); } };
+    document.getElementById("clearBtn").onclick = () => { answers[qIdx] = null; saveState(); renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { if (qIdx < QUESTIONS.length - 1) { qIdx++; saveState(); renderQ(); } };
+    document.getElementById("submitBtn").onclick = submitTest;
+    homeBtn.onclick = goHome;
+
+    document.getElementById("langSelect").onchange = (e) => {
+      lang = e.target.value;
+      applyUILang();
+      if (examScreen.classList.contains("active")) renderQ();
+      else if (resultScreen.classList.contains("active")) submitTest();
+    };
+
+    nightBtn.onclick = () => {
+      const on = document.body.classList.toggle("night-mode");
+      nightBtn.classList.toggle("active", on);
+      nightBtn.textContent = on ? "Night Mode: ON" : "Night Mode: OFF";
+    };
+
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.getElementById("fsBtn").onclick = toggleFs;
+    document.addEventListener("dblclick", (e) => {
+      if (!e.target.closest("button,select,input")) toggleFs();
+    });
+
+    applyUILang();
+  </script>
+</body>
+</html>

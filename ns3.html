@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHUL ACADEMY - Polity Level 3 – Three-Statement (National Symbols – 30 Unique Bilingual MCQs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: #1e3a8a;
+      --bg-header-sub: #172554;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    body.night-mode {
+      --bg-page: #0b0f19;
+      --bg-surface: #111827;
+      --bg-sub: #1e293b;
+      --bg-header: #090d16;
+      --bg-header-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    :fullscreen, ::backdrop { background-color: var(--bg-page); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cbt-header {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #38bdf8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn, .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+    .night-toggle.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .screen { display: none; flex: 1; padding: 20px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .screen.active { display: block; }
+
+    .home-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 740px;
+      margin: 36px auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14); color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .home-card h1 { font-size: 1.55rem; margin-bottom: 8px; }
+    .home-card p { color: var(--text-muted); margin-bottom: 18px; line-height: 1.65; }
+
+    .meta-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: 0.9rem; font-weight: 700;
+    }
+    .meta-pill {
+      background: var(--bg-sub); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .q-prompt { font-size: 1.06rem; font-weight: 700; margin: 14px 0 18px; line-height: 1.65; white-space: pre-line; }
+    .te-sub { display: block; color: var(--primary); font-size: 0.99rem; margin-top: 10px; font-weight: 600; white-space: pre-line; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 8px;
+      border: 1.5px solid var(--border-color); background: var(--bg-sub);
+      color: var(--text-main); font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.16); }
+
+    .footer-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-sec {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger); color: #fff; border: none;
+      padding: 11px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 14px; font-size: 0.95rem;
+    }
+
+    .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    .pal-btn {
+      height: 36px; border-radius: 6px; border: 1px solid var(--border-color);
+      background: var(--bg-sub); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.cur { outline: 2px solid #facc15; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 16px; margin-bottom: 12px;
+    }
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unattempted { border-left: 5px solid var(--warning); }
+    .exp-box {
+      background: var(--bg-sub); border-left: 4px solid var(--primary);
+      padding: 12px 14px; margin-top: 10px; border-radius: 0 6px 6px 0;
+      font-size: 0.94rem; line-height: 1.65;
+    }
+    .exp-line { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="cbt-header">
+    <div class="brand-area">
+      <div class="brand-badge">RAHUL ACADEMY</div>
+      <div>
+        <div id="hdrTitle" style="font-weight: 800;">Indian Polity CBT – Level 3 – Three-Statement</div>
+        <div id="hdrSub" style="font-size: 0.78rem; color: #cbd5e1;">National Symbols • 30 Unique Bilingual MCQs • Zero Repetition</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select" aria-label="Language Mode">
+        <option value="both">Both (EN + TE)</option>
+        <option value="en">English Only</option>
+        <option value="te">Telugu Only</option>
+      </select>
+      <button id="nightBtn" class="ctrl-btn night-toggle" type="button">Night Mode: OFF</button>
+      <button id="fsBtn" class="ctrl-btn" type="button">⛶ Full Screen</button>
+      <button id="homeBtn" class="ctrl-btn" type="button" style="display:none;">🏠 Home</button>
+    </div>
+  </header>
+
+  <section id="homeScreen" class="screen active">
+    <div class="home-card">
+      <span class="tag">ZERO REPETITION • UNIQUE SET</span>
+      <h1 id="homeTitle">Level 3 – Three-Statement MCQs</h1>
+      <p id="homeDesc">లెవెల్ 3 – జాతీయ చిహ్నాలు (30 ప్రత్యేక మూడు-స్టేట్‌మెంట్ ప్రశ్నలు — ఏ ప్రశ్న కూడా పునరావృతం కాదు)</p>
+      <div class="meta-row">
+        <span class="meta-pill">30 Unique MCQs</span>
+        <span class="meta-pill">+1 Correct / -0.25 Wrong</span>
+        <span class="meta-pill">EN + TE / EN / TE</span>
+      </div>
+      <button id="startBtn" class="btn-primary" type="button">Start Practice →</button>
+    </div>
+  </section>
+
+  <section id="examScreen" class="screen">
+    <div class="exam-layout">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong id="panelLabel" style="color: var(--primary);">Level 3 – Three-Statement</strong>
+          <span id="qCounter" style="font-weight:700;"></span>
+        </div>
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="optionsBox" class="options"></div>
+        <div class="footer-bar">
+          <button id="prevBtn" class="btn-sec" type="button">◀ Prev</button>
+          <button id="clearBtn" class="btn-sec" type="button">Clear</button>
+          <button id="nextBtn" class="btn-primary" type="button">Save & Next ▶</button>
+        </div>
+      </div>
+      <aside class="panel">
+        <div id="paletteTitle" style="font-weight:800; color:var(--primary);">Question Palette (1–30)</div>
+        <div id="paletteGrid" class="palette"></div>
+        <button id="submitBtn" class="btn-submit" type="button">SUBMIT TEST</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 id="resTitle" style="color:var(--primary);">Level 3 – Scorecard & Review</h2>
+        <button id="retakeBtn" class="btn-primary" type="button">Retake Test</button>
+      </div>
+      <div id="resStats" class="stats-grid"></div>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+
+  <script>
+    const KEY_DISTRIBUTION = [
+      0, 1, 3, 2, 0, 1, 3, 2, 1, 0,
+      2, 3, 1, 0, 2, 3, 0, 2, 1, 3,
+      0, 2, 3, 1, 2, 0, 3, 1, 2, 0
+    ];
+
+    const UI_TEXT = {
+      both: {
+        hdrTitle: "Indian Polity CBT – Level 3 – Three-Statement",
+        hdrSub: "National Symbols • 30 Unique Bilingual MCQs • Zero Repetition",
+        homeTitle: "Level 3 – Three-Statement MCQs",
+        homeDesc: "లెవెల్ 3 – జాతీయ చిహ్నాలు (30 ప్రత్యేక మూడు-స్టేట్‌మెంట్ ప్రశ్నలు — ఏ ప్రశ్న కూడా పునరావృతం కాదు)",
+        startBtn: "Start Practice →",
+        retakeBtn: "Retake Test",
+        prevBtn: "◀ Prev",
+        clearBtn: "Clear",
+        nextBtn: "Save & Next ▶",
+        submitBtn: "SUBMIT TEST",
+        paletteTitle: "Question Palette (1–30)",
+        resTitle: "Level 3 – Scorecard & Review"
+      },
+      en: {
+        hdrTitle: "Indian Polity CBT – Level 3 – Three-Statement",
+        hdrSub: "National Symbols • 30 Unique MCQs • English Only",
+        homeTitle: "Level 3 – Three-Statement MCQs",
+        homeDesc: "30 unique three-statement MCQs covering India's National Flag, Anthem, Emblem, cases, statutes, and culture.",
+        startBtn: "Start Practice →",
+        retakeBtn: "Retake Test",
+        prevBtn: "◀ Prev",
+        clearBtn: "Clear",
+        nextBtn: "Save & Next ▶",
+        submitBtn: "SUBMIT TEST",
+        paletteTitle: "Question Palette (1–30)",
+        resTitle: "Level 3 – Scorecard & Review"
+      },
+      te: {
+        hdrTitle: "ఇండియన్ పాలిటీ CBT – లెవెల్ 3 – మూడు స్టేట్‌మెంట్లు",
+        hdrSub: "జాతీయ చిహ్నాలు • 30 ప్రత్యేక ప్రశ్నలు • తెలుగు మాత్రమే",
+        homeTitle: "లెవెల్ 3 – మూడు స్టేట్‌మెంట్లు",
+        homeDesc: "జాతీయ జెండా, గీతం, రాజ్య చిహ్నం, కేసులు, చట్టాలు, సంస్కృతిపై 30 ప్రత్యేక మూడు-స్టేట్‌మెంట్ ప్రశ్నలు.",
+        startBtn: "ప్రాక్టీస్ ప్రారంభించండి →",
+        retakeBtn: "మళ్లీ రాయండి",
+        prevBtn: "◀ మునుపటి",
+        clearBtn: "క్లియర్",
+        nextBtn: "సేవ్ & తదుపరి ▶",
+        submitBtn: "టెస్ట్ సబ్మిట్ చేయండి",
+        paletteTitle: "ప్రశ్నల పాలెట్ (1–30)",
+        resTitle: "లెవెల్ 3 – స్కోర్‌కార్డ్ & సమీక్ష"
+      }
+    };
+
+    const STD_ITEMS = [
+      { en: "1 and 2 only", te: "1 మరియు 2 మాత్రమే" },
+      { en: "2 and 3 only", te: "2 మరియు 3 మాత్రమే" },
+      { en: "1 and 3 only", te: "1 మరియు 3 మాత్రమే" },
+      { en: "1, 2 and 3", te: "1, 2 మరియు 3" }
+    ];
+
+    const RAW_QUESTIONS = [
+      {
+        q: "1. Consider the following on the National Flag:\n1. Adopted on July 22, 1947 in the Constituent Assembly's 4th session.\n2. 24-spoke Ashoka Chakra symbolizes the Wheel of Law.\n3. Flag Code of India, 2002 mandates a 2:1 length-to-width ratio.\nWhich are correct?",
+        te: "1. జాతీయ జెండాపై పరిశీలించండి:\n1. 1947 జూలై 22న ఆమోదం.\n2. 24 ఆకుల చక్రం ధర్మచక్రానికి ప్రతీక.\n3. పొడవు:వెడల్పు 2:1.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[0],
+        distractors: [STD_ITEMS[1], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "Aspect ratio is 3:2 (length:width), not 2:1.",
+        expTe: "పొడవు:వెడల్పు నిష్పత్తి 3:2."
+      },
+      {
+        q: "2. Consider the following on Anthems:\n1. 'Jana Gana Mana' was adopted on January 24, 1950.\n2. 'Vande Mataram' first two stanzas received equal honour status on January 24, 1950.\n3. Both were composed by Rabindranath Tagore.\nWhich are correct?",
+        te: "2. గీతాలపై పరిశీలించండి:\n1. జన గణ మన ఆమోదం.\n2. వందేమాతరం సమాన గౌరవం.\n3. రెండింటినీ ఠాగూర్ రచించారు.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[0],
+        distractors: [STD_ITEMS[1], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "Bankim Chandra Chatterjee composed 'Vande Mataram'.",
+        expTe: "వందేమాతరం బంకించంద్ర ఛటర్జీ రచించారు."
+      },
+      {
+        q: "3. Consider the following on the State Emblem:\n1. Adapted from the Sarnath Lion Capital.\n2. Adopted as Republic emblem on January 26, 1950.\n3. 'Satyameva Jayate' is inscribed below in Devanagari script.\nWhich are correct?",
+        te: "3. రాజ్య చిహ్నంపై పరిశీలించండి:\n1. సారనాథ్ సింహాల స్తంభం.\n2. 1950 జనవరి 26.\n3. దేవనాగరి లిపిలో సత్యమేవ జయతే.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[3],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[2]],
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "4. Consider the following on National Animals:\n1. Asiatic Lion was India's National Animal from 1948 to 1972.\n2. Royal Bengal Tiger replaced it with Project Tiger in April 1973.\n3. Nepal's National Animal is also the Royal Bengal Tiger.\nWhich are correct?",
+        te: "4. జాతీయ జంతువులపై పరిశీలించండి:\n1. ఆసియా సింహం.\n2. ప్రాజెక్ట్ టైగర్.\n3. నేపాల్ జాతీయ జంతువు పులి.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[2],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[3]],
+        expEn: "Nepal's national animal is the cow, though tigers share cross-border habitats.",
+        expTe: "నేపాల్ జాతీయ జంతువు ఆవు."
+      },
+      {
+        q: "5. Consider the following on Bijoe Emmanuel (1986):\n1. Three Jehovah's Witness students stood silently without singing.\n2. Protected under Articles 19(1)(a) and 25(1).\n3. Section 3 of 1971 Act punishes non-singing silence.\nWhich are correct?",
+        te: "5. బిజోయ్ ఇమ్మాన్యుయేల్ కేసుపై పరిశీలించండి:\n1. మౌనంగా నిలబడ్డారు.\n2. 19(1)(a), 25(1) రక్షణ.\n3. 1971 చట్టం మౌనాన్ని శిక్షిస్తుంది.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[0],
+        distractors: [STD_ITEMS[1], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "Section 3 punishes intentional obstruction, not silence.",
+        expTe: "సెక్షన్ 3 మౌనాన్ని శిక్షించదు."
+      },
+      {
+        q: "6. Consider the following on Naveen Jindal (2004):\n1. Respectful hoisting of National Flag is under Art. 19(1)(a).\n2. Flag Code of India, 2002 is executive instructions.\n3. Described national symbols as secular symbols of nationhood.\nWhich are correct?",
+        te: "6. నవీన్ జిందాల్ కేసుపై పరిశీలించండి:\n1. 19(1)(a).\n2. కార్యనిర్వాహక మార్గదర్శకాలు.\n3. లౌకిక చిహ్నాలు.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[1],
+        distractors: [STD_ITEMS[0], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "Statements 2 and 3 are correct.",
+        expTe: "2, 3 సరైనవి."
+      },
+      {
+        q: "7. Consider the following on Shyam Narayan Chouksey:\n1. Nov 2016 interim order mandated Anthem in cinema halls.\n2. Jan 2018 final order made it optional.\n3. Disability exemption from standing continued.\nWhich are correct?",
+        te: "7. శ్యామ్ నారాయణ్ చౌక్సే కేసుపై పరిశీలించండి:\n1. 2016 మధ్యంతర ఉత్తర్వు.\n2. 2018 ఐచ్ఛికం.\n3. దివ్యాంగులకు మినహాయింపు.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[3],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[2]],
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "8. Consider the following on the 2005 Emblem Act:\n1. Section 7 sets up to 2 years imprisonment for first offence.\n2. Second offence carries at least 6 months imprisonment.\n3. Section 8 allows direct private citizen complaints without authorization.\nWhich are correct?",
+        te: "8. 2005 చట్టంపై పరిశీలించండి:\n1. 2 ఏళ్ల శిక్ష.\n2. 6 నెలల కనీస శిక్ష.\n3. ప్రైవేట్ ఫిర్యాదు సరిపోతుంది.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[2],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[3]],
+        expEn: "Section 8 requires an authorized officer's complaint.",
+        expTe: "అధీకృత అధికారి ఫిర్యాదు అవసరం."
+      },
+      {
+        q: "9. Consider the following on International Comparisons:\n1. Vietnam's National Flower is the Lotus.\n2. Indonesia's Pancasila emblem features the Banyan tree.\n3. China's Preamble uses 'Peoples' just like India's Preamble.\nWhich are correct?",
+        te: "9. అంతర్జాతీయ పోలికలపై పరిశీలించండి:\n1. వియత్నాం తామర.\n2. ఇండోనేషియా మర్రి.\n3. చైనా-భారత్ పీపుల్స్ పదం.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[1],
+        distractors: [STD_ITEMS[0], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "India's Preamble does not use the word 'Peoples'.",
+        expTe: "భారత ప్రవేశికలో 'పీపుల్స్' పదం లేదు."
+      },
+      {
+        q: "10. Consider the following on Calendar & Currency:\n1. Saka Era calendar adopted March 22, 1957.\n2. ₹ symbol approved July 15, 2010.\n3. 'Rupya' traces to Panini's Ashtadhyayi.\nWhich are correct?",
+        te: "10. క్యాలెండర్ & కరెన్సీపై పరిశీలించండి:\n1. 1957 శక క్యాలెండర్.\n2. 2010 ₹ చిహ్నం.\n3. పాణిని అష్టాధ్యాయి.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[0],
+        distractors: [STD_ITEMS[1], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "11. Consider the following on Flora & Fauna:\n1. Peacock declared National Bird on Feb 1, 1963.\n2. Ganges River Dolphin notified in May 2010.\n3. Elephant declared National Heritage Animal on Oct 22, 2010.\nWhich are correct?",
+        te: "11. వృక్ష/జంతు చిహ్నాలపై పరిశీలించండి:\n1. నెమలి (1963).\n2. డాల్ఫిన్ (2010).\n3. ఏనుగు (2010).\nఏవి సరైనవి?",
+        correct: STD_ITEMS[3],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[2]],
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "12. Consider the following on Recent Cases:\n1. Aldanish Rein (2022) dismissed challenge to Parliament lions.\n2. Dr. Touseef Ahmad Bhat (2021) quashed FIR over non-standing.\n3. Shankar Ghosh (2023) stayed FIRs in West Bengal Assembly.\nWhich are correct?",
+        te: "12. ఇటీవలి కేసులపై పరిశీలించండి:\n1. 2022 కేసు.\n2. 2021 కేసు.\n3. 2023 కేసు.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[3],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[2]],
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "13. Consider the following on Official Notices:\n1. 2012 RTI noted no officially declared National Game.\n2. 2019 Rajya Sabha reply noted no officially notified National Flower.\n3. October 2 was declared UN International Day of Non-Violence in 2007.\nWhich are correct?",
+        te: "13. అధికారిక ప్రకటనలపై పరిశీలించండి:\n1. 2012 RTI.\n2. 2019 రాజ్యసభ.\n3. 2007 UN.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[1],
+        distractors: [STD_ITEMS[0], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "Statements 2 and 3 are correct.",
+        expTe: "2, 3 సరైనవి."
+      },
+      {
+        q: "14. Consider the following on Pledge & Culture:\n1. Pydimarri Venkata Subba Rao wrote the Pledge in Telugu in 1962.\n2. Compulsory in schools from January 26, 1965.\n3. First drafted in English in 1947.\nWhich are correct?",
+        te: "14. ప్రతిజ్ఞ & సంస్కృతిపై పరిశీలించండి:\n1. 1962 తెలుగు.\n2. 1965 తప్పనిసరి.\n3. 1947 ఆంగ్లం.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[0],
+        distractors: [STD_ITEMS[1], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "Origin was in Telugu in 1962.",
+        expTe: "1962లో తెలుగులో రచించారు."
+      },
+      {
+        q: "15. Consider the following on Emblem Rules:\n1. 2007 Rules govern State Emblem usage.\n2. Former ministers and NGOs are barred from using the emblem.\n3. Rule 4(2) covers MHA approval for state emblems.\nWhich are correct?",
+        te: "15. చిహ్న నియమాలపై పరిశీలించండి:\n1. 2007 నియమాలు.\n2. మాజీ మంత్రులకు నిషేధం.\n3. రూల్ 4(2).\nఏవి సరైనవి?",
+        correct: STD_ITEMS[2],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[3]],
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "16. Consider the following on Flag Code 2022:\n1. Permitted polyester flags.\n2. Permitted machine-made flags.\n3. Allowed night-time hoisting at citizens' homes.\nWhich are correct?",
+        te: "16. 2022 ఫ్లాగ్ కోడ్‌పై పరిశీలించండి:\n1. పాలిస్టర్.\n2. మెషిన్-మేడ్.\n3. రాత్రింబవళ్లు.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[3],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[2]],
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "17. Consider the following on Emblem Base Animals:\n1. Bull represents hard work/steadfastness.\n2. Galloping horse represents speed and energy.\n3. Elephant and lion flank the Dharma Chakra.\nWhich are correct?",
+        te: "17. పీఠభాగ జంతువులపై పరిశీలించండి:\n1. వృషభం.\n2. గుర్రం.\n3. ఏనుగు, సింహం.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[0],
+        distractors: [STD_ITEMS[1], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "18. Consider the following on Foreign Anthems & Protocol:\n1. MHA code guides foreign head-of-state toasts.\n2. President's salute precedes foreign anthem.\n3. Short version of Indian anthem follows.\nWhich are correct?",
+        te: "18. విదేశీ గీతాల నియమంపై పరిశీలించండి:\n1. MHA కోడ్.\n2. రాష్ట్రపతి వందనం.\n3. సంక్షిప్త రూపం.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[2],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[3]],
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "19. Consider the following on State Flags:\n1. S.R. Bommai (1994) noted no blanket ban on state flags.\n2. Must always be below the National Flag.\n3. May be hoisted higher than the National Flag on state holidays.\nWhich are correct?",
+        te: "19. రాష్ట్ర జెండాలపై పరిశీలించండి:\n1. నిషేధం లేదు.\n2. క్రింద ఎగరాలి.\n3. పైన ఎగరవచ్చు.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[1],
+        distractors: [STD_ITEMS[0], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "State flags must never be higher than the National Flag.",
+        expTe: "జాతీయ జెండా కంటే ఎత్తులో ఎగరకూడదు."
+      },
+      {
+        q: "20. Consider the following on 1971 Act:\n1. Section 2 & 3 cover insults to Flag, Constitution, Anthem.\n2. Maximum imprisonment is up to 3 years.\n3. Applies only to non-citizens.\nWhich are correct?",
+        te: "20. 1971 చట్టంపై పరిశీలించండి:\n1. సెక్షన్ 2 & 3.\n2. 3 ఏళ్ల శిక్ష.\n3. విదేశీయులకే.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[0],
+        distractors: [STD_ITEMS[1], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "Applies broadly to acts of insult, not only non-citizens.",
+        expTe: "3వ స్టేట్‌మెంట్ తప్పు."
+      },
+      {
+        q: "21. Consider the following on Mango & Countries:\n1. India's National Fruit is Mango.\n2. Philippines' National Fruit is Mango.\n3. Pakistan's winter national fruit is Mango.\nWhich are correct?",
+        te: "21. మామిడి & దేశాలపై పరిశీలించండి:\n1. భారత్.\n2. ఫిలిప్పీన్స్.\n3. పాకిస్తాన్ శీతాకాలం.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[0],
+        distractors: [STD_ITEMS[1], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "Pakistan's summer national fruit is Mango.",
+        expTe: "పాకిస్తాన్‌లో వేసవి ఫలం మామిడి."
+      },
+      {
+        q: "22. Consider the following on Lotus:\n1. Scientific name is Nelumbo nucifera.\n2. Symbolizes purity in Hindu, Buddhist, and Jain traditions.\n3. Officially notified by statute in 1947.\nWhich are correct?",
+        te: "22. తామరపై పరిశీలించండి:\n1. శాస్త్రీయ నామం.\n2. పవిత్రత.\n3. 1947 చట్టం.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[2],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[3]],
+        expEn: "Statements 1 and 2 are correct.",
+        expTe: "1, 2 సరైనవి."
+      },
+      {
+        q: "23. Consider the following on Banyan Tree:\n1. Scientific name is Ficus benghalensis.\n2. Known as Kalpavriksha in folklore.\n3. Replaced by Mango tree in 2008.\nWhich are correct?",
+        te: "23. మర్రి చెట్టుపై పరిశీలించండి:\n1. శాస్త్రీయ నామం.\n2. కల్పవృక్షం.\n3. 2008లో మార్పు.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[2],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[3]],
+        expEn: "Statements 1 and 2 are correct.",
+        expTe: "1, 2 సరైనవి."
+      },
+      {
+        q: "24. Consider the following on 1950 Emblems & Names Act:\n1. Regulates commercial use of national emblems.\n2. Covers names/titles like President and Prime Minister.\n3. Enacted in 1971.\nWhich are correct?",
+        te: "24. 1950 చట్టంపై పరిశీలించండి:\n1. వాణిజ్య వినియోగం.\n2. పేర్లు/హోదాలు.\n3. 1971లో ఆమోదం.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[0],
+        distractors: [STD_ITEMS[1], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "Enacted in 1950.",
+        expTe: "1950లో ఆమోదించబడింది."
+      },
+      {
+        q: "25. Consider the following on Embassies & Emblem:\n1. Indian diplomatic missions display the State Emblem.\n2. Covered under the 2005 Act framework.\n3. Prohibited outside India.\nWhich are correct?",
+        te: "25. రాయబార కార్యాలయాలపై పరిశీలించండి:\n1. ప్రదర్శన.\n2. 2005 చట్టం.\n3. విదేశాల్లో నిషేధం.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[2],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[3]],
+        expEn: "Statements 1 and 2 are correct.",
+        expTe: "1, 2 సరైనవి."
+      },
+      {
+        q: "26. Consider the following on Article 51A(a):\n1. Respect Constitution, Flag, and Anthem.\n2. Correlative to Fundamental Rights.\n3. Self-executing criminal sentences without statutes.\nWhich are correct?",
+        te: "26. ఆర్టికల్ 51A(a) పై పరిశీలించండి:\n1. గౌరవం.\n2. హక్కులతో అనుసంధానం.\n3. నేరుగా జైలు శిక్ష.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[0],
+        distractors: [STD_ITEMS[1], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "Statutory penalties come from Acts like 1971 and 2005.",
+        expTe: "1971, 2005 చట్టాల ద్వారా శిక్షలు అమలవుతాయి."
+      },
+      {
+        q: "27. Consider the following on Dolphins:\n1. Ganges River Dolphin is India's National Aquatic Animal.\n2. Indus River Dolphin is conserved in Pakistan's Punjab.\n3. Both are marine saltwater sharks.\nWhich are correct?",
+        te: "27. డాల్ఫిన్‌లపై పరిశీలించండి:\n1. గంగా డాల్ఫిన్.\n2. సింధు డాల్ఫిన్.\n3. సముద్ర సొరచేపలు.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[0],
+        distractors: [STD_ITEMS[1], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "They are freshwater river dolphins, not sharks.",
+        expTe: "ఇవి మంచినీటి డాల్ఫిన్‌లు."
+      },
+      {
+        q: "28. Consider the following on Flag Committees:\n1. 1931 Karachi committee chaired by Sardar Patel.\n2. 1947 ad-hoc committee chaired by Dr. Rajendra Prasad.\n3. Adopted on July 22, 1947.\nWhich are correct?",
+        te: "28. జెండా కమిటీలపై పరిశీలించండి:\n1. 1931 పటేల్.\n2. 1947 రాజేంద్ర ప్రసాద్.\n3. జూలై 22, 1947.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[3],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[2]],
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      },
+      {
+        q: "29. Consider the following on Karan Johar (2004):\n1. Involved 'Kabhi Khushi Kabhie Gham'.\n2. Supreme Court overturned MP High Court's ban.\n3. Required cinema audience to stand during film scene.\nWhich are correct?",
+        te: "29. కరణ్ జోహార్ కేసుపై పరిశీలించండి:\n1. K3G సినిమా.\n2. నిషేధం రద్దు.\n3. నిలబడటం తప్పనిసరి.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[0],
+        distractors: [STD_ITEMS[1], STD_ITEMS[2], STD_ITEMS[3]],
+        expEn: "Audience need not stand when the anthem appears as part of a film narrative.",
+        expTe: "సినిమా కథాభాగంగా వస్తే నిలబడాల్సిన అవసరం లేదు."
+      },
+      {
+        q: "30. Consider the following on Sri Lanka's Emblem:\n1. Includes Dhamma wheel motifs.\n2. Includes lotus petals.\n3. Includes a lion.\nWhich are correct?",
+        te: "30. శ్రీలంక చిహ్నంపై పరిశీలించండి:\n1. ధర్మచక్రం.\n2. తామర రేకులు.\n3. సింహం.\nఏవి సరైనవి?",
+        correct: STD_ITEMS[3],
+        distractors: [STD_ITEMS[0], STD_ITEMS[1], STD_ITEMS[2]],
+        expEn: "All three statements are correct.",
+        expTe: "మూడు స్టేట్‌మెంట్లు సరైనవే."
+      }
+    ];
+
+    const QUESTIONS = RAW_QUESTIONS.map((rq, idx) => {
+      const targetAns = KEY_DISTRIBUTION[idx];
+      const items = [...rq.distractors];
+      items.splice(targetAns, 0, rq.correct);
+      return { ...rq, items, ans: targetAns };
+    });
+
+    const STORAGE_KEY = "rahul_academy_polity_symbols_l3_unique_answers";
+    let qIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lang = "both";
+
+    const homeScreen = document.getElementById("homeScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const homeBtn = document.getElementById("homeBtn");
+    const nightBtn = document.getElementById("nightBtn");
+
+    function formatOpt(item) {
+      if (lang === "en") return item.en;
+      if (lang === "te") return item.te;
+      return `${item.en} / ${item.te}`;
+    }
+
+    function applyUILang() {
+      const t = UI_TEXT[lang] || UI_TEXT.both;
+      document.getElementById("hdrTitle").textContent = t.hdrTitle;
+      document.getElementById("hdrSub").textContent = t.hdrSub;
+      document.getElementById("homeTitle").textContent = t.homeTitle;
+      document.getElementById("homeDesc").textContent = t.homeDesc;
+      document.getElementById("startBtn").textContent = t.startBtn;
+      document.getElementById("retakeBtn").textContent = t.retakeBtn;
+      document.getElementById("prevBtn").textContent = t.prevBtn;
+      document.getElementById("clearBtn").textContent = t.clearBtn;
+      document.getElementById("nextBtn").textContent = t.nextBtn;
+      document.getElementById("submitBtn").textContent = t.submitBtn;
+      document.getElementById("paletteTitle").textContent = t.paletteTitle;
+      document.getElementById("resTitle").textContent = t.resTitle;
+      document.getElementById("panelLabel").textContent = t.hdrTitle;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ qIdx, answers }));
+      } catch (e) {}
+    }
+
+    function showExam() {
+      homeScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      homeBtn.style.display = "inline-block";
+      renderQ();
+    }
+
+    function goHome() {
+      examScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      homeScreen.classList.add("active");
+      homeBtn.style.display = "none";
+    }
+
+    function renderQ() {
+      const q = QUESTIONS[qIdx];
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+
+      const qp = document.getElementById("qPrompt");
+      if (lang === "en") qp.textContent = q.q;
+      else if (lang === "te") qp.textContent = q.te;
+      else qp.innerHTML = `${q.q}<span class="te-sub">${q.te}</span>`;
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = q.items.map((item, i) => `
+        <button class="opt-btn ${answers[qIdx] === i ? 'selected' : ''}" type="button" onclick="pickOpt(${i})">
+          ${String.fromCharCode(65 + i)}. ${formatOpt(item)}
+        </button>
+      `).join("");
+
+      const pal = document.getElementById("paletteGrid");
+      pal.innerHTML = QUESTIONS.map((_, i) => `
+        <button class="pal-btn ${answers[i] !== null ? 'ans' : ''} ${i === qIdx ? 'cur' : ''}" type="button" onclick="goToQ(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    window.pickOpt = function(i) {
+      answers[qIdx] = i;
+      saveState();
+      renderQ();
+    };
+
+    window.goToQ = function(i) {
+      qIdx = i;
+      saveState();
+      renderQ();
+    };
+
+    function submitTest() {
+      let c = 0, w = 0, u = 0;
+      const reviewHTML = QUESTIONS.map((q, i) => {
+        const picked = answers[i];
+        let cls = "unattempted", status = "Unattempted";
+        if (picked === null) {
+          u++;
+        } else if (picked === q.ans) {
+          c++; cls = "correct"; status = "Correct";
+        } else {
+          w++; cls = "wrong"; status = "Wrong";
+        }
+        const qText = lang === "te" ? q.te : (lang === "en" ? q.q : `${q.q}\n${q.te}`);
+        let expBlock = "";
+        if (lang === "en") expBlock = `<div class="exp-line"><b>Explanation:</b> ${q.expEn}</div>`;
+        else if (lang === "te") expBlock = `<div class="exp-line"><b>వివరణ:</b> ${q.expTe}</div>`;
+        else expBlock = `
+          <div class="exp-line"><b>Explanation (EN):</b> ${q.expEn}</div>
+          <div class="exp-line"><b>వివరణ (TE):</b> ${q.expTe}</div>
+        `;
+        return `
+          <div class="review-card ${cls}">
+            <div style="font-weight:800; color:var(--primary); white-space:pre-line;">${qText} — [${status}]</div>
+            <div style="margin-top:6px;">
+              Correct: <b>${String.fromCharCode(65 + q.ans)}. ${formatOpt(q.items[q.ans])}</b> |
+              Your: <b>${picked === null ? '-' : String.fromCharCode(65 + picked)}</b>
+            </div>
+            <div class="exp-box">${expBlock}</div>
+          </div>
+        `;
+      }).join("");
+
+      const total = QUESTIONS.length;
+      const score = (c * 1) - (w * 0.25);
+      const attempted = c + w;
+      const accuracy = attempted > 0 ? Math.round((c / attempted) * 100) : 0;
+
+      document.getElementById("resStats").innerHTML = `
+        <div class="stat-card"><div class="stat-val">${score.toFixed(2)} / ${total}</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success);">${c}</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger);">${w}</div><div class="stat-lbl">Wrong</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warning);">${u}</div><div class="stat-lbl">Unattempted</div></div>
+        <div class="stat-card"><div class="stat-val">${accuracy}%</div><div class="stat-lbl">Accuracy</div></div>
+      `;
+      document.getElementById("reviewList").innerHTML = reviewHTML;
+
+      examScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("retakeBtn").onclick = () => {
+      qIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      saveState();
+      showExam();
+    };
+    document.getElementById("prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; saveState(); renderQ(); } };
+    document.getElementById("clearBtn").onclick = () => { answers[qIdx] = null; saveState(); renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { if (qIdx < QUESTIONS.length - 1) { qIdx++; saveState(); renderQ(); } };
+    document.getElementById("submitBtn").onclick = submitTest;
+    homeBtn.onclick = goHome;
+
+    document.getElementById("langSelect").onchange = (e) => {
+      lang = e.target.value;
+      applyUILang();
+      if (examScreen.classList.contains("active")) renderQ();
+      else if (resultScreen.classList.contains("active")) submitTest();
+    };
+
+    nightBtn.onclick = () => {
+      const on = document.body.classList.toggle("night-mode");
+      nightBtn.classList.toggle("active", on);
+      nightBtn.textContent = on ? "Night Mode: ON" : "Night Mode: OFF";
+    };
+
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.getElementById("fsBtn").onclick = toggleFs;
+    document.addEventListener("dblclick", (e) => {
+      if (!e.target.closest("button,select,input")) toggleFs();
+    });
+
+    applyUILang();
+  </script>
+</body>
+</html>
